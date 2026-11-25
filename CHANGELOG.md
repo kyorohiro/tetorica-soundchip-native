@@ -1,3 +1,9 @@
+## Unreleased — DX7 and FM21290
+
+- MSFA edits now retarget the four operator envelope rates and levels on held notes and release tails.
+- Added the YM21290/OPS register renderer, Native target `tetorica::fm21290` and header `tetorica/fm21290.h`.
+- Synchronized the downstream YM2610/B and YM2608 source mixer, YM2413 checkpoint and SPC voice-editing WASM extensions.
+
 # Changelog
 
 ## 0.1.8 — HuC6280 core checkpoints (local, unpublished)

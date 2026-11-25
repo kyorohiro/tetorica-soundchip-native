@@ -1140,5 +1140,38 @@
       ],
       "verificationScope": "Opt-in Rust CPU-free 8580 Preview; exact parent sid8p raw ABI, owned handles, original register-write/render scenes, raw Native/WASM and Web-matching float queue/DC parity, reset/isolation. No C64 CPU/player/ROM or hardware-exact analog claim."
     }
+  ],
+  "nativeOnlyInstruments": [
+    {
+      "id": "fm21290",
+      "role": "instrument",
+      "status": "experimental",
+      "target": "tetorica_native_fm21290",
+      "cmakeAlias": "tetorica::fm21290",
+      "publicHeader": "native/include/tetorica/fm21290.h",
+      "sourceFiles": [
+        "native/include/tetorica/fm21290.h",
+        "native/src/fm21290.cpp",
+        "native/src/fm21290_algorithms.inc"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "vendor/msfa/COPYING"
+      ],
+      "licenseStatus": "declared",
+      "declaredFileLicenses": {
+        "native/include/tetorica/fm21290.h": "BSD-3-Clause",
+        "native/src/fm21290.cpp": "BSD-3-Clause",
+        "native/src/fm21290_algorithms.inc": "Apache-2.0"
+      },
+      "tests": [
+        "native/tests/fm21290_fixture.cpp"
+      ],
+      "verificationScope": "Register-model PCM and gate behavior for 16 physical voices and all 32 algorithms. Device timing and analog response remain approximate."
+    }
   ]
 }
