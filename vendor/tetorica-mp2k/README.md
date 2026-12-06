@@ -138,3 +138,8 @@ Call `mp2k_tracks_player_psg_gain(renderer, player, track, volume, pan)`
 before an update to edit held or releasing PSG voices owned by that track.
 It also sets the defaults for subsequent ordinary note-ons. Read the routing
 mask after each tick. Changes can take several envelope updates to reach NR51.
+
+Use `mp2k_tracks_player_psg_bend(renderer, player, track, bend, range)`
+before a driver tick. Bend ranges from -64 to 63, and range from 0 to 127
+semitones. For example, bend 32 with range 2 raises the track by one semitone.
+The selected bend carries over to subsequent PSG notes on the track.

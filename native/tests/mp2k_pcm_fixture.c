@@ -462,11 +462,31 @@ static int check_psg_live(unsigned type,const char *stage,int pan_axis) {
     return ok?0:1;
 }
 
+static int check_psg_bend(unsigned type,unsigned key) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
+    for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(17*i);
+    int ok=type==1 ? mp2k_tracks_square1_program(p,0,2,0,0,0,8,0) :
+        type==3 ? mp2k_tracks_wave_program(p,0,1,ram,0,0,8,0) :
+        mp2k_tracks_psg_program(p,0,type,type==4?15:2,0,0,8,0);
+    int bend;
+    unsigned range,tick=0;
+    while (ok && scanf("%d %u",&bend,&range)==2) {
+        ok=mp2k_tracks_player_psg_bend(p,0,0,bend,range);
+        if (tick++==0) ok=ok && mp2k_tracks_player_note_on(p,0,0,key,8);
+        unsigned count=mp2k_tracks_tick_all(p,writes);
+        ok=ok && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==4 && !strcmp(argv[1],"psg-bend")) return check_psg_bend(atoi(argv[2]),atoi(argv[3]));
     if (argc==5 && !strcmp(argv[1],"psg-live")) return check_psg_live(atoi(argv[2]),argv[3],!strcmp(argv[4],"pan"));
     if (argc==7 && !strcmp(argv[1],"psg-attacks"))
         return check_psg_attacks(atoi(argv[2]),!strcmp(argv[3],"pan"),atoi(argv[4]),atoi(argv[5]),atoi(argv[6]));

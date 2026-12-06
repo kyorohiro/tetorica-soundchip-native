@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 struct mp2k_noise {
-    unsigned profile, rate, frame, on, off, next_pitch, pitch;
+    unsigned profile, rate, frame, on, off, pitch_dirty, next_pitch, pitch;
     unsigned envelope, clock, timer, level, bits;
     double phase, step;
     struct psg_envelope env, pending;
@@ -20,15 +20,22 @@ struct psg_envelope *mp2k_noise_env(mp2k_noise *s) { return s->on ? &s->pending 
 int mp2k_noise_idle(const mp2k_noise *s) { return s->env.stage==IDLE; }
 void mp2k_noise_destroy(mp2k_noise *s) { free(s); }
 
-int mp2k_noise_key_on(mp2k_noise *s, unsigned key, unsigned width, unsigned peak,
-    unsigned attack, unsigned decay, unsigned sustain, unsigned release) {
+static unsigned noise_pitch(const mp2k_noise *s,unsigned key) {
     static const uint8_t klonoa[128]={
         [67]=0x25,[68]=0x24,[69]=0x17,[70]=0x16,[72]=0x14,[75]=5,[76]=4,[78]=2
     };
+    return s->profile==MP2K_NOISE_KLONOA ? klonoa[key] : (key==56 ? 0x54 : 0);
+}
+void mp2k_noise_track_key(mp2k_noise *s,unsigned key) {
+    s->next_pitch=noise_pitch(s,key) | (s->next_pitch&8);
+    s->pitch_dirty=1;
+}
+
+int mp2k_noise_key_on(mp2k_noise *s, unsigned key, unsigned width, unsigned peak,
+    unsigned attack, unsigned decay, unsigned sustain, unsigned release) {
     if (!s || key>127 || (width!=7 && width!=15) || peak>15 || attack>7 ||
         decay>7 || sustain>15 || release>7) return 0;
-    unsigned pitch=s->profile==MP2K_NOISE_KLONOA ? klonoa[key] : (key==56 ? 0x54 : 0);
-    s->next_pitch=pitch | (width==7 ? 8 : 0);
+    s->next_pitch=noise_pitch(s,key) | (width==7 ? 8 : 0);
     s->pending=(struct psg_envelope){.peak=peak,.attack=attack,.decay=decay,.sustain=sustain,.release=release};
     s->on=1; s->off=0;
     return 1;
@@ -43,11 +50,17 @@ unsigned mp2k_noise_tick(mp2k_noise *s, uint8_t writes[12]) {
         s->pitch=s->next_pitch;
         emit(writes,&n,0x78,0);
         emit(writes,&n,0x7c,s->pitch&8);
+    }
+    if (s->on || s->pitch_dirty) {
+        s->pitch=s->next_pitch;
         emit(writes,&n,0x7c,s->pitch);
         emit(writes,&n,0x7d,0);
         unsigned divisor=s->pitch&7;
         double clock=524288.0/((divisor ? 2*divisor : 1)*(1u<<(s->pitch>>4)));
         s->step=(clock>48000 ? 48000 : clock)/s->rate;
+    }
+    s->pitch_dirty=0;
+    if (s->on) {
         *e=s->pending;
         sample_gain(e);
         if (e->attack) { e->stage=ATTACK; e->remaining=e->attack; }

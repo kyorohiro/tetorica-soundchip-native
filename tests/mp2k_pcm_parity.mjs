@@ -1095,3 +1095,45 @@ for (const {type,stage,axis,events} of liveGain) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('PSG live gain: 24 AKLE cases, 140 updates each matched');
+
+const psgBends=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-bend.json',import.meta.url)));
+const bendSequence=[0,32,-17,...Array.from({length:128},(_,i)=>i-64),0,32,32,32];
+assert.equal(psgBends.length,36);
+for (const {type,key,range,frames} of psgBends) {
+  const controls=bendSequence.map((bend,tick)=>[bend,tick===133?12:tick===134?0:range]);
+  const native=fixture && execFileSync(resolve(fixture),['psg-bend',String(type),String(key)],
+    {input:controls.map(pair=>pair.join(' ')).join('\n')+'\n'});
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(84);
+  const low=[0x64,0x6c,0x74,0x7c][type-1];
+  let offset=0;
+  try {
+    if (wasm) {
+      wasm.HEAPU8.set(Array.from({length:16},(_,i)=>17*i),buf);
+      const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,0,0,8,0) :
+        type===3 ? wasm._mp2k_tracks_wave_program(p,0,1,buf,0,0,8,0) :
+        wasm._mp2k_tracks_psg_program(p,0,type,type===4?15:2,0,0,8,0);
+      assert.equal(ok,1);
+    }
+    assert.equal(frames.length,controls.length);
+    for (const [tick,[bend,width]] of controls.entries()) {
+      function check(raw) {
+        const pitch=[];
+        for (let i=0;i<raw.length;i+=2) if (raw[i]===low || raw[i]===low+1) pitch.push(raw[i]-low,raw[i+1]);
+        assert.equal(Buffer.from(pitch).toString('hex'),frames[tick],[type,key,range,tick].join('/'));
+      }
+      if (native) {
+        const count=native[offset++];
+        check(native.subarray(offset,offset+2*count));
+        offset+=2*count;
+      }
+      if (wasm) {
+        assert.equal(wasm._mp2k_tracks_player_psg_bend(p,0,0,bend,width),1);
+        if (!tick) assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,key,8),1);
+        const count=wasm._mp2k_tracks_tick_all(p,buf);
+        check(wasm.HEAPU8.subarray(buf,buf+2*count));
+      }
+    }
+    if (native) assert.equal(offset,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('PSG track bend: 4860 AKLE updates matched, including repeated writes and trigger bits');

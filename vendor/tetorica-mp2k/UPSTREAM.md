@@ -12,3 +12,6 @@ a measurement tool. Driver versions and measured behaviors are recorded in the
 
 PSG attack gain and routing use the original Tetorica [track gain model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/e1478692e0e4fcbbf54033d1dd7fee4dc9e77fdc/tetorica-gba-mp2k-synth/pcm-gain.mjs)
 and [PSG voice model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/24ad1b80c1ac3b8f8d775dca001b47c266ff8efe/tetorica-gba-mp2k-synth/instrument.mjs).
+
+PSG bend uses Tetorica's [measured Square divider endpoints](https://github.com/kyorohiro/hello_ymfm_wasm/blob/24ad1b80c1ac3b8f8d775dca001b47c266ff8efe/tetorica-gba-mp2k-synth/pcm-square.mjs)
+and [Noise register mapping](https://github.com/kyorohiro/hello_ymfm_wasm/blob/24ad1b80c1ac3b8f8d775dca001b47c266ff8efe/tetorica-gba-mp2k-synth/pcm-noise.mjs).

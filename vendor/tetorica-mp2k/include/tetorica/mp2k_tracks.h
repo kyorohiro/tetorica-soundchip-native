@@ -36,6 +36,8 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     unsigned velocity,unsigned priority,unsigned volume,unsigned pan);
 /* Set track controls for owned voices and future ordinary note-ons, before tick_all. */
 int mp2k_tracks_player_psg_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan);
+/* Before the driver tick: bend -64..63, range 0..127 semitones. */
+int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
 unsigned mp2k_tracks_psg_route(const mp2k_tracks *p);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,

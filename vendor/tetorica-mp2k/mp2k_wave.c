@@ -7,7 +7,7 @@
 struct mp2k_wave {
     unsigned profile, rate, tick, sustain_ticks, period, next_period;
     struct psg_envelope env, next_env;
-    unsigned selected, loaded, on, off, code;
+    unsigned selected, loaded, on, off, pitch_dirty, code;
     uint32_t selected_id, next_id, loaded_id;
     uint8_t selected_wave[16], next_wave[16], ram[16];
     double phase;
@@ -42,6 +42,11 @@ int mp2k_wave_key_on(mp2k_wave *w, unsigned key, unsigned peak,
 void mp2k_wave_key_off(mp2k_wave *w) { if (w) w->off=1; }
 unsigned mp2k_wave_level(const mp2k_wave *w) { return w?w->env.level:0; }
 
+void mp2k_wave_track_period(mp2k_wave *w,unsigned raw) {
+    w->next_period=raw;
+    w->pitch_dirty=1;
+}
+
 unsigned mp2k_wave_tick(mp2k_wave *w, uint8_t writes[48]) {
     if (!w || !writes) return 0;
     unsigned n=0, changed=w->on;
@@ -59,6 +64,12 @@ unsigned mp2k_wave_tick(mp2k_wave *w, uint8_t writes[48]) {
         if (e->attack) { e->stage=ATTACK; e->remaining=e->attack; }
         else enter_decay(e);
     }
+    if (w->pitch_dirty && !w->on) {
+        w->period=w->next_period;
+        emit(writes,&n,0x74,w->period&255);
+        emit(writes,&n,0x75,w->period>>8);
+    }
+    w->pitch_dirty=0;
     if (w->off && e->stage!=IDLE && e->stage!=RELEASE) {
         sample_gain(e);
         if (e->release && e->level) { e->stage=RELEASE; e->remaining=e->release; }
@@ -98,7 +109,7 @@ unsigned mp2k_wave_tick(mp2k_wave *w, uint8_t writes[48]) {
 
 void mp2k_wave_render(mp2k_wave *w, float *mono, uint32_t frames) {
     if (!w || !mono) return;
-    double step=2097152.0/(2048-w->period)/w->rate;
+    double step=2097152.0/(2048-(w->period&2047))/w->rate;
     for (uint32_t i=0;i<frames;i++) {
         if (w->env.stage==IDLE) { mono[i]=0; continue; }
         unsigned pos=(unsigned)w->phase;

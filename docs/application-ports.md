@@ -396,3 +396,24 @@ hardware envelopes and retrigger during the edits. Wave updates its volume
 code without an extra trigger. The comparison covers register behavior at
 driver-update resolution on AKLE. Audible amplitudes, other driver builds and
 sub-update write timing remain outside this measurement.
+
+### PSG track pitch bend
+
+The Klonoa AKLE driver was observed in SkyEmu using the assembled Title
+image (SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`).
+Regenerate the public register measurements with
+`node tetorica-gba-mp2k-synth/reference/capture-native-psg-bend.mjs KLONOA_ZIP`.
+Each hex string in `reference/mp2k_pcm/psg-bend.json` contains ordered
+offset/value byte pairs for one update. Offsets 0 and 1 are the channel's low
+and high pitch registers, including the trigger bit.
+
+Native and WASM replay nine key/range combinations per voice, all 128 signed
+bend values, and two changes of bend range while holding the note. All 4,860
+updates match, including repeated writes with unchanged register values.
+Square and Wave interpolate the observed raw endpoints in 1/64-semitone
+steps. The interpolation precedes masking to the 11-bit oscillator period.
+For example, key 24 at centre bend writes low 0 and high 8 before trigger.
+Noise uses the integer key below the bent pitch to select NR43. Key 67 at
+centre writes 0x25, and one semitone up writes 0x24. None of the held bend
+commands retriggers the voice. These comparisons cover register writes on
+AKLE; audible waveform accuracy and other driver profiles require separate tests.

@@ -24,16 +24,22 @@ static inline void sample_gain(struct psg_envelope *e) {
     e->peak=e->target_peak;
     e->sampled_route=e->target_route;
 }
-static inline unsigned key_period(unsigned key) {
+void mp2k_square_track_period(struct mp2k_square *voice,unsigned raw);
+void mp2k_wave_track_period(struct mp2k_wave *voice,unsigned raw);
+void mp2k_noise_track_key(struct mp2k_noise *voice,unsigned key);
+
+static inline unsigned pitch_endpoint(unsigned key) {
     static const unsigned divisors[] = {2004,1891,1785,1685,1591,1501,1417,1337,1262,1192,1125,1062};
     if (key < 2) return 2016;
     if (key < 5) return 1922;
     if (key < 12 || key == 89 || key >= 94) return 44;
-    if (key >= 24 && key < 28) return 0;
+    if (key >= 24 && key < 28) return 2048;
     unsigned steps = key < 24 ? key-12 : key < 36 ? key-16 : key-36;
     unsigned divisor = 1u << (steps/12);
     return 2048 - (divisors[steps%12] + divisor-1)/divisor;
 }
+
+static inline unsigned key_period(unsigned key) { return pitch_endpoint(key)&2047; }
 
 static inline unsigned sustain_level(const struct psg_envelope *s) { return (s->peak*s->sustain+15)/16; }
 static inline void enter_sustain(struct psg_envelope *s) {

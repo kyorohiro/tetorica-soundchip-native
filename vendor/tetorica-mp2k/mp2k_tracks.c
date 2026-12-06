@@ -30,6 +30,7 @@ struct mp2k_tracks {
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16];
     unsigned frames_left;
+    struct bend_control psg_bend[2][16];
     struct bend_control bend[2][16];
     struct pitch_source source[12];
     struct track_gain gain[2][16];
@@ -247,6 +248,31 @@ int mp2k_tracks_player_psg_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsi
     }
     return 1;
 }
+static void apply_psg_bend(mp2k_tracks *p,unsigned voice,unsigned key,struct bend_control control) {
+    int pitch=(int)key*64+control.bend*(int)control.range;
+    if (pitch<0) pitch=0;
+    if (pitch>127*64) pitch=127*64;
+    unsigned lower=(unsigned)pitch/64,frac=(unsigned)pitch%64;
+    if (voice==3) {
+        mp2k_noise_track_key(p->noise,lower);
+        return;
+    }
+    // AKLE interpolates raw divider endpoints before the APU masks its period.
+    unsigned start=pitch_endpoint(lower),end=pitch_endpoint(lower==35?56:lower+1);
+    unsigned period=(start*(64-frac)+end*frac)/64;
+    if (voice==2) mp2k_wave_track_period(p->wave,period);
+    else mp2k_square_track_period(voice==0?p->square1:p->square,period);
+}
+
+int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range) {
+    if (!p || slot>=2 || track>=16 || bend< -64 || bend>63 || range>127) return 0;
+    struct bend_control control={bend,range};
+    p->psg_bend[slot][track]=control;
+    for (unsigned i=0;i<4;i++)
+        if (p->psg[i].state!=GATE_IDLE && p->psg[i].track==slot*16+track)
+            apply_psg_bend(p,i,p->psg[i].key,control);
+    return 1;
+}
 int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned velocity,unsigned priority,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255 || volume>127 || pan>127) return 0;
@@ -273,7 +299,10 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     } else if (v.type==2) {
         ok=mp2k_square_key_on(p->square,key,v.shape,peak,v.a,v.d,v.s,v.r);
     } else ok=mp2k_noise_key_on(p->noise,key,v.shape,peak,v.a,v.d,v.s,v.r);
-    if (ok) set_target_gain(voice_env(p,shift),velocity,volume,pan);
+    if (ok) {
+        apply_psg_bend(p,shift,key,p->psg_bend[slot][track]);
+        set_target_gain(voice_env(p,shift),velocity,volume,pan);
+    }
     return ok;
 }
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan) {

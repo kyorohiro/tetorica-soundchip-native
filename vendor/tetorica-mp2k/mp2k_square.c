@@ -37,6 +37,11 @@ int mp2k_square_set_sweep(mp2k_square *s, unsigned raw) {
     return 1;
 }
 
+void mp2k_square_track_period(mp2k_square *s,unsigned raw) {
+    s->next_period=raw;
+    s->pending_pitch=1;
+}
+
 int mp2k_square_set_period(mp2k_square *s, unsigned period) {
     if (!s || period > 2047 || (!s->pending_on && s->env.stage == IDLE)) return 0;
     s->next_period = period;
@@ -67,7 +72,7 @@ unsigned mp2k_square_tick(mp2k_square *s, uint8_t writes[12]) {
         emit(writes,&n,duty,s->duty<<6);
     }
     if (s->pending_on || s->pending_pitch) {
-        s->oscillator_period=s->period=s->next_period;
+        s->period=s->next_period; s->oscillator_period=s->period&2047;
         emit(writes,&n,lo,s->period&255);
         emit(writes,&n,lo+1,s->period>>8);
     }
@@ -92,7 +97,7 @@ unsigned mp2k_square_tick(mp2k_square *s, uint8_t writes[12]) {
         s->envelope=(s->env.level<<4)|(up<<3)|speed;
         emit(writes,&n,duty+1,s->envelope);
         emit(writes,&n,lo+1,128|(s->env.stage==IDLE ? 0 : s->period>>8));
-        s->oscillator_period=s->period;
+        s->oscillator_period=s->period&2047;
         s->sweep_timer=s->sweep>>4;
         s->sweep_muted=upward_overflow(s);
         s->phase=0; s->hardware_level=s->env.level; s->timer=1;
