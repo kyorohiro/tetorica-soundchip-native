@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #ifndef TETORICA_MP2K_TRACKS_H
 #define TETORICA_MP2K_TRACKS_H
-#include <stdint.h>
+#include "mp2k_pcm.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -10,12 +10,13 @@ typedef struct mp2k_tracks mp2k_tracks;
    Noise profiles match mp2k_noise_profile. PCM sample memory is borrowed; packed Wave programs are copied. */
 mp2k_tracks *mp2k_tracks_create(unsigned profile, unsigned update_frames, unsigned host_rate, unsigned slots);
 void mp2k_tracks_destroy(mp2k_tracks *player);
-/* Fixed-rate looping PCM. wave has length+1 readable signed bytes. */
+/* Pass MP2K_PCM_ONESHOT as loop for fixed or pitched one-shot playback.
+   Fixed-rate PCM. wave has length+1 readable signed bytes. */
 int mp2k_tracks_pcm_program(mp2k_tracks *player,unsigned program,const int8_t *wave,
     uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 int mp2k_tracks_group_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,const int8_t *wave,
     uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
-/* Key-tracked looping PCM, rate1024 in units of 1/1024 Hz at root_key (0..127).
+/* Key-tracked PCM, rate1024 in units of 1/1024 Hz at root_key (0..127).
    Same borrowed buffer and loop bounds as fixed PCM. Requires a driver update length. */
 int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,
     const int8_t *wave,uint32_t length,uint32_t loop,uint32_t rate1024,unsigned root_key,

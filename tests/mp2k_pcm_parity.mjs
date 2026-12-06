@@ -948,3 +948,52 @@ for (const {mode,key,fifo} of trackKeys) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Track PCM pitch: fixed and pitched programs, six keys and live bends, 150528 AKLE FIFO bytes matched');
+
+const shots=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-shots.json',import.meta.url)));
+assert.equal(shots.length,12);
+for (const {kind,length,key,blocks} of shots) {
+  const pitched=kind==='pitched';
+  const commands=[], frames=224, stride=frames*2+4*6;
+  const p=wasm && wasm._mp2k_tracks_create(0,frames,48000,4);
+  const buf=wasm && wasm._malloc(length+6+stride);
+  const hit=buf+5, out=hit+length+1;
+  function check(data,tick) {
+    const label=[kind,length,key,tick].join('/');
+    for (const side of [0,1]) {
+      assert.equal(createHash('sha256').update(data.subarray(side*frames,(side+1)*frames)).digest('hex'),blocks[tick].fifo[side],label);
+    }
+    assert.deepEqual(Array.from(data.subarray(2*frames)),blocks[tick].slots,label);
+  }
+  try {
+    if (wasm) {
+      assert.ok(p && buf);
+      wasm.HEAPU8.fill(127,buf,hit);
+      for (let i=0;i<=length;i++) wasm.HEAPU8[hit+i]=37*i+19;
+      assert.equal(wasm._mp2k_tracks_pcm_program(p,0,buf,4,0,255,255,255,128),1);
+      assert.equal(wasm._mp2k_tracks_player_set_group(p,1,1),1);
+      const ok=pitched ? wasm._mp2k_tracks_group_pitched_pcm_program(p,1,0,hit,length,oneShot,13379*1024,60,255,255,255,128)
+        : wasm._mp2k_tracks_group_pcm_program(p,1,0,hit,length,oneShot,255,255,255,128);
+      assert.equal(ok,1);
+    }
+    assert.equal(blocks.length,12);
+    for (let tick=0;tick<blocks.length;tick++) {
+      if (tick<=4) {
+        const player=Number(tick>0),note=tick?key:60;
+        commands.push([1,player,note,8].join(' '));
+        if (wasm) wasm._mp2k_tracks_player_note_on(p,player,0,note,8);
+      }
+      commands.push('0 0 0 0');
+      if (wasm) {
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,frames,out,out+frames),1);
+        for (let i=0;i<4;i++) assert.equal(wasm._mp2k_tracks_player_pcm_status(p,i,out+2*frames+i*6),1);
+        check(wasm.HEAPU8.subarray(out,out+stride),tick);
+      }
+    }
+    if (fixture) {
+      const data=execFileSync(resolve(fixture),['track-shot',pitched?'1':'0',String(length)],{input:commands.join('\n')+'\n'});
+      assert.equal(data.length,stride*blocks.length);
+      blocks.forEach((_,tick)=>check(data.subarray(tick*stride,(tick+1)*stride),tick));
+    }
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Track one-shots: 12 AKLE cases, 64512 FIFO bytes and 576 physical slot snapshots matched');

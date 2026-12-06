@@ -92,3 +92,9 @@ Before rendering an update, call
 retune held and subsequent pitched PCM on that track. Supply both controls
 on each call. With a range of 2 semitones, bend +32 raises the note one
 semitone. Bend 0 returns to centre. Fixed-rate percussion keeps its step.
+
+For a one-shot, pass `MP2K_PCM_ONESHOT` (JavaScript: `0xffffffff`) in
+place of the loop start. Both fixed and pitched PCM program setters accept
+it. Supply the playable sample length plus one readable lookahead byte.
+The voice stops at the exclusive end even while the key is held, freeing
+its physical PCM slot for the next allocation.

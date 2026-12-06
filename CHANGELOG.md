@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Play fixed-rate and key-tracked one-shots from PCM track programs.
+
 - Apply live pitch bend and bend range per player and track to held pitched PCM.
 
 - Play key-tracked looping PCM from an MP2K track alongside fixed-rate percussion.

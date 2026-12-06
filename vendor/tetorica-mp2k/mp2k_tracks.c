@@ -64,7 +64,7 @@ int mp2k_tracks_pcm_program(mp2k_tracks *p,unsigned id,const int8_t *wave,uint32
 }
 int mp2k_tracks_group_pcm_program(mp2k_tracks *p,unsigned group,unsigned id,const int8_t *wave,uint32_t len,uint32_t loop,
     unsigned a,unsigned d,unsigned s,unsigned r) {
-    if (!p || group>=2 || id>=128 || !wave || !len || len==UINT32_MAX || loop>=len || (a|d|s|r)>255) return 0;
+    if (!p || group>=2 || id>=128 || !wave || !len || len==UINT32_MAX || (loop!=MP2K_PCM_ONESHOT && loop>=len) || (a|d|s|r)>255) return 0;
     p->bank[group][id]=(struct program){.type=8,.a=a,.d=d,.s=s,.r=r,.wave=wave,.length=len,.loop=loop};
     return 1;
 }

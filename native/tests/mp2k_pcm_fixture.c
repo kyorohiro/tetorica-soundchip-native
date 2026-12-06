@@ -271,16 +271,8 @@ static int check_tracks(unsigned profile,unsigned frames,int full) {
     return ok?0:1;
 }
 
-static int check_pcm_players(unsigned bg,int groups) {
-    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
-    int8_t waves[2][5],a[224],b[224];
-    memset(waves[0],127,5); memset(waves[1],-96,5);
-    int ok=p!=NULL;
-    for (unsigned i=0;i<2 && ok;i++) {
-        if (groups) ok=mp2k_tracks_group_pcm_program(p,i,0,waves[i],4,0,255,255,255,i?64:128) &&
-            mp2k_tracks_player_set_group(p,bg^i,i) && mp2k_tracks_player_select(p,bg^i,0,0);
-        else ok=mp2k_tracks_pcm_program(p,i,waves[i],4,0,255,255,255,128) && mp2k_tracks_player_select(p,bg^i,0,i);
-    }
+static int run_pcm_players(mp2k_tracks *p,int ok) {
+    int8_t a[224],b[224];
     unsigned action,player,key,priority;
     while (ok && scanf("%u %u %u %u",&action,&player,&key,&priority)==4) {
         if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
@@ -295,6 +287,31 @@ static int check_pcm_players(unsigned bg,int groups) {
     }
     mp2k_tracks_destroy(p);
     return ok?0:1;
+}
+
+static int check_track_shot(int pitched,unsigned length) {
+    if (length<447 || length>449) return 1;
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t bass[]={127,127,127,127,127},hit[450];
+    for (unsigned i=0;i<=length;i++) hit[i]=(int)((37*i+19+128)%256)-128;
+    int ok=mp2k_tracks_pcm_program(p,0,bass,4,0,255,255,255,128) &&
+        mp2k_tracks_player_set_group(p,1,1);
+    if (pitched) ok=ok && mp2k_tracks_group_pitched_pcm_program(p,1,0,hit,length,MP2K_PCM_ONESHOT,13379*1024,60,255,255,255,128);
+    else ok=ok && mp2k_tracks_group_pcm_program(p,1,0,hit,length,MP2K_PCM_ONESHOT,255,255,255,128);
+    return run_pcm_players(p,ok);
+}
+
+static int check_pcm_players(unsigned bg,int groups) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t waves[2][5];
+    memset(waves[0],127,5); memset(waves[1],-96,5);
+    int ok=p!=NULL;
+    for (unsigned i=0;i<2 && ok;i++) {
+        if (groups) ok=mp2k_tracks_group_pcm_program(p,i,0,waves[i],4,0,255,255,255,i?64:128) &&
+            mp2k_tracks_player_set_group(p,bg^i,i) && mp2k_tracks_player_select(p,bg^i,0,0);
+        else ok=mp2k_tracks_pcm_program(p,i,waves[i],4,0,255,255,255,128) && mp2k_tracks_player_select(p,bg^i,0,i);
+    }
+    return run_pcm_players(p,ok);
 }
 
 static int check_psg_priority(unsigned type,int dual) {
@@ -379,6 +396,7 @@ int main(int argc, char **argv) {
 #endif
     if ((argc==4 || argc==5) && strcmp(argv[1],"track-key")==0) return check_track_key(atoi(argv[2]),atoi(argv[3]),argc==5);
     if (argc==5 && strcmp(argv[1],"group-voices")==0) return check_group_voices(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
+    if (argc==4 && strcmp(argv[1],"track-shot")==0) return check_track_shot(atoi(argv[2]),atoi(argv[3]));
     if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]),0);
     if (argc == 3 && strcmp(argv[1],"pcm-groups")==0) return check_pcm_players(atoi(argv[2]),1);
     if (argc == 3 && strcmp(argv[1],"psg-priority")==0) return check_psg_priority(atoi(argv[2]),0);

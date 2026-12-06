@@ -307,6 +307,24 @@ For fractional semitones, interpolate between adjacent Q22 ratios and round
 down before applying the header rate. Changes during release tails, track
 LFO and one-shot track playback are outside these bend captures.
 
+### PCM one-shots from track programs
+
+Regenerate `reference/mp2k_pcm/track-shots.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-track-shots.mjs KLONOA_ZIP`.
+AKLE runs with four physical slots and 224 samples per update. A looping BGM
+holds slot 0. A separate player triggers the same non-looping hit on updates
+1 through 4 without sending key-off. The 12 cases cover lengths 447, 448
+and 449 at fixed speed and at pitched keys 48, 60 and 72 (root 60).
+
+At fixed speed the 448-sample hit ends on the last sample of its second
+update. Its slot can accept the third hit on the next update. With 449
+samples the first hit still occupies its slot when the third is requested.
+Pitched playback reaches the same exclusive source end at its own reader
+speed. Both Native and WASM match the original driver's two FIFO streams
+(64,512 bytes) and four post-update slot snapshots per update (576 total).
+These snapshots verify availability at the next driver update, not CPU-cycle
+timing within the update.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
