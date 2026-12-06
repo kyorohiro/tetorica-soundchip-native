@@ -1,3 +1,7 @@
+## Unreleased — X1_010
+
+- Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
+
 ## Unreleased — YMZ280B
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.

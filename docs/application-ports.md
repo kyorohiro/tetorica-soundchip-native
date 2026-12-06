@@ -68,13 +68,18 @@ node tests/k054539_parity.mjs build/konami-wasm build/konami-native/native/tetor
 
 ## YMZ280B
 
-Use `tetorica::ymz280b` and `tetorica/ymz280b.h` for eight voices at clock/192. The test compares the Analyzer's interpolated ADPCM, signed 8-bit PCM and little-endian 16-bit PCM with Native and WASM using synthetic ROM blocks. A 13-byte ADPCM loop at half the output rate repeats every 52 frames. Interpolation retains the preceding sample on first entry. The test compares successive settled periods and checks the resumed waveform after muting for 17 frames. It also exercises indirect ROM writes, pan, gain, pitch, global enable and key-off decay.
+Use `tetorica::ymz280b` and `tetorica/ymz280b.h` for eight voices at clock/192. The test compares the Analyzer's interpolated ADPCM, signed 8-bit PCM and little-endian 16-bit PCM with Native and WASM using synthetic ROM blocks. A 13-byte ADPCM loop at half the output rate repeats every 52 frames. Interpolation retains the preceding sample on first entry. The test compares successive settled periods and checks the resumed waveform after muting for 17 frames. Both Native and WASM matched all 1,799 stereo frames exactly. The test also exercises indirect ROM writes, pan, gain, pitch, global enable and key-off decay.
+
+## X1-010
+
+Use `tetorica::x1_010` and `tetorica/x1_010.h` for 16 channels at clock/512. PCM uses the 20-bit ROM window. Wavetable mode reads waveform and stereo envelope data from chip RAM. The synthetic test exercises natural PCM end, the zero-frequency fallback, mute/unmute, both envelope modes, left-to-right volume changes, live waveform/envelope writes, and simultaneous PCM and wavetable output. Native and WASM each matched both Analyzer output channels for all 2,394 frames. Hardware fidelity remains unmeasured.
+
+To reproduce either this comparison or the YMZ280B comparison, configure CMake with testing enabled, build `tetorica_CHIP_fixture`, run `sh scripts/build-wasm.sh CHIP build/CHIP-wasm`, then `node tests/CHIP_parity.mjs build/CHIP-wasm PATH_TO_FIXTURE`. Substitute `x1_010` or `ymz280b` for CHIP.
 
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | X1-010 | docs/vgm_analyzer/x1_010_playback.js | Compare X1-010 PCM and wavetable modes with original fixtures. |
-| 2 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

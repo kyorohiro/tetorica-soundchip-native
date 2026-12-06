@@ -3028,6 +3028,40 @@
           "sha256": "a2c0723b8e070cbf082bb67683212fea97c7998ffd14e4eb7680866e55c602d3"
         }
       ]
+    },
+    {
+      "id": "tetorica-x1_010",
+      "sourceFiles": [
+        "native/src/x1_010.c",
+        "native/include/tetorica/x1_010.h",
+        "reference/x1_010/playback.js"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/x1_010/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "native/src/x1_010.c",
+          "sha256": "d6b9797f20b837265e7080a8b9746a863ab600e833cb927bc6ef63c555c49af5"
+        },
+        {
+          "path": "native/include/tetorica/x1_010.h",
+          "sha256": "e927ddc9ae50532f6a86fa11af1c32fba04251397ea2d65657268e77a1d0e1fe"
+        },
+        {
+          "path": "reference/x1_010/playback.js",
+          "sha256": "0427fa7606c9cbf942ad719b27ed51004e7686d89a8e63200666de5031ca410b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "reference/x1_010/NOTICE",
+          "sha256": "fce33452de7a33ea6eb99918beb9a622324f3ad9bc235a744f2f447d1ffd55f5"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4924,6 +4958,27 @@
       "licenseFiles": [
         "LICENSE",
         "reference/ymz280b/NOTICE"
+      ]
+    },
+    {
+      "id": "x1_010",
+      "role": "instrument",
+      "kind": "X1_010 stereo sample playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_x1_010_wasm.sh",
+      "buildFiles": [
+        "scripts/build_x1_010_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/x1_010.c",
+        "native/include/tetorica/x1_010.h"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/x1_010/NOTICE"
       ]
     }
   ]
