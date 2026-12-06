@@ -379,3 +379,20 @@ gain is at least twice the left gain, including the silent zero/zero case.
 Otherwise left is selected when its gain is at least twice the right gain.
 Held-note gain edits, analog amplitude and CPU-cycle timing are outside this
 capture. The existing mono stem renderer leaves stereo mixing to its caller.
+
+### PSG volume and pan during a note
+
+Run `node tetorica-gba-mp2k-synth/reference/capture-native-psg-live.mjs KLONOA_ZIP`
+in the Synth workspace to regenerate `reference/mp2k_pcm/psg-live-gain.json`.
+The Klonoa (AKLE) driver in SkyEmu plays key 67. The test changes pan from
+centre to left to right, or volume from 127 to 32 to 80, at updates 5 and 11.
+Three envelope shapes place those edits in attack, decay or release.
+For each of the four physical voices, the fixture compares the NR51 routing
+state and the ordered level and trigger writes on every one of 140 updates.
+
+For example, Square 1 in attack retains both outputs at update 5, routes left
+at update 11, and routes right at update 43. Square and Noise rewrite their
+hardware envelopes and retrigger during the edits. Wave updates its volume
+code without an extra trigger. The comparison covers register behavior at
+driver-update resolution on AKLE. Audible amplitudes, other driver builds and
+sub-update write timing remain outside this measurement.

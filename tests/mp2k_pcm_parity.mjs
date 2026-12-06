@@ -1048,3 +1048,50 @@ for (const {type,axis,constant,velocity,sustain,result} of attacks) {
   } finally { wasm._mp2k_tracks_destroy(p); wasm._free(buf); }
 }
 console.log('PSG note-on gain: 2048 routing and level register pairs matched');
+
+const liveGain=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-live-gain.json',import.meta.url)));
+assert.equal(new Set(liveGain.map(c=>[c.type,c.stage,c.axis].join('/'))).size,24);
+for (const {type,stage,axis,events} of liveGain) {
+  const args=[String(type),stage,axis];
+  const native=fixture && execFileSync(resolve(fixture),['psg-live',...args]);
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(84);
+  let offset=0,route=0;
+  const volume=[99,105,115,121][type-1],trigger=[101,109,117,125][type-1];
+  try {
+    if (wasm) {
+      const a=stage==='attack'?3:0,d=stage==='decay'?3:0,s=d?4:8;
+      wasm.HEAPU8.set(Array.from({length:16},(_,i)=>17*i),buf);
+      const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,a,d,s,4) :
+        type===3 ? wasm._mp2k_tracks_wave_program(p,0,1,buf,a,d,s,4) :
+        wasm._mp2k_tracks_psg_program(p,0,type,type===4?15:2,a,d,s,4);
+      assert.equal(ok,1);
+      assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,67,8),1);
+    }
+    for (let tick=0;tick<140;tick++) {
+      const expected=[];
+      for (const [time,addr,value] of events) if (time===tick) {
+        if (addr===129) route=value;
+        else expected.push(addr,value);
+      }
+      function check(actualRoute,raw) {
+        const actual=[];
+        for (let i=0;i<raw.length;i+=2) if (raw[i]===volume || (raw[i]===trigger && (raw[i+1]&128))) actual.push(raw[i],raw[i+1]);
+        assert.deepEqual([actualRoute,...actual],[route,...expected],args.join('/')+' tick '+tick);
+      }
+      if (native) {
+        const count=native[offset+1];
+        check(native[offset],native.subarray(offset+2,offset+2+2*count));
+        offset+=2+2*count;
+      }
+      if (wasm) {
+        if (tick===5 || tick===11) assert.equal(wasm._mp2k_tracks_player_psg_gain(p,0,0,
+          axis==='pan'?127:tick===5?32:80,axis==='pan'?(tick===5?0:127):64),1);
+        if (tick===(stage==='release'?2:107)) wasm._mp2k_tracks_player_note_off(p,0,0,67);
+        const count=wasm._mp2k_tracks_tick_all(p,buf);
+        check(wasm._mp2k_tracks_psg_route(p),wasm.HEAPU8.subarray(buf,buf+2*count));
+      }
+    }
+    if (native) assert.equal(offset,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('PSG live gain: 24 AKLE cases, 140 updates each matched');

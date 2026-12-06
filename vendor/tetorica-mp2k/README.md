@@ -133,3 +133,8 @@ When mixing the four mono buffers from `mp2k_tracks_psg_render_all`, read
 order, bit i enables its right output and bit (i+4) enables its left output.
 The mask reports the latest accepted assignments, including during release.
 Use the existing voice status API for activity.
+
+Call `mp2k_tracks_player_psg_gain(renderer, player, track, volume, pan)`
+before an update to edit held or releasing PSG voices owned by that track.
+It also sets the defaults for subsequent ordinary note-ons. Read the routing
+mask after each tick. Changes can take several envelope updates to reach NR51.

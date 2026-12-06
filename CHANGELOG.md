@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Apply live PSG track volume and pan through attack, decay and release.
+
 - Add PSG note-on velocity, volume, pan and NR51 routing for four hardware voices.
 
 - Add PCM note velocity and per-track live volume and pan for held notes and release tails.

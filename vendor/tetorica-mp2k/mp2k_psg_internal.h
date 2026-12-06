@@ -11,9 +11,19 @@ int mp2k_noise_idle(const struct mp2k_noise *voice);
 
 enum stage { IDLE, ATTACK, DECAY, SUSTAIN, RELEASE };
 struct psg_envelope {
+    unsigned managed,dirty,target_peak,target_route,sampled_route,sustain_ticks;
     enum stage stage;
     unsigned peak, attack, decay, sustain, release, level, remaining;
 };
+struct psg_envelope *mp2k_square_env(struct mp2k_square *s);
+struct psg_envelope *mp2k_noise_env(struct mp2k_noise *s);
+struct psg_envelope *mp2k_wave_env(struct mp2k_wave *s);
+
+static inline void sample_gain(struct psg_envelope *e) {
+    if (!e->managed) return;
+    e->peak=e->target_peak;
+    e->sampled_route=e->target_route;
+}
 static inline unsigned key_period(unsigned key) {
     static const unsigned divisors[] = {2004,1891,1785,1685,1591,1501,1417,1337,1262,1192,1125,1062};
     if (key < 2) return 2016;
@@ -33,6 +43,16 @@ static inline void enter_sustain(struct psg_envelope *s) {
 static inline void enter_decay(struct psg_envelope *s) {
     s->stage=DECAY; s->level=s->peak; s->remaining=s->decay;
     if (!s->decay) enter_sustain(s);
+}
+static inline void update_envelope_gain(struct psg_envelope *e) {
+    if (!e->managed) return;
+    if (e->stage==SUSTAIN) {
+        if (++e->sustain_ticks==7) {
+            e->sustain_ticks=0;
+            sample_gain(e);
+            e->level=sustain_level(e);
+        }
+    } else if (e->remaining==1) sample_gain(e);
 }
 static inline unsigned advance_level(struct psg_envelope *s) {
     if (!s->remaining || --s->remaining) return 0;

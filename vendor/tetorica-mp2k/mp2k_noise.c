@@ -16,6 +16,7 @@ mp2k_noise *mp2k_noise_create(unsigned profile, unsigned rate) {
     if (s) { s->profile=profile; s->rate=rate; }
     return s;
 }
+struct psg_envelope *mp2k_noise_env(mp2k_noise *s) { return s->on ? &s->pending : &s->env; }
 int mp2k_noise_idle(const mp2k_noise *s) { return s->env.stage==IDLE; }
 void mp2k_noise_destroy(mp2k_noise *s) { free(s); }
 
@@ -48,11 +49,13 @@ unsigned mp2k_noise_tick(mp2k_noise *s, uint8_t writes[12]) {
         double clock=524288.0/((divisor ? 2*divisor : 1)*(1u<<(s->pitch>>4)));
         s->step=(clock>48000 ? 48000 : clock)/s->rate;
         *e=s->pending;
+        sample_gain(e);
         if (e->attack) { e->stage=ATTACK; e->remaining=e->attack; }
         else enter_decay(e);
     }
     if (s->off && e->stage!=IDLE && e->stage!=RELEASE) {
         gate=changed=1;
+        sample_gain(e);
         if (e->release && e->level) {
             e->stage=RELEASE; e->remaining=e->release;
             if (s->profile==MP2K_NOISE_GUILTY_GEAR) changed=0;
@@ -60,10 +63,12 @@ unsigned mp2k_noise_tick(mp2k_noise *s, uint8_t writes[12]) {
     }
     unsigned ticks=!gate+(s->frame==14);
     while (ticks--) {
+        update_envelope_gain(e);
         if (s->profile==MP2K_NOISE_GUILTY_GEAR && e->stage==RELEASE && e->remaining==1) {
             e->stage=IDLE; e->remaining=e->level=0; changed=1;
         } else changed |= advance_level(e);
     }
+    changed |= e->dirty; e->dirty=0;
     if (changed) {
         unsigned speed=e->stage==ATTACK ? e->attack : e->stage==DECAY ? e->decay :
             e->stage==RELEASE ? e->release : 0;

@@ -19,6 +19,7 @@ mp2k_wave *mp2k_wave_create(unsigned profile, unsigned rate) {
     if (w) { w->rate=rate; w->profile=profile; }
     return w;
 }
+struct psg_envelope *mp2k_wave_env(mp2k_wave *w) { return w->on ? &w->next_env : &w->env; }
 int mp2k_wave_idle(const mp2k_wave *s) { return s->env.stage==IDLE; }
 void mp2k_wave_destroy(mp2k_wave *w) { free(w); }
 
@@ -54,17 +55,20 @@ unsigned mp2k_wave_tick(mp2k_wave *w, uint8_t writes[48]) {
         }
         emit(writes,&n,0x70,0); emit(writes,&n,0x72,0);
         *e=w->next_env; w->period=w->next_period; w->phase=0; w->sustain_ticks=0;
+        sample_gain(e);
         if (e->attack) { e->stage=ATTACK; e->remaining=e->attack; }
         else enter_decay(e);
     }
     if (w->off && e->stage!=IDLE && e->stage!=RELEASE) {
+        sample_gain(e);
         if (e->release && e->level) { e->stage=RELEASE; e->remaining=e->release; }
         else { e->stage=IDLE; e->level=0; }
         changed=1;
     }
     unsigned ticks=!changed+(w->tick==14);
-    unsigned write=changed;
+    unsigned write=changed || e->dirty; e->dirty=0;
     while (ticks-- && e->stage!=IDLE) {
+        update_envelope_gain(e);
         if (e->stage==SUSTAIN) {
             if (++w->sustain_ticks==7) { w->sustain_ticks=0; write=1; }
         } else {

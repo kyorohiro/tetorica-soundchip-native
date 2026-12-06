@@ -18,6 +18,7 @@ mp2k_square *mp2k_square_create(unsigned channel, unsigned sample_rate) {
     if (s) { s->channel = channel; s->rate = sample_rate; s->sweep_clock = sample_rate/4; s->sweep_setting = 8; }
     return s;
 }
+struct psg_envelope *mp2k_square_env(mp2k_square *s) { return &s->env; }
 int mp2k_square_idle(const mp2k_square *s) { return s->env.stage==IDLE; }
 void mp2k_square_destroy(mp2k_square *s) { free(s); }
 
@@ -25,7 +26,7 @@ int mp2k_square_key_on(mp2k_square *s, unsigned key, unsigned duty, unsigned pea
     unsigned attack, unsigned decay, unsigned sustain, unsigned release) {
     if (!s || key > 127 || duty > 3 || peak > 15 || attack > 7 || decay > 7 ||
         sustain > 15 || release > 7) return 0;
-    s->next_period=key_period(key); s->next_duty=duty; s->env.peak=peak;
+    s->next_period=key_period(key); s->next_duty=duty; s->env=(struct psg_envelope){.peak=peak};
     s->env.attack=attack; s->env.decay=decay; s->env.sustain=sustain; s->env.release=release;
     s->pending_on=1; s->pending_off=0;
     return 1;
@@ -71,16 +72,19 @@ unsigned mp2k_square_tick(mp2k_square *s, uint8_t writes[12]) {
         emit(writes,&n,lo+1,s->period>>8);
     }
     if (s->pending_on) {
+        sample_gain(&s->env);
         if (s->env.attack) { s->env.stage=ATTACK; s->env.level=0; s->env.remaining=s->env.attack; }
         else enter_decay(&s->env);
     }
     if (s->pending_off && s->env.stage!=IDLE && s->env.stage!=RELEASE) {
+        sample_gain(&s->env);
         if (s->env.release && s->env.level) { s->env.stage=RELEASE; s->env.remaining=s->env.release; }
         else { s->env.stage=IDLE; s->env.level=0; s->env.remaining=0; }
         changed=1;
     }
     unsigned ticks = !changed + (s->frame==14);
-    while (ticks--) changed |= advance_level(&s->env);
+    while (ticks--) { update_envelope_gain(&s->env); changed |= advance_level(&s->env); }
+    changed |= s->env.dirty; s->env.dirty=0;
     if (changed) {
         unsigned speed=s->env.stage==ATTACK ? s->env.attack : s->env.stage==DECAY ? s->env.decay :
             s->env.stage==RELEASE ? s->env.release : 0;
