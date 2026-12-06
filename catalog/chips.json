@@ -2695,6 +2695,56 @@
         ],
         "status": "build-recipes-included"
       }
+    },
+    {
+      "id": "k053260",
+      "kind": "K053260 stereo sample playback",
+      "licenseFiles": [
+        "LICENSE",
+        "reference/k053260/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "native/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::k053260",
+        "id": "k053260",
+        "licenseFiles": [
+          "LICENSE",
+          "reference/k053260/NOTICE"
+        ],
+        "publicHeader": "native/include/tetorica/k053260.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "native/src/k053260.c",
+          "native/include/tetorica/k053260.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_k053260",
+        "tests": [
+          "native/tests/k053260_fixture.c",
+          "tests/k053260_parity.mjs",
+          "tests/konami_pcm_compare.mjs",
+          "reference/k053260/playback.js"
+        ],
+        "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "native/src/k053260.c",
+        "native/include/tetorica/k053260.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_k053260_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "k053260"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
     }
   ],
   "javascriptReferences": [

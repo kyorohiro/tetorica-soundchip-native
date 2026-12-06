@@ -1,3 +1,7 @@
+## Unreleased — K053260
+
+- Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
+
 ## Unreleased — C140 and C219
 
 - Add stereo PCM rendering, VGM-order ROM block loading, register writes and per-voice mute for both Analyzer engines.

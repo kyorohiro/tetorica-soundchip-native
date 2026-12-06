@@ -47,11 +47,17 @@ sh scripts/build-wasm.sh namco_pcm build/namco-wasm
 node tests/namco_pcm_parity.mjs build/namco-wasm build/namco-native/native/tetorica_namco_pcm_fixture
 ```
 
+## K053260
+
+Use `tetorica::k053260` and `tetorica/k053260.h` to load VGM ROM blocks and render four voices at clock/64. The comparison covers linear PCM and packed KADPCM, reverse playback, natural end, looping, independent stereo gains, mute/unmute during playback, ROM patches and the output-enable register. Test data is synthetic. The reference is the BSD-licensed Analyzer model in `reference/k053260`.
+
+Build with `sh scripts/build-wasm.sh k053260 build/konami-wasm`. Build the CMake target `tetorica_k053260_fixture` and run `node tests/k053260_parity.mjs build/konami-wasm PATH_TO_FIXTURE` to compare Native and WASM.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | K053260 and K054539 | docs/vgm_analyzer/k053260_playback.js and k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
+| 1 | K054539 | docs/vgm_analyzer/k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
 | 2 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
 | 3 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 

@@ -117,6 +117,12 @@ jobs:
           cmake --build build/t6w28-native --target tetorica_mea8000_fixture
           sh scripts/build-wasm.sh mea8000 build/mea8000-wasm
           node tests/mea8000_parity.mjs build/mea8000-wasm build/t6w28-native/native/tetorica_mea8000_fixture
+      - name: Compare K053260 with the Analyzer
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake --build build/t6w28-native --target tetorica_k053260_fixture
+          sh scripts/build-wasm.sh k053260 build/k053260-wasm
+          node tests/k053260_parity.mjs build/k053260-wasm build/t6w28-native/native/tetorica_k053260_fixture
       - name: Compare C140 and C219 with the Analyzer
         if: matrix.artifact == 'ym2612'
         run: |

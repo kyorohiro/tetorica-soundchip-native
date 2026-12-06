@@ -1217,6 +1217,33 @@
         "reference/namco_pcm/c219_playback.js"
       ],
       "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
+    },
+    {
+      "id": "k053260",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_k053260",
+      "cmakeAlias": "tetorica::k053260",
+      "publicHeader": "native/include/tetorica/k053260.h",
+      "sourceFiles": [
+        "native/src/k053260.c",
+        "native/include/tetorica/k053260.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/k053260/NOTICE"
+      ],
+      "tests": [
+        "native/tests/k053260_fixture.c",
+        "tests/k053260_parity.mjs",
+        "tests/konami_pcm_compare.mjs",
+        "reference/k053260/playback.js"
+      ],
+      "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     }
   ],
   "nativeOnlyInstruments": [
