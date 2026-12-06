@@ -421,11 +421,34 @@ static int check_track_key(int pitched,unsigned key,const char *mode) {
     return ok?0:1;
 }
 
+static int check_psg_attacks(unsigned type,int pan_axis,unsigned constant,unsigned velocity,unsigned sustain) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
+    for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(17*i);
+    const unsigned addr[]={0x63,0x69,0x73,0x79};
+    if (type<1 || type>4) { mp2k_tracks_destroy(p); return 1; }
+    int ok=type==1 ? mp2k_tracks_square1_program(p,0,2,0,0,0,sustain,0) :
+        type==3 ? mp2k_tracks_wave_program(p,0,1,ram,0,0,sustain,0) :
+        mp2k_tracks_psg_program(p,0,type,type==4?15:2,0,0,sustain,0);
+    for (unsigned value=0;value<128 && ok;value++) {
+        ok=mp2k_tracks_player_psg_note_on(p,0,0,67,velocity,8,pan_axis?constant:value,pan_axis?value:constant);
+        unsigned count=mp2k_tracks_tick_all(p,writes);
+        int level=-1;
+        for (unsigned i=0;i<count;i++) if (writes[2*i]==addr[type-1]) level=writes[2*i+1];
+        ok=ok && level>=0 && putchar(mp2k_tracks_psg_route(p))!=EOF && putchar(level)!=EOF;
+        mp2k_tracks_tick_all(p,writes);
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==7 && !strcmp(argv[1],"psg-attacks"))
+        return check_psg_attacks(atoi(argv[2]),!strcmp(argv[3],"pan"),atoi(argv[4]),atoi(argv[5]),atoi(argv[6]));
     if ((argc==4 || argc==5) && strcmp(argv[1],"track-key")==0) return check_track_key(atoi(argv[2]),atoi(argv[3]),argc==5 ? argv[4] : "");
     if (argc==5 && strcmp(argv[1],"group-voices")==0) return check_group_voices(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
     if (argc==4 && strcmp(argv[1],"track-shot")==0) return check_track_shot(atoi(argv[2]),atoi(argv[3]));

@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add PSG note-on velocity, volume, pan and NR51 routing for four hardware voices.
+
 - Add PCM note velocity and per-track live volume and pan for held notes and release tails.
 
 - Add per-track PCM vibrato with shared phase across overlapping notes and release tails.

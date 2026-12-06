@@ -26,6 +26,7 @@ struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
+    unsigned psg_route;
     struct pitch_lfo lfo[2][16];
     unsigned frames_left;
     struct bend_control bend[2][16];
@@ -213,31 +214,42 @@ int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsi
 }
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
-    struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
+    if (p->bank[p->group[slot]][p->selection[slot][track]].type==8)
+        return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
+    return mp2k_tracks_player_psg_note_on(p,slot,track,key,127,priority,127,64);
+}
+unsigned mp2k_tracks_psg_route(const mp2k_tracks *p) { return p ? p->psg_route : 0; }
+
+int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
+    unsigned velocity,unsigned priority,unsigned volume,unsigned pan) {
+    if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255 || volume>127 || pan>127) return 0;
+    const struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
+    if (v.type<1 || v.type>4) return 0;
     unsigned order=slot*16+track;
     struct owner owner={order,key,GATE_HELD,priority};
-    if (v.type>=1 && v.type<=4) {
-        struct owner *held=&p->psg[v.type-1];
-        // An earlier track can claim a held voice even at lower priority.
-        if (held->state==GATE_HELD && order>=held->track &&
-            (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
-        *held=owner;
-    }
+    struct owner *held=&p->psg[v.type-1];
+    if (held->state==GATE_HELD && order>=held->track &&
+        (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
+    *held=owner;
+    // Track scaling truncates before velocity is applied, as for centred drum pan in PCM.
+    unsigned right=(((volume*(2*pan))>>7)*velocity*128)>>14;
+    unsigned left=(((volume*(255-2*pan))>>7)*velocity*127)>>14;
+    unsigned peak=(right+left)>>4;
+    unsigned route=right>=2*left ? 1 : left>=2*right ? 16 : 17;
+    unsigned shift=v.type-1;
+    p->psg_route=(p->psg_route & ~(17u<<shift)) | (route<<shift);
     if (v.type==1) {
         mp2k_square_set_sweep(p->square1,v.sweep);
-        return mp2k_square_key_on(p->square1,key,v.shape,15,v.a,v.d,v.s,v.r);
+        return mp2k_square_key_on(p->square1,key,v.shape,peak,v.a,v.d,v.s,v.r);
     }
     if (v.type==3) {
         mp2k_wave_select(p->wave,v.identity,v.ram);
-        return mp2k_wave_key_on(p->wave,key,15,v.a,v.d,v.s,v.r);
+        return mp2k_wave_key_on(p->wave,key,peak,v.a,v.d,v.s,v.r);
     }
     if (v.type==2) {
-        return mp2k_square_key_on(p->square,key,v.shape,15,v.a,v.d,v.s,v.r);
+        return mp2k_square_key_on(p->square,key,v.shape,peak,v.a,v.d,v.s,v.r);
     }
-    if (v.type==4) {
-        return mp2k_noise_key_on(p->noise,key,v.shape,15,v.a,v.d,v.s,v.r);
-    }
-    return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
+    return mp2k_noise_key_on(p->noise,key,v.shape,peak,v.a,v.d,v.s,v.r);
 }
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || volume>127 || pan>127) return 0;

@@ -9,3 +9,6 @@ uses [Skyler Saleh's SkyEmu](https://github.com/skylersaleh/SkyEmu/tree/b64903f0
 to observe driver FIFO and register writes using synthetic stimuli. SkyEmu is
 a measurement tool. Driver versions and measured behaviors are recorded in the
 [SDK comparison notes](https://github.com/kyorohiro/tetorica-soundchip-native/blob/main/docs/application-ports.md).
+
+PSG attack gain and routing use the original Tetorica [track gain model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/e1478692e0e4fcbbf54033d1dd7fee4dc9e77fdc/tetorica-gba-mp2k-synth/pcm-gain.mjs)
+and [PSG voice model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/24ad1b80c1ac3b8f8d775dca001b47c266ff8efe/tetorica-gba-mp2k-synth/instrument.mjs).

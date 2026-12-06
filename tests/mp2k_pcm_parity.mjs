@@ -1022,3 +1022,29 @@ for (const {kind,length,key,blocks} of shots) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Track one-shots: 12 AKLE cases, 64512 FIFO bytes and 576 physical slot snapshots matched');
+
+const attacks=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-attacks.json',import.meta.url)));
+assert.equal(attacks.length,16);
+for (const {type,axis,constant,velocity,sustain,result} of attacks) {
+  const label=[type,axis,constant,velocity,sustain].map(String);
+  assert.equal(result.length,128);
+  if (fixture) assert.deepEqual(execFileSync(resolve(fixture),['psg-attacks',...label]),Buffer.from(result.flat()),label.join('/'));
+  if (!wasm) continue;
+  const p=wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm._malloc(100);
+  try {
+    wasm.HEAPU8.set(Array.from({length:16},(_,i)=>17*i),buf);
+    const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,0,0,sustain,0) :
+      type===3 ? wasm._mp2k_tracks_wave_program(p,0,1,buf,0,0,sustain,0) :
+      wasm._mp2k_tracks_psg_program(p,0,type,type===4?15:2,0,0,sustain,0);
+    assert.equal(ok,1);
+    for (const [value,expected] of result.entries()) {
+      assert.equal(wasm._mp2k_tracks_player_psg_note_on(p,0,0,67,velocity,8,axis==='pan'?constant:value,axis==='pan'?value:constant),1);
+      const count=wasm._mp2k_tracks_tick_all(p,buf);
+      let level=-1;
+      for (let i=0;i<count;i++) if (wasm.HEAPU8[buf+2*i]===[0x63,0x69,0x73,0x79][type-1]) level=wasm.HEAPU8[buf+2*i+1];
+      assert.deepEqual([wasm._mp2k_tracks_psg_route(p),level],expected,label.join('/')+' value '+value);
+      wasm._mp2k_tracks_tick_all(p,buf);
+    }
+  } finally { wasm._mp2k_tracks_destroy(p); wasm._free(buf); }
+}
+console.log('PSG note-on gain: 2048 routing and level register pairs matched');

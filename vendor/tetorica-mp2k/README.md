@@ -121,3 +121,15 @@ mp2k_tracks_player_pcm_gain(renderer, 0, 0, 97, 127);      // pan both right
 Call the setters before the intended driver update. The existing
 `mp2k_tracks_player_note_on` uses velocity 127. The velocity-taking PCM
 entry point returns zero when the track has a PSG program selected.
+
+For Square 1, Square 2, Wave and Noise, call
+`mp2k_tracks_player_psg_note_on(renderer, player, track, key, velocity, priority, volume, pan)`.
+Volume, pan and velocity are 7-bit values sampled at note-on. For example,
+`mp2k_tracks_player_psg_note_on(renderer, 0, 0, 67, 73, 8, 100, 0)` plays
+the selected PSG program on the left. This call retriggers the voice.
+
+When mixing the four mono buffers from `mp2k_tracks_psg_render_all`, read
+`mp2k_tracks_psg_route(renderer)`. For zero-based voice index i in hardware
+order, bit i enables its right output and bit (i+4) enables its left output.
+The mask reports the latest accepted assignments, including during release.
+Use the existing voice status API for activity.

@@ -364,3 +364,18 @@ timing within the update.
 | 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player and two players sharing four slots. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Scheduling remains open. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.
+
+### PSG gain and output routing at note-on
+
+Regenerate `reference/mp2k_pcm/psg-attacks.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-psg-attacks.mjs KLONOA_ZIP`.
+The AKLE test plays key 67 every two updates. Each of the four PSG types
+sweeps pan from 0 to 127 at two volume/velocity combinations, then sweeps
+volume over the same range at two pan/velocity combinations. For each
+retrigger, compare the final NR51 route and the voice envelope register
+(or the Wave volume code). All 2,048 register pairs agree on Native and WASM.
+The routing picks right, left, or both. Right is selected when its scaled
+gain is at least twice the left gain, including the silent zero/zero case.
+Otherwise left is selected when its gain is at least twice the right gain.
+Held-note gain edits, analog amplitude and CPU-cycle timing are outside this
+capture. The existing mono stem renderer leaves stereo mixing to its caller.

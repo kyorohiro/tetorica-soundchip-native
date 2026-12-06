@@ -3250,7 +3250,8 @@
         "reference/mp2k_pcm/pcm-groups.json",
         "reference/mp2k_pcm/group-voices.json",
         "reference/mp2k_pcm/track-keys.json",
-        "reference/mp2k_pcm/track-shots.json"
+        "reference/mp2k_pcm/track-shots.json",
+        "reference/mp2k_pcm/psg-attacks.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3418,7 +3419,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "d2126c7a0ff49f96142f7e7a95bd15c45d722f3ee04763feecdc56d143d66dd5"
+          "sha256": "19165b9c85fb5f173c858279e597179c5bffdbce789415854021ded62f5b99b3"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3474,11 +3475,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "883b1097ffdfa11247290cec4d29d1a0b2156b9ec8003e1422e5fe83dd6e1344"
+          "sha256": "e0fe79f7d97cc791ef403ad4a103e90e8518b91b012eba3ff1c79f144dca92df"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "2e1642a0c8d173b1d18786ccd1760d90781e2bc46cf424af854847a65339a274"
+          "sha256": "73436aeb9ddc94ab3e9910846529043768ad89b5e953602186af534203217439"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3506,7 +3507,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/UPSTREAM.md",
-          "sha256": "d1d32610e292f7ea0481ce78738c55035136851b29e1785a16d3edaa24d70d42"
+          "sha256": "0b4455121dde7f1fb6094efe584ba87d4d01a1bde44f07b86b2cf2641e595d42"
         },
         {
           "path": "reference/mp2k_pcm/pcm-groups.json",
@@ -3523,6 +3524,10 @@
         {
           "path": "reference/mp2k_pcm/track-shots.json",
           "sha256": "1a7ed97cac99eefeff0b6b235b52b4005f370f8b5ad043a0bfff5ad10945332c"
+        },
+        {
+          "path": "reference/mp2k_pcm/psg-attacks.json",
+          "sha256": "140dfef0acdc8ae3b9c5db5f5e3f2b90045678f14eeb38d526c480feca51cf47"
         }
       ]
     }
