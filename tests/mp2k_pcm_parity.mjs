@@ -1534,13 +1534,23 @@ for (const c of voiceCases) {
     [8,2,0,48,0],[10,1,0,67,127],[12,2,0,72,0],[16,2,0,67,0]];
   duets.push({...c,name:'VOICE '+c.order,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order} of duets) {
+const mixCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-mix.json',import.meta.url)));
+assert.deepEqual(mixCases.map(c=>c.mix),['control','pan','volume','both']);
+for (const c of mixCases) {
+  const notes=[[0,6,0,0,0],[0,1,0,48,100],[4,4,0,1,0],[4,1,0,72,127]];
+  if (['pan','both'].includes(c.mix)) notes.push([6,6,0,127,0]);
+  notes.push([8,2,0,48,0]);
+  if (['volume','both'].includes(c.mix)) notes.push([10,5,0,32,0]);
+  notes.push([16,2,0,72,0]);
+  duets.push({...c,name:'track mix '+c.mix,notes,observed:notes.map(n=>n[0]),bpm:150});
+}
+for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes} of duets) {
   const tempo=bpm/2;
   if (browser) assert.deepEqual(browser,observed);
   const schedule=browser?[...observed,4]:observed; // Six note events and the tempo event at tick 4.
-  const native=fixture && execFileSync(resolve(fixture),order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]);
+  const native=fixture && execFileSync(resolve(fixture),mix?['sequence-mix',mix]:order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]);
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(1024);
-  const events=buf+260,regs=events+84,out=regs+84;
+  const events=buf+260,regs=events+96,out=regs+84;
   let seq=0,effect=0,pos=0;
   try {
     if (wasm) {
@@ -1568,20 +1578,21 @@ for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order} of d
       wasm.HEAPU8.fill(0,events,regs);
     }
     for (let f=0;f<40;f++) {
-      const check=(count,raw,pcm)=>{
+      const check=(count,route,raw,pcm)=>{
+        if (routes) assert.equal(route&0x22,routes[f],name+' routing '+f);
         assert.equal(count,schedule.filter(n=>n===f).length,name+' events '+f);
         assert.deepEqual(Array.from(raw),registers[f],name+' Square 2 '+f);
         for (const side of [0,1]) assert.equal(createHash('sha256').update(pcm.subarray(side*224,(side+1)*224)).digest('hex'),
           fifo[f][side],name+' FIFO '+side+' update '+f);
       };
       if (native) {
-        const start=pos+2,end=start+2*native[pos+1];
-        check(native[pos],native.subarray(start,end),native.subarray(end,end+448)); pos=end+448;
+        const start=pos+3,end=start+2*native[pos+2];
+        check(native[pos],native[pos+1],native.subarray(start,end),native.subarray(end,end+448)); pos=end+448;
       }
       if (wasm) {
         const count=wasm._mp2k_sequence_step(seq)+wasm._mp2k_sequence_step(effect),n=wasm._mp2k_tracks_tick_all(p,regs);
         assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
-        check(count,wasm.HEAPU8.subarray(regs,regs+2*n),wasm.HEAPU8.subarray(out,out+448));
+        check(count,wasm._mp2k_tracks_psg_route(p),wasm.HEAPU8.subarray(regs,regs+2*n),wasm.HEAPU8.subarray(out,out+448));
       }
     }
     if (native) assert.equal(pos,native.length);
@@ -1590,3 +1601,4 @@ for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order} of d
 console.log('Sequencer tempo: three AKLE duets, note timing, Square 2 writes and 53760 FIFO bytes matched');
 console.log('Player clocks: bass alone, Square 2 alone and both matched AKLE across 40 updates each');
 console.log('Sequenced VOICE before/after note-on: Square 2 writes and 35840 FIFO bytes matched AKLE');
+console.log('Sequenced VOL/PAN: four AKLE controls, PSG routing and writes, 71680 FIFO bytes matched');

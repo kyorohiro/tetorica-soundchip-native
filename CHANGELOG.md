@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule track volume and pan changes across PCM and PSG voices on Native and WASM.
+
 - Schedule track program changes with MP2K_VOICE on Native and WASM.
 
 - Schedule PCM and PSG note-on, note-off and tempo changes by tick on Native and WASM.

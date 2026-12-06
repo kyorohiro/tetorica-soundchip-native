@@ -607,7 +607,8 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (i && e->tick<events[i-1].tick) return NULL;
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
-        } else if ((e->kind!=MP2K_NOTE_ON && e->kind!=MP2K_NOTE_OFF && e->kind!=MP2K_VOICE) ||
+        } else if ((e->kind!=MP2K_NOTE_ON && e->kind!=MP2K_NOTE_OFF && e->kind!=MP2K_VOICE &&
+                    e->kind!=MP2K_VOL && e->kind!=MP2K_PAN) ||
             e->track>=16 || e->value>127 || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
@@ -628,6 +629,14 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_VOL || e->kind==MP2K_PAN) {
+                struct track_gain pcm=seq->player->gain[seq->slot][e->track];
+                struct track_gain psg=seq->player->psg_gain[seq->slot][e->track];
+                if (e->kind==MP2K_VOL) pcm.volume=psg.volume=e->value;
+                else pcm.pan=psg.pan=e->value;
+                mp2k_tracks_player_pcm_gain(seq->player,seq->slot,e->track,pcm.volume,pcm.pan);
+                mp2k_tracks_player_psg_gain(seq->player,seq->slot,e->track,psg.volume,psg.pan);
+            }
             else if (e->kind==MP2K_VOICE)
                 mp2k_tracks_player_select(seq->player,seq->slot,e->track,e->value);
             else if (e->kind==MP2K_NOTE_OFF)

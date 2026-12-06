@@ -676,3 +676,18 @@ The SkyEmu AKLE experiment uses a fixed-rate ramp (program 0) and Square 2 (prog
 The sequencer dispatches equal-tick events in input order. For these two scores, Native and WASM reproduced the ordered Square 2 register writes and 35,840 signed PCM FIFO bytes across 40 updates per case. This experiment measures timing by driver update. Undefined programs are an SDK policy and were outside the AKLE experiment.
 
 Reproduce the [observed PCM release ticks, register writes and FIFO hashes](../reference/mp2k_pcm/voice-order.json) with `node reference/capture-native-voice-order.mjs <local-AKLE-GSF-archive>` in the Synth project. The driver image is the fingerprinted AKLE Title reference used by the tempo experiments.
+
+### Sequenced track volume and pan across a program change
+
+The AKLE experiment plays a fixed-rate PCM ramp on track 0, panned left, then selects Square 2 and starts a second note on the same track at tick 4. The PCM key releases at tick 8 and Square 2 releases at tick 16. Four scores vary only the controls below.
+
+| Case | Tick 6 | Tick 10 |
+| --- | --- | --- |
+| Control | Hold | Hold |
+| Pan only | Pan 0 → 127 | Hold |
+| Volume only | Hold | Volume 127 → 32 |
+| Both | Pan 0 → 127 | Volume 127 → 32 |
+
+The PCM FIFO output moves to the other side at tick 6 and the level changes during the release tail at tick 10. On held Square 2, each control edit causes the driver to write the envelope and trigger registers again (0x69 = 0x88 and 0x6D = 0x87). The observed Square 2 routing bits stay at 0x20 after its attack, including after the pan change. These values describe this envelope and stimulus.
+
+Native and WASM each matched 40 driver updates per case, including both FIFO hashes per update (71,680 bytes across four cases), ordered Square 2 writes, and the final routing bits for each update. The SDK exposes routing as state. This experiment does not establish CPU-cycle timing for routing writes. Reproduce the [reference observations](../reference/mp2k_pcm/sequence-mix.json) with `node reference/capture-native-sequence-mix.mjs <local-AKLE-GSF-archive>` from the Synth project.

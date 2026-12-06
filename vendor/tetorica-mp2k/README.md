@@ -246,3 +246,5 @@ Check for a null return. Call `mp2k_sequence_step(sequence)` once before each no
 For BGM and an effect with independent tempos, create one sequence for each player slot on the same tracks instance. Step both sequences in player order before advancing the shared renderer once. Each player keeps its own tick position and tempo accumulator.
 
 Use `{.tick=4, .kind=MP2K_VOICE, .track=0, .value=1}` to select program 1 from the player's current voice group. Place this event before a same-tick note-on to play that note with program 1. Held notes retain their original voices and release by track and key. Register the destination program before dispatch. Selecting an undefined program follows the SDK's existing program-selection behavior and leaves the previous program selected.
+
+Schedule `MP2K_VOL` and `MP2K_PAN` on the track that owns the notes. Both take values from 0 to 127, with pan centred at 64. For example, `{.tick=10, .kind=MP2K_VOL, .track=0, .value=32}` lowers track 0's volume while preserving pan. Each event updates the track's PCM and PSG controls, including voices already allocated before a program change.
