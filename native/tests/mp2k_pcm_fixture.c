@@ -306,7 +306,7 @@ static int check_track_shot(int pitched,unsigned length) {
     return run_pcm_players(p,ok);
 }
 
-static int render_sequence_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequence *effect) {
+static int render_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequence *effect,int stems) {
     int8_t a[224],b[224];
     uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
     int ok=1;
@@ -316,8 +316,19 @@ static int render_sequence_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequen
         unsigned n=mp2k_tracks_tick_all(p,writes);
         ok=mp2k_tracks_pcm_render(p,224,a,b) && putchar(events)!=EOF && putchar(mp2k_tracks_psg_route(p))!=EOF && putchar(n)!=EOF &&
             fwrite(writes,2,n,stdout)==n && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+        if (stems && ok) {
+            const uint64_t ticks=UINT64_C(48000)*280896;
+            unsigned frames=(unsigned)(((f+1)*ticks>>24)-(f*ticks>>24));
+            float audio[4][804];
+            mp2k_tracks_psg_render_all(p,frames,audio[0],audio[1],audio[2],audio[3]);
+            for (unsigned ch=0;ch<4 && ok;ch++) ok=fwrite(audio[ch],sizeof(float),frames,stdout)==frames;
+        }
     }
     return ok;
+}
+
+static int render_sequence_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequence *effect) {
+    return render_capture(p,seq,effect,0);
 }
 
 static int run_track_score(const mp2k_event *score,size_t count,int pitched) {
@@ -418,7 +429,7 @@ static mp2k_sequence *read_score(mp2k_tracks *p,unsigned slot) {
 
 /* The host reads JSON. This test pipe carries its numeric fields followed by
    the signed PCM bytes, then the little-endian score records. */
-static int check_compiled_score(void) {
+static int check_compiled_score(int stems) {
     unsigned programs,frames,tempo;
     if (scanf("%u %u %u",&programs,&frames,&tempo)!=3 || programs>128 || frames!=224 || getchar()!='\n') return 1;
     mp2k_tracks *p=mp2k_tracks_create(0,frames,48000,4);
@@ -429,7 +440,13 @@ static int check_compiled_score(void) {
         ok=scanf("%u %u %u %u %u %u %u %u %u %u %u",&kind,&id,&shape,&len,&loop,&rate,&root,&a,&d,&s,&r)==11 &&
             getchar()=='\n' && id<128;
         if (!ok) break;
-        if (kind==2) ok=mp2k_tracks_group_psg_program(p,0,id,2,shape,a,d,s,r);
+        if (kind==1) ok=mp2k_tracks_group_square1_program(p,0,id,shape,rate,a,d,s,r);
+        else if (kind==2 || kind==4) ok=mp2k_tracks_group_psg_program(p,0,id,kind,shape,a,d,s,r);
+        else if (kind==3) {
+            uint8_t packed[16];
+            ok=fread(packed,1,sizeof(packed),stdin)==sizeof(packed) &&
+                mp2k_tracks_group_wave_program(p,0,id,id+1,packed,a,d,s,r);
+        }
         else if ((kind==0 || kind==8) && len && len<16777216) {
             waves[i]=malloc(len+1);
             ok=waves[i] && fread(waves[i],1,len+1,stdin)==len+1;
@@ -446,7 +463,7 @@ static int check_compiled_score(void) {
         events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8]};
     }
     mp2k_sequence *seq=ok && !ferror(stdin)?mp2k_sequence_create(p,0,tempo,events,count):NULL;
-    ok=seq && render_sequence_capture(p,seq,NULL);
+    ok=seq && render_capture(p,seq,NULL,stems);
     mp2k_sequence_destroy(seq);
     mp2k_tracks_destroy(p);
     for (unsigned i=0;i<programs;i++) free(waves[i]);
@@ -863,7 +880,8 @@ int main(int argc, char **argv) {
     if (argc==2 && !strcmp(argv[1],"sequence-priority")) return check_sequence_priority(0,1);
     if (argc==3 && !strcmp(argv[1],"square2-priority") && (!strcmp(argv[2],"0") || !strcmp(argv[2],"1")))
         return check_sequence_priority(1,atoi(argv[2]));
-    if (argc==2 && !strcmp(argv[1],"compiled-score")) return check_compiled_score();
+    if (argc==2 && !strcmp(argv[1],"compiled-score")) return check_compiled_score(0);
+    if (argc==2 && !strcmp(argv[1],"compiled-score-stems")) return check_compiled_score(1);
     if (argc==4 && !strcmp(argv[1],"sequence-transpose"))
         return check_sequence_transpose(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==4 && !strcmp(argv[1],"sequence-lfo"))
