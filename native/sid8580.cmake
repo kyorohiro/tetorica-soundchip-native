@@ -102,9 +102,13 @@ separate_arguments(_sid8_system_libs NATIVE_COMMAND "${CMAKE_MATCH_1}")
 if(MSVC)
   # rustc versions report either native .lib names or GNU-shaped -l names for
   # MSVC. Pass ordinary library names to CMake rather than GNU switches to LINK.
+  set(_sid8_link_options)
   set(_sid8_msvc_libs)
   foreach(_sid8_lib IN LISTS _sid8_system_libs)
-    if(_sid8_lib MATCHES "^-l:(.+)$")
+    if(_sid8_lib MATCHES "^/")
+      # MSVC directives such as /defaultlib:msvcrt belong in AdditionalOptions.
+      list(APPEND _sid8_link_options "${_sid8_lib}")
+    elseif(_sid8_lib MATCHES "^-l:(.+)$")
       list(APPEND _sid8_msvc_libs "${CMAKE_MATCH_1}")
     elseif(_sid8_lib MATCHES "^-l(.+)$")
       list(APPEND _sid8_msvc_libs "${CMAKE_MATCH_1}")
@@ -133,6 +137,9 @@ set_target_properties(tetorica_native_sid8580 PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_LIST_DIR}/include"
   INTERFACE_COMPILE_FEATURES cxx_std_14
   INTERFACE_LINK_LIBRARIES "${_sid8_system_libs}")
+if(MSVC AND _sid8_link_options)
+  target_link_options(tetorica_native_sid8580 INTERFACE ${_sid8_link_options})
+endif()
 add_dependencies(tetorica_native_sid8580 tetorica_sid8580_rust_build)
 add_library(tetorica::sid8580 ALIAS tetorica_native_sid8580)
 message(STATUS "SID 8580: ${_sid8_target}; native Rust libraries: ${_sid8_system_libs}")

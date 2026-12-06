@@ -2775,8 +2775,8 @@
         {
           "path": "native/sid8580.cmake",
           "originPath": "native/sid8580.cmake",
-          "sha256": "435f14823cdd19e6919b88bb29ba1f32d0bc4740d7aecd18d4442df037126628",
-          "size": 8325
+          "sha256": "73aa763210954d16eee53066f7e02c813d25ad0fd516488aba419d5cdc9ff0f6",
+          "size": 8638
         },
         {
           "path": "native/tests/sid8580_fixture.cpp",
