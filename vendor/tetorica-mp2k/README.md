@@ -205,3 +205,10 @@ Square 1 program, with playback pitches 60 and 67 and pan bytes 160 and 224.
 At center track pan, the first note routes left and the second routes right.
 Once key 62 has taken Square 1, releasing key 60 leaves key 62 sounding.
 The PCM-only pan entry point preserves centered drum pan for PSG children.
+
+Set `mp2k_tracks_player_pcm_pseudo_echo(player, slot, track, level, updates)`
+before a PCM note-on. When release reaches the specified level the voice can
+hold that level for the configured tail. Both fields accept 0..255. Level zero
+disables the tail and is the initial setting. Each PCM slot takes a copy at
+note-on, so changing the track settings while a note is held affects future
+notes. The duration is in driver updates, typically 224 samples each in AKLE.

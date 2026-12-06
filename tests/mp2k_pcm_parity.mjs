@@ -1311,10 +1311,12 @@ console.log('Key split: eight AKLE cases, 136192 FIFO bytes and Wave registers m
 const kits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/drum-kit.json',import.meta.url)));
 assert.deepEqual(kits.map(c=>c.name),['older','newer','neighbor','pan-default','pan-disabled','pan-stereo','pan-reverse']);
 const kitTrackPanUpdates=new Map([[2,32],[6,96],[10,48],[14,80]]);
-for (const {name,blocks} of kits) {
+const noteEcho=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/note-echo.json',import.meta.url)));
+assert.deepEqual(noteEcho.map(c=>c.settings),[[0,0,0,0],[0,0,80,4],[48,9,0,0],[48,9,80,4]]);
+for (const {name,blocks,settings} of kits.concat(noteEcho.map(c=>({...c,name:'echo-'+c.settings.join('-')})))) {
   const pans={'pan-default':[0,0],'pan-disabled':[32,96],'pan-stereo':[160,224],'pan-reverse':[224,160]}[name];
   const first=name==='older'?60:62;
-  const events=pans?[60,62,-60,-62]:name==='neighbor'?[63,-63]:[60,62,-first,first===60?-62:-60,63,-63];
+  const events=(pans || settings)?[60,62,-60,-62]:name==='neighbor'?[63,-63]:[60,62,-first,first===60?-62:-60,63,-63];
   const commands=[], stride=448+4*6;
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4);
   const buf=wasm && wasm._malloc(400+stride),out=buf+400;
@@ -1346,6 +1348,16 @@ for (const {name,blocks} of kits) {
     }
     assert.equal(blocks.length,32);
     for (let tick=0;tick<blocks.length;tick++) {
+      if (settings && (tick===0 || tick===1)) {
+        const level=settings[tick*2],updates=settings[tick*2+1];
+        commands.push([4,0,level,updates]);
+        if (wasm) {
+          assert.equal(wasm._mp2k_tracks_player_pcm_pseudo_echo(p,0,0,level,updates),1);
+          assert.equal(wasm._mp2k_tracks_player_pcm_pseudo_echo(p,0,0,256,1),0);
+          assert.equal(wasm._mp2k_tracks_player_pcm_pseudo_echo(p,1,0,255,255),1);
+          assert.equal(wasm._mp2k_tracks_player_pcm_pseudo_echo(p,0,1,255,255),1);
+        }
+      }
       const event=tick%4===0 && events[tick/4];
       if (event) {
         commands.push([event>0?1:2,0,Math.abs(event),0]);
@@ -1372,6 +1384,8 @@ for (const {name,blocks} of kits) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Drum kit: seven AKLE cases, 100352 FIFO bytes and 896 PCM slot snapshots matched');
+
+console.log('Per-note PCM pseudo echo: four AKLE cases, 57344 FIFO bytes and 512 physical slot snapshots matched');
 
 const psgKits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-kit.json',import.meta.url)));
 assert.equal(new Set(psgKits.map(c=>[c.type,c.variant].join('/'))).size,16);

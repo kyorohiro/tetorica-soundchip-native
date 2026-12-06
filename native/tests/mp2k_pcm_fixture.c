@@ -278,6 +278,7 @@ static int run_pcm_players(mp2k_tracks *p,int ok) {
         if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
         else if (action==2) mp2k_tracks_player_note_off(p,player,0,key);
         else if (action==3) ok=mp2k_tracks_player_pcm_gain(p,player,0,127,key);
+        else if (action==4) ok=mp2k_tracks_player_pcm_pseudo_echo(p,player,0,key,priority);
         else if (!action) {
             ok=mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
             for (unsigned i=0;i<4 && ok;i++) {

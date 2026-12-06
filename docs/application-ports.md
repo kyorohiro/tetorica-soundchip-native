@@ -560,3 +560,27 @@ Per backend the test compares 512 update frames, including ordered pitch,
 trigger and envelope/level register writes and NR51 routing at each update.
 This checks register behavior for the captured driver and settings; analog
 audio and other driver revisions are outside this comparison.
+
+### PCM pseudo echo on overlapping track notes
+
+On the AKLE Title image, keys 60 and 62 play the same pitched looping PCM
+on one track at updates 0 and 4. Key-offs occur at 8 and 12. The probe sets
+the initialized track's pseudo-echo level/duration fields before the first
+note, then changes those fields once the first physical slot starts. The
+driver itself initializes and renders both slots. No slot or FIFO data is
+patched. This measures the sound engine independently of sequence command
+encoding.
+
+| First note (level, updates) | Second note | Slot 0 first idle update | Slot 1 first idle update |
+| --- | --- | ---: | ---: |
+| 0, 0 | 0, 0 | 15 | 19 |
+| 0, 0 | 80, 4 | 15 | 17 |
+| 48, 9 | 0, 0 | 19 | 19 |
+| 48, 9 | 80, 4 | 19 | 17 |
+
+Native and WASM each compare 57,344 FIFO bytes and 512 physical slot
+snapshots across these four runs. Update zero is the first note-on, after
+two lead-in ticks. The paired controls distinguish the setting latched at
+note-on from later track edits. Regenerate with
+`python3 tetorica-gba-mp2k-synth/reference/build.py`, followed by
+`node tetorica-gba-mp2k-synth/reference/capture-native-note-echo.mjs KLONOA_ZIP`.

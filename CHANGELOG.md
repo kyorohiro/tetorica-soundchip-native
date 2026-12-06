@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Latch per-track PCM pseudo-echo level and duration on ordinary note-on.
+
 - Support per-key PSG drum routing and gain for Square 1/2, Wave and Noise.
 
 - Support per-key PCM drum pan with live track pan through release.

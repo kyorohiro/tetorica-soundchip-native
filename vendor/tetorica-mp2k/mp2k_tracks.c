@@ -22,6 +22,7 @@ enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key,play_key; };
 struct bend_control { int bend; unsigned range; };
 struct pitch_lfo { unsigned speed,depth,phase,running; int offset; };
+struct note_echo { uint8_t level,updates; };
 struct track_gain { uint8_t volume,pan; };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
@@ -36,6 +37,7 @@ struct mp2k_tracks {
     struct bend_control bend[2][16];
     struct pitch_source source[12];
     struct track_gain gain[2][16];
+    struct note_echo echo[2][16];
     uint8_t velocity[12],pcm_pan[12];
     unsigned selection[2][16], slots, frames;
     mp2k_pcm_reader *readers[12];
@@ -395,6 +397,11 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     }
     return ok;
 }
+int mp2k_tracks_player_pcm_pseudo_echo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned level,unsigned updates) {
+    if (!p || slot>=2 || track>=16 || level>255 || updates>255) return 0;
+    p->echo[slot][track]=(struct note_echo){(uint8_t)level,(uint8_t)updates};
+    return 1;
+}
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || volume>127 || pan>127) return 0;
     p->gain[slot][track]=(struct track_gain){(uint8_t)volume,(uint8_t)pan};
@@ -421,7 +428,8 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     struct pitch_source source={v->rate1024,v->root_key,play_key};
     mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames));
     if (!reader) return 0;
-    mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v->a,v->d,v->s,v->r);
+    struct note_echo echo=p->echo[slot][track];
+    mp2k_pcm_channel *channel=mp2k_pcm_channel_create_with_echo(reader,p->frames,v->a,v->d,v->s,v->r,echo.level,echo.updates);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};

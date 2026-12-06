@@ -26,6 +26,9 @@ int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,uns
 int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
 /* Per-track PCM vibrato, speed and depth 0..127. Speed zero freezes phase; depth zero resets it. */
 int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth);
+/* Latch the track's pseudo-echo settings on subsequent PCM note-ons.
+   Level and duration in driver updates are 0..255. Level zero disables the tail. */
+int mp2k_tracks_player_pcm_pseudo_echo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned level,unsigned updates);
 /* PCM volume and pan (0..127, centre 64), applied at the next envelope/mixer update. */
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan);
 /* KEYSH -128..127 semitones and TUNE -64..63 in 1/64 semitones, for PCM and PSG. */
