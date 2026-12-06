@@ -416,6 +416,19 @@ static mp2k_sequence *read_score(mp2k_tracks *p,unsigned slot) {
     return mp2k_sequence_create(p,slot,75,events,count);
 }
 
+/* Exercise the public event layout from a browser-compiled little-endian score. */
+static int check_compiled_score(void) {
+    mp2k_event events[128];
+    uint8_t bytes[12];
+    size_t n,count=0;
+    while ((n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
+        if (n!=sizeof(bytes) || count==128) return 1;
+        uint32_t tick=bytes[0]|((uint32_t)bytes[1]<<8)|((uint32_t)bytes[2]<<16)|((uint32_t)bytes[3]<<24);
+        events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8]};
+    }
+    return ferror(stdin)?1:run_track_score(events,count,0);
+}
+
 /* Accept the same two scores used by the WASM parity test. */
 static int check_sequence_priority(int square,unsigned bg) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
@@ -826,6 +839,7 @@ int main(int argc, char **argv) {
     if (argc==2 && !strcmp(argv[1],"sequence-priority")) return check_sequence_priority(0,1);
     if (argc==3 && !strcmp(argv[1],"square2-priority") && (!strcmp(argv[2],"0") || !strcmp(argv[2],"1")))
         return check_sequence_priority(1,atoi(argv[2]));
+    if (argc==2 && !strcmp(argv[1],"compiled-score")) return check_compiled_score();
     if (argc==4 && !strcmp(argv[1],"sequence-transpose"))
         return check_sequence_transpose(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==4 && !strcmp(argv[1],"sequence-lfo"))

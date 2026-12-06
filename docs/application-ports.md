@@ -780,3 +780,11 @@ The scheduled comparison reuses the four AKLE shared-reverb captures above. The 
 The two-player SDK score starts BGM at tick 0 and sets the PCM master to 0 at tick 2. The effect starts at tick 4 and releases at 8. Its score sets the shared master to 7 at tick 9 during release, then restores 15 at tick 18. BGM changes pan at tick 5 and releases at 12. The constant-master controls omit all master events. Each score runs once dry and once at reverb depth 64.
 
 Native and WASM each matched the four [AKLE FIFO traces](../reference/mp2k_pcm/track-master.json) through update 63, including the nonzero dry output at master 0 and the wet release tail. Each comparison covers 114,688 FIFO bytes, rendered in blocks of 73 and 151 samples per update. The reference probe changes driver memory directly. These tests cover the SDK event and its timing on this mixer configuration.
+
+### Browser pattern scores on Native and WASM
+
+The Synth's `compileNativeScore(song)` returns little-endian event records, an initial tempo of 75, and a driver-update end time. Register the song's programs in the selected player's group and dispatch one sequence step before each mixer update. The host supplies sample memory and PSG programs.
+
+The comparison uses an eight-tick PCM bass / Square 2 phrase three times followed by an eight-tick coda. Each Square 2 note at offset 6 lasts four ticks, spanning the return. The pattern score and an independently written linear score compile to identical records. Across 40 updates the two SDK builds match on event counts, ordered Square 2 writes, routing and 17,920 FIFO bytes. The test checks Square 2 attacks at updates 6, 14, 22 and 27 and the absence of retriggers at 8, 16 and 24. This test compares the browser compiler and SDKs; the existing tempo captures above document the separate AKLE comparisons.
+
+Run `node tetorica-gba-mp2k-synth/reference/check-native-arrangement.mjs <native-fixture> <wasm-build-directory>` in the Synth repository after building the MP2K fixture and WASM.
