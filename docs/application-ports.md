@@ -125,10 +125,16 @@ The two delays depend on the rate mode. With 176 samples per update they are 140
 
 To reproduce the 20 AKLE comparisons, use the capture command above with 60 blocks and each mode from `reference/mp2k_pcm/reverb.json`. Use three voices for `dense-echo` and one for the other modes. For each side, hash the low bytes of its FIFO write values in order with SHA-256. The fixture checks 1,916,384 bytes across 12 rate modes, asymmetric impulses, overlapping three-voice PCM and live depth changes. It repeats the comparison with 317-sample blocks and with full buffers split only at depth changes. These results cover the AKLE driver with a constant rate during each capture. Rate changes during a sounding tail and other driver revisions remain unverified.
 
+### Square 1 and Square 2
+
+Use `tetorica/mp2k_square.h` from the MP2K component. Supply a MIDI key, duty code, resolved peak level and ADSR codes. Advance both physical channels on the driver clock (280896 GBA clocks per update). Each tick emits ordered PSG address/value pairs and updates the mono renderer. Square 1 initializes the sweep register to 8. Programmable sweep, track priority, panning and sequencing remain separate work.
+
+The AKLE test compares 30 original-driver traces across both channels. For each channel the basic 3-key × 4-duty grid checks note-on, eight updates of sustain, key-off and pulse transitions at 48 kHz. Six further traces exercise attack, decay and nonzero release, including early key-off. Register offsets, values, write order and update numbers match exactly. Pulse edges before the final partial cycle are compared relative to the first audible sample with a two-sample tolerance; final silence is checked within one millisecond. These checks do not establish exact CPU instruction timing or analog output amplitude. To regenerate the data run `node tetorica-gba-mp2k-synth/reference/capture-native-squares.mjs PATH_TO_ZIP` from hello_ymfm after rebuilding its reference probe.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Next compare PSG and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Next compare programmable square sweep, wave, noise and scheduling. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

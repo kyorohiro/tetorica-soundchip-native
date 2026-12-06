@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(tetorica_ymz280b LANGUAGES C)
+endif()
+add_library(tetorica_native_ymz280b STATIC ymz280b.c)
+add_library(tetorica::ymz280b ALIAS tetorica_native_ymz280b)
+target_include_directories(tetorica_native_ymz280b PUBLIC "${CMAKE_CURRENT_LIST_DIR}/include")
+target_compile_features(tetorica_native_ymz280b PUBLIC c_std_11)

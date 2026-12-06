@@ -33,3 +33,21 @@ Imported WASM artifacts retain their reference-file checksums in the inventory.
 They are not claimed to be reproducible byte-for-byte with a different compiler.
 Build into a separate directory to preserve those imported reference files.
 The SDK contains no sample ROM, voice bank, game asset or application UI.
+
+## Copyable C11 components
+
+Copy a whole directory from this list, including its LICENSE and any NOTICE.
+Each builds independently with `cmake -S . -B build` and `cmake --build build`.
+For embedding, add the directory with CMake's `add_subdirectory` and link the
+listed target. Public headers are under the component's `include/tetorica/`.
+
+| Directory | Covers | Target |
+|---|---|---|
+| tetorica-t6w28 | Neo Geo Pocket stereo PSG | tetorica::t6w28 |
+| tetorica-mea8000 | MEA8000 speech | tetorica::mea8000 |
+| tetorica-namco-pcm | C140 and C219 | tetorica::namco_pcm |
+| tetorica-k053260 | K053260 | tetorica::k053260 |
+| tetorica-k054539 | K054539 | tetorica::k054539 |
+| tetorica-ymz280b | YMZ280B | tetorica::ymz280b |
+| tetorica-x1-010 | X1-010 | tetorica::x1_010 |
+| tetorica-mp2k | GBA MP2K PCM and square channels | tetorica::mp2k_pcm |

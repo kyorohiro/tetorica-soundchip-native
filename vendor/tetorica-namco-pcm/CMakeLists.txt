@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(tetorica_namco_pcm LANGUAGES C)
+endif()
+add_library(tetorica_native_namco_pcm STATIC namco_pcm.c)
+add_library(tetorica::namco_pcm ALIAS tetorica_native_namco_pcm)
+target_include_directories(tetorica_native_namco_pcm PUBLIC "${CMAKE_CURRENT_LIST_DIR}/include")
+target_compile_features(tetorica_native_namco_pcm PUBLIC c_std_11)

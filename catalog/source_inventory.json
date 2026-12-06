@@ -2828,51 +2828,67 @@
     {
       "id": "tetorica-t6w28",
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-t6w28/LICENSE"
       ],
       "files": [
         {
-          "path": "native/src/t6w28.c",
+          "path": "vendor/tetorica-t6w28/t6w28.c",
           "sha256": "cf12e80b597556ded7b03e1df674db8ad534fabc469ac96892c449419d87523c"
         },
         {
-          "path": "native/include/tetorica/t6w28.h",
+          "path": "vendor/tetorica-t6w28/include/tetorica/t6w28.h",
           "sha256": "5f12fa782c95de366c8341e2e8ee64bc844d458205fc1aba168774c7900d808c"
         },
         {
-          "path": "LICENSE",
-          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+          "path": "vendor/tetorica-t6w28/CMakeLists.txt",
+          "sha256": "2cbdfcd254c9fc1f644f95b3f576ab3d28d86298229d2cb8887341c62cb275d2"
         },
         {
           "path": "reference/t6w28/t6w28.mjs",
           "sha256": "38cd44a8bdc1ac6bef963a59dca83a31d3161e2e3f82b97b822ed06d848bfdd6"
+        },
+        {
+          "path": "native/include/tetorica/t6w28.h",
+          "sha256": "262fd28313d10a836e2adcd965fbba7336131490890d75459fc5cef4fdd54b9d"
+        },
+        {
+          "path": "vendor/tetorica-t6w28/LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         }
       ],
       "sourceFiles": [
-        "native/src/t6w28.c",
-        "native/include/tetorica/t6w28.h",
-        "reference/t6w28/t6w28.mjs"
+        "vendor/tetorica-t6w28/t6w28.c",
+        "vendor/tetorica-t6w28/include/tetorica/t6w28.h",
+        "vendor/tetorica-t6w28/CMakeLists.txt",
+        "reference/t6w28/t6w28.mjs",
+        "native/include/tetorica/t6w28.h"
       ]
     },
     {
       "id": "tetorica-mea8000",
       "sourceFiles": [
-        "native/src/mea8000.c",
-        "native/include/tetorica/mea8000.h",
+        "vendor/tetorica-mea8000/mea8000.c",
+        "vendor/tetorica-mea8000/include/tetorica/mea8000.h",
+        "vendor/tetorica-mea8000/CMakeLists.txt",
         "reference/mea8000/frames.js",
-        "reference/mea8000/voice.js"
+        "reference/mea8000/voice.js",
+        "native/include/tetorica/mea8000.h"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mea8000/LICENSE"
       ],
       "files": [
         {
-          "path": "native/src/mea8000.c",
+          "path": "vendor/tetorica-mea8000/mea8000.c",
           "sha256": "6a6d63675eacacebb328269a72c3c25829b0ad43a4f6e08072e5b4c6cb0e4003"
         },
         {
-          "path": "native/include/tetorica/mea8000.h",
+          "path": "vendor/tetorica-mea8000/include/tetorica/mea8000.h",
           "sha256": "8f4517d2c926f7fa76275151581350b75f43d3f2035a2d71f0d595dd7e7b665a"
+        },
+        {
+          "path": "vendor/tetorica-mea8000/CMakeLists.txt",
+          "sha256": "663e65062d6284d35de61323f4ce4e9a077c181fe6515dde627e57f81dd61325"
         },
         {
           "path": "reference/mea8000/frames.js",
@@ -2883,7 +2899,11 @@
           "sha256": "8477f7bc5e606aa1a2e1fd433ca04b4837ebf9af901d4c456832b92ba228fd9b"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/mea8000.h",
+          "sha256": "28f3388e6907c19094d13f00b8a0d5a3a93ebee90cc81c9eafbeea3030dfa60f"
+        },
+        {
+          "path": "vendor/tetorica-mea8000/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         }
       ]
@@ -2891,23 +2911,29 @@
     {
       "id": "tetorica-namco_pcm",
       "sourceFiles": [
-        "native/src/namco_pcm.c",
-        "native/include/tetorica/namco_pcm.h",
+        "vendor/tetorica-namco-pcm/namco_pcm.c",
+        "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
+        "vendor/tetorica-namco-pcm/CMakeLists.txt",
         "reference/namco_pcm/c140_playback.js",
-        "reference/namco_pcm/c219_playback.js"
+        "reference/namco_pcm/c219_playback.js",
+        "native/include/tetorica/namco_pcm.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/namco_pcm/NOTICE"
+        "vendor/tetorica-namco-pcm/LICENSE",
+        "vendor/tetorica-namco-pcm/NOTICE"
       ],
       "files": [
         {
-          "path": "native/src/namco_pcm.c",
+          "path": "vendor/tetorica-namco-pcm/namco_pcm.c",
           "sha256": "b57ad57eaf651dbdf74be3ffa1218f2bafd9b40ab0274c47bee54fad49110401"
         },
         {
-          "path": "native/include/tetorica/namco_pcm.h",
+          "path": "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
           "sha256": "597de013d70a1181a7da932581e40af816c5dc080acaafb807adbde0ff0904bd"
+        },
+        {
+          "path": "vendor/tetorica-namco-pcm/CMakeLists.txt",
+          "sha256": "3de3b87795d3c6e55f95d5f11702d834d97c173c756dfeefd154c805243ef880"
         },
         {
           "path": "reference/namco_pcm/c140_playback.js",
@@ -2918,11 +2944,15 @@
           "sha256": "040ed1339600afc72ce86aa7cd70eb29799c67aae4b08a442d7f665e733afa06"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/namco_pcm.h",
+          "sha256": "dc02589ca6df56c6568f1be2771c873d9870521722a3ffd5a2d690b9b838891d"
+        },
+        {
+          "path": "vendor/tetorica-namco-pcm/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         },
         {
-          "path": "reference/namco_pcm/NOTICE",
+          "path": "vendor/tetorica-namco-pcm/NOTICE",
           "sha256": "c02b5473132d1b678786914c7147d3875abc0db2706ea36482fb7e822abc125e"
         }
       ]
@@ -2930,33 +2960,43 @@
     {
       "id": "tetorica-k053260",
       "sourceFiles": [
-        "native/src/k053260.c",
-        "native/include/tetorica/k053260.h",
-        "reference/k053260/playback.js"
+        "vendor/tetorica-k053260/k053260.c",
+        "vendor/tetorica-k053260/include/tetorica/k053260.h",
+        "vendor/tetorica-k053260/CMakeLists.txt",
+        "reference/k053260/playback.js",
+        "native/include/tetorica/k053260.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k053260/NOTICE"
+        "vendor/tetorica-k053260/LICENSE",
+        "vendor/tetorica-k053260/NOTICE"
       ],
       "files": [
         {
-          "path": "native/src/k053260.c",
+          "path": "vendor/tetorica-k053260/k053260.c",
           "sha256": "ab5b0ad320d431bf7e900f0c776f15ff4aeb0128480ae5bbd1f2bc539d50f9d3"
         },
         {
-          "path": "native/include/tetorica/k053260.h",
+          "path": "vendor/tetorica-k053260/include/tetorica/k053260.h",
           "sha256": "d29bec8c436cd9402813f1f8cdd2cc5237a1c78c379c93c17101718be3269328"
+        },
+        {
+          "path": "vendor/tetorica-k053260/CMakeLists.txt",
+          "sha256": "c097c2abf97ffd6db2b657be625ef6a2c17b92a8cd9a656a540e1fac6891e75b"
         },
         {
           "path": "reference/k053260/playback.js",
           "sha256": "82db7067ef8672a073e5c634586d5dfb181073d511df1daca7e4f3c138a53a8e"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/k053260.h",
+          "sha256": "f681cb6c184880083962ef8bf4952799a9faef43e3b47d098f31ae8e4cf0f36b"
+        },
+        {
+          "path": "vendor/tetorica-k053260/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         },
         {
-          "path": "reference/k053260/NOTICE",
+          "path": "vendor/tetorica-k053260/NOTICE",
           "sha256": "c2218fc9e2a7d37b7f4cfc730fc509a207394e4e4e02bd928f1403c68ae96d4f"
         }
       ]
@@ -2964,33 +3004,43 @@
     {
       "id": "tetorica-k054539",
       "sourceFiles": [
-        "native/src/k054539.c",
-        "native/include/tetorica/k054539.h",
-        "reference/k054539/playback.js"
+        "vendor/tetorica-k054539/k054539.c",
+        "vendor/tetorica-k054539/include/tetorica/k054539.h",
+        "vendor/tetorica-k054539/CMakeLists.txt",
+        "reference/k054539/playback.js",
+        "native/include/tetorica/k054539.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k054539/NOTICE"
+        "vendor/tetorica-k054539/LICENSE",
+        "vendor/tetorica-k054539/NOTICE"
       ],
       "files": [
         {
-          "path": "native/src/k054539.c",
+          "path": "vendor/tetorica-k054539/k054539.c",
           "sha256": "9ad547ab454bff4d41d82853b1e4856031a48fc0ec87101bfa2291fec67d07a0"
         },
         {
-          "path": "native/include/tetorica/k054539.h",
+          "path": "vendor/tetorica-k054539/include/tetorica/k054539.h",
           "sha256": "c6bd48e392fe9f1b843962d809de4f08a635e46004afe39230315af66fc48d64"
+        },
+        {
+          "path": "vendor/tetorica-k054539/CMakeLists.txt",
+          "sha256": "9c830d2526b6769882704411ad3d44febc95e7a4438daf959b6341c485634781"
         },
         {
           "path": "reference/k054539/playback.js",
           "sha256": "bd341e538a1cdbc6f89750526e069534f01a18ee3822c5e83041fbc334f1e723"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/k054539.h",
+          "sha256": "81052b79f31c89a1ae47190d7442a5b4359500aa9d0c07e916128cdb9c1b0ed2"
+        },
+        {
+          "path": "vendor/tetorica-k054539/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         },
         {
-          "path": "reference/k054539/NOTICE",
+          "path": "vendor/tetorica-k054539/NOTICE",
           "sha256": "34b0ee2ff6d2a39bdb3ec306baebc9360e500b6166b57f440248de167ce65469"
         }
       ]
@@ -2998,33 +3048,43 @@
     {
       "id": "tetorica-ymz280b",
       "sourceFiles": [
-        "native/src/ymz280b.c",
-        "native/include/tetorica/ymz280b.h",
-        "reference/ymz280b/playback.js"
+        "vendor/tetorica-ymz280b/ymz280b.c",
+        "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h",
+        "vendor/tetorica-ymz280b/CMakeLists.txt",
+        "reference/ymz280b/playback.js",
+        "native/include/tetorica/ymz280b.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/ymz280b/NOTICE"
+        "vendor/tetorica-ymz280b/LICENSE",
+        "vendor/tetorica-ymz280b/NOTICE"
       ],
       "files": [
         {
-          "path": "native/src/ymz280b.c",
+          "path": "vendor/tetorica-ymz280b/ymz280b.c",
           "sha256": "33a22c3587f0ab449ffa6af1b80292bde2e34fa70aa18cd3731172e2dcf22a23"
         },
         {
-          "path": "native/include/tetorica/ymz280b.h",
+          "path": "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h",
           "sha256": "ad9b33ee4356a0d424f3862fba63b68dbea8590ff30e6ff8573fdd7a5de5099f"
+        },
+        {
+          "path": "vendor/tetorica-ymz280b/CMakeLists.txt",
+          "sha256": "49392cde34de31bdff421c0f16e08baddc4c3adb03f452e4c98cf1e5b46f4637"
         },
         {
           "path": "reference/ymz280b/playback.js",
           "sha256": "348239ce4889189896aa3090240c19c568915bdd67dd8fcae14add178ccc756a"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/ymz280b.h",
+          "sha256": "a6dc885d8a93b2a6f3bbb4cd1d4104a275424569e576a3ab7c535ad5b4646025"
+        },
+        {
+          "path": "vendor/tetorica-ymz280b/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         },
         {
-          "path": "reference/ymz280b/NOTICE",
+          "path": "vendor/tetorica-ymz280b/NOTICE",
           "sha256": "a2c0723b8e070cbf082bb67683212fea97c7998ffd14e4eb7680866e55c602d3"
         }
       ]
@@ -3032,33 +3092,43 @@
     {
       "id": "tetorica-x1_010",
       "sourceFiles": [
-        "native/src/x1_010.c",
-        "native/include/tetorica/x1_010.h",
-        "reference/x1_010/playback.js"
+        "vendor/tetorica-x1-010/x1_010.c",
+        "vendor/tetorica-x1-010/include/tetorica/x1_010.h",
+        "vendor/tetorica-x1-010/CMakeLists.txt",
+        "reference/x1_010/playback.js",
+        "native/include/tetorica/x1_010.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/x1_010/NOTICE"
+        "vendor/tetorica-x1-010/LICENSE",
+        "vendor/tetorica-x1-010/NOTICE"
       ],
       "files": [
         {
-          "path": "native/src/x1_010.c",
+          "path": "vendor/tetorica-x1-010/x1_010.c",
           "sha256": "d6b9797f20b837265e7080a8b9746a863ab600e833cb927bc6ef63c555c49af5"
         },
         {
-          "path": "native/include/tetorica/x1_010.h",
+          "path": "vendor/tetorica-x1-010/include/tetorica/x1_010.h",
           "sha256": "e927ddc9ae50532f6a86fa11af1c32fba04251397ea2d65657268e77a1d0e1fe"
+        },
+        {
+          "path": "vendor/tetorica-x1-010/CMakeLists.txt",
+          "sha256": "e95cce6b0e90b48d800dba5e756dd3ae655ebf8a36baa9e60e5a17467f47e41f"
         },
         {
           "path": "reference/x1_010/playback.js",
           "sha256": "0427fa7606c9cbf942ad719b27ed51004e7686d89a8e63200666de5031ca410b"
         },
         {
-          "path": "LICENSE",
+          "path": "native/include/tetorica/x1_010.h",
+          "sha256": "84e2ce1b2c90e50fde7b8d99cff0cae9dd4bfd40c96701ef810cdd2831bf5450"
+        },
+        {
+          "path": "vendor/tetorica-x1-010/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         },
         {
-          "path": "reference/x1_010/NOTICE",
+          "path": "vendor/tetorica-x1-010/NOTICE",
           "sha256": "fce33452de7a33ea6eb99918beb9a622324f3ad9bc235a744f2f447d1ffd55f5"
         }
       ]
@@ -3066,8 +3136,11 @@
     {
       "id": "tetorica-mp2k_pcm",
       "sourceFiles": [
-        "native/src/mp2k_pcm.c",
-        "native/include/tetorica/mp2k_pcm.h",
+        "vendor/tetorica-mp2k/mp2k_pcm.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+        "vendor/tetorica-mp2k/mp2k_square.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+        "vendor/tetorica-mp2k/CMakeLists.txt",
         "reference/mp2k_pcm/pcm-mixer.mjs",
         "reference/mp2k_pcm/fixed-1-A.bin",
         "reference/mp2k_pcm/fixed-1-B.bin",
@@ -3101,19 +3174,35 @@
         "reference/mp2k_pcm/control-off-sustain-B.bin",
         "reference/mp2k_pcm/pseudo-echo.json",
         "reference/mp2k_pcm/allocation.json",
-        "reference/mp2k_pcm/reverb.json"
+        "reference/mp2k_pcm/reverb.json",
+        "reference/mp2k_pcm/squares.json",
+        "vendor/tetorica-mp2k/README.md",
+        "native/include/tetorica/mp2k_pcm.h",
+        "native/include/tetorica/mp2k_square.h"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mp2k/LICENSE"
       ],
       "files": [
         {
-          "path": "native/src/mp2k_pcm.c",
+          "path": "vendor/tetorica-mp2k/mp2k_pcm.c",
           "sha256": "9907bdb0037070fa6a5c486b4b1fa48ca8dadf45d99022ed4fbb4a22e1d9ec9f"
         },
         {
-          "path": "native/include/tetorica/mp2k_pcm.h",
+          "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
           "sha256": "0b23e8c17149231d661bb5deb88bd1882ab054223da64eafcfaef8410e5d13ba"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/mp2k_square.c",
+          "sha256": "b8b4476d8219af8aa25ed7914bba1c12a33587a5b15da4df2a9695a5101caf2f"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+          "sha256": "2fa83f9de268c7ee781ff22631ddfc6d5c72c9f316c0912371ab1910f03a02a6"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/CMakeLists.txt",
+          "sha256": "821567a177b8bddbd0992c32b3c3ec089229a4d83b27a7e39cf8411c6e3fee5d"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3252,7 +3341,23 @@
           "sha256": "9a6f4771f1f96c0ce04aca066b478d4b480b46717c13ea2b1c804e22e5e08489"
         },
         {
-          "path": "LICENSE",
+          "path": "reference/mp2k_pcm/squares.json",
+          "sha256": "f970ec063b05a9cef48595405b0e30b953955045c68a393e3b9852e5b32a4e2a"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/README.md",
+          "sha256": "722ba9c3df2afa3e58334cfc252b169f8e599268881d80fef5bad8572820120a"
+        },
+        {
+          "path": "native/include/tetorica/mp2k_pcm.h",
+          "sha256": "9b2573033dbc0c351ef96158cc1260ea8278b7df560c1b7856bb502ef115b30a"
+        },
+        {
+          "path": "native/include/tetorica/mp2k_square.h",
+          "sha256": "dc4713bb87d2d367e0df39271c25c019bcc9b2defb77036dd838a0f93d8d9c22"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         }
       ]
@@ -5043,11 +5148,11 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/t6w28.c",
-        "native/include/tetorica/t6w28.h"
+        "vendor/tetorica-t6w28/t6w28.c",
+        "vendor/tetorica-t6w28/include/tetorica/t6w28.h"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-t6w28/LICENSE"
       ]
     },
     {
@@ -5063,11 +5168,11 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/mea8000.c",
-        "native/include/tetorica/mea8000.h"
+        "vendor/tetorica-mea8000/mea8000.c",
+        "vendor/tetorica-mea8000/include/tetorica/mea8000.h"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mea8000/LICENSE"
       ]
     },
     {
@@ -5083,12 +5188,12 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/namco_pcm.c",
-        "native/include/tetorica/namco_pcm.h"
+        "vendor/tetorica-namco-pcm/namco_pcm.c",
+        "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/namco_pcm/NOTICE"
+        "vendor/tetorica-namco-pcm/LICENSE",
+        "vendor/tetorica-namco-pcm/NOTICE"
       ]
     },
     {
@@ -5104,12 +5209,12 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/k053260.c",
-        "native/include/tetorica/k053260.h"
+        "vendor/tetorica-k053260/k053260.c",
+        "vendor/tetorica-k053260/include/tetorica/k053260.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k053260/NOTICE"
+        "vendor/tetorica-k053260/LICENSE",
+        "vendor/tetorica-k053260/NOTICE"
       ]
     },
     {
@@ -5125,12 +5230,12 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/k054539.c",
-        "native/include/tetorica/k054539.h"
+        "vendor/tetorica-k054539/k054539.c",
+        "vendor/tetorica-k054539/include/tetorica/k054539.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k054539/NOTICE"
+        "vendor/tetorica-k054539/LICENSE",
+        "vendor/tetorica-k054539/NOTICE"
       ]
     },
     {
@@ -5146,12 +5251,12 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/ymz280b.c",
-        "native/include/tetorica/ymz280b.h"
+        "vendor/tetorica-ymz280b/ymz280b.c",
+        "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/ymz280b/NOTICE"
+        "vendor/tetorica-ymz280b/LICENSE",
+        "vendor/tetorica-ymz280b/NOTICE"
       ]
     },
     {
@@ -5167,18 +5272,18 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/x1_010.c",
-        "native/include/tetorica/x1_010.h"
+        "vendor/tetorica-x1-010/x1_010.c",
+        "vendor/tetorica-x1-010/include/tetorica/x1_010.h"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/x1_010/NOTICE"
+        "vendor/tetorica-x1-010/LICENSE",
+        "vendor/tetorica-x1-010/NOTICE"
       ]
     },
     {
       "id": "mp2k_pcm",
       "role": "instrument",
-      "kind": "MP2K PCM sample readers, channel envelopes and dry mixer",
+      "kind": "MP2K PCM instrument and PSG square channels",
       "chipIds": [],
       "format": "emscripten-es-module",
       "buildScript": "scripts/build_mp2k_pcm_wasm.sh",
@@ -5188,11 +5293,13 @@
         "scripts/record_wasm_build.mjs"
       ],
       "sourceFiles": [
-        "native/src/mp2k_pcm.c",
-        "native/include/tetorica/mp2k_pcm.h"
+        "vendor/tetorica-mp2k/mp2k_pcm.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+        "vendor/tetorica-mp2k/mp2k_square.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mp2k/LICENSE"
       ]
     }
   ]

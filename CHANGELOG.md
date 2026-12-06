@@ -1,5 +1,8 @@
 ## Unreleased — MP2K PCM
 
+- Add Square 1/2 note, ADSR, register writes and mono rendering.
+- Make eight C11 components independently copyable from vendor with their licenses and CMake targets.
+
 - Add shared PCM reverb for 12 driver rate modes with live depth changes.
 
 - Add physical PCM slot selection with per-note priority and key-off tracking.

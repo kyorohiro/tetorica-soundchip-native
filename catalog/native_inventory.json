@@ -1148,15 +1148,17 @@
       "cmakeAlias": "tetorica::t6w28",
       "publicHeader": "native/include/tetorica/t6w28.h",
       "sourceFiles": [
-        "native/src/t6w28.c",
+        "vendor/tetorica-t6w28/t6w28.c",
+        "vendor/tetorica-t6w28/include/tetorica/t6w28.h",
         "native/include/tetorica/t6w28.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-t6w28/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-t6w28/LICENSE"
       ],
       "tests": [
         "native/tests/t6w28_fixture.c",
@@ -1173,15 +1175,17 @@
       "cmakeAlias": "tetorica::mea8000",
       "publicHeader": "native/include/tetorica/mea8000.h",
       "sourceFiles": [
-        "native/src/mea8000.c",
+        "vendor/tetorica-mea8000/mea8000.c",
+        "vendor/tetorica-mea8000/include/tetorica/mea8000.h",
         "native/include/tetorica/mea8000.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-mea8000/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mea8000/LICENSE"
       ],
       "tests": [
         "native/tests/mea8000_fixture.c",
@@ -1199,16 +1203,18 @@
       "cmakeAlias": "tetorica::namco_pcm",
       "publicHeader": "native/include/tetorica/namco_pcm.h",
       "sourceFiles": [
-        "native/src/namco_pcm.c",
+        "vendor/tetorica-namco-pcm/namco_pcm.c",
+        "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
         "native/include/tetorica/namco_pcm.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-namco-pcm/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/namco_pcm/NOTICE"
+        "vendor/tetorica-namco-pcm/LICENSE",
+        "vendor/tetorica-namco-pcm/NOTICE"
       ],
       "tests": [
         "native/tests/namco_pcm_fixture.c",
@@ -1226,16 +1232,18 @@
       "cmakeAlias": "tetorica::k053260",
       "publicHeader": "native/include/tetorica/k053260.h",
       "sourceFiles": [
-        "native/src/k053260.c",
+        "vendor/tetorica-k053260/k053260.c",
+        "vendor/tetorica-k053260/include/tetorica/k053260.h",
         "native/include/tetorica/k053260.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-k053260/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k053260/NOTICE"
+        "vendor/tetorica-k053260/LICENSE",
+        "vendor/tetorica-k053260/NOTICE"
       ],
       "tests": [
         "native/tests/k053260_fixture.c",
@@ -1253,16 +1261,18 @@
       "cmakeAlias": "tetorica::k054539",
       "publicHeader": "native/include/tetorica/k054539.h",
       "sourceFiles": [
-        "native/src/k054539.c",
+        "vendor/tetorica-k054539/k054539.c",
+        "vendor/tetorica-k054539/include/tetorica/k054539.h",
         "native/include/tetorica/k054539.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-k054539/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/k054539/NOTICE"
+        "vendor/tetorica-k054539/LICENSE",
+        "vendor/tetorica-k054539/NOTICE"
       ],
       "tests": [
         "native/tests/k054539_fixture.c",
@@ -1280,16 +1290,18 @@
       "cmakeAlias": "tetorica::ymz280b",
       "publicHeader": "native/include/tetorica/ymz280b.h",
       "sourceFiles": [
-        "native/src/ymz280b.c",
+        "vendor/tetorica-ymz280b/ymz280b.c",
+        "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h",
         "native/include/tetorica/ymz280b.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-ymz280b/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/ymz280b/NOTICE"
+        "vendor/tetorica-ymz280b/LICENSE",
+        "vendor/tetorica-ymz280b/NOTICE"
       ],
       "tests": [
         "native/tests/ymz280b_fixture.c",
@@ -1307,16 +1319,18 @@
       "cmakeAlias": "tetorica::x1_010",
       "publicHeader": "native/include/tetorica/x1_010.h",
       "sourceFiles": [
-        "native/src/x1_010.c",
+        "vendor/tetorica-x1-010/x1_010.c",
+        "vendor/tetorica-x1-010/include/tetorica/x1_010.h",
         "native/include/tetorica/x1_010.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-x1-010/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE",
-        "reference/x1_010/NOTICE"
+        "vendor/tetorica-x1-010/LICENSE",
+        "vendor/tetorica-x1-010/NOTICE"
       ],
       "tests": [
         "native/tests/x1_010_fixture.c",
@@ -1334,15 +1348,20 @@
       "cmakeAlias": "tetorica::mp2k_pcm",
       "publicHeader": "native/include/tetorica/mp2k_pcm.h",
       "sourceFiles": [
-        "native/src/mp2k_pcm.c",
-        "native/include/tetorica/mp2k_pcm.h"
+        "vendor/tetorica-mp2k/mp2k_pcm.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+        "vendor/tetorica-mp2k/mp2k_square.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+        "native/include/tetorica/mp2k_pcm.h",
+        "native/include/tetorica/mp2k_square.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "vendor/tetorica-mp2k/CMakeLists.txt"
       ],
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mp2k/LICENSE"
       ],
       "tests": [
         "native/tests/mp2k_pcm_fixture.c",
@@ -1380,9 +1399,10 @@
         "reference/mp2k_pcm/control-off-sustain-B.bin",
         "reference/mp2k_pcm/pseudo-echo.json",
         "reference/mp2k_pcm/allocation.json",
-        "reference/mp2k_pcm/reverb.json"
+        "reference/mp2k_pcm/reverb.json",
+        "reference/mp2k_pcm/squares.json"
       ],
-      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224."
+      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons."
     }
   ],
   "nativeOnlyInstruments": [

@@ -357,3 +357,57 @@ for (const {mode, update, onset, depth, amplitude, gains, frames, sha256} of rev
   }
 }
 console.log('MP2K shared reverb: '+reverbCases.length+' AKLE captures match in full and 317-sample blocks');
+
+const squares = JSON.parse(await readFile(new URL('../reference/mp2k_pcm/squares.json',import.meta.url)));
+for (const c of squares) {
+  const args = [c.square,c.key,c.duty,...c.adsr,c.gate];
+  const native = fixture && execFileSync(resolve(fixture),['square',...args.map(String)]);
+  const handle = wasm && wasm._mp2k_square_create(c.square,48000);
+  const scratch = wasm && wasm._malloc(12+805*4);
+  const writes = [], edges = [];
+  let cursor=0, sample=0, previous=0;
+  try {
+    if (wasm) {
+      assert.ok(handle && scratch);
+      assert.equal(wasm._mp2k_square_key_on(handle,c.key,c.duty,15,...c.adsr),1);
+    }
+    for (let tick=0;tick<c.gate+96;tick++) {
+      const end=Math.round((tick+1)*280896*48000/16777216);
+      const count=end-sample;
+      let pairs, signs;
+      if (native) {
+        const bytes=2*native[cursor++];
+        pairs=native.subarray(cursor,cursor+bytes); cursor+=bytes;
+        signs=native.subarray(cursor,cursor+count); cursor+=count;
+      }
+      if (wasm) {
+        if (tick===c.gate) wasm._mp2k_square_key_off(handle);
+        const n=wasm._mp2k_square_tick(handle,scratch);
+        const data=Buffer.from(wasm.HEAPU8.subarray(scratch,scratch+2*n));
+        wasm._mp2k_square_render(handle,scratch+12,count);
+        const wave=Buffer.from(Array.from(wasm.HEAPF32.subarray((scratch+12)/4,(scratch+12)/4+count),v=>1+Math.sign(v)));
+        if (native) { assert.deepEqual(data,pairs); assert.deepEqual(wave,signs); }
+        pairs=data; signs=wave;
+      }
+      for (let i=0;i<pairs.length;i+=2) writes.push([tick,pairs[i],pairs[i+1]]);
+      for (let i=0;i<count;i++) {
+        const sign=signs[i]-1;
+        if (sign!==previous) edges.push([sample+i,sign]);
+        previous=sign;
+      }
+      sample=end;
+    }
+    if (native) assert.equal(cursor,native.length);
+    assert.deepEqual(writes,c.writes,'square registers '+args);
+    if (c.edges.length) {
+      // CPU time before key-off can move the final partial cycle.
+      const stop=Math.min(edges.at(-1)[0],c.edges.at(-1)[0])-64;
+      const got=edges.filter(([i])=>i<stop), expected=c.edges.slice(0,got.length);
+      assert.ok(got.length>=c.edges.length-5);
+      got.forEach(([i,s],j)=>{assert.equal(s,expected[j][1]);assert.ok(Math.abs(i-expected[j][0])<=2);});
+      assert.equal(edges.at(-1)[1],0);
+      assert.ok(Math.abs(edges.at(-1)[0]-c.edges.at(-1)[0])<48);
+    }
+  } finally { if (wasm) { wasm._free(scratch); wasm._mp2k_square_destroy(handle); } }
+}
+console.log('MP2K square 1/2: '+squares.length+' AKLE register traces, pulse edges at 48 kHz');

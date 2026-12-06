@@ -2555,22 +2555,24 @@
       "id": "t6w28",
       "kind": "Neo Geo Pocket T6W28 stereo PSG",
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-t6w28/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-t6w28/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::t6w28",
         "id": "t6w28",
         "licenseFiles": [
-          "LICENSE"
+          "vendor/tetorica-t6w28/LICENSE"
         ],
         "publicHeader": "native/include/tetorica/t6w28.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/t6w28.c",
+          "vendor/tetorica-t6w28/t6w28.c",
+          "vendor/tetorica-t6w28/include/tetorica/t6w28.h",
           "native/include/tetorica/t6w28.h"
         ],
         "status": "verified",
@@ -2584,8 +2586,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/t6w28.c",
-        "native/include/tetorica/t6w28.h"
+        "vendor/tetorica-t6w28/t6w28.c",
+        "vendor/tetorica-t6w28/include/tetorica/t6w28.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2602,22 +2604,24 @@
       "id": "mea8000",
       "kind": "MEA8000 speech frame instrument",
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mea8000/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-mea8000/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::mea8000",
         "id": "mea8000",
         "licenseFiles": [
-          "LICENSE"
+          "vendor/tetorica-mea8000/LICENSE"
         ],
         "publicHeader": "native/include/tetorica/mea8000.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/mea8000.c",
+          "vendor/tetorica-mea8000/mea8000.c",
+          "vendor/tetorica-mea8000/include/tetorica/mea8000.h",
           "native/include/tetorica/mea8000.h"
         ],
         "status": "verified",
@@ -2632,8 +2636,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/mea8000.c",
-        "native/include/tetorica/mea8000.h"
+        "vendor/tetorica-mea8000/mea8000.c",
+        "vendor/tetorica-mea8000/include/tetorica/mea8000.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2650,24 +2654,26 @@
       "id": "namco_pcm",
       "kind": "Namco C140 and C219 stereo PCM",
       "licenseFiles": [
-        "LICENSE",
-        "reference/namco_pcm/NOTICE"
+        "vendor/tetorica-namco-pcm/LICENSE",
+        "vendor/tetorica-namco-pcm/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-namco-pcm/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::namco_pcm",
         "id": "namco_pcm",
         "licenseFiles": [
-          "LICENSE",
-          "reference/namco_pcm/NOTICE"
+          "vendor/tetorica-namco-pcm/LICENSE",
+          "vendor/tetorica-namco-pcm/NOTICE"
         ],
         "publicHeader": "native/include/tetorica/namco_pcm.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/namco_pcm.c",
+          "vendor/tetorica-namco-pcm/namco_pcm.c",
+          "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
           "native/include/tetorica/namco_pcm.h"
         ],
         "status": "verified",
@@ -2682,8 +2688,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/namco_pcm.c",
-        "native/include/tetorica/namco_pcm.h"
+        "vendor/tetorica-namco-pcm/namco_pcm.c",
+        "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2700,24 +2706,26 @@
       "id": "k053260",
       "kind": "K053260 stereo sample playback",
       "licenseFiles": [
-        "LICENSE",
-        "reference/k053260/NOTICE"
+        "vendor/tetorica-k053260/LICENSE",
+        "vendor/tetorica-k053260/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-k053260/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::k053260",
         "id": "k053260",
         "licenseFiles": [
-          "LICENSE",
-          "reference/k053260/NOTICE"
+          "vendor/tetorica-k053260/LICENSE",
+          "vendor/tetorica-k053260/NOTICE"
         ],
         "publicHeader": "native/include/tetorica/k053260.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/k053260.c",
+          "vendor/tetorica-k053260/k053260.c",
+          "vendor/tetorica-k053260/include/tetorica/k053260.h",
           "native/include/tetorica/k053260.h"
         ],
         "status": "verified",
@@ -2732,8 +2740,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/k053260.c",
-        "native/include/tetorica/k053260.h"
+        "vendor/tetorica-k053260/k053260.c",
+        "vendor/tetorica-k053260/include/tetorica/k053260.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2750,24 +2758,26 @@
       "id": "k054539",
       "kind": "K054539 stereo sample playback",
       "licenseFiles": [
-        "LICENSE",
-        "reference/k054539/NOTICE"
+        "vendor/tetorica-k054539/LICENSE",
+        "vendor/tetorica-k054539/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-k054539/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::k054539",
         "id": "k054539",
         "licenseFiles": [
-          "LICENSE",
-          "reference/k054539/NOTICE"
+          "vendor/tetorica-k054539/LICENSE",
+          "vendor/tetorica-k054539/NOTICE"
         ],
         "publicHeader": "native/include/tetorica/k054539.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/k054539.c",
+          "vendor/tetorica-k054539/k054539.c",
+          "vendor/tetorica-k054539/include/tetorica/k054539.h",
           "native/include/tetorica/k054539.h"
         ],
         "status": "verified",
@@ -2782,8 +2792,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/k054539.c",
-        "native/include/tetorica/k054539.h"
+        "vendor/tetorica-k054539/k054539.c",
+        "vendor/tetorica-k054539/include/tetorica/k054539.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2800,24 +2810,26 @@
       "id": "ymz280b",
       "kind": "YMZ280B stereo sample playback",
       "licenseFiles": [
-        "LICENSE",
-        "reference/ymz280b/NOTICE"
+        "vendor/tetorica-ymz280b/LICENSE",
+        "vendor/tetorica-ymz280b/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-ymz280b/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::ymz280b",
         "id": "ymz280b",
         "licenseFiles": [
-          "LICENSE",
-          "reference/ymz280b/NOTICE"
+          "vendor/tetorica-ymz280b/LICENSE",
+          "vendor/tetorica-ymz280b/NOTICE"
         ],
         "publicHeader": "native/include/tetorica/ymz280b.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/ymz280b.c",
+          "vendor/tetorica-ymz280b/ymz280b.c",
+          "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h",
           "native/include/tetorica/ymz280b.h"
         ],
         "status": "verified",
@@ -2832,8 +2844,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/ymz280b.c",
-        "native/include/tetorica/ymz280b.h"
+        "vendor/tetorica-ymz280b/ymz280b.c",
+        "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2850,24 +2862,26 @@
       "id": "x1_010",
       "kind": "X1_010 stereo sample playback",
       "licenseFiles": [
-        "LICENSE",
-        "reference/x1_010/NOTICE"
+        "vendor/tetorica-x1-010/LICENSE",
+        "vendor/tetorica-x1-010/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-x1-010/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::x1_010",
         "id": "x1_010",
         "licenseFiles": [
-          "LICENSE",
-          "reference/x1_010/NOTICE"
+          "vendor/tetorica-x1-010/LICENSE",
+          "vendor/tetorica-x1-010/NOTICE"
         ],
         "publicHeader": "native/include/tetorica/x1_010.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/x1_010.c",
+          "vendor/tetorica-x1-010/x1_010.c",
+          "vendor/tetorica-x1-010/include/tetorica/x1_010.h",
           "native/include/tetorica/x1_010.h"
         ],
         "status": "verified",
@@ -2882,8 +2896,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/x1_010.c",
-        "native/include/tetorica/x1_010.h"
+        "vendor/tetorica-x1-010/x1_010.c",
+        "vendor/tetorica-x1-010/include/tetorica/x1_010.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2898,25 +2912,30 @@
     },
     {
       "id": "mp2k_pcm",
-      "kind": "MP2K PCM sample readers, channel envelopes and dry mixer",
+      "kind": "MP2K PCM instrument and PSG square channels",
       "licenseFiles": [
-        "LICENSE"
+        "vendor/tetorica-mp2k/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "native/CMakeLists.txt",
+          "vendor/tetorica-mp2k/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::mp2k_pcm",
         "id": "mp2k_pcm",
         "licenseFiles": [
-          "LICENSE"
+          "vendor/tetorica-mp2k/LICENSE"
         ],
         "publicHeader": "native/include/tetorica/mp2k_pcm.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/src/mp2k_pcm.c",
-          "native/include/tetorica/mp2k_pcm.h"
+          "vendor/tetorica-mp2k/mp2k_pcm.c",
+          "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+          "vendor/tetorica-mp2k/mp2k_square.c",
+          "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+          "native/include/tetorica/mp2k_pcm.h",
+          "native/include/tetorica/mp2k_square.h"
         ],
         "status": "verified",
         "target": "tetorica_native_mp2k_pcm",
@@ -2956,14 +2975,17 @@
           "reference/mp2k_pcm/control-off-sustain-B.bin",
           "reference/mp2k_pcm/pseudo-echo.json",
           "reference/mp2k_pcm/allocation.json",
-          "reference/mp2k_pcm/reverb.json"
+          "reference/mp2k_pcm/reverb.json",
+          "reference/mp2k_pcm/squares.json"
         ],
-        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224."
+        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons."
       },
       "role": "instrument",
       "sourceFiles": [
-        "native/src/mp2k_pcm.c",
-        "native/include/tetorica/mp2k_pcm.h"
+        "vendor/tetorica-mp2k/mp2k_pcm.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+        "vendor/tetorica-mp2k/mp2k_square.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h"
       ],
       "wasm": {
         "artifacts": [

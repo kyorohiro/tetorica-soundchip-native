@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "tetorica/mp2k_pcm.h"
+#include "tetorica/mp2k_square.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -120,11 +121,34 @@ static int check_reverb(unsigned update_frames) {
     return ok ? 0 : 1;
 }
 
+static int check_square(char **argv) {
+    unsigned channel=atoi(argv[2]), gate=atoi(argv[9]);
+    mp2k_square *s=mp2k_square_create(channel,48000);
+    if (!s) return 1;
+    int ok=mp2k_square_key_on(s,atoi(argv[3]),atoi(argv[4]),15,atoi(argv[5]),
+        atoi(argv[6]),atoi(argv[7]),atoi(argv[8]));
+    unsigned rendered=0;
+    for (unsigned frame=0; ok && frame<gate+96; frame++) {
+        if (frame==gate) mp2k_square_key_off(s);
+        uint8_t writes[12];
+        unsigned count=mp2k_square_tick(s,writes);
+        unsigned end=(unsigned)(((uint64_t)(frame+1)*280896*48000+8388608)/16777216);
+        float samples[805];
+        mp2k_square_render(s,samples,end-rendered);
+        ok=putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
+        for (unsigned i=0;ok && i<end-rendered;i++) ok=putchar(1+(samples[i]>0)-(samples[i]<0))!=EOF;
+        rendered=end;
+    }
+    mp2k_square_destroy(s);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 10 && strcmp(argv[1],"square")==0) return check_square(argv);
     if (argc == 3 && strcmp(argv[1],"reverb")==0) return check_reverb(atoi(argv[2]));
     if (argc == 4 && strcmp(argv[1],"allocate")==0) return check_allocation(atoi(argv[2]),atoi(argv[3]));
     if ((argc == 6 || argc == 10) && strcmp(argv[1],"channel")==0) return check_channel(argc,argv);
