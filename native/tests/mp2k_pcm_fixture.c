@@ -23,11 +23,39 @@ static int check_reader(char **argv) {
     return ok ? 0 : 1;
 }
 
+// Replay a sequence of control writes and render requests from the parity test.
+static int check_channel(char **argv) {
+    int8_t wave[257], a[6048], b[6048];
+    if (fread(wave,1,sizeof(wave),stdin)!=sizeof(wave)) return 1;
+    mp2k_pcm_reader *reader = mp2k_pcm_reader_create(wave,257,0,256,MP2K_PCM_FIXED_STEP);
+    mp2k_pcm_channel *ch = mp2k_pcm_channel_create(reader,224,
+        atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    unsigned cursor = 0, n, v, p, vel, drum, master;
+    char op;
+    int ok = ch != NULL;
+    while (ok && scanf(" %c",&op)==1) {
+        if (op=='C') ok = scanf("%u%u%u%u%u",&v,&p,&vel,&drum,&master)==5 &&
+            mp2k_pcm_channel_controls(ch,v,p,vel,drum,master);
+        else if (op=='K') mp2k_pcm_channel_key_off(ch);
+        else if (op=='R') {
+            ok = scanf("%u",&n)==1 && n <= sizeof(a)-cursor &&
+                mp2k_pcm_channel_render(&ch,1,n,a+cursor,b+cursor);
+            if (ok) cursor += n;
+        } else ok = 0;
+    }
+    ok = ok && cursor==sizeof(a) && fwrite(a,1,cursor,stdout)==cursor &&
+        fwrite(b,1,cursor,stdout)==cursor;
+    mp2k_pcm_channel_destroy(ch);
+    mp2k_pcm_reader_destroy(reader);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 6 && strcmp(argv[1],"channel")==0) return check_channel(argv);
     if (argc == 4 && strcmp(argv[1],"reader")==0) return check_reader(argv);
     if (argc != 3) return 1;
     unsigned voices = (unsigned)atoi(argv[1]), frames = (unsigned)atoi(argv[2]);

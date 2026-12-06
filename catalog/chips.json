@@ -2898,7 +2898,7 @@
     },
     {
       "id": "mp2k_pcm",
-      "kind": "MP2K PCM sample readers and dry mixer",
+      "kind": "MP2K PCM sample readers, channel envelopes and dry mixer",
       "licenseFiles": [
         "LICENSE"
       ],
@@ -2939,9 +2939,23 @@
           "reference/mp2k_pcm/reader-low-A.bin",
           "reference/mp2k_pcm/reader-low-B.bin",
           "reference/mp2k_pcm/reader-oneshot-short-A.bin",
-          "reference/mp2k_pcm/reader-oneshot-short-B.bin"
+          "reference/mp2k_pcm/reader-oneshot-short-B.bin",
+          "reference/mp2k_pcm/control-drum-pan-160-A.bin",
+          "reference/mp2k_pcm/control-drum-pan-160-B.bin",
+          "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+          "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+          "reference/mp2k_pcm/control-held-A.bin",
+          "reference/mp2k_pcm/control-held-B.bin",
+          "reference/mp2k_pcm/control-live-gain-A.bin",
+          "reference/mp2k_pcm/control-live-gain-B.bin",
+          "reference/mp2k_pcm/control-off-attack-A.bin",
+          "reference/mp2k_pcm/control-off-attack-B.bin",
+          "reference/mp2k_pcm/control-off-decay-A.bin",
+          "reference/mp2k_pcm/control-off-decay-B.bin",
+          "reference/mp2k_pcm/control-off-sustain-A.bin",
+          "reference/mp2k_pcm/control-off-sustain-B.bin"
         ],
-        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes."
+        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes."
       },
       "role": "instrument",
       "sourceFiles": [

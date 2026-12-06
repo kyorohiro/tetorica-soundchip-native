@@ -22,6 +22,23 @@ int mp2k_pcm_render(mp2k_pcm_reader *const *readers, const uint8_t *gain_a,
     const uint8_t *gain_b, unsigned voices, uint32_t frames,
     int8_t *fifo_a, int8_t *fifo_b);
 
+// One keyed PCM slot. Borrows its reader exclusively until destruction.
+// The first rendered sample starts an envelope update; subsequent updates
+// occur every update_frames samples, independent of render block size.
+typedef struct mp2k_pcm_channel mp2k_pcm_channel;
+mp2k_pcm_channel *mp2k_pcm_channel_create(mp2k_pcm_reader *reader,
+    uint32_t update_frames, uint8_t attack, uint8_t decay,
+    uint8_t sustain, uint8_t release);
+void mp2k_pcm_channel_destroy(mp2k_pcm_channel *channel);
+// Applied at the next update. Volume, pan, velocity and drum pan are 0..127;
+// master is 0..15. Defaults are 127, 64, 127, 64 and 15 respectively.
+int mp2k_pcm_channel_controls(mp2k_pcm_channel *channel, unsigned volume,
+    unsigned pan, unsigned velocity, unsigned drum_pan, unsigned master);
+void mp2k_pcm_channel_key_off(mp2k_pcm_channel *channel);
+// Each slot and its reader must be distinct. Outputs follow mp2k_pcm_mix.
+int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
+    uint32_t frames, int8_t *fifo_a, int8_t *fifo_b);
+
 // Dry PCM stage. Each frame contains one signed sample per voice (0..12).
 // Gains are resolved byte coefficients, constant for this block. In the AKLE
 // reference FIFO A is right, FIFO B is left. Buffers must not overlap.

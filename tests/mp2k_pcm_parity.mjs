@@ -100,3 +100,71 @@ for (const [name,wave,loop,step] of cases) {
   }
 }
 console.log('MP2K readers: 72576 post-start FIFO bytes matched in six cases');
+
+// Issue controls before the boundary: the old gain still applies until the tick.
+for (const [name,offTick] of [['held'],['off-attack',2],['off-decay',6],['off-sustain',14],
+                              ['live-gain'],['drum-pan-160'],['gain-41-9-11-73']]) {
+  const live=name==='live-gain' || name==='drum-pan-160';
+  const attack=live || name.startsWith('gain-') ? 37 : 64;
+  const adsr=attack===37 ? [37,255,255,128] : [64,192,80,128];
+  const wave=live ? ramp(257) : Buffer.alloc(257,127);
+  const controls=name.startsWith('gain-') ? [41,9,73,64,11] : [127,64,127,name==='drum-pan-160'?32:64,15];
+  const ops=[['C',...controls]];
+  let cursor=0;
+  function until(sample) {
+    if (sample>cursor) ops.push(['R',sample-cursor]);
+    cursor=sample;
+  }
+  if (offTick) { until(224*offTick-11); ops.push(['K']); }
+  if (live) {
+    for (const [tick,volume,pan] of [[2,75,64],[8,75,0],[9,75,127],[11,0,127],[13,98,46]]) {
+      until(224*tick-19);
+      ops.push(['C',volume,pan,...controls.slice(2)]);
+      until(224*tick+7);
+    }
+  }
+  until(6048);
+  const files=await Promise.all(['A','B'].map(side=>readFile(new URL(
+    '../reference/mp2k_pcm/control-'+name+'-'+side+'.bin',import.meta.url))));
+  for (const side of files) {
+    assert.equal(side.length,6528);
+    assert.ok(side.subarray(0,480).every(x=>x===0));
+  }
+  const expected=Buffer.concat(files.map(side=>side.subarray(480)));
+  if (fixture) {
+    const input=Buffer.concat([wave,Buffer.from(ops.map(row=>row.join(' ')).join('\n'))]);
+    assert.deepEqual(execFileSync(resolve(fixture),['channel',...adsr.map(String)],{input}),expected,name);
+  }
+  if (wasm) {
+    const base=wasm._malloc(4+wave.length+2*6048);
+    assert.ok(base);
+    const a=base+4+wave.length, b=a+6048;
+    let reader,ch;
+    try {
+      wasm.HEAPU8.set(wave,base+4);
+      reader=wasm._mp2k_pcm_reader_create(base+4,wave.length,0,256,fixedStep);
+      ch=wasm._mp2k_pcm_channel_create(reader,224,...adsr);
+      assert.ok(reader && ch);
+      new DataView(wasm.HEAPU8.buffer).setUint32(base,ch,true);
+      let pos=0;
+      for (const [op,...args] of ops) {
+        if (op==='K') wasm._mp2k_pcm_channel_key_off(ch);
+        else if (op==='C') assert.equal(wasm._mp2k_pcm_channel_controls(ch,...args),1);
+        else {
+          let remaining=args[0];
+          while (remaining) {
+            const n=Math.min(remaining,113);
+            assert.equal(wasm._mp2k_pcm_channel_render(base,1,n,a+pos,b+pos),1);
+            pos+=n; remaining-=n;
+          }
+        }
+      }
+      assert.deepEqual(Buffer.from(wasm.HEAPU8.subarray(a,b+6048)),expected,name);
+    } finally {
+      if (ch) wasm._mp2k_pcm_channel_destroy(ch);
+      if (reader) wasm._mp2k_pcm_reader_destroy(reader);
+      wasm._free(base);
+    }
+  }
+}
+console.log('MP2K channel: 84672 post-start FIFO bytes matched in seven ADSR and gain cases');

@@ -88,3 +88,102 @@ int mp2k_pcm_render(mp2k_pcm_reader *const *readers, const uint8_t *gain_a,
     }
     return 1;
 }
+
+enum envelope_stage { ATTACK, DECAY, SUSTAIN, RELEASE, IDLE };
+
+struct mp2k_pcm_channel {
+    mp2k_pcm_reader *reader;
+    uint32_t update_frames, remaining;
+    uint8_t attack, decay, sustain, release, level;
+    unsigned volume, pan, velocity, drum_pan, master, gain_a, gain_b;
+    enum envelope_stage stage;
+};
+
+mp2k_pcm_channel *mp2k_pcm_channel_create(mp2k_pcm_reader *reader,
+    uint32_t update_frames, uint8_t attack, uint8_t decay,
+    uint8_t sustain, uint8_t release) {
+    if (!reader || !update_frames) return NULL;
+    mp2k_pcm_channel *channel = calloc(1,sizeof(*channel));
+    if (!channel) return NULL;
+    channel->reader = reader;
+    channel->update_frames = update_frames;
+    channel->attack = attack;
+    channel->decay = decay;
+    channel->sustain = sustain;
+    channel->release = release;
+    channel->stage = ATTACK;
+    mp2k_pcm_channel_controls(channel,127,64,127,64,15);
+    return channel;
+}
+
+void mp2k_pcm_channel_destroy(mp2k_pcm_channel *channel) { free(channel); }
+
+int mp2k_pcm_channel_controls(mp2k_pcm_channel *c, unsigned volume,
+    unsigned pan, unsigned velocity, unsigned drum_pan, unsigned master) {
+    if (!c || volume>127 || pan>127 || velocity>127 || drum_pan>127 || master>15) return 0;
+    c->volume = volume;
+    c->pan = pan;
+    c->velocity = velocity;
+    c->drum_pan = drum_pan;
+    c->master = master;
+    return 1;
+}
+
+void mp2k_pcm_channel_key_off(mp2k_pcm_channel *c) {
+    if (c->stage != IDLE) c->stage = RELEASE;
+}
+
+static void advance_channel(mp2k_pcm_channel *c) {
+    unsigned level = c->level;
+    switch (c->stage) {
+        case ATTACK:
+            level += c->attack;
+            if (level >= 255) { level = 255; c->stage = DECAY; }
+            break;
+        case DECAY:
+            level = (level*c->decay) >> 8;
+            if (level <= c->sustain) {
+                level = c->sustain;
+                c->stage = level ? SUSTAIN : IDLE;
+            }
+            break;
+        case RELEASE:
+            level = (level*c->release) >> 8;
+            if (!level) c->stage = IDLE;
+            break;
+        case SUSTAIN:
+        case IDLE:
+            break;
+    }
+    c->level = (uint8_t)level;
+    unsigned right = (c->volume*(2*c->pan)) >> 7;
+    unsigned left = (c->volume*(255-2*c->pan)) >> 7;
+    right = ((right*c->velocity*(2*c->drum_pan)) >> 14) & 255;
+    left = ((left*c->velocity*(255-2*c->drum_pan)) >> 14) & 255;
+    unsigned scaled = (level*(c->master+1)) >> 4;
+    c->gain_a = (right*scaled) >> 8;
+    c->gain_b = (left*scaled) >> 8;
+    c->remaining = c->update_frames;
+}
+
+int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
+    uint32_t frames, int8_t *fifo_a, int8_t *fifo_b) {
+    if (voices > 12) return 0;
+    if (!frames) return 1;
+    if (!fifo_a || !fifo_b || (voices && !channels)) return 0;
+    for (unsigned ch = 0; ch < voices; ch++) if (!channels[ch]) return 0;
+    for (uint32_t i = 0; i < frames; i++) {
+        int a = 0, b = 0;
+        for (unsigned ch = 0; ch < voices; ch++) {
+            mp2k_pcm_channel *c = channels[ch];
+            if (!c->remaining) advance_channel(c);
+            int sample = next_sample(c->reader);
+            a += contribution(sample,c->gain_a);
+            b += contribution(sample,c->gain_b);
+            c->remaining--;
+        }
+        fifo_a[i] = fifo_byte(a);
+        fifo_b[i] = fifo_byte(b);
+    }
+    return 1;
+}

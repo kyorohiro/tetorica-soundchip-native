@@ -99,10 +99,16 @@ For the 224-sample AKLE configuration the coefficient is 627. At keys 53, 60 and
 
 Repeat the capture command above with one voice and modes `low`, `base`, `high`, `oneshot-short` and `fixed-hit-60`. A sixth case reuses the existing single-voice fixed ramp. Both backends matched 6,048 samples per FIFO per case, including loop wraps and silence after one-shot end (72,576 bytes per backend). The tests check the separate 480-byte startup prefix for silence and start the reader at the observed onset. Native and WASM render with different block splits.
 
+### PCM channel controls and envelope
+
+`mp2k_pcm_channel_create` borrows a reader per note. Supply the update length (224 in the AKLE comparisons) and the four unsigned ADSR coefficients. Use `mp2k_pcm_channel_controls` for track volume, pan, velocity, drum pan and master, `mp2k_pcm_channel_key_off` for release and `mp2k_pcm_channel_render` for dry FIFO output. Updates are counted from the first render of the keyed slot. A host reproducing the sequencer should start notes on the driver tick. Control edits apply at the next tick. The first sample of each tick uses the new envelope level and gains. Zero volume still advances the PCM reader. Ordinary release ends at level zero.
+
+Seven fresh AKLE captures use the same probe and provenance as the sample-reader tests. To reproduce, select one voice and mode `held`, `off-attack`, `off-decay`, `off-sustain`, `live-gain`, `drum-pan-160` or `gain-41-9-11-73`. The ramp stimulus changes volume at FIFO index 928, pans fully left at 2272 and fully right at 2496, mutes at 2944 and resumes at 3392. Indices include 480 startup zeros. The SDK test submits the control edits 19 samples before the target tick (key-off 11 samples before) to check that cached gains persist to the boundary. This is a host API timing test against driver events on the tick. Each backend compares 84,672 post-start FIFO bytes, including the recovered waveform after mute, with different host block sizes. Pseudo-echo tail and shared reverb remain separate work.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Next port the gain and envelope updates. Further work includes voice allocation, reverb, PSG and scheduling remain separate work. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Further work includes pseudo-echo tails, voice allocation, reverb, PSG and scheduling remain separate work. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

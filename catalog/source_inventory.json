@@ -3084,7 +3084,21 @@
         "reference/mp2k_pcm/reader-low-A.bin",
         "reference/mp2k_pcm/reader-low-B.bin",
         "reference/mp2k_pcm/reader-oneshot-short-A.bin",
-        "reference/mp2k_pcm/reader-oneshot-short-B.bin"
+        "reference/mp2k_pcm/reader-oneshot-short-B.bin",
+        "reference/mp2k_pcm/control-drum-pan-160-A.bin",
+        "reference/mp2k_pcm/control-drum-pan-160-B.bin",
+        "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+        "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+        "reference/mp2k_pcm/control-held-A.bin",
+        "reference/mp2k_pcm/control-held-B.bin",
+        "reference/mp2k_pcm/control-live-gain-A.bin",
+        "reference/mp2k_pcm/control-live-gain-B.bin",
+        "reference/mp2k_pcm/control-off-attack-A.bin",
+        "reference/mp2k_pcm/control-off-attack-B.bin",
+        "reference/mp2k_pcm/control-off-decay-A.bin",
+        "reference/mp2k_pcm/control-off-decay-B.bin",
+        "reference/mp2k_pcm/control-off-sustain-A.bin",
+        "reference/mp2k_pcm/control-off-sustain-B.bin"
       ],
       "licenseFiles": [
         "LICENSE"
@@ -3092,11 +3106,11 @@
       "files": [
         {
           "path": "native/src/mp2k_pcm.c",
-          "sha256": "0971f701a73c512453bcc7e22e27c52be716810ad35df36cc33f581a5421b239"
+          "sha256": "aaa642f4c7734e25fdf921094494d1a69c6ffb3304849a7a818587686460b6c0"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
-          "sha256": "d3f575b90415b503c86760df922e62f6f005b0fbb0a0ce0f77b279cdedeea421"
+          "sha256": "539404ba746f767d2c9e639ab5e5f11da32dd12a72209f1be1117e1a2ef831ae"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3165,6 +3179,62 @@
         {
           "path": "reference/mp2k_pcm/reader-oneshot-short-B.bin",
           "sha256": "e11ab75ef987f0c71e4db14be647619e01b3ab91c754cd9d63c10d808f46ee50"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-drum-pan-160-A.bin",
+          "sha256": "298ca632a828b47c1282b37e37b7fbfc0a3f5ca37df8d4682993f5f10ebed45a"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-drum-pan-160-B.bin",
+          "sha256": "aa9d3391a1569cef5332ac5010d1138146e61fe59e38798c99bee426d64e9faa"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+          "sha256": "10e69d3417aef1b2cdf5bc0df5437bdfbfd9461605e989faeb8fba2570ad9292"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+          "sha256": "d630a8c74c15b2b1ad7f6f41b234d3f71d9ab66596b3204462fc318ae1e87b13"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-held-A.bin",
+          "sha256": "dbdb98c8630a77609d3bafb5249d01096eece235c699f58720a43f75ca4cea84"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-held-B.bin",
+          "sha256": "665b9ba9cc72a4c6b1ef3f38b89090ea147374672586c8679e6dd5445e044b2b"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-live-gain-A.bin",
+          "sha256": "d029c25318f5e0ece441b2e232531d9c1b88a4b29c528e422defd65c62eb1fde"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-live-gain-B.bin",
+          "sha256": "1b1a38df9dc7f8d2f94013143690144f29cef0efd2963a4629a692765775f0d0"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-attack-A.bin",
+          "sha256": "13abd94760a002d6789fe90ef3f3b5a14387bfa0e2ae2fdea565119266c8fc7d"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-attack-B.bin",
+          "sha256": "87c6c0bf2b3e89bb4df646416f963aa4775aa54175c608648e5afd41f8d0cc80"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-decay-A.bin",
+          "sha256": "430971fa1acdf4ff22c94753f6c8822069ee84a9ef510ef79947b614b4bc6aa9"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-decay-B.bin",
+          "sha256": "40bbfe0133f3b5dcf7c75011528eaff831757b45f0f95d2ba62ad1bc6dd9b198"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-sustain-A.bin",
+          "sha256": "04a5000b59ec12dacc6ae4fb63c34295d630b4bd984372d7e6088a71d0c615c8"
+        },
+        {
+          "path": "reference/mp2k_pcm/control-off-sustain-B.bin",
+          "sha256": "969600e45951fc71a73634f4ba279604c29fde3859bcaba38a7b7c0f2cafde50"
         },
         {
           "path": "LICENSE",
@@ -5093,7 +5163,7 @@
     {
       "id": "mp2k_pcm",
       "role": "instrument",
-      "kind": "MP2K PCM sample readers and dry mixer",
+      "kind": "MP2K PCM sample readers, channel envelopes and dry mixer",
       "chipIds": [],
       "format": "emscripten-es-module",
       "buildScript": "scripts/build_mp2k_pcm_wasm.sh",
