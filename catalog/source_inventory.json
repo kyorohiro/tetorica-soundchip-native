@@ -3440,7 +3440,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "2d823e6df6d4ead56de455e2e1602313215650105ddd7c11f95b5af16efcffa4"
+          "sha256": "b14f6759bb48ddac526ff84eb7a46d1abf778fc6dd3de806f1ec3f51ce9c8e60"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3496,11 +3496,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "0283a3c355d67ae60834c6d886a4884875ff113e41b15ac5635a56b0d00e6031"
+          "sha256": "b51c7a014f6eade557d55c0e087fb453677e2289a2bd49954555fa7df64aa39f"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "458a3f42c62b424d447192933511fb3c99d07c180f89eee290a9f8aadf1acd7f"
+          "sha256": "0ef7b682dc0e6f6e9f47120246afe207a3bafc1d0dc35a98b12ef70decd0b19d"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",

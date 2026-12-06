@@ -768,3 +768,9 @@ Regenerate the [eight traces](../reference/mp2k_pcm/square2-priority.json) with 
 Two SDK scores change track 0 from (level 48, duration 9) to (80, 4) at tick 4. Key 60 is already held. The only difference is whether the edit precedes or follows the attack of key 62 at that tick. When the edit comes first, the second slot is idle at update 17; when the attack comes first, the second slot is idle at update 23. The first slot becomes idle at 19 in both cases.
 
 Each SDK score is compared with the AKLE capture having the same track settings at its two attacks. Across the two orders, Native and WASM each matched 28,672 FIFO bytes and 256 slot snapshots. The observations measure latching by the original driver through controlled track RAM values. The same-tick event ordering is implemented and tested in the Tetorica sequencer. MP2K binary command encoding is outside this comparison.
+
+### Scheduling shared PCM reverb
+
+Either player's sequence can send `MP2K_REVERB`. Depth is shared across the PCM mix and its existing history. Step both scores before rendering each driver update. If both write the depth before the same sample, the last dispatched value applies.
+
+The scheduled comparison reuses the four AKLE shared-reverb captures above. The effect score sets depth 0 at tick 13 and 32 at tick 19. The BGM score sets 127 at tick 14. Both PCM voices have already stopped by tick 10. The two constant-depth scores provide dry and wet controls. Native and WASM each matched all 114,688 FIFO bytes including the silent tail, rendering each update in blocks of 73 and 151 samples. This verifies Tetorica score dispatch against the observed AKLE mixer behavior. The capture changes shared driver memory directly.

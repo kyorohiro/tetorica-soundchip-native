@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule shared PCM reverb depth from either player, including during the residual tail.
+
 - Schedule PCM pseudo-echo level and duration together, including before or after a note on the same tick.
 
 - Schedule per-track priority offsets for subsequent notes and verify single-slot PCM contention on Native and WASM.

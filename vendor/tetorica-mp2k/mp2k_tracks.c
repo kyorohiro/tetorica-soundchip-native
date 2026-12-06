@@ -614,6 +614,8 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (i && e->tick<events[i-1].tick) return NULL;
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
+        } else if (e->kind==MP2K_REVERB) {
+            if (e->value>127 || (e->value && !p->reverb)) return NULL;
         } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PCM_ECHO ||
             e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->kind!=MP2K_PCM_ECHO && e->value>127) || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
@@ -635,6 +637,7 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_REVERB) mp2k_tracks_set_reverb(seq->player,e->value);
             else if (e->kind==MP2K_KEYSH || e->kind==MP2K_TUNE) {
                 int shift=seq->player->transpose[seq->slot][e->track].shift;
                 int tune=seq->player->transpose[seq->slot][e->track].tune;
