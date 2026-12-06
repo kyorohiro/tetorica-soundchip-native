@@ -442,6 +442,14 @@ static int check_compiled_score(int stems) {
         if (!ok) break;
         if (kind==1) ok=mp2k_tracks_group_square1_program(p,0,id,shape,rate,a,d,s,r);
         else if (kind==2 || kind==4) ok=mp2k_tracks_group_psg_program(p,0,id,kind,shape,a,d,s,r);
+        else if (kind==5 || kind==6) {
+            uint8_t map[128],pitches[128],pan[128];
+            ok=fread(map,1,sizeof(map),stdin)==sizeof(map);
+            if (ok && kind==5) ok=mp2k_tracks_group_key_split(p,0,id,map);
+            if (ok && kind==6) ok=fread(pitches,1,sizeof(pitches),stdin)==sizeof(pitches) &&
+                fread(pan,1,sizeof(pan),stdin)==sizeof(pan) &&
+                mp2k_tracks_group_drum_kit_pcm_pan(p,0,id,map,pitches,pan);
+        }
         else if (kind==3) {
             uint8_t packed[16];
             ok=fread(packed,1,sizeof(packed),stdin)==sizeof(packed) &&
