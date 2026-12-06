@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Support per-key PCM drum pan with live track pan through release.
+
 - Add per-key Voice Group drum programs and playback pitches with input-key release.
 
 - Add Voice Group key splits for mixed PCM and PSG programs.

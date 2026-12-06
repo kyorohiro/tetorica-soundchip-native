@@ -532,5 +532,13 @@ snapshots (four slots at each of 32 updates across three runs). Snapshots
 include gate state, player, track, input key, priority and envelope level.
 The reference outputs contain digests and slot observations. Regenerate them
 with `node tetorica-gba-mp2k-synth/reference/capture-native-drum-kit.mjs KLONOA_ZIP`.
-These captures establish PCM behavior on AKLE. PSG drum-kit register traces
-and kit-specific pan overrides are outside this comparison.
+Four additional AKLE runs isolate per-key PCM pan. Both keys select the same
+sample at pitch 67. Track PAN changes to 32, 96, 48 and 80 at updates 2, 6,
+10 and 14. Key 60 releases at update 8, key 62 at update 12. Child pan
+bytes 32/96 produce exactly the same output as 0/0 (enable bit clear).
+Bytes 160/224 select positions 32/96; a fourth run swaps those positions.
+The PCM mixer combines the per-note pan with track pan in each side's gain,
+including after either note is released. Native and WASM match both FIFOs
+and all four slots on each update (57,344 additional bytes, 512 snapshots
+per backend). These captures cover pitched PCM on AKLE. PSG kit pan remains
+unverified.

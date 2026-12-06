@@ -191,3 +191,10 @@ mp2k_tracks_select(player, 0, 0);
 
 Both arrays are copied. Ordinary note-on looks up the child and playback
 key. The explicit resolved PCM note-on still accepts a caller-supplied pitch.
+
+Use `mp2k_tracks_group_drum_kit_pcm_pan(player, group, kit, programs, pitches, pan)`
+to add a copied table of 128 raw pan bytes. Initialize the table to zero.
+For example, set `pan[60] = 128 + 32` and `pan[62] = 128 + 96` for two
+different positions. The high bit enables the low seven bits; a clear high
+bit uses center (64). Each PCM slot keeps its own pan when track gain changes,
+including during release. Existing drum kits default to center.

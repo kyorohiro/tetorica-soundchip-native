@@ -277,6 +277,7 @@ static int run_pcm_players(mp2k_tracks *p,int ok) {
     while (ok && scanf("%u %u %u %u",&action,&player,&key,&priority)==4) {
         if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
         else if (action==2) mp2k_tracks_player_note_off(p,player,0,key);
+        else if (action==3) ok=mp2k_tracks_player_pcm_gain(p,player,0,127,key);
         else if (!action) {
             ok=mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
             for (unsigned i=0;i<4 && ok;i++) {
@@ -533,7 +534,7 @@ static int check_transpose(const char *kind) {
     return ok?0:1;
 }
 
-static int check_drum_kit(void) {
+static int check_drum_kit(int left,int right) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8];
     uint8_t map[128],pitches[128]={0};
@@ -544,6 +545,11 @@ static int check_drum_kit(void) {
     int ok=mp2k_tracks_group_pitched_pcm_program(p,0,1,low,7,2,13379*1024,60,255,255,255,128) &&
         mp2k_tracks_group_pitched_pcm_program(p,0,2,high,7,2,13379*1024,60,255,255,255,128) &&
         mp2k_tracks_group_drum_kit(p,0,0,map,pitches) && mp2k_tracks_select(p,0,0);
+    if (ok && left>=0) {
+        uint8_t pan[128]={0};
+        pan[60]=(uint8_t)left; pan[62]=(uint8_t)right;
+        ok=mp2k_tracks_group_drum_kit_pcm_pan(p,0,0,map,pitches,pan);
+    }
     return run_pcm_players(p,ok);
 }
 
@@ -577,7 +583,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit();
+    if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1);
+    if (argc==4 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(atoi(argv[2]),atoi(argv[3]));
     if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));
     if (argc==3 && !strcmp(argv[1],"transpose")) return check_transpose(argv[2]);
     if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));

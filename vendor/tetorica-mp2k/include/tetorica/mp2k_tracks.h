@@ -65,6 +65,10 @@ int mp2k_tracks_group_wave_program(mp2k_tracks *player,unsigned group,unsigned p
 int mp2k_tracks_group_key_split(mp2k_tracks *p,unsigned group,unsigned program,const uint8_t map[128]);
 /* Copies both tables. 255 means unassigned in map. Note-off uses the input key. */
 int mp2k_tracks_group_drum_kit(mp2k_tracks *p,unsigned group,unsigned program,const uint8_t map[128],const uint8_t pitches[128]);
+/* PCM child pan bytes: 0..127 use center, 128..255 encode positions 0..127.
+   The table is copied; each PCM voice keeps its pan through release. */
+int mp2k_tracks_group_drum_kit_pcm_pan(mp2k_tracks *p,unsigned group,unsigned program,
+    const uint8_t map[128],const uint8_t pitches[128],const uint8_t pan[128]);
 /* Groups 0 and 1 share physical voices. Both players initially use group 0;
    program setters without a group write group 0. Switching groups preserves track
    program numbers and held voices. Empty entries reject new notes. */
