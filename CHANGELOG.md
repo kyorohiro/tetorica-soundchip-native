@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Play key-tracked looping PCM from an MP2K track alongside fixed-rate percussion.
+
 - Verify separate Voice Groups in simultaneous PCM/PSG playback and same-key conflicts for all four PSG channels.
 
 - Assign separate Voice Groups to BGM and effect players while retaining shared physical voices and the default program bank.

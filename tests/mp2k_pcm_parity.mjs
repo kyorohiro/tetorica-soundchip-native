@@ -905,3 +905,42 @@ for (const {type,bg,kind,priority,states,writes,fifo} of groupVoices) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Voice Groups: 32 AKLE mixed PCM/PSG and PSG conflict captures matched');
+
+const trackKeys=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-keys.json',import.meta.url)));
+assert.equal(trackKeys.length,12);
+for (const {mode,key,fifo} of trackKeys) {
+  const pitched=mode==='pitched',frames=224;
+  const native=fixture && execFileSync(resolve(fixture),['track-key',pitched?'1':'0',String(key)]);
+  const p=wasm && wasm._mp2k_tracks_create(0,frames,48000,4);
+  const buf=wasm && wasm._malloc(13+2*frames),a=buf+13,b=a+frames;
+  try {
+    if (wasm) {
+      assert.ok(buf && p);
+      wasm.HEAPU8.set([-110,77,53,-91,118,7,-73,99],buf);
+      wasm.HEAPU8.set([-96,64,-32,16,-96],buf+8);
+      const ok=pitched ? wasm._mp2k_tracks_group_pitched_pcm_program(p,0,0,buf,7,2,13379*1024,60,255,255,255,128) :
+        wasm._mp2k_tracks_pcm_program(p,0,buf,7,2,255,255,255,128);
+      assert.equal(ok,1);
+      assert.equal(wasm._mp2k_tracks_group_pcm_program(p,1,0,buf+8,4,0,255,255,255,128),1);
+      assert.equal(wasm._mp2k_tracks_player_set_group(p,1,1),1);
+      for (const slot of [0,1]) assert.equal(wasm._mp2k_tracks_player_select(p,slot,0,0),1);
+    }
+    if (native) assert.equal(native.length,24*frames*2);
+    for (let tick=0;tick<24;tick++) {
+      if (wasm) {
+        if (tick===0 || tick===4) assert.equal(wasm._mp2k_tracks_player_note_on(p,Number(tick===4),0,key,8),1);
+        if (tick===8 || tick===16) wasm._mp2k_tracks_player_note_off(p,Number(tick===8),0,key);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,frames,a,b),1);
+      }
+      for (const [side,name] of ['A','B'].entries()) {
+        function check(data) {
+          assert.equal(createHash('sha256').update(data).digest('hex'),fifo[name][tick],[mode,key,tick,name].join('/'));
+        }
+        const offset=(2*tick+side)*frames;
+        if (native) check(native.subarray(offset,offset+frames));
+        if (wasm) check(wasm.HEAPU8.subarray(a+side*frames,a+(side+1)*frames));
+      }
+    }
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Track PCM pitch: fixed and pitched programs, six keys, 129024 AKLE FIFO bytes matched');

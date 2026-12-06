@@ -349,11 +349,29 @@ static int check_group_voices(unsigned type,unsigned bg,int mixed) {
     return ok?0:1;
 }
 
+static int check_track_key(int pitched,unsigned key) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    const int8_t bass[]={-110,77,53,-91,118,7,-73,99},hit[]={-96,64,-32,16,-96};
+    int ok=pitched ? mp2k_tracks_group_pitched_pcm_program(p,0,0,bass,7,2,13379*1024,60,255,255,255,128) :
+        mp2k_tracks_pcm_program(p,0,bass,7,2,255,255,255,128);
+    ok=ok && mp2k_tracks_group_pcm_program(p,1,0,hit,4,0,255,255,255,128) &&
+        mp2k_tracks_player_set_group(p,1,1) && mp2k_tracks_player_select(p,0,0,0) && mp2k_tracks_player_select(p,1,0,0);
+    for (unsigned tick=0;tick<24 && ok;tick++) {
+        if (tick==0 || tick==4) ok=mp2k_tracks_player_note_on(p,tick==4,0,key,8);
+        if (tick==8 || tick==16) mp2k_tracks_player_note_off(p,tick==8,0,key);
+        int8_t a[224],b[224];
+        ok=ok && mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==4 && strcmp(argv[1],"track-key")==0) return check_track_key(atoi(argv[2]),atoi(argv[3]));
     if (argc==5 && strcmp(argv[1],"group-voices")==0) return check_group_voices(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
     if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]),0);
     if (argc == 3 && strcmp(argv[1],"pcm-groups")==0) return check_pcm_players(atoi(argv[2]),1);

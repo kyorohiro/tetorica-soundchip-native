@@ -34,7 +34,7 @@ returns up to six I/O offset/value pairs (base 0x04000000) in a 12-byte buffer.
 Render mono samples between updates with `mp2k_noise_render`.
 
 For mixed tracks, include `tetorica/mp2k_tracks.h`.
-Register fixed-rate looping PCM, Square 1 (duty and sweep), Square 2, Wave
+Register fixed-rate or key-tracked looping PCM, Square 1 (duty and sweep), Square 2, Wave
 or Noise programs. Select a program on a
 zero-based track, then call note_on. Keep the PCM sample storage alive until
 all voices using it have finished. Send note_off with the original track and
@@ -77,3 +77,12 @@ the host.
 Original BSD-3-Clause Tetorica implementation. The parity measurements use
 synthetic stimuli on fingerprinted driver images in SkyEmu. Game and SDK assets are not
 required to build or use this directory.
+
+For pitched PCM, register the waveform with
+`mp2k_tracks_group_pitched_pcm_program(renderer, group, program, bytes, length, loop_start, rate1024, root_key, attack, decay, sustain, release)`.
+For example, a sample at 13,379 Hz on middle C uses `rate1024 = 13379 * 1024`
+and `root_key = 60`. Select the program and pass keys 60, 64 and 67 to
+`mp2k_tracks_player_note_on` to play C, E and G. Keep the signed sample bytes
+and their lookahead byte alive while in use. Existing PCM program setters
+still consume one sample per output frame at every key. The pitched setter
+returns zero on unsupported mixer update lengths.

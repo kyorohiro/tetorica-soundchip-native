@@ -3248,7 +3248,8 @@
         "reference/mp2k_pcm/psg-players.json",
         "reference/mp2k_pcm/pcm-players.json",
         "reference/mp2k_pcm/pcm-groups.json",
-        "reference/mp2k_pcm/group-voices.json"
+        "reference/mp2k_pcm/group-voices.json",
+        "reference/mp2k_pcm/track-keys.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3416,7 +3417,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "6c56302557f2d7912137bd12f735873dde948faa7752f0907804f0fc8f474b33"
+          "sha256": "6bd171dbb7f5f85ebdca1ec71190dc3c90c735a02f62a8962fef056cbd10b38c"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3472,11 +3473,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "744f9743d66db23d32063bf886ea62b293b5df658501de33d7ce17954b3ed17f"
+          "sha256": "070ba7ea7abd53b6d6c060d9b42c565f1d77b74b9b4e8119cb47b30cf21204d7"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "7e78bb6bec16ab4dc6c8edcf5fc959bf383b95384ed7afae523a403e99826f58"
+          "sha256": "3b766597db92be42fa5599652469626a32fc4fe7428a06e0b1eaae7bd21763dc"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3504,7 +3505,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/UPSTREAM.md",
-          "sha256": "57fe6418f1a080eb196dc296e431e12686f48ebc7bb42bbdcab5446ccd05c1c4"
+          "sha256": "d1d32610e292f7ea0481ce78738c55035136851b29e1785a16d3edaa24d70d42"
         },
         {
           "path": "reference/mp2k_pcm/pcm-groups.json",
@@ -3513,6 +3514,10 @@
         {
           "path": "reference/mp2k_pcm/group-voices.json",
           "sha256": "64d29ad0582c3249d8d9da2e640ef1cc277baf81d5e507f71b56aa7b3e0275b4"
+        },
+        {
+          "path": "reference/mp2k_pcm/track-keys.json",
+          "sha256": "6c20bd4e676c18e1dfba4a551586f7ab4a8216d414bd7cc9e6ee7a87672b3b5d"
         }
       ]
     }

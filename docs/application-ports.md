@@ -277,6 +277,27 @@ per-device PSG writes including Wave RAM uploads. Across the matrix this gives
 pan, the digital register interface and PCM output on this driver image;
 they do not compare analog PSG audio or CPU-cycle timing.
 
+### Playing pitched PCM from a track
+
+A pitched program uses the signed sample reader with the key relative to the
+host-supplied root key. Quantize the semitone ratio down to Q22, multiply by
+the wave header rate (1/1024 Hz), then truncate to integer Hz. The low 32 bits
+of Hz times the driver rate coefficient supply the reader step. Fixed programs
+retain their one-byte-per-frame step. The AKLE 224-sample update uses coefficient
+627; the other supported update lengths follow the Synth's rate-mode table.
+
+Regenerate `reference/mp2k_pcm/track-keys.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-track-keys.mjs KLONOA_ZIP`.
+The AKLE song plays a seven-byte signed waveform with a two-byte introduction,
+five-byte loop and distinct lookahead. Use root 60 at 13,379 Hz and keys
+48, 60, 61, 64, 67 and 72. A second Voice Group layers a fixed percussion
+wave on the same input key at update 4, releases it at 8, and the first
+voice releases at 16. Repeat with the first voice fixed. Compare SHA-256 of
+each 224-byte FIFO A and B block for 24 updates from the first sounding block
+(480-byte lead). Each backend matches 129,024 reference bytes; fixed renders
+agree across all six keys. These captures cover note-on pitch on this driver
+and rate mode. Live bend, LFO and one-shot track playback remain separate work.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |

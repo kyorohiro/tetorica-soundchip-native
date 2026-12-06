@@ -15,6 +15,11 @@ int mp2k_tracks_pcm_program(mp2k_tracks *player,unsigned program,const int8_t *w
     uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 int mp2k_tracks_group_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,const int8_t *wave,
     uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* Key-tracked looping PCM, rate1024 in units of 1/1024 Hz at root_key (0..127).
+   Same borrowed buffer and loop bounds as fixed PCM. Requires a driver update length. */
+int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,
+    const int8_t *wave,uint32_t length,uint32_t loop,uint32_t rate1024,unsigned root_key,
+    unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);

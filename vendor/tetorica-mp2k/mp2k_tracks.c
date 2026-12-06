@@ -13,6 +13,8 @@ struct program {
     const int8_t *wave;
     uint32_t length,loop,identity;
     unsigned sweep;
+    uint32_t rate1024;
+    unsigned root_key;
     uint8_t ram[16];
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
@@ -61,6 +63,41 @@ int mp2k_tracks_group_pcm_program(mp2k_tracks *p,unsigned group,unsigned id,cons
     if (!p || group>=2 || id>=128 || !wave || !len || len==UINT32_MAX || loop>=len || (a|d|s|r)>255) return 0;
     p->bank[group][id]=(struct program){.type=8,.a=a,.d=d,.s=s,.r=r,.wave=wave,.length=len,.loop=loop};
     return 1;
+}
+// Coefficients observed for the driver's mixer update lengths.
+static unsigned rate_coefficient(unsigned frames) {
+    static const unsigned modes[][2]={
+        {96,1463},{132,1064},{176,798},{224,627},{264,532},{304,462},
+        {352,399},{448,313},{528,266},{608,231},{672,209},{704,200}
+    };
+    for (unsigned i=0;i<sizeof(modes)/sizeof(modes[0]);i++)
+        if (modes[i][0]==frames) return modes[i][1];
+    return 0;
+}
+int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *p,unsigned group,unsigned id,
+    const int8_t *wave,uint32_t len,uint32_t loop,uint32_t rate1024,unsigned root_key,
+    unsigned a,unsigned d,unsigned s,unsigned r) {
+    if (!p || !rate1024 || root_key>127 || !rate_coefficient(p->frames)) return 0;
+    if (!mp2k_tracks_group_pcm_program(p,group,id,wave,len,loop,a,d,s,r)) return 0;
+    p->bank[group][id].rate1024=rate1024;
+    p->bank[group][id].root_key=root_key;
+    return 1;
+}
+static uint32_t pcm_step(const struct program *v,unsigned key,unsigned frames) {
+    if (!v->rate1024) return MP2K_PCM_FIXED_STEP;
+    // floor(2^(n/12) * 2^36), n=0..11. Shift to the Q22 ratio for this octave.
+    static const uint64_t semitones[12]={
+        UINT64_C(68719476736),UINT64_C(72805749465),UINT64_C(77135004615),
+        UINT64_C(81721690673),UINT64_C(86581115277),UINT64_C(91729496304),
+        UINT64_C(97184015999),UINT64_C(102962878312),UINT64_C(109085369661),
+        UINT64_C(115571923290),UINT64_C(122444187470),UINT64_C(129725097744)
+    };
+    unsigned biased=key+132-v->root_key;
+    int octave=(int)(biased/12)-11;
+    uint64_t ratio=semitones[biased%12]>>(14-octave);
+    // Header units are 1/1024 Hz. Split the product to avoid overflowing 64 bits.
+    uint64_t hz=(ratio>>32)*v->rate1024+(((uint64_t)(uint32_t)ratio*v->rate1024)>>32);
+    return (uint32_t)hz*rate_coefficient(frames);
 }
 int mp2k_tracks_psg_program(mp2k_tracks *p,unsigned id,unsigned type,unsigned shape,
     unsigned a,unsigned d,unsigned s,unsigned r) {
@@ -141,7 +178,7 @@ int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     if (v.type!=8) return 0;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,MP2K_PCM_FIXED_STEP);
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(&v,key,p->frames));
     if (!reader) return 0;
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
