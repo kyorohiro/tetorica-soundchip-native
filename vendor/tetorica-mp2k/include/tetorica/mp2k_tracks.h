@@ -15,10 +15,12 @@ typedef struct mp2k_tracks mp2k_tracks;
    VOICE selects program value (0..127) on track for subsequent notes.
    An undefined program leaves the previous selection in place.
    PRIO sets a track offset (0..255, initially 0). New notes add it to priority modulo 256.
+   PCM_ECHO uses value for the level and velocity for the duration in driver updates (both 0..255).
+   Later PCM note-ons latch both values. Level zero disables the tail.
    Note-on uses the track's selected program and controls. */
 enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3, MP2K_VOICE=4, MP2K_VOL=5, MP2K_PAN=6,
     MP2K_BEND=7, MP2K_BENDR=8, MP2K_LFOS=9, MP2K_MOD=10, MP2K_LFODL=11,
-    MP2K_KEYSH=12, MP2K_TUNE=13, MP2K_PRIO=14 };
+    MP2K_KEYSH=12, MP2K_TUNE=13, MP2K_PRIO=14, MP2K_PCM_ECHO=15 };
 typedef struct {
     uint32_t tick;
     uint8_t kind,track,value,velocity,priority,reserved[3];

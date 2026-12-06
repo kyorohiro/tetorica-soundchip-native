@@ -577,9 +577,10 @@ encoding.
 | 0, 0 | 80, 4 | 15 | 17 |
 | 48, 9 | 0, 0 | 19 | 19 |
 | 48, 9 | 80, 4 | 19 | 17 |
+| 48, 9 | 48, 9 | 19 | 23 |
 
-Native and WASM each compare 57,344 FIFO bytes and 512 physical slot
-snapshots across these four runs. Update zero is the first note-on, after
+Native and WASM each compare 71,680 FIFO bytes and 640 physical slot
+snapshots across these five runs. Update zero is the first note-on, after
 two lead-in ticks. The paired controls distinguish the setting latched at
 note-on from later track edits. Regenerate with
 `python3 tetorica-gba-mp2k-synth/reference/build.py`, followed by
@@ -761,3 +762,9 @@ The same AKLE driver was given two Square 2 scores, BGM on the left and an effec
 The effect requested priority 8 in both player orders. In the six takeovers, the BGM release at tick 10 left the effect held, routed right, with no Square 2 writes. Its own release at tick 14 started the envelope tail. In the two rejected requests, routing stayed left and BGM released at tick 10. On the next BGM attack (key 75, tick 26), the after-attack edit gave priority 12. The earlier PCM result with BGM in slot 1 cannot be applied to Square 2: on this driver slot 0 could take Square 2 even from the higher-priority held note.
 
 Regenerate the [eight traces](../reference/mp2k_pcm/square2-priority.json) with `node reference/capture-native-square2-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. The SDK parity test compares owner, original key, priority, gate, stereo routing and ordered register writes on each of 40 updates for each score.
+
+### Scheduling PCM pseudo echo
+
+Two SDK scores change track 0 from (level 48, duration 9) to (80, 4) at tick 4. Key 60 is already held. The only difference is whether the edit precedes or follows the attack of key 62 at that tick. When the edit comes first, the second slot is idle at update 17; when the attack comes first, the second slot is idle at update 23. The first slot becomes idle at 19 in both cases.
+
+Each SDK score is compared with the AKLE capture having the same track settings at its two attacks. Across the two orders, Native and WASM each matched 28,672 FIFO bytes and 256 slot snapshots. The observations measure latching by the original driver through controlled track RAM values. The same-tick event ordering is implemented and tested in the Tetorica sequencer. MP2K binary command encoding is outside this comparison.

@@ -1312,8 +1312,15 @@ const kits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/drum-kit.jso
 assert.deepEqual(kits.map(c=>c.name),['older','newer','neighbor','pan-default','pan-disabled','pan-stereo','pan-reverse']);
 const kitTrackPanUpdates=new Map([[2,32],[6,96],[10,48],[14,80]]);
 const noteEcho=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/note-echo.json',import.meta.url)));
-assert.deepEqual(noteEcho.map(c=>c.settings),[[0,0,0,0],[0,0,80,4],[48,9,0,0],[48,9,80,4]]);
-for (const {name,blocks,settings} of kits.concat(noteEcho.map(c=>({...c,name:'echo-'+c.settings.join('-')})))) {
+assert.deepEqual(noteEcho.map(c=>c.settings),[[0,0,0,0],[0,0,80,4],[48,9,0,0],[48,9,80,4],[48,9,48,9]]);
+// Identical score except for the order of the edit and the second attack at tick 4.
+const echoScores=['before','after'].map(order=>{
+  const edit=[4,15,0,80,4,0],attack=[4,1,0,62,127,0];
+  const score=[[0,15,0,48,9,0],[0,1,0,60,127,0],...(order==='before'?[edit,attack]:[attack,edit]),
+    [8,2,0,60,0,0],[12,2,0,62,0,0]];
+  return {score,name:'sequenced echo '+order,blocks:noteEcho.find(c=>c.settings[0]===48 && c.settings[2]===(order==='before'?80:48)).blocks};
+});
+for (const {name,blocks,settings,score} of kits.concat(noteEcho.map(c=>({...c,name:'echo-'+c.settings.join('-')})),echoScores)) {
   const pans={'pan-default':[0,0],'pan-disabled':[32,96],'pan-stereo':[160,224],'pan-reverse':[224,160]}[name];
   const first=name==='older'?60:62;
   const events=(pans || settings)?[60,62,-60,-62]:name==='neighbor'?[63,-63]:[60,62,-first,first===60?-62:-60,63,-63];
@@ -1345,6 +1352,28 @@ for (const {name,blocks,settings} of kits.concat(noteEcho.map(c=>({...c,name:'ec
       assert.equal(wasm._mp2k_tracks_group_drum_kit(p,0,0,map,pitch),0);
       assert.equal(wasm._mp2k_tracks_select(p,0,0),1);
       assert.equal(wasm._mp2k_tracks_note_on(p,0,61),0);
+    }
+    if (score) {
+      if (wasm) {
+        score.forEach(([tick,...args],i)=>wasm.HEAPU8.set([tick,0,0,0,...args,0,0,0],out+i*12));
+        const seq=wasm._mp2k_sequence_create(p,0,75,out,score.length);
+        assert.ok(seq);
+        try {
+          for (let tick=0;tick<blocks.length;tick++) {
+            wasm._mp2k_sequence_step(seq);
+            assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
+            for (let i=0;i<4;i++) assert.equal(wasm._mp2k_tracks_player_pcm_status(p,i,out+448+i*6),1);
+            check(wasm.HEAPU8.subarray(out,out+stride),tick);
+          }
+        } finally { wasm._mp2k_sequence_destroy(seq); }
+      }
+      if (fixture) {
+        const input=[score.length,...score.map(e=>e.join(' '))].join('\n');
+        const data=execFileSync(resolve(fixture),['sequence-echo'],{input});
+        assert.equal(data.length,stride*blocks.length);
+        blocks.forEach((_,tick)=>check(data.subarray(stride*tick,stride*(tick+1)),tick));
+      }
+      continue;
     }
     assert.equal(blocks.length,32);
     for (let tick=0;tick<blocks.length;tick++) {
@@ -1385,7 +1414,7 @@ for (const {name,blocks,settings} of kits.concat(noteEcho.map(c=>({...c,name:'ec
 }
 console.log('Drum kit: seven AKLE cases, 100352 FIFO bytes and 896 PCM slot snapshots matched');
 
-console.log('Per-note PCM pseudo echo: four AKLE cases, 57344 FIFO bytes and 512 physical slot snapshots matched');
+console.log('Per-note PCM pseudo echo: five AKLE cases and two same-tick sequencer orderings matched');
 
 const psgKits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-kit.json',import.meta.url)));
 assert.equal(new Set(psgKits.map(c=>[c.type,c.variant].join('/'))).size,16);

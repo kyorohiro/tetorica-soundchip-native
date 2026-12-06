@@ -271,21 +271,24 @@ static int check_tracks(unsigned profile,unsigned frames,int full) {
     return ok?0:1;
 }
 
-static int run_pcm_players(mp2k_tracks *p,int ok) {
+static int write_pcm_frame(mp2k_tracks *p) {
     int8_t a[224],b[224];
+    if (!mp2k_tracks_pcm_render(p,224,a,b) || fwrite(a,1,224,stdout)!=224 || fwrite(b,1,224,stdout)!=224) return 0;
+    for (unsigned i=0;i<4;i++) {
+        uint8_t status[6];
+        if (!mp2k_tracks_player_pcm_status(p,i,status) || fwrite(status,1,6,stdout)!=6) return 0;
+    }
+    return 1;
+}
+
+static int run_pcm_players(mp2k_tracks *p,int ok) {
     unsigned action,player,key,priority;
     while (ok && scanf("%u %u %u %u",&action,&player,&key,&priority)==4) {
         if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
         else if (action==2) mp2k_tracks_player_note_off(p,player,0,key);
         else if (action==3) ok=mp2k_tracks_player_pcm_gain(p,player,0,127,key);
         else if (action==4) ok=mp2k_tracks_player_pcm_pseudo_echo(p,player,0,key,priority);
-        else if (!action) {
-            ok=mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
-            for (unsigned i=0;i<4 && ok;i++) {
-                uint8_t status[6];
-                ok=mp2k_tracks_player_pcm_status(p,i,status) && fwrite(status,1,6,stdout)==6;
-            }
-        } else ok=0;
+        else if (!action) ok=write_pcm_frame(p); else ok=0;
     }
     mp2k_tracks_destroy(p);
     return ok?0:1;
@@ -401,6 +404,18 @@ static int check_sequence_transpose(int pitched,const char *direction) {
     return run_track_score(score,count,pitched);
 }
 
+static mp2k_sequence *read_score(mp2k_tracks *p,unsigned slot) {
+    mp2k_event events[16]={0};
+    unsigned count;
+    if (scanf("%u",&count)!=1 || count>16) return NULL;
+    for (unsigned i=0;i<count;i++) {
+        unsigned tick,kind,track,value,velocity,priority;
+        if (scanf("%u %u %u %u %u %u",&tick,&kind,&track,&value,&velocity,&priority)!=6) return NULL;
+        events[i]=(mp2k_event){tick,kind,track,value,velocity,priority};
+    }
+    return mp2k_sequence_create(p,slot,75,events,count);
+}
+
 /* Accept the same two scores used by the WASM parity test. */
 static int check_sequence_priority(int square,unsigned bg) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
@@ -411,19 +426,11 @@ static int check_sequence_priority(int square,unsigned bg) {
     memset(waves[1],-96,5);
     int ok=p!=NULL;
     for (unsigned group=0;ok && group<2;group++) {
-        mp2k_event events[16]={0};
-        unsigned count;
         unsigned slot=bg^group;
         ok=(square ? mp2k_tracks_group_psg_program(p,group,0,2,2,0,0,8,1) :
             mp2k_tracks_group_pcm_program(p,group,0,waves[group],4,0,255,255,255,group?64:128)) &&
-            mp2k_tracks_player_set_group(p,slot,group) && mp2k_tracks_player_select(p,slot,0,0) &&
-            scanf("%u",&count)==1 && count<=16;
-        for (unsigned i=0;ok && i<count;i++) {
-            unsigned tick,kind,track,value,velocity,priority;
-            ok=scanf("%u %u %u %u %u %u",&tick,&kind,&track,&value,&velocity,&priority)==6;
-            if (ok) events[i]=(mp2k_event){tick,kind,track,value,velocity,priority};
-        }
-        if (ok) ok=(seq[slot]=mp2k_sequence_create(p,slot,75,events,count))!=NULL;
+            mp2k_tracks_player_set_group(p,slot,group) && mp2k_tracks_player_select(p,slot,0,0);
+        if (ok) ok=(seq[slot]=read_score(p,slot))!=NULL;
     }
     for (unsigned f=0;ok && f<40;f++) {
         mp2k_sequence_step(seq[0]);
@@ -749,7 +756,7 @@ static int check_psg_kit(unsigned type,unsigned left,unsigned right,int hold) {
     return ok?0:1;
 }
 
-static int check_drum_kit(int left,int right) {
+static int check_drum_kit(int left,int right,int sequenced) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8];
     uint8_t map[128],pitches[128]={0};
@@ -765,7 +772,16 @@ static int check_drum_kit(int left,int right) {
         pan[60]=(uint8_t)left; pan[62]=(uint8_t)right;
         ok=mp2k_tracks_group_drum_kit_pcm_pan(p,0,0,map,pitches,pan);
     }
-    return run_pcm_players(p,ok);
+    if (!sequenced) return run_pcm_players(p,ok);
+    mp2k_sequence *seq=ok?read_score(p,0):NULL;
+    ok=seq!=NULL;
+    for (unsigned tick=0;ok && tick<32;tick++) {
+        mp2k_sequence_step(seq);
+        ok=write_pcm_frame(p);
+    }
+    mp2k_sequence_destroy(seq);
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
 }
 
 static int check_key_split(int tail) {
@@ -814,8 +830,9 @@ int main(int argc, char **argv) {
     if (argc==3 && !strcmp(argv[1],"player-clocks")) return check_tempo_duet(45,atoi(argv[2]));
     if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb(0);
     if (argc==2 && !strcmp(argv[1],"track-master")) return check_shared_reverb(1);
-    if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1);
-    if (argc==4 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(atoi(argv[2]),atoi(argv[3]));
+    if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1,0);
+    if (argc==2 && !strcmp(argv[1],"sequence-echo")) return check_drum_kit(-1,-1,1);
+    if (argc==4 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(atoi(argv[2]),atoi(argv[3]),0);
     if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));
     if (argc==3 && !strcmp(argv[1],"transpose")) return check_transpose(argv[2]);
     if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));

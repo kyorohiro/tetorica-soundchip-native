@@ -614,8 +614,8 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (i && e->tick<events[i-1].tick) return NULL;
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
-        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PRIO ||
-            e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->value>127) || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
+        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PCM_ECHO ||
+            e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->kind!=MP2K_PCM_ECHO && e->value>127) || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
     if (!seq) return NULL;
@@ -672,6 +672,8 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
             }
             else if (e->kind==MP2K_VOICE)
                 mp2k_tracks_player_select(seq->player,seq->slot,e->track,e->value);
+            else if (e->kind==MP2K_PCM_ECHO)
+                mp2k_tracks_player_pcm_pseudo_echo(seq->player,seq->slot,e->track,e->value,e->velocity);
             else if (e->kind==MP2K_PRIO)
                 seq->track_priority[e->track]=e->value;
             else if (e->kind==MP2K_NOTE_OFF)

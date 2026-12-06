@@ -3440,7 +3440,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "aa4e739cfdc0c1a955bfb810b4c39499fa6bf09846a95c1d1dda9fcb5595c8a2"
+          "sha256": "2d823e6df6d4ead56de455e2e1602313215650105ddd7c11f95b5af16efcffa4"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3496,11 +3496,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "7c5d2bcd7c1f3fff81c21bbcce2780cabe6eebc9cf9fde5342e8e49609c2367f"
+          "sha256": "0283a3c355d67ae60834c6d886a4884875ff113e41b15ac5635a56b0d00e6031"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "71989e20158d5d960a9dcda6c8a8deddf80556e933a49108e7af2b93ebad8e86"
+          "sha256": "458a3f42c62b424d447192933511fb3c99d07c180f89eee290a9f8aadf1acd7f"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3588,7 +3588,7 @@
         },
         {
           "path": "reference/mp2k_pcm/note-echo.json",
-          "sha256": "d3a9902eef7db181dd3dd3ce96e9661da05638c031620559f383a8f256e7d658"
+          "sha256": "069afba71db087072757a48a3ee226336754f46785859a3d568344555a40802f"
         },
         {
           "path": "reference/mp2k_pcm/shared-reverb.json",
