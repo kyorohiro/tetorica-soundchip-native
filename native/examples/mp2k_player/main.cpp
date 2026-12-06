@@ -65,7 +65,10 @@ class Player {
     Sequence bgm{nullptr,mp2k_sequence_destroy},effect{nullptr,mp2k_sequence_destroy};
     bool triggered=false;
     unsigned frames=0;
+    static constexpr uint64_t clockHz=16777216;
+    static constexpr uint64_t clocksPerUpdate=280896;
     uint64_t remainder=0;
+    int8_t heldA=0,heldB=0;
 
     void program(const fs::path &dir,unsigned group,const JsonValue &v) {
         auto *p=tracks.get();
@@ -159,6 +162,23 @@ public:
         triggered=true;
     }
     std::vector<float> update(std::ostream *fifo=nullptr, std::ostream *psg=nullptr) {
+        const uint64_t carry=remainder;
+        remainder+=uint64_t(hostRate)*clocksPerUpdate;
+        const unsigned n=remainder/clockHz;
+        remainder%=clockHz;
+        // Count FIFO reads through this host sample, relative to the driver update.
+        auto reads=[&](unsigned i) {
+            return ((i+1)*clockHz-carry)*frames/(hostRate*clocksPerUpdate);
+        };
+        std::array<std::array<float,804>,4> stems;
+        const unsigned oldRoute=mp2k_tracks_psg_route(tracks.get());
+        unsigned lead=0;
+        // Raw PSG traces intentionally start at the driver tick. For device output,
+        // retain the previous PSG state until the first new FIFO sample is clocked.
+        if (!psg) {
+            while (lead<n && reads(lead)==0) ++lead;
+            mp2k_tracks_psg_render_all(tracks.get(),lead,stems[0].data(),stems[1].data(),stems[2].data(),stems[3].data());
+        }
         mp2k_sequence_step(bgm.get());
         if (triggered) mp2k_sequence_step(effect.get());
         uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
@@ -169,11 +189,8 @@ public:
             fifo->write(reinterpret_cast<char*>(a.data()),frames);
             fifo->write(reinterpret_cast<char*>(b.data()),frames);
         }
-        remainder+=uint64_t(hostRate)*280896;
-        unsigned n=remainder>>24;
-        remainder%=1u<<24;
-        std::array<std::array<float,804>,4> stems;
-        mp2k_tracks_psg_render_all(tracks.get(),n,stems[0].data(),stems[1].data(),stems[2].data(),stems[3].data());
+        mp2k_tracks_psg_render_all(tracks.get(),n-lead,stems[0].data()+lead,stems[1].data()+lead,
+            stems[2].data()+lead,stems[3].data()+lead);
         unsigned route=mp2k_tracks_psg_route(tracks.get());
         if (psg) {
             psg->put(static_cast<char>(route));
@@ -182,25 +199,28 @@ public:
         }
         std::vector<float> out(2*n);
         for (unsigned i=0;i<n;i++) {
-            unsigned j=i*frames/n;
-            float left=b[j]/128.f,right=a[j]/128.f;
+            const unsigned count=reads(i);
+            float left=(count?b[count-1]:heldB)/128.f,right=(count?a[count-1]:heldA)/128.f;
+            const unsigned routing=i<lead?oldRoute:route;
             for (unsigned ch=0;ch<4;ch++) {
-                if (route&(16u<<ch)) left+=stems[ch][i]*0.25f;
-                if (route&(1u<<ch)) right+=stems[ch][i]*0.25f;
+                if (routing&(16u<<ch)) left+=stems[ch][i]*0.25f;
+                if (routing&(1u<<ch)) right+=stems[ch][i]*0.25f;
             }
             out[2*i]=std::clamp(left,-1.f,1.f); out[2*i+1]=std::clamp(right,-1.f,1.f);
         }
+        heldA=a[frames-1];heldB=b[frames-1];
         return out;
     }
 };
 
 int main(int argc,char **argv) {
     try {
-        require(argc>=2,"Usage: mp2k-player FOLDER [--fifo|--psg UPDATES [TRIGGER_UPDATE ...]]");
+        require(argc>=2,"Usage: mp2k-player FOLDER [--fifo|--psg|--stereo UPDATES [TRIGGER_UPDATE ...]]");
         Player player(fs::canonical(argv[1]));
         if (argc>2) {
             const bool psg=std::string(argv[2])=="--psg";
-            require(argc>=4 && (psg || std::string(argv[2])=="--fifo"),"Expected --fifo or --psg and update count");
+            const bool stereo=std::string(argv[2])=="--stereo";
+            require(argc>=4 && (stereo || psg || std::string(argv[2])=="--fifo"),"Expected --fifo, --psg or --stereo and update count");
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);
 #endif
@@ -209,7 +229,8 @@ int main(int argc,char **argv) {
             for (int i=4;i<argc;i++) triggers.insert(std::stoul(argv[i]));
             for (unsigned long i=0;i<count;i++) {
                 if (triggers.count(i)) player.trigger();
-                player.update(psg?nullptr:&std::cout,psg?&std::cout:nullptr);
+                auto out=player.update(!stereo && !psg?&std::cout:nullptr,psg?&std::cout:nullptr);
+                if (stereo) std::cout.write(reinterpret_cast<const char*>(out.data()),out.size()*sizeof(float));
             }
             return std::cout?0:1;
         }
