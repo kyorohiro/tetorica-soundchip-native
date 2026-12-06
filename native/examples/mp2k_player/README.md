@@ -25,3 +25,5 @@ The player reads the shared `reverbDepth` (0–127) from the root manifest befor
 The root manifest sets the shared PCM voice count with `pcmVoices` (1–12). Older bundles omit this field and retain 12 voices. Both players allocate from the same pool.
 
 The root manifest also stores the MP2K driver's 4-bit PCM master as `pcmMaster`. The player applies it before playback and defaults to 15 when the field is absent. The driver scales the PCM envelope by `(pcmMaster + 1) / 16` with integer truncation, so 0 selects the lowest gain.
+
+For offline PSG comparison, use `mp2k-player FOLDER --psg UPDATES [TRIGGER_UPDATE ...]`. Each update on stdout contains the routing byte followed by the unmixed Square 1, Square 2, Wave and Noise buffers in that order (native-endian 32-bit floats). At 48 kHz the cumulative sample count per voice after update count N is floor(N × 48000 × 280896 / 16777216). Bit ch enables the right output and bit (4 + ch) the left, for zero-based ch.

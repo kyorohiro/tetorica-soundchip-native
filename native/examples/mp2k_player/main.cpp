@@ -158,7 +158,7 @@ public:
         mp2k_sequence_restart(effect.get());
         triggered=true;
     }
-    std::vector<float> update(std::ostream *fifo=nullptr) {
+    std::vector<float> update(std::ostream *fifo=nullptr, std::ostream *psg=nullptr) {
         mp2k_sequence_step(bgm.get());
         if (triggered) mp2k_sequence_step(effect.get());
         uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
@@ -175,6 +175,11 @@ public:
         std::array<std::array<float,804>,4> stems;
         mp2k_tracks_psg_render_all(tracks.get(),n,stems[0].data(),stems[1].data(),stems[2].data(),stems[3].data());
         unsigned route=mp2k_tracks_psg_route(tracks.get());
+        if (psg) {
+            psg->put(static_cast<char>(route));
+            for (const auto &stem : stems)
+                psg->write(reinterpret_cast<const char*>(stem.data()), n*sizeof(float));
+        }
         std::vector<float> out(2*n);
         for (unsigned i=0;i<n;i++) {
             unsigned j=i*frames/n;
@@ -191,10 +196,11 @@ public:
 
 int main(int argc,char **argv) {
     try {
-        require(argc>=2,"Usage: mp2k-player FOLDER [--fifo UPDATES [TRIGGER_UPDATE ...]]");
+        require(argc>=2,"Usage: mp2k-player FOLDER [--fifo|--psg UPDATES [TRIGGER_UPDATE ...]]");
         Player player(fs::canonical(argv[1]));
         if (argc>2) {
-            require(argc>=4 && std::string(argv[2])=="--fifo","Expected --fifo UPDATES [TRIGGER_UPDATE ...]");
+            const bool psg=std::string(argv[2])=="--psg";
+            require(argc>=4 && (psg || std::string(argv[2])=="--fifo"),"Expected --fifo or --psg and update count");
 #ifdef _WIN32
             _setmode(_fileno(stdout),_O_BINARY);
 #endif
@@ -203,7 +209,7 @@ int main(int argc,char **argv) {
             for (int i=4;i<argc;i++) triggers.insert(std::stoul(argv[i]));
             for (unsigned long i=0;i<count;i++) {
                 if (triggers.count(i)) player.trigger();
-                player.update(&std::cout);
+                player.update(psg?nullptr:&std::cout,psg?&std::cout:nullptr);
             }
             return std::cout?0:1;
         }
