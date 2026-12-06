@@ -168,3 +168,66 @@ for (const [name,offTick] of [['held'],['off-attack',2],['off-decay',6],['off-su
   }
 }
 console.log('MP2K channel: 84672 post-start FIFO bytes matched in seven ADSR and gain cases');
+
+// Sparse original-driver FIFO values and independent RAM status/level observations.
+const echoCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/pseudo-echo.json',import.meta.url)));
+let echoBytes=0;
+for (const {mode,tick,start,length,state,A,B} of echoCases) {
+  const frames=length-start;
+  const [,level,updates]=mode.match(/tail-(\d+)-(\d+)/).map(Number);
+  const natural=mode.endsWith('-natural');
+  const adsr=natural ? [255,128,0,128] : [64,192,80,128];
+  const expected=Buffer.concat([A,B].map(changes=>{
+    const side=Buffer.alloc(length);
+    for (const [i,value] of changes) side.fill(value,i);
+    return side.subarray(start);
+  }));
+  const ops=[];
+  let index=0;
+  for (let frame=0;frame*tick<frames;frame++) {
+    if (!natural && frame===6) ops.push(['K']);
+    const n=Math.min(tick,frames-frame*tick);
+    while (index+1<state.length && Math.round((state[index+1][0]-state[0][0])/280896)<=frame) index++;
+    const [,status,amplitude]=state[index];
+    const stage=!status ? 0 : status&4 ? 5 : status&64 ? 4 : [0,3,2,1][status&3];
+    ops.push(['R',1],['S',stage,amplitude]);
+    if (stage===5) ops.push(['K']); // A repeated key-off must not restart the tail.
+    if (n>1) ops.push(['R',n-1],['S',stage,amplitude]);
+  }
+  const wave=Buffer.alloc(257,127);
+  if (fixture) {
+    const input=Buffer.concat([wave,Buffer.from(ops.map(row=>row.join(' ')).join('\n'))]);
+    const args=['channel',...adsr,level,updates,tick,frames].map(String);
+    assert.deepEqual(execFileSync(resolve(fixture),args,{input}),expected,mode);
+  }
+  if (wasm) {
+    const base=wasm._malloc(4+wave.length+frames*2);
+    assert.ok(base);
+    const a=base+4+wave.length,b=a+frames;
+    let reader,ch,pos=0;
+    try {
+      wasm.HEAPU8.set(wave,base+4);
+      reader=wasm._mp2k_pcm_reader_create(base+4,257,0,256,fixedStep);
+      ch=wasm._mp2k_pcm_channel_create_with_echo(reader,tick,...adsr,level,updates);
+      assert.ok(reader && ch);
+      new DataView(wasm.HEAPU8.buffer).setUint32(base,ch,true);
+      for (const [op,n,value] of ops) {
+        if (op==='K') wasm._mp2k_pcm_channel_key_off(ch);
+        else if (op==='S') {
+          assert.equal(wasm._mp2k_pcm_channel_stage(ch),n,mode);
+          if (n) assert.equal(wasm._mp2k_pcm_channel_level(ch),value,mode);
+        } else {
+          assert.equal(wasm._mp2k_pcm_channel_render(base,1,n,a+pos,b+pos),1);
+          pos+=n;
+        }
+      }
+      assert.deepEqual(Buffer.from(wasm.HEAPU8.subarray(a,b+frames)),expected,mode);
+    } finally {
+      if (ch) wasm._mp2k_pcm_channel_destroy(ch);
+      if (reader) wasm._mp2k_pcm_reader_destroy(reader);
+      wasm._free(base);
+    }
+  }
+  echoBytes+=expected.length;
+}
+console.log('MP2K pseudo-echo: '+echoBytes+' FIFO bytes and seven RAM stage/level traces matched');

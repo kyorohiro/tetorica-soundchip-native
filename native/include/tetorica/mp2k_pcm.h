@@ -29,6 +29,18 @@ typedef struct mp2k_pcm_channel mp2k_pcm_channel;
 mp2k_pcm_channel *mp2k_pcm_channel_create(mp2k_pcm_reader *reader,
     uint32_t update_frames, uint8_t attack, uint8_t decay,
     uint8_t sustain, uint8_t release);
+// Same channel, with a per-note pseudo-echo level and duration in updates.
+// A zero level disables the tail; a nonzero level lasts at least one update.
+mp2k_pcm_channel *mp2k_pcm_channel_create_with_echo(mp2k_pcm_reader *reader,
+    uint32_t update_frames, uint8_t attack, uint8_t decay, uint8_t sustain,
+    uint8_t release, uint8_t echo_level, uint8_t echo_updates);
+enum mp2k_pcm_stage {
+    MP2K_PCM_IDLE, MP2K_PCM_ATTACK, MP2K_PCM_DECAY, MP2K_PCM_SUSTAIN,
+    MP2K_PCM_RELEASE, MP2K_PCM_TAIL
+};
+// IDLE means the slot can be reused. A silent release or tail can still be active.
+enum mp2k_pcm_stage mp2k_pcm_channel_stage(const mp2k_pcm_channel *channel);
+uint8_t mp2k_pcm_channel_level(const mp2k_pcm_channel *channel);
 void mp2k_pcm_channel_destroy(mp2k_pcm_channel *channel);
 // Applied at the next update. Volume, pan, velocity and drum pan are 0..127;
 // master is 0..15. Defaults are 127, 64, 127, 64 and 15 respectively.

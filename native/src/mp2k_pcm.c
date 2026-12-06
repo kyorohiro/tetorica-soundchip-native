@@ -89,19 +89,25 @@ int mp2k_pcm_render(mp2k_pcm_reader *const *readers, const uint8_t *gain_a,
     return 1;
 }
 
-enum envelope_stage { ATTACK, DECAY, SUSTAIN, RELEASE, IDLE };
-
 struct mp2k_pcm_channel {
     mp2k_pcm_reader *reader;
     uint32_t update_frames, remaining;
     uint8_t attack, decay, sustain, release, level;
     unsigned volume, pan, velocity, drum_pan, master, gain_a, gain_b;
-    enum envelope_stage stage;
+    uint8_t echo_level, echo_remaining;
+    enum mp2k_pcm_stage stage;
 };
 
 mp2k_pcm_channel *mp2k_pcm_channel_create(mp2k_pcm_reader *reader,
     uint32_t update_frames, uint8_t attack, uint8_t decay,
     uint8_t sustain, uint8_t release) {
+    return mp2k_pcm_channel_create_with_echo(reader,update_frames,attack,decay,
+                                              sustain,release,0,0);
+}
+
+mp2k_pcm_channel *mp2k_pcm_channel_create_with_echo(mp2k_pcm_reader *reader,
+    uint32_t update_frames, uint8_t attack, uint8_t decay, uint8_t sustain,
+    uint8_t release, uint8_t echo_level, uint8_t echo_updates) {
     if (!reader || !update_frames) return NULL;
     mp2k_pcm_channel *channel = calloc(1,sizeof(*channel));
     if (!channel) return NULL;
@@ -111,7 +117,9 @@ mp2k_pcm_channel *mp2k_pcm_channel_create(mp2k_pcm_reader *reader,
     channel->decay = decay;
     channel->sustain = sustain;
     channel->release = release;
-    channel->stage = ATTACK;
+    channel->echo_level = echo_level;
+    channel->echo_remaining = echo_updates;
+    channel->stage = MP2K_PCM_ATTACK;
     mp2k_pcm_channel_controls(channel,127,64,127,64,15);
     return channel;
 }
@@ -130,29 +138,42 @@ int mp2k_pcm_channel_controls(mp2k_pcm_channel *c, unsigned volume,
 }
 
 void mp2k_pcm_channel_key_off(mp2k_pcm_channel *c) {
-    if (c->stage != IDLE) c->stage = RELEASE;
+    if (c->stage != MP2K_PCM_IDLE && c->stage != MP2K_PCM_TAIL) c->stage = MP2K_PCM_RELEASE;
+}
+
+enum mp2k_pcm_stage mp2k_pcm_channel_stage(const mp2k_pcm_channel *c) { return c->stage; }
+uint8_t mp2k_pcm_channel_level(const mp2k_pcm_channel *c) { return c->level; }
+
+static unsigned enter_echo(mp2k_pcm_channel *c) {
+    c->stage = c->echo_level ? MP2K_PCM_TAIL : MP2K_PCM_IDLE;
+    return c->echo_level;
 }
 
 static void advance_channel(mp2k_pcm_channel *c) {
     unsigned level = c->level;
     switch (c->stage) {
-        case ATTACK:
+        case MP2K_PCM_ATTACK:
             level += c->attack;
-            if (level >= 255) { level = 255; c->stage = DECAY; }
+            if (level >= 255) { level = 255; c->stage = MP2K_PCM_DECAY; }
             break;
-        case DECAY:
+        case MP2K_PCM_DECAY:
             level = (level*c->decay) >> 8;
             if (level <= c->sustain) {
                 level = c->sustain;
-                c->stage = level ? SUSTAIN : IDLE;
+                if (level) c->stage = MP2K_PCM_SUSTAIN;
+                else level = enter_echo(c);
             }
             break;
-        case RELEASE:
+        case MP2K_PCM_RELEASE:
             level = (level*c->release) >> 8;
-            if (!level) c->stage = IDLE;
+            if (level <= c->echo_level) level = enter_echo(c);
             break;
-        case SUSTAIN:
-        case IDLE:
+        case MP2K_PCM_TAIL:
+            if (c->echo_remaining) c->echo_remaining--;
+            if (!c->echo_remaining) { level = 0; c->stage = MP2K_PCM_IDLE; }
+            break;
+        case MP2K_PCM_SUSTAIN:
+        case MP2K_PCM_IDLE:
             break;
     }
     c->level = (uint8_t)level;
@@ -176,11 +197,17 @@ int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
         int a = 0, b = 0;
         for (unsigned ch = 0; ch < voices; ch++) {
             mp2k_pcm_channel *c = channels[ch];
+            if (c->stage == MP2K_PCM_IDLE) continue;
             if (!c->remaining) advance_channel(c);
+            if (c->stage == MP2K_PCM_IDLE) continue;
             int sample = next_sample(c->reader);
             a += contribution(sample,c->gain_a);
             b += contribution(sample,c->gain_b);
             c->remaining--;
+            if (c->reader->position >= c->reader->end) {
+                c->stage = MP2K_PCM_IDLE;
+                c->level = 0;
+            }
         }
         fifo_a[i] = fifo_byte(a);
         fifo_b[i] = fifo_byte(b);
