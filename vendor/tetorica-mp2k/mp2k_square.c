@@ -19,6 +19,9 @@ mp2k_square *mp2k_square_create(unsigned channel, unsigned sample_rate) {
     return s;
 }
 struct psg_envelope *mp2k_square_env(mp2k_square *s) { return &s->env; }
+void mp2k_square_silence(mp2k_square *s) {
+    *s=(mp2k_square){.channel=s->channel, .rate=s->rate, .sweep_clock=s->rate/4, .sweep_setting=8};
+}
 int mp2k_square_idle(const mp2k_square *s) { return s->env.stage==IDLE; }
 void mp2k_square_destroy(mp2k_square *s) { free(s); }
 

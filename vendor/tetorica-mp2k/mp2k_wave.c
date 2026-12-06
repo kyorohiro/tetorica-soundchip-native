@@ -20,6 +20,9 @@ mp2k_wave *mp2k_wave_create(unsigned profile, unsigned rate) {
     return w;
 }
 struct psg_envelope *mp2k_wave_env(mp2k_wave *w) { return w->on ? &w->next_env : &w->env; }
+void mp2k_wave_silence(mp2k_wave *s) {
+    *s=(mp2k_wave){.profile=s->profile, .rate=s->rate};
+}
 int mp2k_wave_idle(const mp2k_wave *s) { return s->env.stage==IDLE; }
 void mp2k_wave_destroy(mp2k_wave *w) { free(w); }
 

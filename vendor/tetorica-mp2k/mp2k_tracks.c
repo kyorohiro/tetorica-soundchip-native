@@ -598,7 +598,7 @@ void mp2k_tracks_psg_render_all(mp2k_tracks *p,unsigned frames,float *square1,fl
 
 struct mp2k_sequence {
     mp2k_tracks *player;
-    unsigned slot,tempo,phase;
+    unsigned slot,tempo,initial_tempo,phase;
     uint64_t tick;
     size_t next,count;
     uint8_t track_priority[16];
@@ -623,12 +623,44 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
     if (!seq) return NULL;
-    seq->player=p; seq->slot=slot; seq->tempo=initial_tempo; seq->count=count;
+    seq->player=p; seq->slot=slot; seq->initial_tempo=seq->tempo=initial_tempo; seq->count=count;
     if (count) memcpy(seq->events,events,count*sizeof(*events));
     return seq;
 }
 
 void mp2k_sequence_destroy(mp2k_sequence *seq) { free(seq); }
+
+void mp2k_sequence_restart(mp2k_sequence *seq) {
+    if (!seq) return;
+    mp2k_tracks *p=seq->player;
+    unsigned slot=seq->slot;
+    for (unsigned i=0;i<p->slots;i++) {
+        if (!p->channels[i] || p->pcm[i].track/16!=slot) continue;
+        mp2k_pcm_channel_destroy(p->channels[i]); p->channels[i]=NULL;
+        mp2k_pcm_reader_destroy(p->readers[i]); p->readers[i]=NULL;
+        p->pcm[i]=(struct owner){0};
+    }
+    for (unsigned i=0;i<4;i++) {
+        if (p->psg[i].track/16!=slot || p->psg[i].state==GATE_IDLE) continue;
+        if (i==0) mp2k_square_silence(p->square1);
+        if (i==1) mp2k_square_silence(p->square);
+        if (i==2) mp2k_wave_silence(p->wave);
+        if (i==3) mp2k_noise_silence(p->noise);
+        p->psg[i]=(struct owner){0};
+        p->psg_route &= ~(17u<<i);
+    }
+    for (unsigned t=0;t<16;t++) {
+        p->selection[slot][t]=0;
+        p->gain[slot][t]=p->psg_gain[slot][t]=(struct track_gain){127,64};
+        p->bend[slot][t]=p->psg_bend[slot][t]=(struct bend_control){0,2};
+        p->lfo[slot][t]=p->psg_lfo[slot][t]=(struct pitch_lfo){0};
+        p->transpose[slot][t].shift=p->transpose[slot][t].tune=0;
+        p->echo[slot][t]=(struct note_echo){0};
+    }
+    seq->tempo=seq->initial_tempo;
+    seq->tick=seq->phase=seq->next=0;
+    memset(seq->track_priority,0,sizeof(seq->track_priority));
+}
 
 size_t mp2k_sequence_step(mp2k_sequence *seq) {
     if (!seq || seq->next==seq->count) return 0;

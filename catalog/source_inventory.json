@@ -3288,7 +3288,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_square.c",
-          "sha256": "d56f2e10bc97e542a7cc9fc64b5198e144c25272ef4cfbd7458e6cd8fe281138"
+          "sha256": "0ab83d855cc7453d79fa0c7f789da2e8a6a18c6744e5ebedbae2b6a0ec11a147"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
@@ -3456,7 +3456,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_wave.c",
-          "sha256": "7d0e735609e4dde355851b97a3544f3f76211ca94fee62b6a997b8e89cfed051"
+          "sha256": "64ddb9960acd2c260c71d67244a569f933e78eb19d09ca2c915b286257b0edf2"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
@@ -3464,7 +3464,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_psg_internal.h",
-          "sha256": "ff52340229edf0682f84df82b4e9e291cbb7ece3055c80dc608ef9d23d915ba5"
+          "sha256": "c093ed07aa4200ce10276bfcfdbd2fb23b98045e64b835b26e45627862054102"
         },
         {
           "path": "native/include/tetorica/mp2k_wave.h",
@@ -3480,7 +3480,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_noise.c",
-          "sha256": "4d4607142db956ad12463bf38f36e1daa65648daefeafc977a8b3edea11bba0a"
+          "sha256": "edaf35691705c3673de23c8fd8b5a02cf12d33d14d4b07a2d32272a6d2d2a34a"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
@@ -3496,11 +3496,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "532a4830d545ce9aa57773c6cc661559f618b93f507c2999ab97b7c8a4bfa8d9"
+          "sha256": "e8c61f12edfed680ebe77b2a50e963c2b5d781977f0c887ad17aa8985820f310"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "92923e35f2c73cc383c22186513761368e03517154f5c3b9c1287c7f848b60a4"
+          "sha256": "436eeba8d80c3c118cae8297070f682fc0b6580b227f1a520a1cb77936201b40"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",

@@ -32,6 +32,9 @@ typedef struct mp2k_sequence mp2k_sequence;
 /* Copies the ordered events. The tracks instance must outlive the sequence. */
 mp2k_sequence *mp2k_sequence_create(mp2k_tracks *player,unsigned slot,unsigned initial_tempo,
     const mp2k_event *events,size_t count);
+/* Preview transport: rewind this slot, silence its owned voices and restore its track controls.
+   Both players retain their groups and the shared master/reverb history. Call between updates. */
+void mp2k_sequence_restart(mp2k_sequence *sequence);
 void mp2k_sequence_destroy(mp2k_sequence *sequence);
 /* Call once before each driver update; returns the number of events dispatched.
    The first update dispatches tick zero. After the last event, audio renders

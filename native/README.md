@@ -1974,3 +1974,5 @@ voice can immediately excite a new tail after a clear. Native and WASM expose
 the same function. Full reset still performs allocation and cache invalidation.
 
 See the [component guide](../vendor/mame-ps1-spu/README.md) for upstream adaptations, envelope/preset approximation and unsupported register modes. Retain the [component BSD-3-Clause license](../vendor/mame-ps1-spu/LICENSE) and original authorship in source and binary redistributions.
+
+The [MP2K bundle player](examples/mp2k_player/README.md) plays extracted Synth scores and triggers a second player's effect with Enter. Its standalone build enables SDL2 audio and JsonCpp manifest loading.

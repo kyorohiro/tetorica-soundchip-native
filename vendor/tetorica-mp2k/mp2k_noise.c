@@ -17,6 +17,9 @@ mp2k_noise *mp2k_noise_create(unsigned profile, unsigned rate) {
     return s;
 }
 struct psg_envelope *mp2k_noise_env(mp2k_noise *s) { return s->on ? &s->pending : &s->env; }
+void mp2k_noise_silence(mp2k_noise *s) {
+    *s=(mp2k_noise){.profile=s->profile, .rate=s->rate};
+}
 int mp2k_noise_idle(const mp2k_noise *s) { return s->env.stage==IDLE; }
 void mp2k_noise_destroy(mp2k_noise *s) { free(s); }
 

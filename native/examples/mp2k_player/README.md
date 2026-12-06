@@ -1,0 +1,21 @@
+# MP2K bundle player
+
+Open a folder extracted from the GBA MP2K Synth's **Export → Native score + voices…** ZIP. BGM starts immediately. With a two-player ZIP, press **Enter** in the player window to trigger the effect or restart it mid-note. Press **Esc** or close the window to quit. A finite BGM plays once. The window stays open so the effect can still be triggered.
+
+Build from the Native SDK repository root with CMake, a C++17 compiler, pkg-config, SDL2 and JsonCpp development files installed. SDL2 and JsonCpp are linked by this example only.
+
+```sh
+cmake -S native/examples/mp2k_player -B build/mp2k-player
+cmake --build build/mp2k-player
+build/mp2k-player/mp2k-player "/path/to/extracted-song"
+```
+
+Select the directory containing either `voice-group.json` (single song) or `players.json` (BGM and effect). Both slots use the same MP2K instance with 12 physical PCM voices and four PSG voices. Retrigger rewinds the effect sequence, resets its track controls and cuts its owned voices, including release tails. Shared reverb history, master settings, and the other slot's sequencer and voices continue. Normal priority rules still apply when voices compete.
+
+The preview sends stereo float audio to SDL at 48 kHz. FIFO B is left and A is right. Each driver update's FIFO samples are held across the corresponding output interval. PSG stems are added according to their routing bits. This host mix is for listening. To compare the driver's signed 8-bit output directly, use the offline mode below. Each update writes FIFO A followed by FIFO B, both of length `updateFrames`.
+
+```sh
+build/mp2k-player/mp2k-player "/path/to/extracted-song" --fifo 40 5 9 > replay.ab
+```
+
+This captures 40 updates and triggers the effect at zero-based updates 5 and 9. A single-song bundle uses the same command without trigger positions.
