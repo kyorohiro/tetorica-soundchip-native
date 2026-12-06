@@ -23,6 +23,12 @@ int mp2k_tracks_wave_program(mp2k_tracks *player,unsigned program,uint32_t ident
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 int mp2k_tracks_select(mp2k_tracks *player,unsigned track,unsigned program);
 /* Full velocity, centered pan, full volume. Call before the relevant driver tick. */
+/* Resolved MP2K priority byte. Returns 0 for a rejected or invalid note.
+   The ordinary note_on uses priority zero. Existing voices retain their priority. */
+int mp2k_tracks_note_on_priority(mp2k_tracks *player,unsigned track,unsigned key,unsigned priority);
+/* After a tick, inspect physical PSG type 1..4. Four bytes: state (0 idle,
+   1 held, 2 releasing), zero-based track, input key, priority. Idle clears all four. */
+int mp2k_tracks_psg_status(const mp2k_tracks *player,unsigned type,uint8_t status[4]);
 int mp2k_tracks_note_on(mp2k_tracks *player,unsigned track,unsigned key);
 void mp2k_tracks_note_off(mp2k_tracks *player,unsigned track,unsigned key);
 /* Legacy Square 2 and Noise writes only. Ordered PSG pairs, offsets from 0x04000000. Returns number of pairs. */

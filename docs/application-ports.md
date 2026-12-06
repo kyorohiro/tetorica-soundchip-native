@@ -175,6 +175,26 @@ advancing the PSG clock from boot. This verifies this sweep and program
 sequence at 48 kHz. Simultaneous notes contending for the same PSG voice
 remain uncharacterized by this test.
 
+### PSG arbitration within one player
+
+The Klonoa AKLE driver lets a request take a releasing PSG slot. For a held
+slot, an earlier-numbered track wins even with a lower priority byte. A
+later-numbered track needs a strictly higher priority. The track player
+uses the resolved byte at note-on. A displaced owner's subsequent note-off
+is ignored, including when both tracks played the same input key.
+
+Run `node tetorica-gba-mp2k-synth/reference/capture-native-psg-priority.mjs KLONOA_ZIP`
+in hello_ymfm to regenerate `reference/mp2k_pcm/psg-priority.json`.
+Each of four PSG channels was contested between tracks 0 and 1. Both orders,
+late priorities 2/8/12 against initial priority 8, held/releasing gates, and
+identical/different input keys give 96 captures. Opposite stereo routing
+identifies the winning track independently of pitch. Native and WASM compare
+the admission result, ordered trigger bytes and per-update owner, key,
+priority and gate through final idle. 80 requests replaced the original
+voice and 16 were rejected. Rendering retains the track API's centered pan.
+This matrix covers one driver image and one player. Cross-player arbitration
+and explicit same-track priority changes are outside the matrix.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |

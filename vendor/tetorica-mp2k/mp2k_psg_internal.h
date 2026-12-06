@@ -2,6 +2,13 @@
 #ifndef TETORICA_MP2K_PSG_INTERNAL_H
 #define TETORICA_MP2K_PSG_INTERNAL_H
 #include <stdint.h>
+struct mp2k_square;
+int mp2k_square_idle(const struct mp2k_square *voice);
+struct mp2k_wave;
+int mp2k_wave_idle(const struct mp2k_wave *voice);
+struct mp2k_noise;
+int mp2k_noise_idle(const struct mp2k_noise *voice);
+
 enum stage { IDLE, ATTACK, DECAY, SUSTAIN, RELEASE };
 struct psg_envelope {
     enum stage stage;

@@ -19,6 +19,7 @@ mp2k_wave *mp2k_wave_create(unsigned profile, unsigned rate) {
     if (w) { w->rate=rate; w->profile=profile; }
     return w;
 }
+int mp2k_wave_idle(const mp2k_wave *s) { return s->env.stage==IDLE; }
 void mp2k_wave_destroy(mp2k_wave *w) { free(w); }
 
 int mp2k_wave_select(mp2k_wave *w, uint32_t identity, const uint8_t packed[16]) {

@@ -18,6 +18,7 @@ mp2k_square *mp2k_square_create(unsigned channel, unsigned sample_rate) {
     if (s) { s->channel = channel; s->rate = sample_rate; s->sweep_clock = sample_rate/4; s->sweep_setting = 8; }
     return s;
 }
+int mp2k_square_idle(const mp2k_square *s) { return s->env.stage==IDLE; }
 void mp2k_square_destroy(mp2k_square *s) { free(s); }
 
 int mp2k_square_key_on(mp2k_square *s, unsigned key, unsigned duty, unsigned peak,

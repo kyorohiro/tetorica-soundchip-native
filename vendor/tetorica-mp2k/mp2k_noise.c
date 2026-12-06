@@ -16,6 +16,7 @@ mp2k_noise *mp2k_noise_create(unsigned profile, unsigned rate) {
     if (s) { s->profile=profile; s->rate=rate; }
     return s;
 }
+int mp2k_noise_idle(const mp2k_noise *s) { return s->env.stage==IDLE; }
 void mp2k_noise_destroy(mp2k_noise *s) { free(s); }
 
 int mp2k_noise_key_on(mp2k_noise *s, unsigned key, unsigned width, unsigned peak,

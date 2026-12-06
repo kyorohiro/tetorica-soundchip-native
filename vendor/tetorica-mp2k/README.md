@@ -45,6 +45,11 @@ Once per driver update call `mp2k_tracks_tick_all` with a
 Its four output buffers are ordered Square 1, Square 2, Wave and Noise.
 Existing two-output callers can continue using `mp2k_tracks_tick` and
 `mp2k_tracks_psg_render`.
+Use `mp2k_tracks_note_on_priority(player, track, key, priority)` for a
+resolved 0–255 note priority. A rejected note returns zero and leaves the
+current voice intact. Ordinary note_on uses priority 0. After each tick,
+`mp2k_tracks_psg_status` reports the physical voice's gate state, owning
+track, input key and latched priority. A release belongs to its track and key.
 The player supplies centered, full-volume notes and leaves output mixing to
 the host.
 

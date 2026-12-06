@@ -271,11 +271,32 @@ static int check_tracks(unsigned profile,unsigned frames,int full) {
     return ok?0:1;
 }
 
+static int check_psg_priority(unsigned type) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
+    uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES],status[4];
+    for (unsigned i=0;i<16;i++) ram[i]=17*i;
+    int ok=type==1 ? mp2k_tracks_square1_program(p,0,2,0,0,0,8,3) :
+        type==3 ? mp2k_tracks_wave_program(p,0,0,ram,0,0,8,3) :
+        mp2k_tracks_psg_program(p,0,type,type==2?2:15,0,0,8,3);
+    unsigned action,track,key,priority;
+    while (ok && scanf("%u %u %u %u",&action,&track,&key,&priority)==4) {
+        int accepted=0;
+        if (action==1) accepted=mp2k_tracks_note_on_priority(p,track,key,priority);
+        if (action==2) mp2k_tracks_note_off(p,track,key);
+        unsigned n=mp2k_tracks_tick_all(p,writes);
+        ok=mp2k_tracks_psg_status(p,type,status) && putchar(accepted)!=EOF &&
+            fwrite(status,1,4,stdout)==4 && putchar(n)!=EOF && fwrite(writes,2,n,stdout)==n;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"psg-priority")==0) return check_psg_priority(atoi(argv[2]));
     if (argc == 4 && (strcmp(argv[1],"tracks")==0 || strcmp(argv[1],"track-wave")==0)) return check_tracks(atoi(argv[2]),atoi(argv[3]),strcmp(argv[1],"track-wave")==0);
     if (argc == 3 && strcmp(argv[1],"noise")==0) return check_noise(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"wave")==0) return check_wave(atoi(argv[2]));
