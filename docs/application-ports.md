@@ -611,3 +611,24 @@ delay lengths and other rate modes see the shared reverb measurements above.
 
 Regenerate with `python3 tetorica-gba-mp2k-synth/reference/build.py` and then
 `node tetorica-gba-mp2k-synth/reference/capture-native-shared-reverb.mjs KLONOA_ZIP`.
+
+### Live shared PCM master
+
+On AKLE, BGM begins on player 0 at update 0. Master changes from 15 to 0
+for update 2. An effect starts on player 1 at 4, the BGM pan moves from 20
+to 80 at 5, and the effect releases at 8. Master changes to 7 at 9 during
+the effect's release, BGM releases at 12, and master returns to 15 at 18.
+The probe changes the driver's shared master field after updates 1, 8 and
+17; the SDK applies each change before rendering the next update.
+
+Four captures cross a fixed master of 15 or live master changes with
+reverb depths 0 or 64. In the live dry case the initial constant BGM sample
+produces signed FIFO A/B values of 14/80 at update 0 and 0/4 at update 2.
+With wet output the stored reverb tail continues after the dry voices end.
+Per backend, all 114,688 FIFO bytes across four 64-update captures match,
+including the final silent blocks. The comparisons cover an AKLE update
+length of 224, with SDK renders split into 73 and 151 samples. No master
+setter is called in the two control runs.
+
+Regenerate with `python3 tetorica-gba-mp2k-synth/reference/build.py`, then
+`node tetorica-gba-mp2k-synth/reference/capture-native-shared-reverb.mjs KLONOA_ZIP master`.

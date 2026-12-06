@@ -31,7 +31,7 @@ struct mp2k_tracks {
     unsigned psg_route,psg_velocity[4],psg_play_key[4],psg_pan[4];
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
-    unsigned frames_left,reverb_depth;
+    unsigned frames_left,reverb_depth,pcm_master;
     mp2k_pcm_reverb *reverb;
     int transpose[2][16]; /* KEYSH and TUNE in 1/64 semitones. */
     struct bend_control psg_bend[2][16];
@@ -57,7 +57,7 @@ mp2k_tracks *mp2k_tracks_create(unsigned profile,unsigned frames,unsigned rate,u
     if (!p) return NULL;
     for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++)
         p->psg_gain[slot][track]=p->gain[slot][track]=(struct track_gain){127,64};
-    p->frames=frames; p->slots=slots;
+    p->frames=frames; p->slots=slots; p->pcm_master=15;
     p->reverb=mp2k_pcm_reverb_create(frames);
     p->square=mp2k_square_create(2,rate);
     p->square1=mp2k_square_create(1,rate);
@@ -405,12 +405,24 @@ int mp2k_tracks_player_pcm_pseudo_echo(mp2k_tracks *p,unsigned slot,unsigned tra
     p->echo[slot][track]=(struct note_echo){(uint8_t)level,(uint8_t)updates};
     return 1;
 }
+static void apply_pcm_gain(mp2k_tracks *p,unsigned i) {
+    unsigned owner=p->pcm[i].track;
+    struct track_gain gain=p->gain[owner/16][owner%16];
+    mp2k_pcm_channel_controls(p->channels[i],gain.volume,gain.pan,p->velocity[i],p->pcm_pan[i],p->pcm_master);
+}
+int mp2k_tracks_set_pcm_master(mp2k_tracks *p,unsigned master) {
+    if (!p || master>15) return 0;
+    p->pcm_master=master;
+    for (unsigned i=0;i<p->slots;i++)
+        if (p->channels[i]) apply_pcm_gain(p,i);
+    return 1;
+}
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || volume>127 || pan>127) return 0;
     p->gain[slot][track]=(struct track_gain){(uint8_t)volume,(uint8_t)pan};
     for (unsigned i=0;i<p->slots;i++) {
         if (p->channels[i] && p->pcm[i].track==slot*16+track)
-            mp2k_pcm_channel_controls(p->channels[i],volume,pan,p->velocity[i],p->pcm_pan[i],15);
+            apply_pcm_gain(p,i);
     }
     return 1;
 }
@@ -437,9 +449,8 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};
     p->velocity[i]=(uint8_t)velocity;
-    struct track_gain gain=p->gain[slot][track];
     p->pcm_pan[i]=drum_pan(p,slot,track,key,0);
-    mp2k_pcm_channel_controls(channel,gain.volume,gain.pan,velocity,p->pcm_pan[i],15);
+    apply_pcm_gain(p,i);
     p->source[i]=source;
     if (source.rate1024) p->lfo[slot][track].running=1;
     p->pcm_priorities[i]=(uint8_t)priority;

@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Expose the shared 4-bit MP2K PCM master through the track renderer.
+
 - Apply shared MP2K reverb to the combined PCM output of both player slots.
 
 - Latch per-track PCM pseudo-echo level and duration on ordinary note-on.

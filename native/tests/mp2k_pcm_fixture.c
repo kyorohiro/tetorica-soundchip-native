@@ -303,13 +303,13 @@ static int check_track_shot(int pitched,unsigned length) {
     return run_pcm_players(p,ok);
 }
 
-static int check_shared_reverb(void) {
+static int check_shared_reverb(int master_case) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t waves[2][5],a[224],b[224];
     memset(waves[0],127,5); memset(waves[1],-96,5);
     int ok=p!=NULL;
     for (unsigned i=0;i<2 && ok;i++) {
-        ok=mp2k_tracks_group_pcm_program(p,i,0,waves[i],4,0,255,255,255,0) &&
+        ok=mp2k_tracks_group_pcm_program(p,i,0,waves[i],4,0,255,255,255,master_case && i?128:0) &&
             mp2k_tracks_player_set_group(p,i,i) &&
             mp2k_tracks_player_pcm_gain(p,i,0,i?90:100,i?109:20);
     }
@@ -318,6 +318,8 @@ static int check_shared_reverb(void) {
         if (action==1) ok=mp2k_tracks_player_note_on(p,value,0,value?72:48,8);
         else if (action==2) mp2k_tracks_player_note_off(p,value,0,value?72:48);
         else if (action==3) ok=mp2k_tracks_set_reverb(p,value);
+        else if (action==4) ok=mp2k_tracks_set_pcm_master(p,value);
+        else if (action==5) ok=mp2k_tracks_player_pcm_gain(p,0,0,100,value);
         else if (!action && value<=224) ok=mp2k_tracks_pcm_render(p,value,a,b) &&
             fwrite(a,1,value,stdout)==value && fwrite(b,1,value,stdout)==value;
         else ok=0;
@@ -630,7 +632,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
-    if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb();
+    if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb(0);
+    if (argc==2 && !strcmp(argv[1],"track-master")) return check_shared_reverb(1);
     if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1);
     if (argc==4 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(atoi(argv[2]),atoi(argv[3]));
     if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));

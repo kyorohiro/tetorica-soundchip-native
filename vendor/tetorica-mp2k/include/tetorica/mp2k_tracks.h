@@ -104,6 +104,8 @@ unsigned mp2k_tracks_square1_period(const mp2k_tracks *player);
 void mp2k_tracks_psg_render_all(mp2k_tracks *player,unsigned frames,float *square1,float *square2,float *wave,float *noise);
 // Physical PCM slot: gate (0 idle, 1 held, 2 released), player, track, key, priority, envelope level.
 int mp2k_tracks_player_pcm_status(const mp2k_tracks *p,unsigned physical,uint8_t status[6]);
+/* Shared PCM master nibble (0..15, default 15), applied during envelope gain updates. */
+int mp2k_tracks_set_pcm_master(mp2k_tracks *player,unsigned master);
 /* Shared post-mix PCM reverb, both players. Default 0; changes apply on the next
    rendered sample. A nonzero depth requires a supported reverb update length. */
 int mp2k_tracks_set_reverb(mp2k_tracks *player,unsigned depth);

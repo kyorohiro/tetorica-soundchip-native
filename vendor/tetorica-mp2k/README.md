@@ -220,3 +220,10 @@ depth after a key-off can still produce a tail. Continue calling
 `mp2k_tracks_pcm_render` to hear it. PSG output is separate. At update lengths
 outside the 12 supported AKLE reverb modes, nonzero depth returns 0 and dry
 playback remains available.
+
+Use `mp2k_tracks_set_pcm_master(player, master)` to set the MP2K PCM master
+for both player slots (0..15, default 15). Existing PCM voices sample it at
+their envelope gain update, including during release. New voices and track
+volume/pan edits use the same setting. Envelope scaling uses
+`(level * (master + 1)) >> 4`, so the lowest setting can still produce sound.
+Shared reverb history continues at its existing depth.
