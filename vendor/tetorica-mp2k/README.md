@@ -98,3 +98,9 @@ place of the loop start. Both fixed and pitched PCM program setters accept
 it. Supply the playable sample length plus one readable lookahead byte.
 The voice stops at the exclusive end even while the key is held, freeing
 its physical PCM slot for the next allocation.
+
+For vibrato, call `mp2k_tracks_player_pcm_lfo(renderer, player, track, speed, depth)`.
+Both parameters range from 0 to 127. Speed 0 holds the current pitch offset;
+depth 0 clears the modulation and resets phase. Overlapping pitched notes on
+the track share the modulation, which adds to manual bend. The PCM renderer
+advances the oscillator at driver update boundaries across host render calls.

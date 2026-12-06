@@ -24,6 +24,8 @@ int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,uns
 /* Apply before rendering the target update. Signed bend -64..63, range 0..127
    semitones. Applies to held and subsequent pitched PCM notes on this track. */
 int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
+/* Per-track PCM vibrato, speed and depth 0..127. Speed zero freezes phase; depth zero resets it. */
+int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);

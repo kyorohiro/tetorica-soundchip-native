@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add per-track PCM vibrato with shared phase across overlapping notes and release tails.
+
 - Play fixed-rate and key-tracked one-shots from PCM track programs.
 
 - Apply live pitch bend and bend range per player and track to held pitched PCM.

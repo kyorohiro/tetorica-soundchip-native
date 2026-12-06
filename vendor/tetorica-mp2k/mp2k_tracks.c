@@ -20,10 +20,13 @@ struct program {
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key; };
 struct bend_control { int bend; unsigned range; };
+struct pitch_lfo { unsigned speed,depth,phase,running; int offset; };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
+    struct pitch_lfo lfo[2][16];
+    unsigned frames_left;
     struct bend_control bend[2][16];
     struct pitch_source source[12];
     unsigned selection[2][16], slots, frames;
@@ -101,9 +104,9 @@ static uint64_t semitone_ratio(int semitone) {
     uint64_t value=semitones[biased%12];
     return shift>=0 ? value>>shift : value<<(-shift);
 }
-static uint32_t pcm_step(struct pitch_source source,unsigned key,struct bend_control control,unsigned frames) {
+static uint32_t pcm_step(struct pitch_source source,unsigned key,struct bend_control control,int modulation,unsigned frames) {
     if (!source.rate1024) return MP2K_PCM_FIXED_STEP;
-    int offset=((int)key-(int)source.root_key)*64 + control.bend*(int)control.range;
+    int offset=((int)key-(int)source.root_key)*64 + control.bend*(int)control.range + modulation;
     int lower=offset>=0 ? offset/64 : -((63-offset)/64);
     unsigned fraction=(unsigned)(offset-lower*64);
     uint64_t ratio=semitone_ratio(lower);
@@ -112,16 +115,46 @@ static uint32_t pcm_step(struct pitch_source source,unsigned key,struct bend_con
     uint64_t hz=(ratio>>32)*source.rate1024+(((uint64_t)(uint32_t)ratio*source.rate1024)>>32);
     return (uint32_t)hz*rate_coefficient(frames);
 }
+static void update_track_pitch(mp2k_tracks *p,unsigned slot,unsigned track) {
+    for (unsigned i=0;i<p->slots;i++) {
+        const struct owner *owner=&p->pcm[i];
+        if (owner->track!=slot*16+track || !p->source[i].rate1024 ||
+            mp2k_pcm_channel_stage(p->channels[i])==MP2K_PCM_IDLE) continue;
+        uint32_t step=pcm_step(p->source[i],owner->key,p->bend[slot][track],p->lfo[slot][track].offset,p->frames);
+        mp2k_pcm_reader_set_step(p->readers[i],step);
+    }
+}
 int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range) {
     if (!p || slot>=2 || track>=16 || bend < -64 || bend>63 || range>127) return 0;
     struct bend_control control={bend,range};
     p->bend[slot][track]=control;
-    for (unsigned i=0;i<p->slots;i++) {
-        const struct owner *owner=&p->pcm[i];
-        if (owner->state==GATE_HELD && owner->track==slot*16+track && p->source[i].rate1024)
-            mp2k_pcm_reader_set_step(p->readers[i],pcm_step(p->source[i],owner->key,control,p->frames));
+    update_track_pitch(p,slot,track);
+    return 1;
+}
+int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth) {
+    if (!p || slot>=2 || track>=16 || (speed|depth)>127) return 0;
+    struct pitch_lfo *lfo=&p->lfo[slot][track];
+    lfo->speed=speed; lfo->depth=depth;
+    if (!depth) {
+        lfo->phase=0; lfo->offset=0;
+        update_track_pitch(p,slot,track);
     }
     return 1;
+}
+static void advance_lfos(mp2k_tracks *p) {
+    for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++) {
+        struct pitch_lfo *lfo=&p->lfo[slot][track];
+        if (!lfo->running || !lfo->speed || !lfo->depth) continue;
+        lfo->phase=(lfo->phase+lfo->speed)&255;
+        int phase=(int)lfo->phase;
+        int triangle=phase<64 ? phase : phase<192 ? 128-phase : phase-256;
+        int product=triangle*(int)lfo->depth;
+        int offset=4*(product>=0 ? product/64 : -((63-product)/64));
+        if (offset!=lfo->offset) {
+            lfo->offset=offset;
+            update_track_pitch(p,slot,track);
+        }
+    }
 }
 int mp2k_tracks_psg_program(mp2k_tracks *p,unsigned id,unsigned type,unsigned shape,
     unsigned a,unsigned d,unsigned s,unsigned r) {
@@ -203,13 +236,14 @@ int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
     struct pitch_source source={v.rate1024,v.root_key};
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,key,p->bend[slot][track],p->frames));
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,key,p->bend[slot][track],p->lfo[slot][track].offset,p->frames));
     if (!reader) return 0;
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=owner;
     p->source[i]=source;
+    if (source.rate1024) p->lfo[slot][track].running=1;
     p->pcm_priorities[i]=(uint8_t)priority;
     return 1;
 }
@@ -292,7 +326,17 @@ int mp2k_tracks_pcm_render(mp2k_tracks *p,unsigned frames,int8_t *a,int8_t *b) {
     mp2k_pcm_channel *used[12];
     unsigned count=0;
     for (unsigned i=0;i<p->slots;i++) if (p->channels[i]) used[count++]=p->channels[i];
-    return mp2k_pcm_channel_render(used,count,frames,a,b);
+    if (frames && (!a || !b)) return 0;
+    while (frames) {
+        if (!p->frames_left) {
+            advance_lfos(p);
+            p->frames_left=p->frames;
+        }
+        unsigned n=frames<p->frames_left ? frames : p->frames_left;
+        if (!mp2k_pcm_channel_render(used,count,n,a,b)) return 0;
+        frames-=n; p->frames_left-=n; a+=n; b+=n;
+    }
+    return 1;
 }
 void mp2k_tracks_psg_render(mp2k_tracks *p,unsigned frames,float *square,float *noise) {
     if (!p || !square || !noise) return;

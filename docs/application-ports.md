@@ -307,6 +307,25 @@ For fractional semitones, interpolate between adjacent Q22 ratios and round
 down before applying the header rate. Changes during release tails, track
 LFO and one-shot track playback are outside these bend captures.
 
+### Track PCM vibrato
+
+The same track-keys capture script runs six additional AKLE cases. Player 0
+holds C4, adds E4 at update 8, bends by -17 with range 2 at update 10, and
+releases E4 and C4 at updates 14 and 16. Player 1 layers fixed percussion at
+updates 4 through 7. With speed 8 and depth 8, LFODL 0 and 4 give identical
+FIFOs over all 24 updates. A faster, deeper case uses speed 17, depth 32 and
+LFODL 8. A fixed BGM with the same events is identical with and without LFO.
+
+Advance the 8-bit phase once per mixer update. Fold it into a signed triangle,
+multiply by depth, floor the product divided by 64, then apply that many
+sixteenths of a semitone in addition to bend. Overlapping notes share phase,
+including the release tail. No audible start delay was observed in the
+matched delay comparison. The public controls are speed and depth.
+At 224 samples/update, a live-control case freezes and resumes speed, then clears and restores depth.
+The six captures match 64,512 FIFO bytes per backend;
+the WASM test divides each vibrato block into 73 and 151 samples.
+These comparisons cover PCM pitch modulation on AKLE at the captured tempo.
+
 ### PCM one-shots from track programs
 
 Regenerate `reference/mp2k_pcm/track-shots.json` with
