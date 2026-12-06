@@ -772,3 +772,60 @@ for (const dual of [false,true]) {
   }
   console.log(file+': '+priorityCases.length+' AKLE captures, '+replacements+' replacements');
 }
+
+const pcmPlayers=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/pcm-players.json',import.meta.url)));
+assert.equal(pcmPlayers.length,18);
+for (const {bg,pool,priority,states,fifo} of pcmPlayers) {
+  const label='PCM players bg='+bg+' '+pool+' priority='+priority;
+  const frames=224,ticks=24;
+  const fx=1-bg, notes=pool==='spare'?3:4, key=pool==='release'?49:47+notes;
+  const expectedSides=['A','B'].map(side=>{
+    const bytes=Buffer.alloc(frames*ticks);
+    for (const [offset,value] of fifo[side]) bytes.fill(value,offset);
+    return bytes;
+  });
+  const slots=Array.from({length:4},()=>Buffer.alloc(6));
+  const expected=[],commands=[],wasmBlocks=[];
+  const p=wasm?wasm._mp2k_tracks_create(0,frames,48000,4):0;
+  const buf=wasm?wasm._malloc(10+2*frames+24):0;
+  try {
+    if (wasm) {
+      assert.ok(p && buf);
+      for (const id of [0,1]) {
+        wasm.HEAPU8.fill(id?160:127,buf+5*id,buf+5*id+5);
+        assert.equal(wasm._mp2k_tracks_pcm_program(p,id,buf+5*id,4,0,255,255,255,128),1);
+        assert.equal(wasm._mp2k_tracks_player_select(p,bg^id,0,id),1);
+      }
+    }
+    function event(action,player,note,pr=0) {
+      commands.push([action,player,note,pr].join(' '));
+      if (wasm && action===1) wasm._mp2k_tracks_player_note_on(p,player,0,note,pr);
+      if (wasm && action===2) wasm._mp2k_tracks_player_note_off(p,player,0,note);
+    }
+    for (let tick=0;tick<ticks;tick++) {
+      if (tick<notes) event(1,bg,48+tick,8);
+      if (tick===4 && pool==='release') event(2,bg,key);
+      if (tick===5) event(1,fx,key,priority);
+      if (tick===8) event(2,bg,key);
+      if (tick===12) event(2,fx,key);
+      event(0,0,0);
+      for (const [at,i,...state] of states) if (at===tick) slots[i]=Buffer.from(state);
+      expected.push(Buffer.concat([...expectedSides.map(bytes=>bytes.subarray(tick*frames,(tick+1)*frames)),...slots]));
+      if (wasm) {
+        const a=buf+10,status=a+2*frames;
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,frames,a,a+frames),1);
+        for (let i=0;i<4;i++) assert.equal(wasm._mp2k_tracks_player_pcm_status(p,i,status+6*i),1);
+        wasmBlocks.push(Buffer.from(wasm.HEAPU8.subarray(a,status+24)));
+      }
+    }
+    function compare(bytes) {
+      const reference=Buffer.concat(expected);
+      assert.equal(bytes.length,reference.length);
+      const diff=bytes.findIndex((value,i)=>value!==reference[i]);
+      assert.equal(diff,-1,label+' byte '+diff+' observed '+bytes[diff]+' expected '+reference[diff]);
+    }
+    if (fixture) compare(execFileSync(resolve(fixture),['pcm-players',String(bg)],{input:commands.join('\n')+'\n'}));
+    if (wasm) compare(Buffer.concat(wasmBlocks));
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('PCM players: 18 AKLE captures, 193536 FIFO bytes and 1728 physical slot snapshots matched');

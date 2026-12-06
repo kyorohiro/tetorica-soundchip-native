@@ -57,6 +57,8 @@ local track (0–15). Each selects its own program from the shared bank.
 The legacy calls target slot 0. Tick and render the shared hardware once.
 `mp2k_tracks_player_psg_status` returns state, slot, local track, key and
 priority. Assign slots according to driver player order; either can host BGM.
+After rendering PCM, `mp2k_tracks_player_pcm_status` reports each physical slot’s
+gate, player, local track, input key, priority and envelope level. Idle slots return six zeros.
 The player supplies centered, full-volume notes and leaves output mixing to
 the host.
 

@@ -217,10 +217,28 @@ ownership through update 47 and the ordered trigger bytes for every update.
 on local track 0 in both players. Cross-player PCM allocation and distinct
 per-song voice group banks are outside this comparison.
 
+### Two players sharing four PCM slots
+
+In Klonoa AKLE (assembled SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`),
+BGM plays three or four fixed-rate synthetic notes at priority 8. At update 5
+an effect requests the same key at priority 1, 8 or 12. Both roles use track
+0 and swap player slots. With a spare slot the effect always takes slot 3.
+With all four notes held, an effect in player 0 takes physical slot 3 at
+priority 8 or 12. All other full-pool requests are rejected. When BGM releases
+physical slot 1 at update 4, the effect takes that slot in all six cases.
+BGM's note-off at update 8 leaves the effect held until its own note-off at 12.
+
+Regenerate `reference/mp2k_pcm/pcm-players.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-pcm-players.mjs KLONOA_ZIP`.
+Player identity comes from the driver's owner-track pointer. Each transfer
+also changes the sample from +127 to −96. After the 480-byte FIFO lead,
+compare every byte on A and B and all four physical slot states after each of
+24 updates (224 samples per update). This matrix uses a shared voice group.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Scheduling remains open. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player and two players sharing four slots. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Scheduling remains open. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

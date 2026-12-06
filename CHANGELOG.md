@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Expose physical PCM slot ownership and envelope level. Verify two-player arbitration against 18 AKLE RAM and stereo FIFO captures.
+
 - Share physical voices between two ordered MP2K players with independent track selections and release ownership.
 
 - Add resolved note priorities and per-voice ownership to the MP2K track player, checked against 96 single-player PSG conflicts.

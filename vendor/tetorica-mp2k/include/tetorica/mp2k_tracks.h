@@ -45,6 +45,8 @@ unsigned mp2k_tracks_tick(mp2k_tracks *player,uint8_t writes[24]);
 unsigned mp2k_tracks_tick_all(mp2k_tracks *player,uint8_t writes[MP2K_TRACKS_WRITE_BYTES]);
 unsigned mp2k_tracks_square1_period(const mp2k_tracks *player);
 void mp2k_tracks_psg_render_all(mp2k_tracks *player,unsigned frames,float *square1,float *square2,float *wave,float *noise);
+// Physical PCM slot: gate (0 idle, 1 held, 2 released), player, track, key, priority, envelope level.
+int mp2k_tracks_player_pcm_status(const mp2k_tracks *p,unsigned physical,uint8_t status[6]);
 int mp2k_tracks_pcm_render(mp2k_tracks *player,unsigned frames,int8_t *a,int8_t *b);
 void mp2k_tracks_psg_render(mp2k_tracks *player,unsigned frames,float *square,float *noise);
 #ifdef __cplusplus

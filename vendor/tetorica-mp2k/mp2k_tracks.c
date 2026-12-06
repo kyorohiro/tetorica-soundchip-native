@@ -176,6 +176,17 @@ int mp2k_tracks_player_psg_status(const mp2k_tracks *p,unsigned type,uint8_t sta
     memcpy(status+2,local+1,3);
     return 1;
 }
+int mp2k_tracks_player_pcm_status(const mp2k_tracks *p,unsigned physical,uint8_t status[6]) {
+    if (!p || !status || physical>=p->slots) return 0;
+    memset(status,0,6);
+    const mp2k_pcm_channel *ch=p->channels[physical];
+    if (ch && mp2k_pcm_channel_stage(ch)!=MP2K_PCM_IDLE) {
+        const struct owner *o=&p->pcm[physical];
+        status[0]=o->state; status[1]=o->track/16; status[2]=o->track%16;
+        status[3]=o->key; status[4]=o->priority; status[5]=mp2k_pcm_channel_level(ch);
+    }
+    return 1;
+}
 unsigned mp2k_tracks_tick(mp2k_tracks *p,uint8_t writes[24]) {
     if (!p || !writes) return 0;
     uint8_t all[MP2K_TRACKS_WRITE_BYTES];

@@ -271,6 +271,29 @@ static int check_tracks(unsigned profile,unsigned frames,int full) {
     return ok?0:1;
 }
 
+static int check_pcm_players(unsigned bg) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t waves[2][5],a[224],b[224];
+    memset(waves[0],127,5); memset(waves[1],-96,5);
+    int ok=p!=NULL;
+    for (unsigned i=0;i<2 && ok;i++)
+        ok=mp2k_tracks_pcm_program(p,i,waves[i],4,0,255,255,255,128) && mp2k_tracks_player_select(p,bg^i,0,i);
+    unsigned action,player,key,priority;
+    while (ok && scanf("%u %u %u %u",&action,&player,&key,&priority)==4) {
+        if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
+        else if (action==2) mp2k_tracks_player_note_off(p,player,0,key);
+        else if (!action) {
+            ok=mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+            for (unsigned i=0;i<4 && ok;i++) {
+                uint8_t status[6];
+                ok=mp2k_tracks_player_pcm_status(p,i,status) && fwrite(status,1,6,stdout)==6;
+            }
+        } else ok=0;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 static int check_psg_priority(unsigned type,int dual) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
     uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES],status[5];
@@ -301,6 +324,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"psg-priority")==0) return check_psg_priority(atoi(argv[2]),0);
     if (argc == 3 && strcmp(argv[1],"psg-players")==0) return check_psg_priority(atoi(argv[2]),1);
     if (argc == 4 && (strcmp(argv[1],"tracks")==0 || strcmp(argv[1],"track-wave")==0)) return check_tracks(atoi(argv[2]),atoi(argv[3]),strcmp(argv[1],"track-wave")==0);

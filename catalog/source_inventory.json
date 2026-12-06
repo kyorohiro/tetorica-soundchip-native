@@ -3195,7 +3195,8 @@
         "reference/mp2k_pcm/tracks.json",
         "reference/mp2k_pcm/track-wave.json",
         "reference/mp2k_pcm/psg-priority.json",
-        "reference/mp2k_pcm/psg-players.json"
+        "reference/mp2k_pcm/psg-players.json",
+        "reference/mp2k_pcm/pcm-players.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3363,7 +3364,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "90a875b76dbe1b7b86e11f35fb6f9c35f5ee7d9c8fc8f26b0b20dd64e6a882e5"
+          "sha256": "296e105484c70e56c411b442d7ea6d68332cd96b0c40ad40c9c2a795348fc9f2"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3419,11 +3420,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "816c5200439247e46a8efd27ed9ad4cfc1a7a94edacce1bc1338a215e0a3f4ee"
+          "sha256": "79375656a85aaa806f330b697ce592d5b54eb0f5c297c4858b51f36a0ec4c1e4"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "9cebbe5e5b301051c09142de9b875dbeeaed0967a4dce4b0d327e2d80f54ef70"
+          "sha256": "8703282c7daf7660f9c1ac3962253a2f33ca4b79f5f444d3bff84315c11ab0e5"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3444,6 +3445,10 @@
         {
           "path": "reference/mp2k_pcm/psg-players.json",
           "sha256": "d38d1a0dfa40a7880d20c0976a06f22954a0ec56072b25cf8b5d2ba396e63f96"
+        },
+        {
+          "path": "reference/mp2k_pcm/pcm-players.json",
+          "sha256": "6be63283d8b1f2152b617b7cbf0f4de3a393d52d99fb7045213f0ad84f873861"
         }
       ]
     }
