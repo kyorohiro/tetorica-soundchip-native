@@ -143,3 +143,9 @@ Use `mp2k_tracks_player_psg_bend(renderer, player, track, bend, range)`
 before a driver tick. Bend ranges from -64 to 63, and range from 0 to 127
 semitones. For example, bend 32 with range 2 raises the track by one semitone.
 The selected bend carries over to subsequent PSG notes on the track.
+
+For PSG vibrato call `mp2k_tracks_player_psg_lfo(renderer, player, track, speed, depth)`
+before the driver tick. For example, speed 17 and depth 32 produce a triangle
+vibrato that combines with the current pitch bend. Both controls accept 0..127.
+Speed zero freezes the current pitch offset. Depth zero returns to the bent
+note pitch and resets the phase. PSG ticks advance modulation once per update.

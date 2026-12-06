@@ -28,7 +28,7 @@ struct mp2k_tracks {
     unsigned group[2];
     unsigned psg_route,psg_velocity[4];
     struct track_gain psg_gain[2][16];
-    struct pitch_lfo lfo[2][16];
+    struct pitch_lfo lfo[2][16],psg_lfo[2][16];
     unsigned frames_left;
     struct bend_control psg_bend[2][16];
     struct bend_control bend[2][16];
@@ -149,17 +149,21 @@ int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     }
     return 1;
 }
+static int step_lfo(struct pitch_lfo *lfo) {
+    if (!lfo->running || !lfo->speed || !lfo->depth) return 0;
+    lfo->phase=(lfo->phase+lfo->speed)&255;
+    int phase=(int)lfo->phase;
+    int triangle=phase<64 ? phase : phase<192 ? 128-phase : phase-256;
+    int product=triangle*(int)lfo->depth;
+    int offset=4*(product>=0 ? product/64 : -((63-product)/64));
+    if (offset==lfo->offset) return 0;
+    lfo->offset=offset;
+    return 1;
+}
 static void advance_lfos(mp2k_tracks *p) {
     for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++) {
         struct pitch_lfo *lfo=&p->lfo[slot][track];
-        if (!lfo->running || !lfo->speed || !lfo->depth) continue;
-        lfo->phase=(lfo->phase+lfo->speed)&255;
-        int phase=(int)lfo->phase;
-        int triangle=phase<64 ? phase : phase<192 ? 128-phase : phase-256;
-        int product=triangle*(int)lfo->depth;
-        int offset=4*(product>=0 ? product/64 : -((63-product)/64));
-        if (offset!=lfo->offset) {
-            lfo->offset=offset;
+        if (step_lfo(lfo)) {
             update_track_pitch(p,slot,track);
         }
     }
@@ -248,8 +252,8 @@ int mp2k_tracks_player_psg_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsi
     }
     return 1;
 }
-static void apply_psg_bend(mp2k_tracks *p,unsigned voice,unsigned key,struct bend_control control) {
-    int pitch=(int)key*64+control.bend*(int)control.range;
+static void apply_psg_bend(mp2k_tracks *p,unsigned voice,unsigned key,struct bend_control control,int modulation) {
+    int pitch=(int)key*64+control.bend*(int)control.range+modulation;
     if (pitch<0) pitch=0;
     if (pitch>127*64) pitch=127*64;
     unsigned lower=(unsigned)pitch/64,frac=(unsigned)pitch%64;
@@ -264,13 +268,30 @@ static void apply_psg_bend(mp2k_tracks *p,unsigned voice,unsigned key,struct ben
     else mp2k_square_track_period(voice==0?p->square1:p->square,period);
 }
 
+static void update_psg_pitch(mp2k_tracks *p,unsigned slot,unsigned track,int modulation) {
+    for (unsigned i=0;i<4;i++) {
+        const struct owner *owner=&p->psg[i];
+        if (owner->state==GATE_IDLE || owner->track!=slot*16+track) continue;
+        if (modulation && owner->state==GATE_RELEASE && !voice_env(p,i)->release) continue;
+        apply_psg_bend(p,i,owner->key,p->psg_bend[slot][track],p->psg_lfo[slot][track].offset);
+    }
+}
+
+int mp2k_tracks_player_psg_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth) {
+    if (!p || slot>=2 || track>=16 || (speed|depth)>127) return 0;
+    struct pitch_lfo *lfo=&p->psg_lfo[slot][track];
+    lfo->speed=speed; lfo->depth=depth;
+    if (!depth) {
+        lfo->phase=0; lfo->offset=0;
+        update_psg_pitch(p,slot,track,1);
+    }
+    return 1;
+}
 int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range) {
     if (!p || slot>=2 || track>=16 || bend< -64 || bend>63 || range>127) return 0;
     struct bend_control control={bend,range};
     p->psg_bend[slot][track]=control;
-    for (unsigned i=0;i<4;i++)
-        if (p->psg[i].state!=GATE_IDLE && p->psg[i].track==slot*16+track)
-            apply_psg_bend(p,i,p->psg[i].key,control);
+    update_psg_pitch(p,slot,track,0);
     return 1;
 }
 int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
@@ -300,7 +321,8 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
         ok=mp2k_square_key_on(p->square,key,v.shape,peak,v.a,v.d,v.s,v.r);
     } else ok=mp2k_noise_key_on(p->noise,key,v.shape,peak,v.a,v.d,v.s,v.r);
     if (ok) {
-        apply_psg_bend(p,shift,key,p->psg_bend[slot][track]);
+        p->psg_lfo[slot][track].running=1;
+        apply_psg_bend(p,shift,key,p->psg_bend[slot][track],p->psg_lfo[slot][track].offset);
         set_target_gain(voice_env(p,shift),velocity,volume,pan);
     }
     return ok;
@@ -356,6 +378,8 @@ void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,uns
 }
 unsigned mp2k_tracks_tick_all(mp2k_tracks *p,uint8_t writes[MP2K_TRACKS_WRITE_BYTES]) {
     if (!p || !writes) return 0;
+    for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++)
+        if (step_lfo(&p->psg_lfo[slot][track])) update_psg_pitch(p,slot,track,1);
     unsigned count=mp2k_square_tick(p->square1,writes);
     count+=mp2k_square_tick(p->square,writes+count*2);
     for (unsigned i=0;i<count;i++) writes[i*2]+=0x60;

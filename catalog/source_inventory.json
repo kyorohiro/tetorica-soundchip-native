@@ -3253,7 +3253,8 @@
         "reference/mp2k_pcm/track-shots.json",
         "reference/mp2k_pcm/psg-attacks.json",
         "reference/mp2k_pcm/psg-live-gain.json",
-        "reference/mp2k_pcm/psg-bend.json"
+        "reference/mp2k_pcm/psg-bend.json",
+        "reference/mp2k_pcm/psg-lfo.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3421,7 +3422,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "38692f7f5373ed8ae7be7879e9f4d8c7510134e713f87625ccd878c8be3f0ac3"
+          "sha256": "be34ff640f314c993669c48481da936944c6ac718717e80de3d7f46c47e2f778"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3477,11 +3478,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "d827f02f33d8140a0dee97fce791b3bba9903421c9de1123a46ecbfb960d0ed5"
+          "sha256": "f74952507477c30d6462864884861612a5e8725ebf542ab27cc82888593a9c50"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "7632ed441863783dee00dd7204f4ea6d2584890f4b0250ec78c02ee8a780eddd"
+          "sha256": "a6c4071cb392faa965da6f49cc39363002d93cd1bdb862b2b1a439c09e15f225"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3538,6 +3539,10 @@
         {
           "path": "reference/mp2k_pcm/psg-bend.json",
           "sha256": "5d1c03ec16af1178860cc2e2b68c1dea52f4cbd6694cdfd14a5c7e2c23e8fccc"
+        },
+        {
+          "path": "reference/mp2k_pcm/psg-lfo.json",
+          "sha256": "1f354c18880a988bbf1e4f14c8ff72dc0e1ea93d65486bd88afb293a3da1499a"
         }
       ]
     }

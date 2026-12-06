@@ -1099,9 +1099,15 @@ console.log('PSG live gain: 24 AKLE cases, 140 updates each matched');
 const psgBends=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-bend.json',import.meta.url)));
 const bendSequence=[0,32,-17,...Array.from({length:128},(_,i)=>i-64),0,32,32,32];
 assert.equal(psgBends.length,36);
-for (const {type,key,range,frames} of psgBends) {
-  const controls=bendSequence.map((bend,tick)=>[bend,tick===133?12:tick===134?0:range]);
-  const native=fixture && execFileSync(resolve(fixture),['psg-bend',String(type),String(key)],
+const vibratos=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-lfo.json',import.meta.url)));
+assert.equal(vibratos.length,24);
+for (const {type,key=67,range,frames,speed,depth,gate} of [...psgBends,...vibratos]) {
+  const controls=gate ? Array.from({length:64},(_,tick)=>{
+    const edit=[0,27,35,43,51].includes(tick);
+    return [tick===19?23:-65,2,edit?(tick===43?0:speed):-1,tick===27?0:depth,
+      tick===0 || tick===12 ? 1 : tick===5 && gate==='gap' ? -1 : 0];
+  }) : bendSequence.map((bend,tick)=>[bend,tick===133?12:tick===134?0:range]);
+  const native=fixture && execFileSync(resolve(fixture),[gate?'psg-lfo':'psg-bend',String(type),String(key)],
     {input:controls.map(pair=>pair.join(' ')).join('\n')+'\n'});
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(84);
   const low=[0x64,0x6c,0x74,0x7c][type-1];
@@ -1115,11 +1121,11 @@ for (const {type,key,range,frames} of psgBends) {
       assert.equal(ok,1);
     }
     assert.equal(frames.length,controls.length);
-    for (const [tick,[bend,width]] of controls.entries()) {
+    for (const [tick,[bend,width,rate,amount,note]] of controls.entries()) {
       function check(raw) {
         const pitch=[];
         for (let i=0;i<raw.length;i+=2) if (raw[i]===low || raw[i]===low+1) pitch.push(raw[i]-low,raw[i+1]);
-        assert.equal(Buffer.from(pitch).toString('hex'),frames[tick],[type,key,range,tick].join('/'));
+        assert.equal(Buffer.from(pitch).toString('hex'),frames[tick],[type,key,range,gate,speed,tick].join('/'));
       }
       if (native) {
         const count=native[offset++];
@@ -1127,8 +1133,10 @@ for (const {type,key,range,frames} of psgBends) {
         offset+=2*count;
       }
       if (wasm) {
-        assert.equal(wasm._mp2k_tracks_player_psg_bend(p,0,0,bend,width),1);
-        if (!tick) assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,key,8),1);
+        if (rate>=0) assert.equal(wasm._mp2k_tracks_player_psg_lfo(p,0,0,rate,amount),1);
+        if (note<0) wasm._mp2k_tracks_player_note_off(p,0,0,key);
+        if (bend>=-64) assert.equal(wasm._mp2k_tracks_player_psg_bend(p,0,0,bend,width),1);
+        if (!tick || note>0) assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,key,8),1);
         const count=wasm._mp2k_tracks_tick_all(p,buf);
         check(wasm.HEAPU8.subarray(buf,buf+2*count));
       }
@@ -1137,3 +1145,4 @@ for (const {type,key,range,frames} of psgBends) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('PSG track bend: 4860 AKLE updates matched, including repeated writes and trigger bits');
+console.log('PSG vibrato: 1536 AKLE updates matched');

@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add per-track vibrato for the four PSG voices, including live speed, depth and bend.
+
 - Add per-track pitch bend and live bend range for all four PSG voices.
 
 - Apply live PSG track volume and pan through attack, decay and release.

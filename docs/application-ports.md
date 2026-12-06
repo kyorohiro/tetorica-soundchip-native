@@ -417,3 +417,22 @@ Noise uses the integer key below the bent pitch to select NR43. Key 67 at
 centre writes 0x25, and one semitone up writes 0x24. None of the held bend
 commands retriggers the voice. These comparisons cover register writes on
 AKLE; audible waveform accuracy and other driver profiles require separate tests.
+
+### PSG track vibrato
+
+Regenerate `reference/mp2k_pcm/psg-lfo.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-psg-lfo.mjs KLONOA_ZIP`.
+The probe, AKLE driver image and register-pair encoding are the same as for
+PSG track bend. Each trace covers 64 updates, including updates with zero writes.
+Key 67 is retriggered at update 12, either while held or after release at update 5.
+Speed/depth pairs are 8/4, 17/32 and 64/63. Bend 23 at range 2 starts at
+update 19. Depth is disabled at 27 and restored at 35. Speed is disabled at
+43 and restored at 51.
+
+Across all four voices, the Native and WASM pitch-register streams match
+SkyEmu for 1,536 updates. The silent gap preserves the running track phase.
+Depth zero resets modulation and phase. Speed zero holds both, so restoring
+speed continues the triangle from its previous position. Noise follows the
+same track modulation while quantizing pitch to its noise-register mapping.
+The captures compare register writes, including repeated values and trigger
+bits. Delayed vibrato onset and other driver builds are outside these cases.

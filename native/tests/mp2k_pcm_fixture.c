@@ -462,7 +462,7 @@ static int check_psg_live(unsigned type,const char *stage,int pan_axis) {
     return ok?0:1;
 }
 
-static int check_psg_bend(unsigned type,unsigned key) {
+static int check_psg_pitch(unsigned type,unsigned key,int lfo) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
     for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(17*i);
@@ -472,8 +472,15 @@ static int check_psg_bend(unsigned type,unsigned key) {
     int bend;
     unsigned range,tick=0;
     while (ok && scanf("%d %u",&bend,&range)==2) {
-        ok=mp2k_tracks_player_psg_bend(p,0,0,bend,range);
-        if (tick++==0) ok=ok && mp2k_tracks_player_note_on(p,0,0,key,8);
+        if (lfo) {
+            int speed,depth,gate;
+            if (scanf("%d %d %d",&speed,&depth,&gate)!=3) { ok=0; break; }
+            if (speed>=0) ok=mp2k_tracks_player_psg_lfo(p,0,0,speed,depth);
+            if (bend>=-64) ok=ok && mp2k_tracks_player_psg_bend(p,0,0,bend,range);
+            if (gate<0) mp2k_tracks_player_note_off(p,0,0,key);
+            if (gate>0) ok=ok && mp2k_tracks_player_note_on(p,0,0,key,8);
+        } else ok=mp2k_tracks_player_psg_bend(p,0,0,bend,range);
+        if (!lfo && tick++==0) ok=ok && mp2k_tracks_player_note_on(p,0,0,key,8);
         unsigned count=mp2k_tracks_tick_all(p,writes);
         ok=ok && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
     }
@@ -486,7 +493,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc==4 && !strcmp(argv[1],"psg-bend")) return check_psg_bend(atoi(argv[2]),atoi(argv[3]));
+    if (argc==4 && !strcmp(argv[1],"psg-bend")) return check_psg_pitch(atoi(argv[2]),atoi(argv[3]),0);
+    if (argc==4 && !strcmp(argv[1],"psg-lfo")) return check_psg_pitch(atoi(argv[2]),atoi(argv[3]),1);
     if (argc==5 && !strcmp(argv[1],"psg-live")) return check_psg_live(atoi(argv[2]),argv[3],!strcmp(argv[4],"pan"));
     if (argc==7 && !strcmp(argv[1],"psg-attacks"))
         return check_psg_attacks(atoi(argv[2]),!strcmp(argv[3],"pan"),atoi(argv[4]),atoi(argv[5]),atoi(argv[6]));
