@@ -416,17 +416,41 @@ static mp2k_sequence *read_score(mp2k_tracks *p,unsigned slot) {
     return mp2k_sequence_create(p,slot,75,events,count);
 }
 
-/* Exercise the public event layout from a browser-compiled little-endian score. */
+/* The host reads JSON. This test pipe carries its numeric fields followed by
+   the signed PCM bytes, then the little-endian score records. */
 static int check_compiled_score(void) {
+    unsigned programs,frames,tempo;
+    if (scanf("%u %u %u",&programs,&frames,&tempo)!=3 || programs>128 || frames!=224 || getchar()!='\n') return 1;
+    mp2k_tracks *p=mp2k_tracks_create(0,frames,48000,4);
+    int8_t *waves[128]={0};
+    int ok=p!=NULL;
+    for (unsigned i=0;ok && i<programs;i++) {
+        unsigned kind,id,shape,len,loop,rate,root,a,d,s,r;
+        ok=scanf("%u %u %u %u %u %u %u %u %u %u %u",&kind,&id,&shape,&len,&loop,&rate,&root,&a,&d,&s,&r)==11 &&
+            getchar()=='\n' && id<128;
+        if (!ok) break;
+        if (kind==2) ok=mp2k_tracks_group_psg_program(p,0,id,2,shape,a,d,s,r);
+        else if ((kind==0 || kind==8) && len && len<16777216) {
+            waves[i]=malloc(len+1);
+            ok=waves[i] && fread(waves[i],1,len+1,stdin)==len+1;
+            if (ok && kind==0) ok=mp2k_tracks_group_pitched_pcm_program(p,0,id,waves[i],len,loop,rate,root,a,d,s,r);
+            if (ok && kind==8) ok=mp2k_tracks_group_pcm_program(p,0,id,waves[i],len,loop,a,d,s,r);
+        } else ok=0;
+    }
     mp2k_event events[128];
     uint8_t bytes[12];
     size_t n,count=0;
-    while ((n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
-        if (n!=sizeof(bytes) || count==128) return 1;
+    while (ok && (n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
+        if (n!=sizeof(bytes) || count==128) { ok=0; break; }
         uint32_t tick=bytes[0]|((uint32_t)bytes[1]<<8)|((uint32_t)bytes[2]<<16)|((uint32_t)bytes[3]<<24);
         events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8]};
     }
-    return ferror(stdin)?1:run_track_score(events,count,0);
+    mp2k_sequence *seq=ok && !ferror(stdin)?mp2k_sequence_create(p,0,tempo,events,count):NULL;
+    ok=seq && render_sequence_capture(p,seq,NULL);
+    mp2k_sequence_destroy(seq);
+    mp2k_tracks_destroy(p);
+    for (unsigned i=0;i<programs;i++) free(waves[i]);
+    return ok?0:1;
 }
 
 /* Accept the same two scores used by the WASM parity test. */

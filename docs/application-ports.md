@@ -788,3 +788,9 @@ The Synth's `compileNativeScore(song)` returns little-endian event records, an i
 The comparison uses an eight-tick PCM bass / Square 2 phrase three times followed by an eight-tick coda. Each Square 2 note at offset 6 lasts four ticks, spanning the return. The pattern score and an independently written linear score compile to identical records. Across 40 updates the two SDK builds match on event counts, ordered Square 2 writes, routing and 17,920 FIFO bytes. The test checks Square 2 attacks at updates 6, 14, 22 and 27 and the absence of retriggers at 8, 16 and 24. This test compares the browser compiler and SDKs; the existing tempo captures above document the separate AKLE comparisons.
 
 Run `node tetorica-gba-mp2k-synth/reference/check-native-arrangement.mjs <native-fixture> <wasm-build-directory>` in the Synth repository after building the MP2K fixture and WASM.
+
+### Voice Group data alongside a compiled score
+
+The Synth's **Native score + voices…** ZIP supplies the event stream, a JSON manifest and separate signed PCM files. The arrangement comparison unpacks the ZIP and registers each program from its manifest on both hosts. Native receives the decoded fields and waveform bytes through the fixture pipe. WASM registers them from JavaScript. Sample allocations remain live until the player is destroyed.
+
+For the fixed looping bass and Square 2, the hash of the complete 40-update trace matches the earlier host-configured result. A second pass uses a pitched one-shot and compares the changed FIFO trace between hosts. Both passes also check the ordered Square 2 writes against each other. These comparisons exercise transport of Synth data to the SDKs.
