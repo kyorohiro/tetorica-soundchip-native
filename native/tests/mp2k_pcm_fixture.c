@@ -837,6 +837,7 @@ int main(int argc, char **argv) {
     if (argc==3 && !strcmp(argv[1],"tempo-duet")) return check_tempo_duet(atoi(argv[2]),0);
     if (argc==3 && !strcmp(argv[1],"player-clocks")) return check_tempo_duet(45,atoi(argv[2]));
     if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb(0,0);
+    if (argc==2 && !strcmp(argv[1],"sequence-master")) return check_shared_reverb(1,1);
     if (argc==2 && !strcmp(argv[1],"sequence-reverb")) return check_shared_reverb(0,1);
     if (argc==2 && !strcmp(argv[1],"track-master")) return check_shared_reverb(1,0);
     if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1,0);

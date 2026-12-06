@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule shared PCM master level from either player, including changes during release.
+
 - Schedule shared PCM reverb depth from either player, including during the residual tail.
 
 - Schedule PCM pseudo-echo level and duration together, including before or after a note on the same tick.

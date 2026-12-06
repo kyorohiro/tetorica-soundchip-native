@@ -260,3 +260,5 @@ Use `MP2K_KEYSH` to shift by signed whole semitones encoded in one byte (12 for 
 Schedule PCM pseudo echo with `MP2K_PCM_ECHO`. For example, `{4, MP2K_PCM_ECHO, 0, 80, 4}` sets track 0's tail level to 80 and duration to four driver updates at tick 4. The level occupies the event's `value` field and the duration occupies `velocity`. Both accept 0–255. Put the event before a note at the same tick to give that note the new tail. Held and releasing notes keep the values they latched at attack.
 
 Schedule shared PCM reverb with `{14, MP2K_REVERB, 0, 127}` to set depth 127 at tick 14. Depth ranges from 0 to 127. The track field is ignored. Step each player before rendering the update so changes from either score affect the same mixer and residual tail. Sequence creation rejects a nonzero depth when the mixer update length does not support reverb.
+
+Schedule the driver's shared PCM master with `{9, MP2K_PCM_MASTER, 0, 7}` to set it to 7 at tick 9. Either player can set it. The initial value is 15 and scores accept levels 0–15. At level 0 the integer mixer can still produce nonzero samples.

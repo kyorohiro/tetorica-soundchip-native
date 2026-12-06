@@ -1471,10 +1471,11 @@ assert.deepEqual(masters.map(c=>c.mode),['control-dry','control-wet','live-dry',
 if (wasm) {
   const event=wasm._malloc(12);
   try {
-    for (const [frames,depth,accepted] of [[224,128,false],[1,1,false],[1,0,true]]) {
+    for (const [kind,frames,value,accepted] of [[16,224,128,false],[16,1,1,false],[16,1,0,true],
+      [17,224,16,false],[17,224,15,true],[17,1,0,true]]) {
       const player=wasm._mp2k_tracks_create(0,frames,48000,1);
       assert.ok(player);
-      wasm.HEAPU8.set([0,0,0,0,16,255,depth,0,0,0,0,0],event);
+      wasm.HEAPU8.set([0,0,0,0,kind,255,value,0,0,0,0,0],event);
       const sequence=wasm._mp2k_sequence_create(player,0,75,event,1);
       assert.equal(Boolean(sequence),accepted);
       wasm._mp2k_sequence_destroy(sequence);
@@ -1482,8 +1483,8 @@ if (wasm) {
     }
   } finally { wasm._free(event); }
 }
-const sequencedReverb=sharedReverb.map(c=>({...c,sequenced:true}));
-for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedReverb]) {
+const sequencedMix=[...sharedReverb,...masters].map(c=>({...c,sequenced:true}));
+for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedMix]) {
   const masterCase=mode.includes('-');
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(458);
   const out=buf+10, commands=[],sizes=[];
@@ -1524,9 +1525,17 @@ for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedRe
       }
     }
     if (sequenced) {
-      const bass=[[0,1,0,48,127,8],[10,2,0,48,0,0]];
+      const bass=[[0,1,0,48,127,8]];
       const effect=[[4,1,0,72,127,8],[8,2,0,72,0,0]];
-      if (mode==='wet' || mode==='live') bass.unshift([0,16,0,64,0,0]);
+      if (masterCase) {
+        if (mode.startsWith('live')) {
+          bass.push([2,17,0,0,0,0]);
+          effect.push([9,17,0,7,0,0],[18,17,0,15,0,0]);
+        }
+        bass.push([5,6,0,80,0,0]);
+      }
+      bass.push([masterCase?12:10,2,0,48,0,0]);
+      if (mode==='wet' || mode==='live' || mode.endsWith('-wet')) bass.unshift([0,16,0,64,0,0]);
       if (mode==='live' || mode==='late') {
         effect.push([13,16,0,0,0,0],[19,16,0,32,0,0]);
         bass.push([14,16,0,127,0,0]);
@@ -1568,7 +1577,8 @@ for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedRe
     }
     if (wasm) check();
     if (fixture) {
-      const bytes=execFileSync(resolve(fixture),[sequenced?'sequence-reverb':masterCase?'track-master':'shared-reverb'],{input:commands.join('\n')});
+      const fixtureMode=masterCase?(sequenced?'sequence-master':'track-master'):(sequenced?'sequence-reverb':'shared-reverb');
+      const bytes=execFileSync(resolve(fixture),[fixtureMode],{input:commands.join('\n')});
       let offset=0,sample=0;
       for (const n of sizes) {
         for (const side of [0,1]) { fifo[side].set(bytes.subarray(offset,offset+n),sample); offset+=n; }
@@ -1580,7 +1590,7 @@ for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedRe
   } finally { if (wasm) { for (const h of handles) wasm._mp2k_sequence_destroy(h); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Shared reverb: direct and sequenced control each matched 114688 AKLE FIFO bytes');
-console.log('PCM master: four AKLE two-player cases, 114688 FIFO bytes matched');
+console.log('PCM master: direct and sequenced control each matched 114688 AKLE FIFO bytes');
 
 const duets=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/tempo-duet.json',import.meta.url)));
 assert.deepEqual(duets.map(d=>d.bpm),[150,90,240]);

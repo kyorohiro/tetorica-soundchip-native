@@ -19,10 +19,11 @@ typedef struct mp2k_tracks mp2k_tracks;
    Later PCM note-ons latch both values. Level zero disables the tail.
    REVERB sets the shared PCM mixer depth (0..127); track is ignored. Nonzero depth
    requires a supported mixer update length. Both players share the same history.
+   PCM_MASTER sets the shared PCM master (0..15, initially 15); track is ignored.
    Note-on uses the track's selected program and controls. */
 enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3, MP2K_VOICE=4, MP2K_VOL=5, MP2K_PAN=6,
     MP2K_BEND=7, MP2K_BENDR=8, MP2K_LFOS=9, MP2K_MOD=10, MP2K_LFODL=11,
-    MP2K_KEYSH=12, MP2K_TUNE=13, MP2K_PRIO=14, MP2K_PCM_ECHO=15, MP2K_REVERB=16 };
+    MP2K_KEYSH=12, MP2K_TUNE=13, MP2K_PRIO=14, MP2K_PCM_ECHO=15, MP2K_REVERB=16, MP2K_PCM_MASTER=17 };
 typedef struct {
     uint32_t tick;
     uint8_t kind,track,value,velocity,priority,reserved[3];

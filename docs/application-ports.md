@@ -774,3 +774,9 @@ Each SDK score is compared with the AKLE capture having the same track settings 
 Either player's sequence can send `MP2K_REVERB`. Depth is shared across the PCM mix and its existing history. Step both scores before rendering each driver update. If both write the depth before the same sample, the last dispatched value applies.
 
 The scheduled comparison reuses the four AKLE shared-reverb captures above. The effect score sets depth 0 at tick 13 and 32 at tick 19. The BGM score sets 127 at tick 14. Both PCM voices have already stopped by tick 10. The two constant-depth scores provide dry and wet controls. Native and WASM each matched all 114,688 FIFO bytes including the silent tail, rendering each update in blocks of 73 and 151 samples. This verifies Tetorica score dispatch against the observed AKLE mixer behavior. The capture changes shared driver memory directly.
+
+### Scheduling the shared PCM master
+
+The two-player SDK score starts BGM at tick 0 and sets the PCM master to 0 at tick 2. The effect starts at tick 4 and releases at 8. Its score sets the shared master to 7 at tick 9 during release, then restores 15 at tick 18. BGM changes pan at tick 5 and releases at 12. The constant-master controls omit all master events. Each score runs once dry and once at reverb depth 64.
+
+Native and WASM each matched the four [AKLE FIFO traces](../reference/mp2k_pcm/track-master.json) through update 63, including the nonzero dry output at master 0 and the wet release tail. Each comparison covers 114,688 FIFO bytes, rendered in blocks of 73 and 151 samples per update. The reference probe changes driver memory directly. These tests cover the SDK event and its timing on this mixer configuration.
