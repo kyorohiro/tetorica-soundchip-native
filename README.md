@@ -18,6 +18,8 @@ Commercial projects can select cores under **BSD-3-Clause, zlib, MIT, and Apache
 
 The Analyzer’s K053260 playback core is available as `tetorica::k053260` and the `k053260` WASM recipe.
 
+The Analyzer’s K054539 playback core is available as `tetorica::k054539` and the `k054539` WASM recipe.
+
 C140 (System 2 and System 21) and C219 share the Native target `tetorica::namco_pcm` and the `namco_pcm` WASM recipe. See the [ROM and voice API](docs/application-ports.md#c140-and-c219).
 
 The MEA8000 speech voice renders at 8000 Hz through `tetorica::mea8000` or the `mea8000` WASM recipe. See the [API and comparison results](docs/application-ports.md#mea8000--integrated).

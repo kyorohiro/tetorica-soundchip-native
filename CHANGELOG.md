@@ -1,3 +1,7 @@
+## Unreleased — K054539
+
+- Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
+
 ## Unreleased — K053260
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.

@@ -1244,6 +1244,33 @@
         "reference/k053260/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
+    },
+    {
+      "id": "k054539",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_k054539",
+      "cmakeAlias": "tetorica::k054539",
+      "publicHeader": "native/include/tetorica/k054539.h",
+      "sourceFiles": [
+        "native/src/k054539.c",
+        "native/include/tetorica/k054539.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/k054539/NOTICE"
+      ],
+      "tests": [
+        "native/tests/k054539_fixture.c",
+        "tests/k054539_parity.mjs",
+        "tests/konami_pcm_compare.mjs",
+        "reference/k054539/playback.js"
+      ],
+      "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     }
   ],
   "nativeOnlyInstruments": [

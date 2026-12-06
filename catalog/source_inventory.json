@@ -2960,6 +2960,40 @@
           "sha256": "c2218fc9e2a7d37b7f4cfc730fc509a207394e4e4e02bd928f1403c68ae96d4f"
         }
       ]
+    },
+    {
+      "id": "tetorica-k054539",
+      "sourceFiles": [
+        "native/src/k054539.c",
+        "native/include/tetorica/k054539.h",
+        "reference/k054539/playback.js"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/k054539/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "native/src/k054539.c",
+          "sha256": "9ad547ab454bff4d41d82853b1e4856031a48fc0ec87101bfa2291fec67d07a0"
+        },
+        {
+          "path": "native/include/tetorica/k054539.h",
+          "sha256": "c6bd48e392fe9f1b843962d809de4f08a635e46004afe39230315af66fc48d64"
+        },
+        {
+          "path": "reference/k054539/playback.js",
+          "sha256": "bd341e538a1cdbc6f89750526e069534f01a18ee3822c5e83041fbc334f1e723"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "reference/k054539/NOTICE",
+          "sha256": "34b0ee2ff6d2a39bdb3ec306baebc9360e500b6166b57f440248de167ce65469"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4814,6 +4848,27 @@
       "licenseFiles": [
         "LICENSE",
         "reference/k053260/NOTICE"
+      ]
+    },
+    {
+      "id": "k054539",
+      "role": "instrument",
+      "kind": "K054539 stereo sample playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_k054539_wasm.sh",
+      "buildFiles": [
+        "scripts/build_k054539_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/k054539.c",
+        "native/include/tetorica/k054539.h"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/k054539/NOTICE"
       ]
     }
   ]

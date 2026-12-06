@@ -31,7 +31,7 @@ REQUIRED_CHIPS = frozenset("ym2612 ym2203 ym2610 ym2610b rf5c164 ym2608 gameboy 
 REQUIRED_ARTIFACTS = frozenset("ay8910 gameboy_apu huc6280 k051649 nesapu nuked_opn2 okim6258 pokey pwm32x rf5c164 segapcm segapsg spc y8950 ym2151 ym2203 ym2413 ym2608 ym2610b ym2612 ym3438 ym3526 ym3812 ymf262 ymf276 ymf278b ymf288 dx7 wonderswan".split())
 REQUIRED_JAVASCRIPT_REFERENCES = frozenset(("msm5205", "okim6295"))
 REQUIRED_APPLICATION_AUDIO = frozenset(("cdda", "msm5205"))
-INSTRUMENT_FORMATS = {"k053260": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
+INSTRUMENT_FORMATS = {"k053260": "emscripten-es-module", "k054539": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
                       "sid": "standalone-wasm", "sid8580": "standalone-wasm"}
 SID_INSTRUMENTS = frozenset(("sid", "sid8580"))
 REQUIRED_NATIVE_FIXTURES = frozenset(("tetorica_ym2612_fixture", "tetorica_ym2151_fixture",
@@ -542,6 +542,8 @@ def audit_native_file_api(root, build, configuration="Release", *, enable_sid858
     declared = declared_instruments(root)
     if "k053260" in declared:
         required.add("tetorica_k053260_fixture")
+    if "k054539" in declared:
+        required.add("tetorica_k054539_fixture")
     if "namco_pcm" in declared:
         required.add("tetorica_namco_pcm_fixture")
     if "mea8000" in declared:
@@ -813,7 +815,7 @@ def main():
     if args.wasm_zip and will_smoke:
         require(shutil.which("node"), "WASM ABI smoke requires Node.js")
         selected = set(wasm_manifest["artifacts"])
-        if "ym2612" in selected or not selected.intersection({"k053260", "namco_pcm", "mea8000", "t6w28", "wonderswan", "pokey", "cdda", "msm5205", "ps1_spu", "scsp"} | SID_INSTRUMENTS):
+        if "ym2612" in selected or not selected.intersection({"k053260", "k054539", "namco_pcm", "mea8000", "t6w28", "wonderswan", "pokey", "cdda", "msm5205", "ps1_spu", "scsp"} | SID_INSTRUMENTS):
             command(["node", root / "tests/wasm_smoke.mjs", wasm / "wasm"], root, environment)
         if "ps1_spu" in selected:
             command(["node", root / "tests/ps1_spu_wasm_smoke.mjs", wasm / "wasm", *([fixtures["tetorica_ps1_spu_fixture"]] if fixtures else [])], root, environment)
@@ -823,6 +825,8 @@ def main():
             check_sid_parity(root, sid_fixtures[identifier], wasm / 'wasm', environment, identifier)
         if "k053260" in selected:
             command(["node", root / "tests/k053260_parity.mjs", wasm / "wasm", *([fixtures["tetorica_k053260_fixture"]] if fixtures else [])], root, environment)
+        if "k054539" in selected:
+            command(["node", root / "tests/k054539_parity.mjs", wasm / "wasm", *([fixtures["tetorica_k054539_fixture"]] if fixtures else [])], root, environment)
         if "namco_pcm" in selected:
             command(["node", root / "tests/namco_pcm_parity.mjs", wasm / "wasm", *([fixtures["tetorica_namco_pcm_fixture"]] if fixtures else [])], root, environment)
         if "mea8000" in selected:
@@ -837,7 +841,7 @@ def main():
                 check_pokey_parity(root, fixtures, wasm / "wasm", environment)
         check_application_audio(root, wasm / "wasm", selected, environment, args.application_audio_parity)
     if args.build_wasm:
-        compiler = 'rustc' if args.build_wasm == 'sid8580' else 'emcc' if args.build_wasm in REQUIRED_APPLICATION_AUDIO | {'t6w28','mea8000','k053260','namco_pcm'} else 'em++'
+        compiler = 'rustc' if args.build_wasm == 'sid8580' else 'emcc' if args.build_wasm in REQUIRED_APPLICATION_AUDIO | {'t6w28','mea8000','k053260','k054539','namco_pcm'} else 'em++'
         require(shutil.which(compiler), f"--build-wasm requires installed {compiler}")
         command(["sh", root / "scripts/build-wasm.sh", args.build_wasm, work / "rebuilt-wasm"], root, environment)
         require(any((work / "rebuilt-wasm").rglob("*.wasm")), "WASM build produced no WASM artifact")
@@ -852,6 +856,8 @@ def main():
                 check_sid_parity(root, sid_fixtures[identifier], work / 'rebuilt-wasm', environment, identifier)
         if "k053260" in declared_instruments(root) and args.build_wasm in ("k053260", "all"):
             command(["node", root / "tests/k053260_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_k053260_fixture"]] if fixtures else [])], root, environment)
+        if "k054539" in declared_instruments(root) and args.build_wasm in ("k054539", "all"):
+            command(["node", root / "tests/k054539_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_k054539_fixture"]] if fixtures else [])], root, environment)
         if "namco_pcm" in declared_instruments(root) and args.build_wasm in ("namco_pcm", "all"):
             command(["node", root / "tests/namco_pcm_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_namco_pcm_fixture"]] if fixtures else [])], root, environment)
         if "mea8000" in declared_instruments(root) and args.build_wasm in ("mea8000", "all"):

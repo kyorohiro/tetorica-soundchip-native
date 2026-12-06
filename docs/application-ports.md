@@ -49,16 +49,28 @@ node tests/namco_pcm_parity.mjs build/namco-wasm build/namco-native/native/tetor
 
 ## K053260
 
-Use `tetorica::k053260` and `tetorica/k053260.h` to load VGM ROM blocks and render four voices at clock/64. The comparison covers linear PCM and packed KADPCM, reverse playback, natural end, looping, independent stereo gains, mute/unmute during playback, ROM patches and the output-enable register. Test data is synthetic. The reference is the BSD-licensed Analyzer model in `reference/k053260`.
+Use `tetorica::k053260` and `tetorica/k053260.h` to load VGM ROM blocks and render four voices at clock/64. The comparison covers linear PCM and packed KADPCM, reverse playback, natural end, looping, independent stereo gains, mute/unmute during playback, ROM patches and the output-enable register. All 659 stereo frames matched the Analyzer exactly on Native and WASM. Test data is synthetic. The reference is the BSD-licensed Analyzer model in `reference/k053260`.
 
 Build with `sh scripts/build-wasm.sh k053260 build/konami-wasm`. Build the CMake target `tetorica_k053260_fixture` and run `node tests/k053260_parity.mjs build/konami-wasm PATH_TO_FIXTURE` to compare Native and WASM.
+
+## K054539
+
+Use `tetorica::k054539` and `tetorica/k054539.h` for eight-voice stereo rendering. The constructor takes the Analyzer flags for stereo reversal, reverb-return disable and position latching. The deterministic ROM exercises 8-bit PCM, 16-bit PCM, packed DPCM, reverse addressing, loop markers, register edits and per-channel mutes. After key-off, an isolated voice has a nonzero delayed stereo return with reverb enabled and silence with the return disabled. The test crosses the delay-buffer wrap point.
+
+Native and WASM each matched the Analyzer exactly for 8,868 stereo frames in each of five flag configurations (0, 1, 2, 4, 7). These are playback-model comparisons with synthetic data. Hardware fidelity remains unmeasured.
+
+```sh
+cmake -S . -B build/konami-native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/konami-native --target tetorica_k054539_fixture
+sh scripts/build-wasm.sh k054539 build/konami-wasm
+node tests/k054539_parity.mjs build/konami-wasm build/konami-native/native/tetorica_k054539_fixture
+```
 
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | K054539 | docs/vgm_analyzer/k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
-| 2 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
-| 3 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
+| 1 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
+| 2 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

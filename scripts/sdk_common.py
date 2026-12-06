@@ -15,7 +15,7 @@ APPLICATION_AUDIO_IDS = frozenset(("cdda", "msm5205"))
 UPSTREAM_REFERENCE_IDS = frozenset((
     "libvgm-msm5205-upstream", "libvgm-okim6295-upstream", "mame-okim6295-upstream",
 ))
-INSTRUMENT_FORMATS = {"k053260": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
+INSTRUMENT_FORMATS = {"k053260": "emscripten-es-module", "k054539": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
                       "sid": "standalone-wasm", "sid8580": "standalone-wasm"}
 
 
