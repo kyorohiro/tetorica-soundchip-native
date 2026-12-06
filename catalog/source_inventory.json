@@ -3268,7 +3268,8 @@
         "reference/mp2k_pcm/player-clocks.json",
         "reference/mp2k_pcm/voice-order.json",
         "reference/mp2k_pcm/sequence-mix.json",
-        "reference/mp2k_pcm/sequence-bend.json"
+        "reference/mp2k_pcm/sequence-bend.json",
+        "reference/mp2k_pcm/sequence-lfo.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3436,7 +3437,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "423c557fcb9961e46b7f6c0c381db0b1dbe0eb8c0a36b9421af150b003ab7d9f"
+          "sha256": "775d3b96eae2374cc054e1a3be5bd235e28b1638c7f190e7ac75d7f92d7039a1"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3492,11 +3493,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "0a49251a4b996885bb9f02555e90b1964d7a78956987585485b2b2a57b4c3a71"
+          "sha256": "b633728d9f9518d9c191ff087d7ecd83671256a874d1b73ac0a381941d8c1236"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "0f7eeb5342a303eac92b0e44bb16d840f1a64d9f2943065f3d5de2ef5e12aec1"
+          "sha256": "391ff114dfc03959d49ca8ef074915dd6e56db57d00c68d68f2c81052b0631ec"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3613,6 +3614,10 @@
         {
           "path": "reference/mp2k_pcm/sequence-bend.json",
           "sha256": "bab258c209ede606abcf4049efb5f769ed885d5d533ff6ba9b7f690ad4129e02"
+        },
+        {
+          "path": "reference/mp2k_pcm/sequence-lfo.json",
+          "sha256": "1bff910cbd052e09e909225c60c4bb7f98503a991ad4df85797be599f60d9f38"
         }
       ]
     }

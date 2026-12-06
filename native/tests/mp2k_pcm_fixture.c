@@ -372,6 +372,21 @@ static int check_sequence_bend(int pitched,const char *change) {
     return run_track_score(score,count,pitched);
 }
 
+static int check_sequence_lfo(int duet,unsigned delay) {
+    mp2k_event score[10]={{0,MP2K_LFOS,0,8},{0,MP2K_LFODL,0,delay},
+        {0,MP2K_MOD,0,8},{0,MP2K_NOTE_ON,0,48,100}};
+    size_t count=4;
+    if (duet) {
+        score[count++]=(mp2k_event){6,MP2K_VOICE,0,1};
+        score[count++]=(mp2k_event){6,MP2K_NOTE_ON,0,72,127};
+    }
+    score[count++]=(mp2k_event){12,MP2K_LFOS,0,17};
+    score[count++]=(mp2k_event){16,MP2K_MOD,0,0};
+    score[count++]=(mp2k_event){22,MP2K_NOTE_OFF,0,48};
+    if (duet) score[count++]=(mp2k_event){22,MP2K_NOTE_OFF,0,72};
+    return run_track_score(score,count,1);
+}
+
 static int check_tempo_duet(unsigned tempo,unsigned players) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t wave[257]={0};
@@ -727,6 +742,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==4 && !strcmp(argv[1],"sequence-lfo"))
+        return check_sequence_lfo(!strcmp(argv[2],"duet"),atoi(argv[3]));
     if (argc==4 && !strcmp(argv[1],"sequence-bend"))
         return check_sequence_bend(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==3 && !strcmp(argv[1],"sequence-mix")) return check_sequence_mix(argv[2]);

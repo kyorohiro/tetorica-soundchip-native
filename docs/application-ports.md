@@ -706,3 +706,11 @@ On the AKLE Title driver in SkyEmu, track 0 holds PCM key 48, switches to Square
 Three scores (no bend, explicit initial range 2, omitted initial range) were captured for each of pitched PCM and fixed-rate PCM. Omitting the initial range produced the same FIFO output and Square 2 writes as setting it to 2. The fixed PCM output matched its unbent control throughout. For pitched PCM, the comparison follows the accumulated sample phase, including after the return to centre. Native and WASM each matched both FIFO streams for all 40 updates per case (107,520 bytes total) and all ordered Square 2 writes. This comparison covers one upward bend and range change at 224 samples per driver update.
 
 Reproduce the [observations](../reference/mp2k_pcm/sequence-bend.json) with `node reference/capture-native-sequence-bend.mjs <local-AKLE-GSF-archive>` from the Synth project.
+
+### Sequenced vibrato across a PCM to Square 2 program change
+
+SkyEmu ran four scores on the fingerprinted AKLE Title driver at 150 BPM. All four start pitched PCM key 48 at tick 0 with LFOS 8 and MOD 8. Two add Square 2 key 72 at tick 6 on the same track. Each arrangement is captured with LFODL 0 and 4. All scores change LFOS to 17 at tick 12, set MOD to 0 at tick 16, and release at tick 22.
+
+The 40-update PCM FIFO traces are identical across all four cases. Adding Square 2 leaves the bass vibrato uninterrupted. Square 2 starts at frequency register 0x70B, follows the track modulation to 0x700 at tick 15, and returns to its unmodulated 0x705 at tick 16. No further frequency writes occur before release. Both LFODL operands produce identical Square 2 writes, so the SDK accepts the operand without introducing a delay in this profile.
+
+Native and WASM each matched all ordered Square 2 writes and 71,680 bytes of FIFO A/B output. These observations cover pitch modulation, this driver image and a constant tempo at 224 samples per update. Other modulation destinations and tempo changes during vibrato are outside this comparison. Regenerate the [observations](../reference/mp2k_pcm/sequence-lfo.json) with `node reference/capture-native-sequence-lfo.mjs <local-AKLE-GSF-archive>` from the Synth project.

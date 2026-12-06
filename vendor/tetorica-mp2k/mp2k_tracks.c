@@ -609,8 +609,7 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (i && e->tick<events[i-1].tick) return NULL;
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
-        } else if ((e->kind!=MP2K_NOTE_ON && e->kind!=MP2K_NOTE_OFF && e->kind!=MP2K_VOICE &&
-                    e->kind!=MP2K_VOL && e->kind!=MP2K_PAN && e->kind!=MP2K_BEND && e->kind!=MP2K_BENDR) ||
+        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_LFODL ||
             e->track>=16 || e->value>127 || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
@@ -631,6 +630,18 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_LFOS || e->kind==MP2K_MOD) {
+                struct pitch_lfo *pcm=&seq->player->lfo[seq->slot][e->track];
+                struct pitch_lfo *psg=&seq->player->psg_lfo[seq->slot][e->track];
+                int speed=e->kind==MP2K_LFOS;
+                mp2k_tracks_player_pcm_lfo(seq->player,seq->slot,e->track,
+                    speed?e->value:pcm->speed,speed?pcm->depth:e->value);
+                mp2k_tracks_player_psg_lfo(seq->player,seq->slot,e->track,
+                    speed?e->value:psg->speed,speed?psg->depth:e->value);
+            }
+            else if (e->kind==MP2K_LFODL) {
+                /* AKLE's captured pitch and FIFO traces are unchanged by this operand. */
+            }
             else if (e->kind==MP2K_BEND || e->kind==MP2K_BENDR) {
                 struct bend_control pcm=seq->player->bend[seq->slot][e->track];
                 struct bend_control psg=seq->player->psg_bend[seq->slot][e->track];
@@ -651,7 +662,12 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
                 mp2k_tracks_player_select(seq->player,seq->slot,e->track,e->value);
             else if (e->kind==MP2K_NOTE_OFF)
                 mp2k_tracks_player_note_off(seq->player,seq->slot,e->track,e->value);
-            else track_note_on(seq->player,seq->slot,e->track,e->value,e->velocity,e->priority);
+            else {
+                /* Both output paths follow the playing track, even before its first PSG note. */
+                seq->player->lfo[seq->slot][e->track].running=1;
+                seq->player->psg_lfo[seq->slot][e->track].running=1;
+                track_note_on(seq->player,seq->slot,e->track,e->value,e->velocity,e->priority);
+            }
         }
         seq->tick++;
     }

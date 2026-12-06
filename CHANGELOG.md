@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule track vibrato speed and depth and accept the AKLE-tested LFODL operand.
+
 - Schedule pitch bend and bend range on held pitched PCM and PSG notes.
 
 - Schedule track volume and pan changes across PCM and PSG voices on Native and WASM.

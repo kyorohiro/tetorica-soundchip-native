@@ -1553,13 +1553,23 @@ for (const c of bendCases) {
   notes.push([18,2,0,48,0],[18,2,0,72,0]);
   duets.push({...c,name:'bend '+c.source+' '+c.change,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes,source,change} of duets) {
+const lfoCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-lfo.json',import.meta.url)));
+assert.deepEqual(lfoCases.map(c=>[c.group,c.delay]),[['solo',0],['solo',4],['duet',0],['duet',4]]);
+for (const c of lfoCases) {
+  const notes=[[0,9,0,8,0],[0,11,0,c.delay,0],[0,10,0,8,0],[0,1,0,48,100]];
+  if (c.group==='duet') notes.push([6,4,0,1,0],[6,1,0,72,127]);
+  notes.push([12,9,0,17,0],[16,10,0,0,0],[22,2,0,48,0]);
+  if (c.group==='duet') notes.push([22,2,0,72,0]);
+  duets.push({...c,name:'vibrato '+c.group+' delay '+c.delay,source:'pitched',notes,
+    fixtureArgs:['sequence-lfo',c.group,String(c.delay)],observed:notes.map(n=>n[0]),bpm:150});
+}
+for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes,source,change,fixtureArgs} of duets) {
   const tempo=bpm/2;
   if (browser) assert.deepEqual(browser,observed);
   const schedule=browser?[...observed,4]:observed; // Six note events and the tempo event at tick 4.
-  const native=fixture && execFileSync(resolve(fixture),change?['sequence-bend',source,change]:mix?['sequence-mix',mix]:order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]);
+  const native=fixture && execFileSync(resolve(fixture),fixtureArgs ?? (change?['sequence-bend',source,change]:mix?['sequence-mix',mix]:order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]));
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(1024);
-  const events=buf+260,regs=events+108,out=regs+84;
+  const events=buf+260,regs=events+12*(notes?.length ?? 7),out=regs+84;
   let seq=0,effect=0,pos=0;
   try {
     if (wasm) {
@@ -1614,3 +1624,4 @@ console.log('Player clocks: bass alone, Square 2 alone and both matched AKLE acr
 console.log('Sequenced VOICE before/after note-on: Square 2 writes and 35840 FIFO bytes matched AKLE');
 console.log('Sequenced VOL/PAN: four AKLE controls, PSG routing and writes, 71680 FIFO bytes matched');
 console.log('Sequenced BEND/BENDR: six AKLE cases, Square 2 registers and 107520 FIFO bytes matched');
+console.log('Sequenced LFOS/MOD/LFODL: four AKLE captures, Square 2 writes and 71680 FIFO bytes matched');
