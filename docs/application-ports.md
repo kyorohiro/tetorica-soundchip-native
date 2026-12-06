@@ -646,3 +646,17 @@ The test starts at 150 BPM (24 ticks per quarter) and sets the tempo again at ti
 SkyEmu ran the AKLE driver with synthetic instruments. The browser's `compileSong` produced the observed event times in these three cases. Native and WASM each reproduced the ordered Square 2 register writes and the hashes of both FIFO streams for 40 updates per case (224 bytes per FIFO per update). This comparison covers a single tempo change on one player. Repeated tempo changes over long songs and other sequencer commands require further verification.
 
 Reproduce the observations with `node tetorica-gba-mp2k-synth/reference/capture-native-tempo-duet.mjs <local-AKLE-archive>` in hello_ymfm. The SDK test `tests/mp2k_pcm_parity.mjs` reads the resulting [timings, register writes and FIFO hashes](../reference/mp2k_pcm/tempo-duet.json).
+
+### Independent player clocks
+
+A second AKLE experiment uses two song headers and separate voice groups. Program 0 is a fixed-rate PCM bass in the BGM and Square 2 in the effect. The bass holds key 48 from tick 0 to 12. Its tempo changes from 150 to 90 BPM at tick 4 and returns to 150 BPM at tick 8. The effect stays at 150 BPM. Each solo control leaves the other song empty.
+
+| Capture | Bass attack / release update | Square 2 note gates (update) |
+| --- | --- | --- |
+| BGM alone | 0 / 15 | none |
+| Effect alone | silent | 6–10 and 14–17 |
+| Both players | 0 / 15 | 6–10 and 14–17 |
+
+Across 40 updates, both FIFO streams in the combined capture matched the bass-only capture. The ordered Square 2 writes matched the effect-only capture within each driver update. Exact CPU cycles differed when the second player was active. The SDK regression runs the same three cases with one sequence per player on Native and WASM, checking every update including the release tail. These tracks use separate hardware voices; this experiment does not measure contention between them.
+
+Run `reference/capture-native-player-clocks.mjs` in the Synth project with Node and the local AKLE GSF archive to reproduce the controls and [combined reference data](../reference/mp2k_pcm/player-clocks.json).
