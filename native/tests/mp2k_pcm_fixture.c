@@ -429,52 +429,66 @@ static mp2k_sequence *read_score(mp2k_tracks *p,unsigned slot) {
 
 /* The host reads JSON. This test pipe carries its numeric fields followed by
    the signed PCM bytes, then the little-endian score records. */
-static int check_compiled_score(int stems) {
+static mp2k_sequence *read_compiled_player(mp2k_tracks *p,unsigned slot,int paired,int8_t *waves[128],
+                                        mp2k_event events[128]) {
     unsigned programs,frames,tempo;
-    if (scanf("%u %u %u",&programs,&frames,&tempo)!=3 || programs>128 || frames!=224 || getchar()!='\n') return 1;
-    mp2k_tracks *p=mp2k_tracks_create(0,frames,48000,4);
-    int8_t *waves[128]={0};
-    int ok=p!=NULL;
+    if (scanf("%u %u %u",&programs,&frames,&tempo)!=3 || programs>128 || frames!=224 || getchar()!='\n') return NULL;
+    int ok=mp2k_tracks_player_set_group(p,slot,slot);
     for (unsigned i=0;ok && i<programs;i++) {
         unsigned kind,id,shape,len,loop,rate,root,a,d,s,r;
         ok=scanf("%u %u %u %u %u %u %u %u %u %u %u",&kind,&id,&shape,&len,&loop,&rate,&root,&a,&d,&s,&r)==11 &&
             getchar()=='\n' && id<128;
         if (!ok) break;
-        if (kind==1) ok=mp2k_tracks_group_square1_program(p,0,id,shape,rate,a,d,s,r);
-        else if (kind==2 || kind==4) ok=mp2k_tracks_group_psg_program(p,0,id,kind,shape,a,d,s,r);
+        if (kind==1) ok=mp2k_tracks_group_square1_program(p,slot,id,shape,rate,a,d,s,r);
+        else if (kind==2 || kind==4) ok=mp2k_tracks_group_psg_program(p,slot,id,kind,shape,a,d,s,r);
         else if (kind==5 || kind==6) {
             uint8_t map[128],pitches[128],pan[128];
             ok=fread(map,1,sizeof(map),stdin)==sizeof(map);
-            if (ok && kind==5) ok=mp2k_tracks_group_key_split(p,0,id,map);
+            if (ok && kind==5) ok=mp2k_tracks_group_key_split(p,slot,id,map);
             if (ok && kind==6) ok=fread(pitches,1,sizeof(pitches),stdin)==sizeof(pitches) &&
                 fread(pan,1,sizeof(pan),stdin)==sizeof(pan) &&
-                mp2k_tracks_group_drum_kit_pcm_pan(p,0,id,map,pitches,pan);
+                mp2k_tracks_group_drum_kit_pcm_pan(p,slot,id,map,pitches,pan);
         }
         else if (kind==3) {
             uint8_t packed[16];
             ok=fread(packed,1,sizeof(packed),stdin)==sizeof(packed) &&
-                mp2k_tracks_group_wave_program(p,0,id,id+1,packed,a,d,s,r);
+                mp2k_tracks_group_wave_program(p,slot,id,id+1,packed,a,d,s,r);
         }
         else if ((kind==0 || kind==8) && len && len<16777216) {
             waves[i]=malloc(len+1);
             ok=waves[i] && fread(waves[i],1,len+1,stdin)==len+1;
-            if (ok && kind==0) ok=mp2k_tracks_group_pitched_pcm_program(p,0,id,waves[i],len,loop,rate,root,a,d,s,r);
-            if (ok && kind==8) ok=mp2k_tracks_group_pcm_program(p,0,id,waves[i],len,loop,a,d,s,r);
+            if (ok && kind==0) ok=mp2k_tracks_group_pitched_pcm_program(p,slot,id,waves[i],len,loop,rate,root,a,d,s,r);
+            if (ok && kind==8) ok=mp2k_tracks_group_pcm_program(p,slot,id,waves[i],len,loop,a,d,s,r);
         } else ok=0;
     }
-    mp2k_event events[128];
+    unsigned limit=128;
+    if (paired && (scanf("%u",&limit)!=1 || limit>128 || getchar()!='\n')) return NULL;
     uint8_t bytes[12];
     size_t n,count=0;
-    while (ok && (n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
+    while (ok && (!paired || count<limit) && (n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
         if (n!=sizeof(bytes) || count==128) { ok=0; break; }
         uint32_t tick=bytes[0]|((uint32_t)bytes[1]<<8)|((uint32_t)bytes[2]<<16)|((uint32_t)bytes[3]<<24);
         events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8]};
     }
-    mp2k_sequence *seq=ok && !ferror(stdin)?mp2k_sequence_create(p,0,tempo,events,count):NULL;
-    ok=seq && render_capture(p,seq,NULL,stems);
-    mp2k_sequence_destroy(seq);
+    if (!ok || ferror(stdin) || (paired && count!=limit)) return NULL;
+    return mp2k_sequence_create(p,slot,tempo,events,count);
+}
+
+static int check_compiled_score(int stems,int paired) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t *waves[2][128]={{0}};
+    mp2k_event events[2][128];
+    mp2k_sequence *seq[2]={0};
+    int ok=p!=NULL;
+    for (unsigned slot=0;ok && slot<(paired?2u:1u);slot++) {
+        seq[slot]=read_compiled_player(p,slot,paired,waves[slot],events[slot]);
+        ok=seq[slot]!=NULL;
+    }
+    if (ok) ok=render_capture(p,seq[0],seq[1],stems);
+    for (unsigned slot=0;slot<2;slot++) mp2k_sequence_destroy(seq[slot]);
     mp2k_tracks_destroy(p);
-    for (unsigned i=0;i<programs;i++) free(waves[i]);
+    for (unsigned slot=0;slot<2;slot++)
+        for (unsigned i=0;i<128;i++) free(waves[slot][i]);
     return ok?0:1;
 }
 
@@ -888,8 +902,9 @@ int main(int argc, char **argv) {
     if (argc==2 && !strcmp(argv[1],"sequence-priority")) return check_sequence_priority(0,1);
     if (argc==3 && !strcmp(argv[1],"square2-priority") && (!strcmp(argv[2],"0") || !strcmp(argv[2],"1")))
         return check_sequence_priority(1,atoi(argv[2]));
-    if (argc==2 && !strcmp(argv[1],"compiled-score")) return check_compiled_score(0);
-    if (argc==2 && !strcmp(argv[1],"compiled-score-stems")) return check_compiled_score(1);
+    if (argc==2 && !strcmp(argv[1],"compiled-score")) return check_compiled_score(0,0);
+    if (argc==2 && !strcmp(argv[1],"compiled-score-stems")) return check_compiled_score(1,0);
+    if (argc==2 && !strcmp(argv[1],"compiled-pair")) return check_compiled_score(0,1);
     if (argc==4 && !strcmp(argv[1],"sequence-transpose"))
         return check_sequence_transpose(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==4 && !strcmp(argv[1],"sequence-lfo"))
