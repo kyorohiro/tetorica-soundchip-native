@@ -22,3 +22,26 @@ class VendorCredits(unittest.TestCase):
                 notes = [record, *component.glob("*UPSTREAM*.md"), *component.glob("*NOTICE*")]
                 self.assertTrue(any("https://" in path.read_text() for path in notes if path.is_file()),
                                 "Include a source URL in the component's documentation")
+
+    def test_native_imports_link_to_files_at_immutable_revisions(self):
+        import json
+        sources = json.loads((VENDOR.parent / "native/reference/SOURCES.json").read_text())
+        for entry in sources["entries"]:
+            with self.subTest(path=entry["file"]):
+                repo = entry.get("originRepository", sources["originRepository"])
+                path = entry["origin"].removeprefix(f"w/{repo}/")
+                rev = entry.get("originCommit", "[a-f0-9]{40}")
+                self.assertRegex(entry["sourceUrl"],
+                                 rf"^https://github\.com/kyorohiro/{re.escape(repo)}/blob/{rev}/{re.escape(path)}$")
+
+    def test_relative_links_in_component_docs_and_fixture_index(self):
+        index = VENDOR.parent / "reference/README.md"
+        for directory in index.parent.iterdir():
+            if directory.is_dir():
+                self.assertIn(f"]({directory.name}/)", index.read_text())
+        for record in [index, *VENDOR.glob("*/*.md")]:
+            for link in re.findall(r"\]\(([^ )]+)\)", record.read_text()):
+                if link.startswith(("#", "https:", "http:", "mailto:")):
+                    continue
+                with self.subTest(record=record, link=link):
+                    self.assertTrue((record.parent / link.split("#")[0]).exists())

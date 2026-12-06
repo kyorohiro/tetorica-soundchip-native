@@ -674,7 +674,9 @@
           "originPath": "third_party/mame-wonderswan/README.md",
           "originRepository": "https://github.com/kyorohiro/hello_ymfm_wasm",
           "originCommit": "23f1328260d38a67aad74894fe914b54a6578c81",
-          "sha256": "0633ec8b530b0c3bad13401638649d549f833cc97cedc6c9d0263ae60607220d"
+          "sha256": "7f82fb9fa565000b8bf07d9719e9f95e5f805e2e1fb27a6466809f285825af4c",
+          "originSha256": "0633ec8b530b0c3bad13401638649d549f833cc97cedc6c9d0263ae60607220d",
+          "adaptation": "Resolve the parent-project wrapper link at the recorded import revision."
         },
         {
           "path": "vendor/mame-wonderswan/upstream/wswansound.cpp",
@@ -1434,7 +1436,7 @@
         {
           "path": "vendor/libvgm-msm5205/README.md",
           "originPath": "third_party/libvgm-msm5205/README.md",
-          "sha256": "53ef04029add857e206b8f039a31b72d3274b5e377631ee4400350e0f1d915f7",
+          "sha256": "126bc2f19bb1625a5b02e0b3569aea559a7924da7d463338b47f27944ef5873e",
           "originSha256": "4ae997cefdc782d583cea0587839475e0c813a189151b5e3c1bbde8e457387bd",
           "adaptation": "SDK documentation amended to describe independently pinned upstream sources, license boundaries, and omitted framework dependencies; original imported README digest retained in originSha256"
         }
@@ -1472,7 +1474,7 @@
         {
           "path": "vendor/mame-okim6295/README.md",
           "originPath": "third_party/mame-okim6295/README.md",
-          "sha256": "56c31643a450029ade937c1738ccb8e59703394c30d003dad533d621fbe3700c",
+          "sha256": "385feb6a5dd9bfe7a15555403945561753e19c6a5c56b7e93eca4669d9df15d3",
           "originSha256": "c4f3c0182f7cce78f053932f700695d6a1f0cf3be2c094a2df9c4f33cb601d83",
           "adaptation": "SDK documentation amended to describe independently pinned upstream sources, license boundaries, and omitted framework dependencies; original imported README digest retained in originSha256"
         }

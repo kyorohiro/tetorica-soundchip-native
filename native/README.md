@@ -1169,6 +1169,11 @@ and adding separate YM2612/PSG handles after a left/right PWM-only audition.
 
 ## Embed DX7
 
+The FM21290 C++ register renderer follows kyorohiro’s [Tetorica browser model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/d98aa86767dbabfd15d6316ebde094a1f66fe1b5/docs/js/fm21290.js). Its 32 algorithm routes in
+[`fm21290_algorithms.inc`](src/fm21290_algorithms.inc) retain Google Inc.’s
+2012 Apache-2.0 attribution. See the [browser routing table](https://github.com/kyorohiro/hello_ymfm_wasm/blob/d98aa86767dbabfd15d6316ebde094a1f66fe1b5/docs/js/fm21290_algorithms.js), [original MSFA table](https://github.com/google/music-synthesizer-for-android/blob/f67d41d313b7dc85f6fb99e79e515cc9d208cfff/app/src/main/jni/fm_core.cc)
+and [license](../vendor/msfa/COPYING). The Synth’s [register notes](https://github.com/kyorohiro/hello_ymfm_wasm/blob/d98aa86767dbabfd15d6316ebde094a1f66fe1b5/docs/synth-fm21290/registers.md) cite the DX7 ROM analysis separately.
+
 The separate FM21290 Synth model renders a 16-slot YM21290/OPS register
 stream. Link `tetorica::fm21290` and include `<tetorica/fm21290.h>`.
 Create a handle with `fm21290_create(sample_rate)`, send CPU address/byte

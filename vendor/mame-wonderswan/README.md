@@ -118,7 +118,7 @@ sh scripts/build_wonderswan_wasm.sh /absolute/output/directory
 uses this directory directly and does not alter or extend the pinned
 `third_party/tetorica-soundchip-native` SDK snapshot.
 
-The synchronous JavaScript wrapper is [web/wonderswan.js](../../web/wonderswan.js).
+The synchronous JavaScript wrapper is [web/wonderswan.js](https://github.com/kyorohiro/hello_ymfm_wasm/blob/23f1328260d38a67aad74894fe914b54a6578c81/web/wonderswan.js).
 From the repository root, run the native/WASM checks and optional browser checks:
 
 ```sh

@@ -76,9 +76,11 @@ def wasm_payload(directory, source_zip, source, inventory):
     # Preserve component notices next to the binary and embed the exact source
     # archive; consumers need no surviving remote repository to obtain it.
     license_paths = {name for component in inventory.get('components', []) for name in component.get('licenseFiles', [])}
+    source_guides = {"vendor/README.md", "reference/README.md", "reference/javascript/README.md",
+                    "native/reference/SOURCES.json"}
     for name, content in source.items():
         component_readme = name.startswith("vendor/") and len(Path(name).parts) == 3 and Path(name).name == "README.md"
-        if component_readme or name == "vendor/README.md" or name in license_paths or name.startswith("catalog/") or name in ("README.md", "LICENSE", "LICENSE.tools", "LICENSES.md", "CHANGELOG.md", "sdk.json") or name.startswith("vendor/") and any(token in Path(name).name.lower() for token in ("license", "copying", "copyright", "notice", "authors", "upstream")):
+        if component_readme or name in source_guides or name in license_paths or name.startswith("catalog/") or name in ("README.md", "LICENSE", "LICENSE.tools", "LICENSES.md", "CHANGELOG.md", "sdk.json") or name.startswith("vendor/") and any(token in Path(name).name.lower() for token in ("license", "copying", "copyright", "notice", "authors", "upstream")):
             payload[name] = content
     relative_source = "sources/" + source_zip.name
     payload[relative_source] = source_zip.read_bytes()

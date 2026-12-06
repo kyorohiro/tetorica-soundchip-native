@@ -85,6 +85,14 @@ Analyzer engines, with no sample ROM or third-party music bundled. Their vendor 
 
 libvgm's unmarked integration headers, support implementation, and player code are not included. Its [license discussion](https://github.com/ValleyBell/libvgm/issues/129) reports incomplete per-module assignment; the license of an emulator source file is not extended to the surrounding framework. MAME's included OKIM6295/ADPCM files likewise retain their own BSD declarations; the complete MAME framework is not bundled.
 
+The [comparison source index](reference/README.md) maps the SDK fixtures to
+the Synth and Analyzer models and their credits. For imported Native wrappers,
+headers, fixtures and MSFA overrides, find the SDK path in
+[native/reference/SOURCES.json](native/reference/SOURCES.json). Each
+`sourceUrl` opens a Git revision whose file bytes match `originSha256`.
+Where the original import revision was unrecorded, this identifies a verified
+copy of the source bytes. The `adaptation` field describes the SDK changes.
+
 ## Source and binary releases
 
 Source releases include the collected sources, license texts, provenance

@@ -43,6 +43,8 @@ Mute controls silence the output while decoder timing continues. Rendering and a
 
 ## MSM5205
 
+[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/msm5205audioengine.js) · [Device authors, upstream code and license](../../vendor/libvgm-msm5205/README.md)
+
 ```js
 const engine = new Msm5205AudioEngine({
   clock: 384_000,
@@ -71,6 +73,8 @@ The chip clock must be an integer from 1 to `0x3fffffff`; the output rate must b
 Registers 3, 6, and 7 are accepted without an effect. Automatic modes consume queued nibbles according to the chip clock and divider. An empty FIFO holds the decoder's current sample. `setMsm5205Muted(boolean)` controls output mute. `reset()` clears the FIFO and restores the constructor's divider and bit-width selection.
 
 ## OKIM6295
+
+[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/okim6295audioengine.js) · [Device authors, upstream code and license](../../vendor/mame-okim6295/README.md)
 
 ```js
 const engine = new Oki6295AudioEngine({
