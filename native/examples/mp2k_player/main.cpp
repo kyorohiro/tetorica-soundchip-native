@@ -145,6 +145,8 @@ public:
                 load(path,json(path),slot,slot);
             }
         } else load(root,manifest,0,0);
+        unsigned master=number(manifest.get("pcmMaster",15),15);
+        require(mp2k_tracks_set_pcm_master(tracks.get(),master),"Invalid PCM master");
         unsigned depth=number(manifest.get("reverbDepth",0),127);
         require(mp2k_tracks_set_reverb(tracks.get(),depth),"Unsupported reverb configuration");
     }
