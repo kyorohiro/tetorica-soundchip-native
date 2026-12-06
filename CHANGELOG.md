@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add track program selection and held-note release routing for fixed-rate PCM, Square 2 and Noise.
+
 - Add Noise key mapping, short/long LFSR output and envelope control for two measured driver images.
 
 - Add the Wave channel, program selection and two measured driver envelope profiles.

@@ -3,6 +3,7 @@
 #include "tetorica/mp2k_square.h"
 #include "tetorica/mp2k_wave.h"
 #include "tetorica/mp2k_noise.h"
+#include "tetorica/mp2k_tracks.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -220,11 +221,41 @@ static int check_noise(unsigned profile) {
     return ok?0:1;
 }
 
+static int check_tracks(unsigned profile,unsigned frames) {
+    mp2k_tracks *p=mp2k_tracks_create(profile,frames,48000,4);
+    int8_t wave[257],a[224],b[224];
+    memset(wave,64,sizeof(wave));
+    int ok=frames<=224 && mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128) &&
+        mp2k_tracks_psg_program(p,1,2,2,0,0,15,0) && mp2k_tracks_psg_program(p,2,4,7,0,0,15,0);
+    unsigned op,track,value;
+    while (ok && scanf("%u %u %u",&op,&track,&value)==3) {
+        if (op==0) ok=mp2k_tracks_select(p,track,value);
+        else if (op==1) ok=mp2k_tracks_note_on(p,track,value);
+        else if (op==2) mp2k_tracks_note_off(p,track,value);
+        else if (op==3 && track<=805 && value<=frames) {
+            uint8_t writes[24];
+            unsigned n=mp2k_tracks_tick(p,writes);
+            float square[805],noise[805];
+            mp2k_tracks_psg_render(p,track,square,noise);
+            unsigned active=0;
+            for (unsigned i=0;i<track;i++) {
+                if (square[i]!=0) active|=1;
+                if (noise[i]!=0) active|=2;
+            }
+            ok=mp2k_tracks_pcm_render(p,value,a,b) && putchar(n)!=EOF &&
+                fwrite(writes,2,n,stdout)==n && fwrite(a,1,value,stdout)==value && fwrite(b,1,value,stdout)==value && putchar(active)!=EOF;
+        } else ok=0;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 4 && strcmp(argv[1],"tracks")==0) return check_tracks(atoi(argv[2]),atoi(argv[3]));
     if (argc == 3 && strcmp(argv[1],"noise")==0) return check_noise(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"wave")==0) return check_wave(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"sweep")==0) return check_sweep(atoi(argv[2]));

@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#ifndef TETORICA_MP2K_TRACKS_H
+#define TETORICA_MP2K_TRACKS_H
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct mp2k_tracks mp2k_tracks;
+/* One player, 16 zero-based tracks, 128 programs and 1..12 PCM slots.
+   Noise profiles match mp2k_noise_profile. All sample memory is borrowed. */
+mp2k_tracks *mp2k_tracks_create(unsigned profile, unsigned update_frames, unsigned host_rate, unsigned slots);
+void mp2k_tracks_destroy(mp2k_tracks *player);
+/* Fixed-rate looping PCM. wave has length+1 readable signed bytes. */
+int mp2k_tracks_pcm_program(mp2k_tracks *player,unsigned program,const int8_t *wave,
+    uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
+int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
+    unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+int mp2k_tracks_select(mp2k_tracks *player,unsigned track,unsigned program);
+/* Full velocity, centered pan, full volume. Call before the relevant driver tick. */
+int mp2k_tracks_note_on(mp2k_tracks *player,unsigned track,unsigned key);
+void mp2k_tracks_note_off(mp2k_tracks *player,unsigned track,unsigned key);
+/* Ordered PSG pairs, offsets from 0x04000000. Returns number of pairs. */
+unsigned mp2k_tracks_tick(mp2k_tracks *player,uint8_t writes[24]);
+int mp2k_tracks_pcm_render(mp2k_tracks *player,unsigned frames,int8_t *a,int8_t *b);
+void mp2k_tracks_psg_render(mp2k_tracks *player,unsigned frames,float *square,float *noise);
+#ifdef __cplusplus
+}
+#endif
+#endif

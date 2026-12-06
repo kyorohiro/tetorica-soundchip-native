@@ -153,6 +153,14 @@ The CH4 key table depends on the measured driver image. For example, playback ke
 
 Regenerate `reference/mp2k_pcm/noise.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-noise.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` in hello_ymfm. For each image the fixture checks all 128 pitch codes plus five keys × two widths × three gates (short, envelope, and retrigger one update after release). Tests compare ordered register writes per update, settled audible level transitions within 16 output samples, and the first 40 short-gate/retrigger waveform edges within five samples at 48 kHz. Transitions lasting fewer than four samples between CPU writes are excluded from the level comparison. The oscillator models the observed 48 kHz SkyEmu sampling limit. Accuracy on physical GBA hardware, other driver images, and live noise pitch edits remains unmeasured.
 
+### Track program changes during mixed PCM and PSG playback
+
+The `mp2k_tracks` event API accepts resolved program selections and tied notes on 16 tracks. The current integration covers fixed-rate looping PCM, Square 2 and Noise at full velocity and centered pan. PCM and PSG have separate render clocks. The caller supplies driver updates and manages the host output mix. Same-voice contention between PSG tracks, overlapping repeats of an identical track/key, and other program types are outside this comparison.
+
+Regenerate `reference/mp2k_pcm/tracks.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-tracks.mjs KLONOA_ZIP GUILTY_GEAR_ZIP`. The instrumented SkyEmu run records CPU cycle timestamps for both FIFO streams and PSG writes together. The synthetic score holds a constant looping PCM tone on track 0. Track 1 keys Square 2 at update 0, selects Noise at 4, keys Noise at 8, releases the square key at 12, then releases the noise key at 16 alongside the PCM key.
+
+Both drivers leave Square 2 sounding through the program change and noise key-on. Releasing its input key silences only Square 2. PCM stays at FIFO A/B levels 31/30 until its release, then falls through 15, 7, 3 and 1. Native and WASM tests compare every post-start FIFO byte and the ordered PSG writes per update. Startup FIFO lead is 480 bytes per side in Klonoa (224 bytes/update) and 224 in Guilty Gear (96 bytes/update), as in the earlier PCM program-switch capture. The first nonzero FIFO A write follows the first Square 2 duty write by 288632 and 313214 CPU cycles respectively. The standalone renderer models driver updates and exposes the PCM block immediately; reproducing DMA delivery at CPU-cycle precision remains outside the renderer.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |

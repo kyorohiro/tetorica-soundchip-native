@@ -33,6 +33,16 @@ key (0–127), width (7 or 15), peak (0–15), and four PSG envelope codes to
 returns up to six I/O offset/value pairs (base 0x04000000) in a 12-byte buffer.
 Render mono samples between updates with `mp2k_noise_render`.
 
+For a single player with mixed tracks, include `tetorica/mp2k_tracks.h`.
+Register a fixed-rate looping PCM, Square 2 or Noise program, select it on a
+zero-based track, then call note_on. Keep the PCM sample storage alive until
+all voices using it have finished. Send note_off with the original track and
+key even after selecting another program. Once per driver update call
+`mp2k_tracks_tick`, render one block of PCM at the configured update length,
+and render the two PSG outputs at the host rate for the same duration.
+The player supplies centered, full-volume notes and leaves output mixing to
+the host.
+
 Original BSD-3-Clause Tetorica implementation. The parity measurements use
 synthetic stimuli on fingerprinted driver images in SkyEmu. Game and SDK assets are not
 required to build or use this directory.

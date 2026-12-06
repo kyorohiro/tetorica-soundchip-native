@@ -1360,7 +1360,10 @@
         "native/include/tetorica/mp2k_wave.h",
         "vendor/tetorica-mp2k/mp2k_noise.c",
         "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
-        "native/include/tetorica/mp2k_noise.h"
+        "native/include/tetorica/mp2k_noise.h",
+        "vendor/tetorica-mp2k/mp2k_tracks.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
+        "native/include/tetorica/mp2k_tracks.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
@@ -1410,9 +1413,10 @@
         "reference/mp2k_pcm/squares.json",
         "reference/mp2k_pcm/sweep.json",
         "reference/mp2k_pcm/wave.json",
-        "reference/mp2k_pcm/noise.json"
+        "reference/mp2k_pcm/noise.json",
+        "reference/mp2k_pcm/tracks.json"
       ],
-      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams. Wave RAM, note gates, NR32 envelopes and mono rendering compared across 58 Klonoa and Guilty Gear traces. Noise key mappings and 60 width, gate and envelope captures on the same two images."
+      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams. Wave RAM, note gates, NR32 envelopes and mono rendering compared across 58 Klonoa and Guilty Gear traces. Noise key mappings and 60 width, gate and envelope captures on the same two images. Two mixed-track PCM and Square 2 to Noise program-switch traces."
     }
   ],
   "nativeOnlyInstruments": [

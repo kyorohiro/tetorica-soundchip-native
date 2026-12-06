@@ -597,3 +597,67 @@ for (const [profile,{pitches,cases}] of noiseProfiles.entries()) {
   }
 }
 console.log('MP2K Noise: 256 key mappings and 60 envelope, width and retrigger captures');
+
+const mixedTracks=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/tracks.json',import.meta.url)));
+for (const [profile,{frames,lead,writes,fifo,track}] of mixedTracks.entries()) {
+  const commands=[], duration=fifo.A.length-lead;
+  assert.equal(fifo.A.length,fifo.B.length);
+  for (let t=0;t*frames<duration;t++) {
+    if (t===0) commands.push([0,0,0],[1,0,48],[0,1,1],[1,1,60]);
+    if (t===4) commands.push([0,1,2]);
+    if (t===8) commands.push([1,1,67]);
+    if (t===12) commands.push([2,1,60]);
+    if (t===16) commands.push([2,0,48],[2,1,67]);
+    const boundary=tick=>Math.round(Math.min(tick,duration/frames)*280896*48000/16777216);
+    commands.push([3,boundary(t+1)-boundary(t),Math.min(frames,duration-t*frames)]);
+  }
+  const native=fixture && execFileSync(resolve(fixture),['tracks',String(profile),String(frames)],
+    {input:commands.map(c=>c.join(' ')).join('\n')});
+  const p=wasm && wasm._mp2k_tracks_create(profile,frames,48000,4);
+  const buf=wasm && wasm._malloc(260+24+2*frames+2*805*4);
+  let cursor=0, tick=0, sample=lead;
+  try {
+    if (wasm) {
+      assert.ok(p && buf);
+      wasm.HEAPU8.fill(64,buf,buf+257);
+      assert.equal(wasm._mp2k_tracks_pcm_program(p,0,buf,256,0,255,255,255,128),1);
+      assert.equal(wasm._mp2k_tracks_psg_program(p,1,2,2,0,0,15,0),1);
+      assert.equal(wasm._mp2k_tracks_psg_program(p,2,4,7,0,0,15,0),1);
+    }
+    for (const [op,ch,value] of commands) {
+      if (op!==3) {
+        if (wasm && op===0) assert.equal(wasm._mp2k_tracks_select(p,ch,value),1);
+        if (wasm && op===1) assert.equal(wasm._mp2k_tracks_note_on(p,ch,value),1);
+        if (wasm && op===2) wasm._mp2k_tracks_note_off(p,ch,value);
+        continue;
+      }
+      const pairs=writes.filter(([clock])=>Math.round(clock/280896)===tick).flatMap(([,addr,v])=>[addr,v]);
+      const packed=[pairs.length/2,...pairs];
+      for (const side of ['A','B']) {
+        for (let i=0;i<value;i++) {
+          const change=fifo[side].changes.findLast(([index])=>index<=sample+i);
+          packed.push(change[2]&255);
+        }
+      }
+      packed.push((tick<12?1:0) | (tick>=8 && tick<16?2:0));
+      if (native) {
+        assert.deepEqual(Array.from(native.subarray(cursor,cursor+packed.length)),packed,track+' native tick '+tick);
+        cursor+=packed.length;
+      }
+      if (wasm) {
+        const out=buf+260, a=out+24, b=a+frames;
+        const square=b+frames, noise=square+805*4;
+        const n=wasm._mp2k_tracks_tick(p,out);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,value,a,b),1);
+        wasm._mp2k_tracks_psg_render(p,ch,square,noise);
+        const audible=ptr=>wasm.HEAPF32.subarray(ptr/4,ptr/4+ch).some(v=>v!==0);
+        const mask=Number(audible(square)) | (Number(audible(noise))<<1);
+        assert.deepEqual([n,...wasm.HEAPU8.subarray(out,out+n*2),...wasm.HEAPU8.subarray(a,a+value),
+          ...wasm.HEAPU8.subarray(b,b+value),mask],packed,track+' wasm tick '+tick);
+      }
+      sample+=value; tick++;
+    }
+    if (native) assert.equal(cursor,native.length);
+  } finally { if (wasm) { wasm._mp2k_tracks_destroy(p); wasm._free(buf); } }
+}
+console.log('MP2K mixed tracks: PCM FIFO A/B and Square 2 / Noise writes across held-note program changes on two drivers');
