@@ -3271,7 +3271,8 @@
         "reference/mp2k_pcm/sequence-bend.json",
         "reference/mp2k_pcm/sequence-lfo.json",
         "reference/mp2k_pcm/sequence-transpose.json",
-        "reference/mp2k_pcm/sequence-priority.json"
+        "reference/mp2k_pcm/sequence-priority.json",
+        "reference/mp2k_pcm/square2-priority.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3628,6 +3629,10 @@
         {
           "path": "reference/mp2k_pcm/sequence-priority.json",
           "sha256": "aaf45be49f06f3861fceac8566fcd3c604fba84f288ddc874c20866263d02495"
+        },
+        {
+          "path": "reference/mp2k_pcm/square2-priority.json",
+          "sha256": "0ae1e8db9417d8ae9aebcdd8088f732ca17c7719aca2453c8dba14901e4b4bff"
         }
       ]
     }

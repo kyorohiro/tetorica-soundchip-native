@@ -1680,3 +1680,44 @@ for (const {mode,states,fifo} of priorityCases) {
   } finally { if (wasm) { for (const handle of seq) wasm._mp2k_sequence_destroy(handle); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Sequence priority: seven AKLE captures, single-slot ownership and 125440 FIFO bytes matched');
+
+const squarePriority=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/square2-priority.json',import.meta.url)));
+assert.deepEqual(squarePriority.map(c=>[c.bg,c.mode]),[0,1].flatMap(bg=>['control','before','after','tie'].map(mode=>[bg,mode])));
+for (const {bg,mode,frames} of squarePriority) {
+  const bass=[[0,6,0,0,0,0],[2,1,0,67,127,4],[10,2,0,67,0,0],[26,1,0,75,127,4],[30,2,0,75,0,0]];
+  if (mode!=='control') bass.splice(mode==='after'?2:1,0,[2,14,0,mode==='tie'?4:8,0,0]);
+  const effect=[[0,6,0,127,0,0],[6,1,0,67,127,8],[14,2,0,67,0,0]];
+  const scores=[bass,effect],input=scores.map(s=>[s.length,...s.map(e=>e.join(' '))].join('\n')).join('\n');
+  const native=fixture && execFileSync(resolve(fixture),['square2-priority',String(bg)],{input});
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,1), buf=wasm && wasm._malloc(256),seq=[];
+  let pos=0;
+  try {
+    if (wasm) for (const [group,score] of scores.entries()) {
+      const slot=bg^group;
+      assert.equal(wasm._mp2k_tracks_group_psg_program(p,group,0,2,2,0,0,8,1),1);
+      assert.equal(wasm._mp2k_tracks_player_set_group(p,slot,group),1);
+      assert.equal(wasm._mp2k_tracks_player_select(p,slot,0,0),1);
+      score.forEach(([tick,...args],i)=>wasm.HEAPU8.set([tick,0,0,0,...args,0,0,0],buf+i*12));
+      seq[slot]=wasm._mp2k_sequence_create(p,slot,75,buf,score.length);
+      assert.ok(seq[slot]);
+    }
+    assert.equal(frames.length,40);
+    for (const [tick,{state,route,writes}] of frames.entries()) {
+      const expected=[...state,route,writes.length/2,...writes],label=[bg,mode,tick].join('/');
+      if (native) {
+        const end=pos+7+2*native[pos+6];
+        assert.deepEqual([...native.subarray(pos,end)],expected,'native '+label);
+        pos=end;
+      }
+      if (wasm) {
+        wasm._mp2k_sequence_step(seq[0]); wasm._mp2k_sequence_step(seq[1]);
+        const n=wasm._mp2k_tracks_tick_all(p,buf);
+        assert.equal(wasm._mp2k_tracks_player_psg_status(p,2,buf+128),1);
+        assert.deepEqual([...wasm.HEAPU8.subarray(buf+128,buf+133),wasm._mp2k_tracks_psg_route(p)&0x22,n,
+          ...wasm.HEAPU8.subarray(buf,buf+2*n)],expected,'wasm '+label);
+      }
+    }
+    if (native) assert.equal(pos,native.length);
+  } finally { if (wasm) { for (const handle of seq) wasm._mp2k_sequence_destroy(handle); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Sequenced Square 2 priority: eight AKLE captures, ownership, routing and ordered writes matched');

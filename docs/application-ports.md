@@ -746,3 +746,18 @@ The four writes above target byte 29 of the BGM track in emulated RAM. The owner
 Two additional scores placed bytes `BA 08` on either side of key 48 and restored tempo with an explicit tempo event on the same tick. Both matched the control in slot state and FIFO output. The mapping of this byte sequence to a track-priority command remains unconfirmed for AKLE. The SDK's explicit PRIO event models the observed track-byte writes.
 
 Reproduce the [seven cases](../reference/mp2k_pcm/sequence-priority.json) with `node reference/capture-native-sequence-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. Native and WASM each compare 40 updates per case, including owner, key, allocation priority, envelope level and both 224-byte FIFO blocks.
+
+### Track priority when two players request Square 2
+
+The same AKLE driver was given two Square 2 scores, BGM on the left and an effect on the right. Both requested key 67. BGM played at tick 2, the effect at tick 6, then each released its own note at ticks 10 and 14 respectively. The RAM probe changed only the BGM track's priority offset, as in the PCM comparison above.
+
+| BGM offset edit | BGM priority at attack | Owner at tick 6 with BGM in slot 0 | Owner at tick 6 with BGM in slot 1 |
+| --- | ---: | --- | --- |
+| No edit | 4 | Effect | Effect |
+| +8 before attack | 12 | BGM | Effect |
+| +8 after attack | 4 | Effect | Effect |
+| +4 before attack | 8 | BGM | Effect |
+
+The effect requested priority 8 in both player orders. In the six takeovers, the BGM release at tick 10 left the effect held, routed right, with no Square 2 writes. Its own release at tick 14 started the envelope tail. In the two rejected requests, routing stayed left and BGM released at tick 10. On the next BGM attack (key 75, tick 26), the after-attack edit gave priority 12. The earlier PCM result with BGM in slot 1 cannot be applied to Square 2: on this driver slot 0 could take Square 2 even from the higher-priority held note.
+
+Regenerate the [eight traces](../reference/mp2k_pcm/square2-priority.json) with `node reference/capture-native-square2-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. The SDK parity test compares owner, original key, priority, gate, stereo routing and ordered register writes on each of 40 updates for each score.
