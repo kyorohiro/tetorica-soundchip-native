@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add shared PCM reverb for 12 driver rate modes with live depth changes.
+
 - Add physical PCM slot selection with per-note priority and key-off tracking.
 
 - Add per-note pseudo-echo and expose channel stage and envelope level for slot lifecycle tracking.

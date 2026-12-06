@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
@@ -301,3 +302,58 @@ for (const {name,limit,requests,A,B} of allocations) {
 assert.equal(allocations.length,55);
 assert.equal(rejected,15);
 console.log('MP2K allocation: 55 RAM assignment traces, 15 rejected notes and 616000 post-start FIFO bytes matched');
+
+const reverbCases = JSON.parse(await readFile(new URL('../reference/mp2k_pcm/reverb.json',import.meta.url)));
+for (const {mode, update, onset, depth, amplitude, gains, frames, sha256} of reverbCases) {
+  const dry = gains.map(gain => {
+    const side = Buffer.alloc(frames);
+    if (mode === 'dense-echo') {
+      for (let i = 0; i < 2304; i++) side[onset+i] = 3 * (((i%256-128)*gain) >> 8);
+    } else side[onset] = (amplitude*gain) >> 8;
+    return side;
+  });
+  const changes = [[0,depth]];
+  if (mode === 'live-reverb') {
+    for (const [tick,value] of [[7,0],[8,127],[13,32]]) changes.push([onset+tick*update,value]);
+  }
+  for (const blockSize of [frames,317]) {
+    const blocks = [];
+    for (let change = 0; change < changes.length; change++) {
+      const [start,value] = changes[change];
+      const end = changes[change+1]?.[0] ?? frames;
+      for (let i = start; i < end; i += blockSize) blocks.push([i,Math.min(end-i,blockSize),value]);
+    }
+    const verify = sides => {
+      assert.deepEqual(sides.map(s => createHash('sha256').update(s).digest('hex')),sha256,mode);
+    };
+    if (fixture) {
+      const input = Buffer.concat(blocks.flatMap(([i,n,value]) =>
+        [Buffer.from(n+' '+value+'\n'), ...dry.map(s => s.subarray(i,i+n))]));
+      const result = execFileSync(resolve(fixture),['reverb',String(update)],{input});
+      const sides = [Buffer.alloc(frames),Buffer.alloc(frames)];
+      let offset = 0;
+      for (const [i,n] of blocks) for (const side of sides) {
+        result.copy(side,i,offset,offset+n);
+        offset += n;
+      }
+      assert.equal(result.length,offset);
+      verify(sides);
+    }
+    if (wasm) {
+      const r = wasm._mp2k_pcm_reverb_create(update);
+      const p = wasm._malloc(2*frames);
+      assert.ok(r && p);
+      try {
+        wasm.HEAPU8.set(dry[0],p);
+        wasm.HEAPU8.set(dry[1],p+frames);
+        for (const [i,n,value] of blocks)
+          assert.equal(wasm._mp2k_pcm_reverb_process(r,value,n,p+i,p+frames+i),1);
+        verify([0,1].map(s => wasm.HEAPU8.subarray(p+s*frames,p+(s+1)*frames)));
+      } finally {
+        wasm._free(p);
+        wasm._mp2k_pcm_reverb_destroy(r);
+      }
+    }
+  }
+}
+console.log('MP2K shared reverb: '+reverbCases.length+' AKLE captures match in full and 317-sample blocks');

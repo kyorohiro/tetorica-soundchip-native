@@ -3100,7 +3100,8 @@
         "reference/mp2k_pcm/control-off-sustain-A.bin",
         "reference/mp2k_pcm/control-off-sustain-B.bin",
         "reference/mp2k_pcm/pseudo-echo.json",
-        "reference/mp2k_pcm/allocation.json"
+        "reference/mp2k_pcm/allocation.json",
+        "reference/mp2k_pcm/reverb.json"
       ],
       "licenseFiles": [
         "LICENSE"
@@ -3108,11 +3109,11 @@
       "files": [
         {
           "path": "native/src/mp2k_pcm.c",
-          "sha256": "bec707625de50e8d8988853c4c87121141f5c1678eace68b6895f8546b331263"
+          "sha256": "9907bdb0037070fa6a5c486b4b1fa48ca8dadf45d99022ed4fbb4a22e1d9ec9f"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
-          "sha256": "116840b64a50adf0b0ad551a852f000cb277cac27a8b616d6dabec4574faadfa"
+          "sha256": "0b23e8c17149231d661bb5deb88bd1882ab054223da64eafcfaef8410e5d13ba"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3245,6 +3246,10 @@
         {
           "path": "reference/mp2k_pcm/allocation.json",
           "sha256": "086e4495427b1f0bc8e5a70cc4311dd38a21db1ab7d18b883d74915706a924be"
+        },
+        {
+          "path": "reference/mp2k_pcm/reverb.json",
+          "sha256": "9a6f4771f1f96c0ce04aca066b478d4b480b46717c13ea2b1c804e22e5e08489"
         },
         {
           "path": "LICENSE",

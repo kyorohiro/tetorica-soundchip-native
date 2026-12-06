@@ -101,11 +101,31 @@ static int check_allocation(unsigned limit, int echo) {
     return !(ok && cursor==sizeof(a) && fwrite(a,1,cursor,stdout)==cursor && fwrite(b,1,cursor,stdout)==cursor);
 }
 
+// Each input block starts with "frames depth" and a newline, then A and B.
+static int check_reverb(unsigned update_frames) {
+    mp2k_pcm_reverb *r = mp2k_pcm_reverb_create(update_frames);
+    if (!r) return 1;
+    unsigned frames, depth;
+    int ok = 1, fields;
+    while (ok && (fields = scanf("%u %u", &frames, &depth)) != EOF) {
+        if (fields != 2 || getchar() != '\n' || frames > 262144) { ok = 0; break; }
+        int8_t *a = malloc(frames + 1), *b = malloc(frames + 1);
+        ok = a && b && fread(a,1,frames,stdin) == frames && fread(b,1,frames,stdin) == frames &&
+            mp2k_pcm_reverb_process(r,depth,frames,a,b) &&
+            fwrite(a,1,frames,stdout) == frames && fwrite(b,1,frames,stdout) == frames;
+        free(a);
+        free(b);
+    }
+    mp2k_pcm_reverb_destroy(r);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"reverb")==0) return check_reverb(atoi(argv[2]));
     if (argc == 4 && strcmp(argv[1],"allocate")==0) return check_allocation(atoi(argv[2]),atoi(argv[3]));
     if ((argc == 6 || argc == 10) && strcmp(argv[1],"channel")==0) return check_channel(argc,argv);
     if (argc == 4 && strcmp(argv[1],"reader")==0) return check_reader(argv);

@@ -58,6 +58,16 @@ int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
 int mp2k_pcm_choose_slot(mp2k_pcm_channel *const *channels, const uint32_t *tracks,
     const uint8_t *priorities, unsigned count, uint32_t track, uint8_t priority);
 
+// Shared post-mix reverb. update_frames selects an observed AKLE rate mode.
+// Process distinct signed FIFO buffers in place, including silence after key-off.
+// Pass the effective 0..127 depth at each block (split at driver updates
+// when changing depth). Depth zero still advances and records history.
+typedef struct mp2k_pcm_reverb mp2k_pcm_reverb;
+mp2k_pcm_reverb *mp2k_pcm_reverb_create(unsigned update_frames);
+void mp2k_pcm_reverb_destroy(mp2k_pcm_reverb *reverb);
+int mp2k_pcm_reverb_process(mp2k_pcm_reverb *reverb, unsigned depth,
+    uint32_t frames, int8_t *fifo_a, int8_t *fifo_b);
+
 // Dry PCM stage. Each frame contains one signed sample per voice (0..12).
 // Gains are resolved byte coefficients, constant for this block. In the AKLE
 // reference FIFO A is right, FIFO B is left. Buffers must not overlap.

@@ -1,0 +1,322 @@
+[
+  {
+    "mode": "f96-reverb",
+    "update": 96,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 208,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 14608,
+    "sha256": [
+      "4455064e782f9e00ed364cb3bc75b5b0eb4fcc3a876aa28c52aa9aa6ac24d56c",
+      "76f919e8a0464b3a50966e25ec10a9997b200b6490eabf2e0e3ea3cc680f71ed"
+    ]
+  },
+  {
+    "mode": "f132-reverb",
+    "update": 132,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 292,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 20080,
+    "sha256": [
+      "c759be34d537c30fed3d2afe49092e053a37beaa1dada95001f94a01340e10e4",
+      "21494d25cf7af5ea24391acb1ec1b1b58a8ce415ba5f814f980767ae70a1cc65"
+    ]
+  },
+  {
+    "mode": "f176-reverb",
+    "update": 176,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 384,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 26768,
+    "sha256": [
+      "6690c240acf2ebf676551d2fe1b3c8c6d0223ef98a502f0349696a12df65c5b8",
+      "ebf109adc4fe91f2992162bf6114bd24410280d00cfd7db6173a3baa0d149590"
+    ]
+  },
+  {
+    "mode": "reverb",
+    "update": 224,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 480,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 34080,
+    "sha256": [
+      "915cc5a8a7fd8f855f6e0229d07513cd827e63fd5fdcf8c7e6057262cce65ec1",
+      "acce575ee090ac9d89172c84d68e44a75ae6bd9d925f12259190177edd57219c"
+    ]
+  },
+  {
+    "mode": "f264-reverb",
+    "update": 264,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 552,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 40160,
+    "sha256": [
+      "dc4e4b1f794795322981484438f662074555abfafe67cb202473eec15924f6de",
+      "d3145ef71d0f5e680f816249b0baab2a40808090b25544dd003d6275c1ab240b"
+    ]
+  },
+  {
+    "mode": "f304-reverb",
+    "update": 304,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 640,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 46240,
+    "sha256": [
+      "02811c5065a8451c1f5709cf8da885b650f6e0f4cdd8871f64fb349ffd381141",
+      "97c0faf4348da043fa3d7702d6b265dd8aceef94e0dd74d5fb1a0c391e06b78f"
+    ]
+  },
+  {
+    "mode": "f352-reverb",
+    "update": 352,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 736,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 53536,
+    "sha256": [
+      "9ec6e74d5484f18183eb7b79a49634a4275ecfd4e0b3cf8139f4b9fc9beaf0f0",
+      "7e1bebe57007e9fd6090a307f9ba3ee1df8a53ced172ec5e4c421c3250b0be5f"
+    ]
+  },
+  {
+    "mode": "f448-reverb",
+    "update": 448,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 928,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 68128,
+    "sha256": [
+      "1878e6f7b0a95ecf5dc95acc50215b5264e57517e20e0968ee67486bf660b28c",
+      "8e669ec08733fdaeb5dbb8c7302c1ea96f9a30c24588d528ebf3081f1300ce13"
+    ]
+  },
+  {
+    "mode": "f528-reverb",
+    "update": 528,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 1088,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 80288,
+    "sha256": [
+      "eb0f9bf20c777b517e720761afe68dfc1e99bd662079cf462dd5375d609e20d4",
+      "318464a2a093a969db04594793f3131908af5fbcf6118400fe3b1d99989ad9b1"
+    ]
+  },
+  {
+    "mode": "f608-reverb",
+    "update": 608,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 1248,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 92448,
+    "sha256": [
+      "99631848d6ed349fc9365987f6e51c7d3e9ba368c9db31f9a4b8abae7d7324e4",
+      "e2a69c6231e5fdfadc62a85205444da024598f7384c2485a9920fb9a875a3bb1"
+    ]
+  },
+  {
+    "mode": "f672-reverb",
+    "update": 672,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 1376,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 102176,
+    "sha256": [
+      "07946f5cce4e2814f4d0e7e6ded0ab8af3fd555b62a53bcadba960fcf980d174",
+      "88aa156f557a04b879bc81dcf6c5ed6bd8588aa2dac33046ad2cfc9ec4b5e42c"
+    ]
+  },
+  {
+    "mode": "f704-reverb",
+    "update": 704,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 1440,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 107040,
+    "sha256": [
+      "bd9d00f6c7192113d0a6448e477c68587f4a08ff8aff3a76c9170d8719278e03",
+      "dfaf78d4cb85110280c03866be6ea22784ecf520e4012846a01fefa6c753abf3"
+    ]
+  },
+  {
+    "mode": "echo-0-0-127",
+    "update": 224,
+    "depth": 0,
+    "amplitude": 127,
+    "onset": 480,
+    "gains": [
+      0,
+      248
+    ],
+    "frames": 34080,
+    "sha256": [
+      "3508b3f4eb55275fa378ff637f6cba6fb6e9d4799d20befbce199a2825ed9f71",
+      "cc11d116b729f90fb94d70abddba819f2c81eec29c54673222237d7b16ef008d"
+    ]
+  },
+  {
+    "mode": "echo-64-0-127",
+    "update": 224,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 480,
+    "gains": [
+      0,
+      248
+    ],
+    "frames": 34080,
+    "sha256": [
+      "c73dab16573b6115404e9a6b4392ca986e9c41e7b91fa27bdc42f703f4f657bc",
+      "0c045f3360a4473cf366f89f500087d5110e03f43f1d8ab1491159a6682d015d"
+    ]
+  },
+  {
+    "mode": "echo-64-127--128",
+    "update": 224,
+    "depth": 64,
+    "amplitude": -128,
+    "onset": 480,
+    "gains": [
+      249,
+      0
+    ],
+    "frames": 34080,
+    "sha256": [
+      "130f6b102911fc4f98baf00872144e7863d6f12070f0077bbabcab854cc6471e",
+      "836554d04f79e1af352169982c1bb34d1988f693b6c35be0c0a7fd7dcdef3a82"
+    ]
+  },
+  {
+    "mode": "echo-32-127--1",
+    "update": 224,
+    "depth": 32,
+    "amplitude": -1,
+    "onset": 480,
+    "gains": [
+      249,
+      0
+    ],
+    "frames": 34080,
+    "sha256": [
+      "bce9ecd81a32438d5a02384638072d8e998e97dc30b688443cda5735be10960f",
+      "3508b3f4eb55275fa378ff637f6cba6fb6e9d4799d20befbce199a2825ed9f71"
+    ]
+  },
+  {
+    "mode": "echo-127-64--128",
+    "update": 224,
+    "depth": 127,
+    "amplitude": -128,
+    "onset": 480,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 34080,
+    "sha256": [
+      "f58182f3e52a65134b1e54bfc30f35e4ed692bf942bbdf2c6e2b9a88359f1f7e",
+      "16c6cb0132ec89e2b0a1a1b32807fe0443d3c63a75ccf3ac88bfb736c78f17e2"
+    ]
+  },
+  {
+    "mode": "echo-73-37--91-239",
+    "update": 224,
+    "depth": 73,
+    "amplitude": -91,
+    "onset": 719,
+    "gains": [
+      71,
+      175
+    ],
+    "frames": 34080,
+    "sha256": [
+      "53783e043b25faebbfbd9bd59c06af45d2d2583eab7dac55e57cace1331e7132",
+      "937c11b6a1df12b93441923bef1c0b3552128280ccc851f8c28cc78a071fcecb"
+    ]
+  },
+  {
+    "mode": "dense-echo",
+    "update": 224,
+    "depth": 91,
+    "amplitude": 0,
+    "onset": 480,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 34080,
+    "sha256": [
+      "394ff0289e341aaed71d72c86b864f419794a5b8b7a3a46056fb9e1d30a9e7a3",
+      "45545c0e08c5a2525fdb53b92afd6b381e6b183f28c582295e88a979e058f958"
+    ]
+  },
+  {
+    "mode": "live-reverb",
+    "update": 224,
+    "depth": 64,
+    "amplitude": 127,
+    "onset": 480,
+    "gains": [
+      125,
+      123
+    ],
+    "frames": 34080,
+    "sha256": [
+      "f1688eccc1c405d09fc166e1a2aeacb83a7b30b4efe846dc0aaca66d057086bc",
+      "86d604d8a28b55d92dc55edf265904e21e853242ef9536c66e145ffa565d0d82"
+    ]
+  }
+]

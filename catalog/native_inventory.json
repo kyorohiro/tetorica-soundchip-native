@@ -1379,9 +1379,10 @@
         "reference/mp2k_pcm/control-off-sustain-A.bin",
         "reference/mp2k_pcm/control-off-sustain-B.bin",
         "reference/mp2k_pcm/pseudo-echo.json",
-        "reference/mp2k_pcm/allocation.json"
+        "reference/mp2k_pcm/allocation.json",
+        "reference/mp2k_pcm/reverb.json"
       ],
-      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures."
+      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224."
     }
   ],
   "nativeOnlyInstruments": [

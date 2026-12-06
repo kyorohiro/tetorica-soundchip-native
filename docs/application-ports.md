@@ -117,10 +117,18 @@ Call `mp2k_pcm_choose_slot` before starting a note. Pass the physical channels i
 
 The 55 single-player AKLE captures in `reference/mp2k_pcm/allocation.json` cover limits from 1 to 12 slots, priority and track ordering, repeated notes, and released voices. Each note request records the zero-based slot observed in RAM, including 15 rejected requests. In the four-slot silent-release experiment, a new note takes slot 3 at update 15. Delaying that request to update 16 lets it take the newly idle slot 0. The Native and WASM fixtures also compare both FIFO streams starting at the first audible sample (928). The captures do not establish ordering between separate music players.
 
+### Shared PCM reverb
+
+Create one `mp2k_pcm_reverb` per mixed stereo stream using the driver's samples per update. Pass the dry FIFO A and B buffers to `mp2k_pcm_reverb_process` after mixing. Keep the same instance for successive blocks and feed silence to render the tail. A depth change takes effect on the first sample passed with that depth. Hosts applying MP2K track commands should split the block at the effective driver update.
+
+The two delays depend on the rate mode. With 176 samples per update they are 1408 and 1584 samples. With 224 they are 1344 and 1568. Both sides receive the same delayed contribution. The implementation multiplies the sum of two history samples by depth, shifts right by nine and adds one for a negative product. Each side wraps to a signed byte. Their sum goes back into the history even at depth zero.
+
+To reproduce the 20 AKLE comparisons, use the capture command above with 60 blocks and each mode from `reference/mp2k_pcm/reverb.json`. Use three voices for `dense-echo` and one for the other modes. For each side, hash the low bytes of its FIFO write values in order with SHA-256. The fixture checks 1,916,384 bytes across 12 rate modes, asymmetric impulses, overlapping three-voice PCM and live depth changes. It repeats the comparison with 317-sample blocks and with full buffers split only at depth changes. These results cover the AKLE driver with a constant rate during each capture. Rate changes during a sounding tail and other driver revisions remain unverified.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Next compare shared reverb, PSG and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Next compare PSG and scheduling. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

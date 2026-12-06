@@ -237,3 +237,48 @@ int mp2k_pcm_choose_slot(mp2k_pcm_channel *const *channels, const uint32_t *trac
     }
     return best;
 }
+
+struct mp2k_pcm_reverb {
+    unsigned short_delay, long_delay, position;
+    int16_t history[];
+};
+
+mp2k_pcm_reverb *mp2k_pcm_reverb_create(unsigned update_frames) {
+    static const struct { unsigned frames, short_delay, long_delay; } modes[] = {
+        {96,1440,1536}, {132,1452,1584}, {176,1408,1584}, {224,1344,1568},
+        {264,1320,1584}, {304,1216,1520}, {352,1056,1408}, {448,896,1344},
+        {528,1056,1584}, {608,608,1216}, {672,672,1344}, {704,704,1408}
+    };
+    for (unsigned i = 0; i < sizeof(modes)/sizeof(modes[0]); i++) {
+        if (modes[i].frames != update_frames) continue;
+        mp2k_pcm_reverb *r = calloc(1, sizeof(*r) + modes[i].long_delay * sizeof(int16_t));
+        if (r) {
+            r->short_delay = modes[i].short_delay;
+            r->long_delay = modes[i].long_delay;
+        }
+        return r;
+    }
+    return NULL;
+}
+
+void mp2k_pcm_reverb_destroy(mp2k_pcm_reverb *r) {
+    free(r);
+}
+
+int mp2k_pcm_reverb_process(mp2k_pcm_reverb *r, unsigned depth, uint32_t frames,
+    int8_t *fifo_a, int8_t *fifo_b) {
+    if (!r || depth > 127 || (frames && (!fifo_a || !fifo_b || fifo_a == fifo_b))) return 0;
+    for (uint32_t i = 0; i < frames; i++) {
+        unsigned recent = r->position + r->long_delay - r->short_delay;
+        if (recent >= r->long_delay) recent -= r->long_delay;
+        int product = (r->history[r->position] + r->history[recent]) * (int)depth;
+        // Equivalent to arithmetic shift by nine plus a sign correction,
+        // including negative exact multiples of 512. C division truncates to zero.
+        int echo = (product + (product < 0)) / 512;
+        fifo_a[i] = fifo_byte(fifo_a[i] + echo);
+        fifo_b[i] = fifo_byte(fifo_b[i] + echo);
+        r->history[r->position] = fifo_a[i] + fifo_b[i];
+        if (++r->position == r->long_delay) r->position = 0;
+    }
+    return 1;
+}
