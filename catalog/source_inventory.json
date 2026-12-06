@@ -163,6 +163,10 @@
           "path": "vendor/ymfm/LICENSE",
           "originPath": "LICENSE",
           "sha256": "2d2e9213c170a9866c616fa85b6da993a6724e10befc61f468ed9bfb84c4691c"
+        },
+        {
+          "path": "vendor/ymfm/README.md",
+          "sha256": "409a322768f2b49b528f7d79889e01c9e762cca6db0c2604d85163a8284fa142"
         }
       ]
     },
@@ -1795,6 +1799,10 @@
           "originCommit": "d216b0d63f5061fa2e61262d6298d904076f81a6",
           "originalSha256": "baf1b3bbece8846319242d8dc7e6c3b11528b49f5021395dd29c47f8b0ad826e",
           "amendmentNote": "SDK-relative build paths/default output and EMCC selection only; C synthesis and WASM ABI unchanged."
+        },
+        {
+          "path": "vendor/tetorica-cdda/UPSTREAM.md",
+          "sha256": "7b1c7dc3fd24f32b297a591490471c4fae2f0e0c461ad2efe492af7276d6b413"
         }
       ]
     },
@@ -2113,6 +2121,10 @@
           "path": "vendor/mame-scsp/upstream/scspdsp.h",
           "originPath": "local SCSP adaptation; pristine MAME originals under upstream/",
           "sha256": "db522ecaa04665063e46f7f6c699eb7781c672fd7624ac58a60b0b180652d3cc"
+        },
+        {
+          "path": "vendor/mame-scsp/UPSTREAM.md",
+          "sha256": "73f175dd37b037310c5362c8179cd6e01c6015f3c1aae8f596273e362de2c519"
         }
       ]
     },
@@ -2281,6 +2293,10 @@
           "originPath": "vendor/tetorica-sid/upstream/sid_wasm.cpp",
           "sha256": "b810e6d1bfb70fa76107d7a620bc840baddc5dc547f7e84727114fddd5cc2066",
           "size": 1631
+        },
+        {
+          "path": "vendor/tetorica-sid/UPSTREAM.md",
+          "sha256": "032837e7bb4c27f0eab620c32fa43f9ffca1819e0f15c3a6e2528bb4097f2ed5"
         }
       ]
     },
@@ -2801,6 +2817,10 @@
           "originPath": "vendor/tetorica-sid8580/lib.rs",
           "sha256": "91228187132d85a9040f6d566484599a8870485e232a1a97e8587d8b4cc555ed",
           "size": 14402
+        },
+        {
+          "path": "vendor/tetorica-sid8580/UPSTREAM.md",
+          "sha256": "0d90b8710febece16a1740cf56a154d4bf213871701ba73a8fc56337cb13314d"
         }
       ]
     },
@@ -2854,6 +2874,10 @@
         {
           "path": "vendor/tetorica-t6w28/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "vendor/tetorica-t6w28/README.md",
+          "sha256": "408b8eb8419491093fd6402de70b567601451a48cb9a696ff3e4d2fb38fa40ab"
         }
       ],
       "sourceFiles": [
@@ -2905,6 +2929,10 @@
         {
           "path": "vendor/tetorica-mea8000/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "vendor/tetorica-mea8000/README.md",
+          "sha256": "a89c185c73fa651a2492c48b661ff017aa9fef99d76033d69c8d41d48f179abf"
         }
       ]
     },
@@ -2954,6 +2982,10 @@
         {
           "path": "vendor/tetorica-namco-pcm/NOTICE",
           "sha256": "c02b5473132d1b678786914c7147d3875abc0db2706ea36482fb7e822abc125e"
+        },
+        {
+          "path": "vendor/tetorica-namco-pcm/README.md",
+          "sha256": "66e77bc6459a520cf2beab1f44912a834063c632cf0ca7df6f1b3c1c7731d325"
         }
       ]
     },
@@ -2998,6 +3030,10 @@
         {
           "path": "vendor/tetorica-k053260/NOTICE",
           "sha256": "c2218fc9e2a7d37b7f4cfc730fc509a207394e4e4e02bd928f1403c68ae96d4f"
+        },
+        {
+          "path": "vendor/tetorica-k053260/README.md",
+          "sha256": "58fb99a4c2219608185d606f427c4f3f0a7e56cb0310919916fde0ddd5aee451"
         }
       ]
     },
@@ -3042,6 +3078,10 @@
         {
           "path": "vendor/tetorica-k054539/NOTICE",
           "sha256": "34b0ee2ff6d2a39bdb3ec306baebc9360e500b6166b57f440248de167ce65469"
+        },
+        {
+          "path": "vendor/tetorica-k054539/README.md",
+          "sha256": "f277477f7a1f67c35b506a9998bffb3b3bfa4df95869e7ae2b69f0e1cdaf4684"
         }
       ]
     },
@@ -3086,6 +3126,10 @@
         {
           "path": "vendor/tetorica-ymz280b/NOTICE",
           "sha256": "a2c0723b8e070cbf082bb67683212fea97c7998ffd14e4eb7680866e55c602d3"
+        },
+        {
+          "path": "vendor/tetorica-ymz280b/README.md",
+          "sha256": "33930086143fa52e8329f4f7c6e457f3dd6e9b59a319e9f7ef8a406e1e321ed2"
         }
       ]
     },
@@ -3130,6 +3174,10 @@
         {
           "path": "vendor/tetorica-x1-010/NOTICE",
           "sha256": "fce33452de7a33ea6eb99918beb9a622324f3ad9bc235a744f2f447d1ffd55f5"
+        },
+        {
+          "path": "vendor/tetorica-x1-010/README.md",
+          "sha256": "6930c974c7a3a139131f962c59c66ca8caf82c7ce5f4f678cef80853f49bf36f"
         }
       ]
     },
@@ -3449,6 +3497,10 @@
         {
           "path": "reference/mp2k_pcm/pcm-players.json",
           "sha256": "6be63283d8b1f2152b617b7cbf0f4de3a393d52d99fb7045213f0ad84f873861"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/UPSTREAM.md",
+          "sha256": "57fe6418f1a080eb196dc296e431e12686f48ebc7bb42bbdcab5446ccd05c1c4"
         }
       ]
     }

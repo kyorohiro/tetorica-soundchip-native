@@ -14,6 +14,8 @@ Tetorica's original code does not replace those component terms.
 
 ## Find the licenses for a component
 
+Start with the [component origins and credits index](vendor/README.md#component-origins-and-credits). For example, the [MEA8000 source notes](vendor/tetorica-mea8000/README.md) identify the Tetorica model, Philips frame tables and Antoine Miné’s MAME comparison implementation.
+
 The [SID 6581 core](vendor/chips-m6581/README.md) retains floooh/chips'
 **zlib** license and its original authorship and pinned pristine header.
 The marked Tetorica adaptation retains those terms; its CPU-free host and
