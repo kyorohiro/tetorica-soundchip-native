@@ -107,8 +107,7 @@ class Player {
         require(ok,"Invalid "+type+" program "+std::to_string(id));
     }
 
-    void load(const fs::path &path,unsigned slot,unsigned group) {
-        auto manifest=json(path);
+    void load(const fs::path &path,const JsonValue &manifest,unsigned slot,unsigned group) {
         auto dir=path.parent_path();
         unsigned length=number(manifest["updateFrames"],704);
         require(length>0,"Empty mixer update");
@@ -132,17 +131,22 @@ class Player {
     }
 public:
     explicit Player(const fs::path &dir) {
-        if (fs::exists(dir/"players.json")) {
-            auto manifest=json(member(dir,"players.json"));
+        const bool paired=fs::exists(dir/"players.json");
+        auto root=member(dir,paired?"players.json":"voice-group.json");
+        auto manifest=json(root);
+        if (paired) {
             const auto &players=manifest["players"];
             require(players.isArray() && players.size()==2,"Expected BGM and effect");
             for (const auto &v:players) {
                 unsigned slot=number(v["slot"],1);
                 require(v["role"].asString()==(slot?"effect":"bgm") && !(slot?effect:bgm) &&
                     number(v["group"],1)==slot,"Invalid player assignment");
-                load(member(dir,v["manifest"]),slot,slot);
+                auto path=member(dir,v["manifest"]);
+                load(path,json(path),slot,slot);
             }
-        } else load(member(dir,"voice-group.json"),0,0);
+        } else load(root,manifest,0,0);
+        unsigned depth=number(manifest.get("reverbDepth",0),127);
+        require(mp2k_tracks_set_reverb(tracks.get(),depth),"Unsupported reverb configuration");
     }
     bool hasEffect() const {return bool(effect);}
     void trigger() {
