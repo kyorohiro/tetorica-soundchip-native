@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add physical PCM slot selection with per-note priority and key-off tracking.
+
 - Add per-note pseudo-echo and expose channel stage and envelope level for slot lifecycle tracking.
 
 - Add PCM channel controls and tick-driven ADSR, including live pan and key-off during attack.

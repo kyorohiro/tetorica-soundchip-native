@@ -107,14 +107,20 @@ Seven fresh AKLE captures use the same probe and provenance as the sample-reader
 
 ### Per-note pseudo-echo
 
-Use `mp2k_pcm_channel_create_with_echo` to set the level and duration (updates) when starting a note. The ordinary constructor uses level zero. Once release reaches the echo threshold, the channel holds the echo level. A decay reaching zero sustain can also start the tail. A nonzero level with a duration of zero still occupies one update. Calling key-off again during the tail leaves its countdown running. The exposed envelope stage distinguishes an occupied, inaudible tail from an idle slot. Priority-based stealing remains a separate allocator task.
+Use `mp2k_pcm_channel_create_with_echo` to set the level and duration (updates) when starting a note. The ordinary constructor uses level zero. Once release reaches the echo threshold, the channel holds the echo level. A decay reaching zero sustain can also start the tail. A nonzero level with a duration of zero still occupies one update. Calling key-off again during the tail leaves its countdown running. The exposed envelope stage distinguishes an occupied, inaudible tail from an idle slot.
 
 Seven AKLE experiments cover level/duration pairs 32/4, 32/0, 1/1, 64/7, natural decay 40/4, and 48/24 at 224 and 352 samples per update. With 48/24, key-off occurs at update 6, the tail starts at update 7, and the slot is idle at update 31. The 1/1 tail is silent in the FIFOs but remains occupied for one update. Both output channels and the independent RAM status/level observations are recorded as sparse transitions in `reference/mp2k_pcm/pseudo-echo.json`. Run the capture command above with each listed mode, 1 voice and 12 blocks (20 for 48/24). Compare RAM observations at the nearest driver update, since the probe samples RAM at FIFO writes. Ignore stale RAM level after idle. The fixture checks the first and last samples of each update and compares every post-onset FIFO byte.
+
+### PCM voice allocation
+
+Call `mp2k_pcm_choose_slot` before starting a note. Pass the physical channels in slot order with their track numbers and per-note priorities. The caller replaces the selected channel. A return value of -1 skips the note. The allocator checks for idle slots first and tracks key-off separately from envelope level.
+
+The 55 single-player AKLE captures in `reference/mp2k_pcm/allocation.json` cover limits from 1 to 12 slots, priority and track ordering, repeated notes, and released voices. Each note request records the zero-based slot observed in RAM, including 15 rejected requests. In the four-slot silent-release experiment, a new note takes slot 3 at update 15. Delaying that request to update 16 lets it take the newly idle slot 0. The Native and WASM fixtures also compare both FIFO streams starting at the first audible sample (928). The captures do not establish ordering between separate music players.
 
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Next compare voice allocation and priority, followed by shared reverb, PSG and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Next compare shared reverb, PSG and scheduling. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

@@ -55,11 +55,58 @@ static int check_channel(int argc, char **argv) {
     return ok ? 0 : 1;
 }
 
+// The table is kept by the caller, indexed by the SDK's allocation decisions.
+static int check_allocation(unsigned limit, int echo) {
+    if (!limit || limit > 12) return 1;
+    int8_t wave[5] = {127,127,127,127,127}, a[5600], b[5600];
+    mp2k_pcm_channel *channels[12] = {0}, *active[12];
+    mp2k_pcm_reader *readers[12] = {0};
+    uint8_t priorities[12] = {0};
+    uint32_t tracks[12] = {0};
+    unsigned keys[12] = {0}, cursor = 0;
+    int ok = 1;
+    char op;
+    while (ok && scanf(" %c",&op)==1) {
+        unsigned track, key, priority, velocity, n;
+        int expected;
+        if (op=='N') {
+            if (scanf("%u%u%u%u%d",&track,&key,&priority,&velocity,&expected)!=5) { ok=0; break; }
+            int slot = mp2k_pcm_choose_slot(channels,tracks,priorities,limit,track,priority);
+            if (slot!=expected) { ok=0; break; }
+            if (slot<0) continue;
+            mp2k_pcm_channel_destroy(channels[slot]);
+            mp2k_pcm_reader_destroy(readers[slot]);
+            readers[slot] = mp2k_pcm_reader_create(wave,5,0,4,MP2K_PCM_FIXED_STEP);
+            channels[slot] = mp2k_pcm_channel_create_with_echo(readers[slot],224,255,255,255,128,
+                echo && track==2 ? 64 : 0,12);
+            ok = mp2k_pcm_channel_controls(channels[slot],127,64,velocity,64,15);
+            tracks[slot]=track; priorities[slot]=priority; keys[slot]=key;
+        } else if (op=='K') {
+            if (scanf("%u%u",&track,&key)!=2) { ok=0; break; }
+            for (unsigned i=0;i<limit;i++)
+                if (channels[i] && tracks[i]==track && keys[i]==key) {
+                    mp2k_pcm_channel_key_off(channels[i]); break;
+                }
+        } else if (op=='R') {
+            unsigned used=0;
+            for (unsigned i=0;i<limit;i++) if (channels[i]) active[used++]=channels[i];
+            ok = scanf("%u",&n)==1 && n<=sizeof(a)-cursor &&
+                mp2k_pcm_channel_render(active,used,n,a+cursor,b+cursor);
+            if (ok) cursor+=n;
+        } else ok=0;
+    }
+    for (unsigned i=0;i<limit;i++) {
+        mp2k_pcm_channel_destroy(channels[i]); mp2k_pcm_reader_destroy(readers[i]);
+    }
+    return !(ok && cursor==sizeof(a) && fwrite(a,1,cursor,stdout)==cursor && fwrite(b,1,cursor,stdout)==cursor);
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 4 && strcmp(argv[1],"allocate")==0) return check_allocation(atoi(argv[2]),atoi(argv[3]));
     if ((argc == 6 || argc == 10) && strcmp(argv[1],"channel")==0) return check_channel(argc,argv);
     if (argc == 4 && strcmp(argv[1],"reader")==0) return check_reader(argv);
     if (argc != 3) return 1;

@@ -51,6 +51,13 @@ void mp2k_pcm_channel_key_off(mp2k_pcm_channel *channel);
 int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
     uint32_t frames, int8_t *fifo_a, int8_t *fifo_b);
 
+// Select a physical slot before the next driver update. NULL or idle channels
+// are free. Tracks are ordered as in the driver; priorities are resolved bytes.
+// Returns a zero-based slot or -1. The caller owns and replaces the selected
+// channel. This query leaves all channels and metadata unchanged.
+int mp2k_pcm_choose_slot(mp2k_pcm_channel *const *channels, const uint32_t *tracks,
+    const uint8_t *priorities, unsigned count, uint32_t track, uint8_t priority);
+
 // Dry PCM stage. Each frame contains one signed sample per voice (0..12).
 // Gains are resolved byte coefficients, constant for this block. In the AKLE
 // reference FIFO A is right, FIFO B is left. Buffers must not overlap.

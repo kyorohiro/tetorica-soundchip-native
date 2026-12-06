@@ -3099,7 +3099,8 @@
         "reference/mp2k_pcm/control-off-decay-B.bin",
         "reference/mp2k_pcm/control-off-sustain-A.bin",
         "reference/mp2k_pcm/control-off-sustain-B.bin",
-        "reference/mp2k_pcm/pseudo-echo.json"
+        "reference/mp2k_pcm/pseudo-echo.json",
+        "reference/mp2k_pcm/allocation.json"
       ],
       "licenseFiles": [
         "LICENSE"
@@ -3107,11 +3108,11 @@
       "files": [
         {
           "path": "native/src/mp2k_pcm.c",
-          "sha256": "d39fd03bd0b3d202aa416e5a810a622d130902c0e6cc91329a8c193e4b372699"
+          "sha256": "bec707625de50e8d8988853c4c87121141f5c1678eace68b6895f8546b331263"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
-          "sha256": "736429960c81de0bad4b0e81614d3af2df28795008ac369a6bcc46bad2f2cc06"
+          "sha256": "116840b64a50adf0b0ad551a852f000cb277cac27a8b616d6dabec4574faadfa"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3240,6 +3241,10 @@
         {
           "path": "reference/mp2k_pcm/pseudo-echo.json",
           "sha256": "d02b14e801547120328f4bdfd9dfc23dc0e82d693ca03ae864609e8bf7bab439"
+        },
+        {
+          "path": "reference/mp2k_pcm/allocation.json",
+          "sha256": "086e4495427b1f0bc8e5a70cc4311dd38a21db1ab7d18b883d74915706a924be"
         },
         {
           "path": "LICENSE",

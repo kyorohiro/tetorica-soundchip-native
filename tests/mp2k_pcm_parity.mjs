@@ -231,3 +231,73 @@ for (const {mode,tick,start,length,state,A,B} of echoCases) {
   echoBytes+=expected.length;
 }
 console.log('MP2K pseudo-echo: '+echoBytes+' FIFO bytes and seven RAM stage/level traces matched');
+
+const allocations=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/allocation.json',import.meta.url)));
+let rejected=0;
+for (const {name,limit,requests,A,B} of allocations) {
+  const frames=5600, ops=[];
+  let cursor=0;
+  for (const [tick,op,...args] of requests) {
+    if (tick*224>cursor) ops.push(['R',tick*224-cursor]);
+    cursor=tick*224;
+    ops.push([op,...args]);
+    if (op==='N' && args.at(-1)===-1) rejected++;
+  }
+  ops.push(['R',frames-cursor]);
+  const expected=Buffer.concat([A,B].map(changes=>{
+    const side=Buffer.alloc(6528);
+    for (const [offset,value] of changes) side.fill(value,offset);
+    assert.ok(side.subarray(0,928).every(x=>x===0));
+    return side.subarray(928);
+  }));
+  const label='allocation '+name+' / '+limit+' slots';
+  if (fixture) {
+    const input=ops.map(row=>row.join(' ')).join('\n');
+    assert.deepEqual(execFileSync(resolve(fixture),['allocate',String(limit),name==='tail'?'1':'0'],{input}),expected,label);
+  }
+  if (wasm) {
+    const base=wasm._malloc(24*limit+8+2*frames);
+    assert.ok(base);
+    const table=base, tracks=table+4*limit, prios=tracks+4*limit, active=prios+4*limit;
+    const wave=active+4*limit, a=wave+8,b=a+frames;
+    const slots=Array(limit).fill(null);
+    const word=(p,v)=>new DataView(wasm.HEAPU8.buffer).setUint32(p,v,true);
+    const dispose=s=>{
+      if (s) {wasm._mp2k_pcm_channel_destroy(s.channel);wasm._mp2k_pcm_reader_destroy(s.reader);}
+    };
+    let pos=0;
+    try {
+      wasm.HEAPU8.fill(0,base,wave);
+      wasm.HEAPU8.fill(127,wave,wave+5);
+      for (const [op,...args] of ops) {
+        if (op==='R') {
+          const sounding=slots.filter(Boolean);
+          sounding.forEach((s,i)=>word(active+4*i,s.channel));
+          const n=args[0];
+          assert.equal(wasm._mp2k_pcm_channel_render(active,sounding.length,n,a+pos,b+pos),1);
+          pos+=n;
+        } else if (op==='K') {
+          const s=slots.find(s=>s && s.track===args[0] && s.key===args[1]);
+          assert.ok(s); wasm._mp2k_pcm_channel_key_off(s.channel);
+        } else {
+          const [track,key,priority,velocity,observed]=args;
+          const i=wasm._mp2k_pcm_choose_slot(table,tracks,prios,limit,track,priority);
+          assert.equal(i,observed,label);
+          if (i<0) continue;
+          dispose(slots[i]);
+          const reader=wasm._mp2k_pcm_reader_create(wave,5,0,4,fixedStep);
+          const channel=wasm._mp2k_pcm_channel_create_with_echo(reader,224,255,255,255,128,
+            name==='tail' && track===2 ? 64 : 0,12);
+          slots[i]={track,key,reader,channel};
+          assert.ok(reader && channel);
+          assert.equal(wasm._mp2k_pcm_channel_controls(channel,127,64,velocity,64,15),1);
+          word(table+4*i,channel); word(tracks+4*i,track); wasm.HEAPU8[prios+i]=priority;
+        }
+      }
+      assert.deepEqual(Buffer.from(wasm.HEAPU8.subarray(a,b+frames)),expected,label);
+    } finally { slots.forEach(dispose);wasm._free(base); }
+  }
+}
+assert.equal(allocations.length,55);
+assert.equal(rejected,15);
+console.log('MP2K allocation: 55 RAM assignment traces, 15 rejected notes and 616000 post-start FIFO bytes matched');

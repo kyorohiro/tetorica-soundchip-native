@@ -94,7 +94,7 @@ struct mp2k_pcm_channel {
     uint32_t update_frames, remaining;
     uint8_t attack, decay, sustain, release, level;
     unsigned volume, pan, velocity, drum_pan, master, gain_a, gain_b;
-    uint8_t echo_level, echo_remaining;
+    uint8_t echo_level, echo_remaining, key_released;
     enum mp2k_pcm_stage stage;
 };
 
@@ -138,6 +138,7 @@ int mp2k_pcm_channel_controls(mp2k_pcm_channel *c, unsigned volume,
 }
 
 void mp2k_pcm_channel_key_off(mp2k_pcm_channel *c) {
+    c->key_released = 1;
     if (c->stage != MP2K_PCM_IDLE && c->stage != MP2K_PCM_TAIL) c->stage = MP2K_PCM_RELEASE;
 }
 
@@ -213,4 +214,26 @@ int mp2k_pcm_channel_render(mp2k_pcm_channel *const *channels, unsigned voices,
         fifo_b[i] = fifo_byte(b);
     }
     return 1;
+}
+
+int mp2k_pcm_choose_slot(mp2k_pcm_channel *const *channels, const uint32_t *tracks,
+    const uint8_t *priorities, unsigned count, uint32_t track, uint8_t priority) {
+    if (!channels || !tracks || !priorities || count > 12) return -1;
+    int best = -1;
+    unsigned release_ceiling = 255;
+    for (unsigned i = 0; i < count; i++) {
+        const mp2k_pcm_channel *c = channels[i];
+        if (!c || c->stage == MP2K_PCM_IDLE) return (int)i;
+        if (c->key_released) {
+            // The first release candidate sets the ceiling for this scan.
+            if (best < 0 || !channels[best]->key_released) release_ceiling = priorities[i];
+            if (priorities[i] > release_ceiling) continue;
+        } else if (priorities[i] > priority || tracks[i] < track) {
+            continue;
+        }
+        if (best < 0 || (c->key_released && !channels[best]->key_released) ||
+            (c->key_released == channels[best]->key_released && tracks[i] >= tracks[best]))
+            best = (int)i;
+    }
+    return best;
 }
