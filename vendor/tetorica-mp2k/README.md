@@ -61,6 +61,11 @@ then select program 0 on track 0 and sound different instruments. Both groups
 use the same physical voices. Keep borrowed sample memory valid while the
 program or any sounding note uses it. The SDK provides two groups of 128
 entries; existing program setters continue to populate group 0.
+
+BGM PCM and a PSG effect can sound together. If both programs use the same
+physical PSG type, the normal priority and player-order rules apply. A key-off
+from the displaced player leaves the new owner's same-key note held. This
+behavior was checked for Square 1, Square 2, Wave and Noise in Klonoa AKLE.
 The legacy calls target slot 0. Tick and render the shared hardware once.
 `mp2k_tracks_player_psg_status` returns state, slot, local track, key and
 priority. Assign slots according to driver player order; either can host BGM.

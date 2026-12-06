@@ -836,3 +836,72 @@ for (const file of ['pcm-players','pcm-groups']) {
   }
   console.log(file+': 18 AKLE captures, 193536 FIFO bytes and 1728 physical slot snapshots matched');
 }
+
+const groupVoices=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/group-voices.json',import.meta.url)));
+assert.equal(groupVoices.length,32);
+for (const {type,bg,kind,priority,states,writes,fifo} of groupVoices) {
+  const mixed=kind==='mixed',frames=224;
+  const commands=Array.from({length:28},(_,tick)=>{
+    if (tick===0) return [1,bg,8];
+    if (tick===8) return [1,1-bg,priority];
+    if (tick===12) return [2,1-bg,0];
+    if (tick===(mixed?20:10)) return [2,bg,0];
+    return [0,0,0];
+  });
+  const native=fixture && execFileSync(resolve(fixture),['group-voices',String(type),String(bg),mixed?'1':'0'],
+    {input:commands.map(c=>c.join(' ')).join('\n')});
+  let pos=0;
+  const p=wasm && wasm._mp2k_tracks_create(0,frames,48000,1);
+  const buf=wasm && wasm._malloc(16+84+11+2*frames);
+  const out=buf+16,status=out+84,a=status+11,b=a+frames;
+  const ram={H:[0,0,0,0,0],U:[0,0,0,0,0,0]};
+  const sides=['A','B'].map(side=>{
+    const data=Buffer.alloc(frames*commands.length);
+    for (const [offset,value] of fifo[side]) data.fill(value,offset);
+    return data;
+  });
+  try {
+    if (wasm) {
+      assert.ok(p && buf);
+      for (const group of [0,1]) {
+        let ok;
+        if (mixed && !group) {
+          wasm.HEAPU8.fill(127,buf,buf+5);
+          ok=wasm._mp2k_tracks_group_pcm_program(p,group,0,buf,4,0,255,255,255,128);
+        } else if (type===1) ok=wasm._mp2k_tracks_group_square1_program(p,group,0,2-group,0,0,0,8,1);
+        else if (type===3) {
+          wasm.HEAPU8.set(Uint8Array.from({length:16},(_,i)=>group?255-17*i:17*i),out);
+          ok=wasm._mp2k_tracks_group_wave_program(p,group,0,group,out,0,0,8,1);
+        } else ok=wasm._mp2k_tracks_group_psg_program(p,group,0,type,type===2?2-group:(group?7:15),0,0,8,1);
+        assert.equal(ok,1);
+        assert.equal(wasm._mp2k_tracks_player_set_group(p,bg^group,group),1);
+        assert.equal(wasm._mp2k_tracks_player_select(p,bg^group,0,0),1);
+      }
+    }
+    for (const [tick,[action,player,pr]] of commands.entries()) {
+      const label=[type,bg,kind,priority,tick].join('/');
+      for (const [at,event,...state] of states) if (at===tick) ram[event]=state;
+      const pairs=writes.filter(w=>w[0]===tick).flatMap(w=>w.slice(1));
+      const expected=Buffer.concat(sides.map(data=>data.subarray(tick*frames,(tick+1)*frames)));
+      if (native) {
+        assert.deepEqual([...native.subarray(pos,pos+11)],[...ram.U,...ram.H],label+' Native RAM'); pos+=11;
+        const bytes=2*native[pos++];
+        assert.deepEqual([...native.subarray(pos,pos+bytes)],pairs,label+' Native writes'); pos+=bytes;
+        assert.deepEqual(native.subarray(pos,pos+2*frames),expected,label+' Native FIFO'); pos+=2*frames;
+      }
+      if (wasm) {
+        if (action===1) wasm._mp2k_tracks_player_note_on(p,player,0,67,pr);
+        if (action===2) wasm._mp2k_tracks_player_note_off(p,player,0,67);
+        const n=wasm._mp2k_tracks_tick_all(p,out);
+        assert.deepEqual([...wasm.HEAPU8.subarray(out,out+2*n)],pairs,label+' WASM writes');
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,frames,a,b),1);
+        assert.equal(wasm._mp2k_tracks_player_pcm_status(p,0,status),1);
+        assert.equal(wasm._mp2k_tracks_player_psg_status(p,type,status+6),1);
+        assert.deepEqual([...wasm.HEAPU8.subarray(status,status+11)],[...ram.U,...ram.H],label+' WASM RAM');
+        assert.deepEqual(Buffer.from(wasm.HEAPU8.subarray(a,b+frames)),expected,label+' WASM FIFO');
+      }
+    }
+    if (native) assert.equal(pos,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Voice Groups: 32 AKLE mixed PCM/PSG and PSG conflict captures matched');

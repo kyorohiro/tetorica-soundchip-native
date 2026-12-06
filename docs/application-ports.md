@@ -252,8 +252,30 @@ priority (1, 8, 12). Compare 24 updates per case against Native and WASM:
 193,536 FIFO bytes and 1,728 physical slot snapshots. Admission still follows
 the shared physical pool rules. These measurements cover PCM and song-start
 group assignment on this driver. The two-group SDK limit and changing a group
-on a live player are host API choices. Separate-group PSG output has not been
-measured against this driver.
+on a live player are host API choices.
+
+### PCM and PSG across separate Voice Groups
+
+Both songs select program 0 and use the same key (67). Compare four PSG types
+in each player order with the same Klonoa AKLE driver. Eight mixed cases hold
+BGM PCM from update 0 until 20 while the effect plays PSG from 8 to 12.
+The effect leaves the physical PCM slot and its FIFO contribution intact.
+In 24 PSG conflicts, the two groups define distinct square duties, Wave RAM
+patterns, or noise widths. BGM starts at priority 8; the effect requests the
+same physical voice at priority 2, 8 or 12. Player 0 can replace player 1 in
+all three cases; player 1 replaces player 0 only at priority 12. Sixteen
+requests succeed. In each takeover, the BGM key-off at update 10 leaves the
+effect held until its own key-off at 12. Rejected requests leave BGM in control.
+
+Regenerate `reference/mp2k_pcm/group-voices.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-group-voices.mjs KLONOA_ZIP`
+after rebuilding the SkyEmu probe. Player identity comes from the RAM owner
+pointer. For each of 28 updates compare PCM and PSG slot state, both PCM FIFO
+streams (224 samples per side after the 480-sample startup lead), and ordered
+per-device PSG writes including Wave RAM uploads. Across the matrix this gives
+401,408 FIFO bytes and 658 PSG register writes. These tests cover centered
+pan, the digital register interface and PCM output on this driver image;
+they do not compare analog PSG audio or CPU-cycle timing.
 
 ## Proposed order
 

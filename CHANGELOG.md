@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Verify separate Voice Groups in simultaneous PCM/PSG playback and same-key conflicts for all four PSG channels.
+
 - Assign separate Voice Groups to BGM and effect players while retaining shared physical voices and the default program bank.
 
 - Expose physical PCM slot ownership and envelope level. Verify two-player arbitration against 18 AKLE RAM and stereo FIFO captures.

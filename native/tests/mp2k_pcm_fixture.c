@@ -322,11 +322,39 @@ static int check_psg_priority(unsigned type,int dual) {
     return ok?0:1;
 }
 
+static int check_group_voices(unsigned type,unsigned bg,int mixed) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
+    int8_t pcm[5]={127,127,127,127,127},a[224],b[224];
+    uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES],psg[5],slot[6];
+    int ok=p!=NULL;
+    for (unsigned group=0;group<2 && ok;group++) {
+        for (unsigned i=0;i<16;i++) ram[i]=group?255-17*i:17*i;
+        if (mixed && !group) ok=mp2k_tracks_group_pcm_program(p,group,0,pcm,4,0,255,255,255,128);
+        else if (type==1) ok=mp2k_tracks_group_square1_program(p,group,0,2-group,0,0,0,8,1);
+        else if (type==3) ok=mp2k_tracks_group_wave_program(p,group,0,group,ram,0,0,8,1);
+        else ok=mp2k_tracks_group_psg_program(p,group,0,type,type==2?2-group:(group?7:15),0,0,8,1);
+        ok=ok && mp2k_tracks_player_set_group(p,bg^group,group) && mp2k_tracks_player_select(p,bg^group,0,0);
+    }
+    unsigned action,player,priority;
+    while (ok && scanf("%u %u %u",&action,&player,&priority)==3) {
+        if (action==1) mp2k_tracks_player_note_on(p,player,0,67,priority);
+        if (action==2) mp2k_tracks_player_note_off(p,player,0,67);
+        unsigned n=mp2k_tracks_tick_all(p,writes);
+        ok=mp2k_tracks_pcm_render(p,224,a,b) && mp2k_tracks_player_pcm_status(p,0,slot) &&
+            mp2k_tracks_player_psg_status(p,type,psg) && fwrite(slot,1,6,stdout)==6 &&
+            fwrite(psg,1,5,stdout)==5 && putchar(n)!=EOF && fwrite(writes,2,n,stdout)==n &&
+            fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==5 && strcmp(argv[1],"group-voices")==0) return check_group_voices(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]));
     if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]),0);
     if (argc == 3 && strcmp(argv[1],"pcm-groups")==0) return check_pcm_players(atoi(argv[2]),1);
     if (argc == 3 && strcmp(argv[1],"psg-priority")==0) return check_psg_priority(atoi(argv[2]),0);

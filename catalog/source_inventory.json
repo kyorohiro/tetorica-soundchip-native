@@ -3247,7 +3247,8 @@
         "reference/mp2k_pcm/psg-priority.json",
         "reference/mp2k_pcm/psg-players.json",
         "reference/mp2k_pcm/pcm-players.json",
-        "reference/mp2k_pcm/pcm-groups.json"
+        "reference/mp2k_pcm/pcm-groups.json",
+        "reference/mp2k_pcm/group-voices.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3415,7 +3416,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "a2326b88ab9d385ff0246cd814e322bd56a2726b04b773a33997766a57cd058e"
+          "sha256": "6c56302557f2d7912137bd12f735873dde948faa7752f0907804f0fc8f474b33"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3508,6 +3509,10 @@
         {
           "path": "reference/mp2k_pcm/pcm-groups.json",
           "sha256": "d8f298bb699f15b50844eba1b87469c58b36c16c9f12f37aef535099aae2cc1b"
+        },
+        {
+          "path": "reference/mp2k_pcm/group-voices.json",
+          "sha256": "64d29ad0582c3249d8d9da2e640ef1cc277baf81d5e507f71b56aa7b3e0275b4"
         }
       ]
     }
