@@ -1,5 +1,6 @@
-## Unreleased — MP2K_PCM
+## Unreleased — MP2K PCM
 
+- Add fixed and pitched PCM readers with physical lookahead, loop wrap and one-shot playback.
 - Add the Native and WASM dry integer mixer with original-driver FIFO comparisons.
 
 ## Unreleased — X1_010

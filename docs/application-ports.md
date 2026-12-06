@@ -91,10 +91,18 @@ sh scripts/build-wasm.sh mp2k_pcm build/mp2k-wasm
 node tests/mp2k_pcm_parity.mjs build/mp2k-wasm build/mp2k-native/native/tetorica_mp2k_pcm_fixture
 ```
 
+### PCM sample readers
+
+Create a reader with `mp2k_pcm_reader_create` and pass its handle to `mp2k_pcm_render` with the same FIFO gains. The reader borrows the wave storage. Keep it alive until destroying the reader. Supply a playable end index followed by a physical lookahead byte at that index. The fixed increment is 0x00800000. For pitched playback the caller resolves the frequency and rate coefficient. Changing the step preserves the cursor. Each slot has its own cursor and interpolation phase.
+
+For the 224-sample AKLE configuration the coefficient is 627. At keys 53, 60 and 67 the resolved frequencies are 8929, 13379 and 20045 Hz. In the synthetic loop the last playable byte is −73, its physical neighbour is 99, and the loop destination is 53. The 32-bit phase sum wraps, advances the integer cursor by its top nine bits, and retains bits 30–31 and 0–22. Gain is applied after the signed interpolation result.
+
+Repeat the capture command above with one voice and modes `low`, `base`, `high`, `oneshot-short` and `fixed-hit-60`. A sixth case reuses the existing single-voice fixed ramp. Both backends matched 6,048 samples per FIFO per case, including loop wraps and silence after one-shot end (72,576 bytes per backend). The tests check the separate 480-byte startup prefix for silence and start the reader at the observed onset. Native and WASM render with different block splits.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Dry mixing verified. Port the fixed and pitched sample readers next, including interpolation and loop boundaries. Gain/envelope updates, voice allocation, reverb, PSG and scheduling remain separate work. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Next port the gain and envelope updates. Further work includes voice allocation, reverb, PSG and scheduling remain separate work. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

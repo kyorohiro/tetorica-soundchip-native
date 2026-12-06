@@ -55,3 +55,48 @@ for (let voices=0; voices<=12; voices++) {
   check(frames,ga,gb,samples,expected);
 }
 console.log('MP2K dry mixer: 39168 SkyEmu FIFO bytes and 6682 independent JS comparison bytes matched');
+
+const fixedStep = 2**23, oneShot = 0xffffffff;
+const shortWave = Buffer.from([-110,77,53,-91,118,7,-73,99]);
+const ramp = n => Buffer.from(Array.from({length:n},(_,i)=>(i%256)-128));
+const cases = [
+  ['reader-low',shortWave,2,8929*627],
+  ['reader-base',shortWave,2,13379*627],
+  ['reader-high',shortWave,2,20045*627],
+  ['reader-oneshot-short',shortWave,oneShot,8929*627],
+  ['reader-fixed-hit-60',ramp(2049),oneShot,fixedStep],
+  ['fixed-1',ramp(257),0,fixedStep]
+];
+for (const [name,wave,loop,step] of cases) {
+  const captured = await Promise.all(['A','B'].map(side=>readFile(
+    new URL('../reference/mp2k_pcm/'+name+'-'+side+'.bin',import.meta.url))));
+  for (const side of captured) {
+    assert.equal(side.length,6528);
+    assert.ok(side.subarray(0,480).every(v=>v===0));
+  }
+  const expected=Buffer.concat(captured.map(side=>side.subarray(480)));
+  if (fixture) {
+    assert.deepEqual(execFileSync(resolve(fixture),['reader',String(loop),String(step)],{input:wave}),expected,name);
+  }
+  if (wasm) {
+    const frames=6048;
+    const p=wasm._malloc(8+wave.length+frames*2);
+    assert.ok(p);
+    let reader;
+    try {
+      wasm.HEAPU8.set(wave,p+8);
+      reader=wasm._mp2k_pcm_reader_create(p+8,wave.length,loop,wave.length-1,step);
+      assert.ok(reader);
+      new DataView(wasm.HEAPU8.buffer).setUint32(p,reader,true);
+      wasm.HEAPU8.set([125,123],p+4);
+      const a=p+8+wave.length,b=a+frames;
+      assert.equal(wasm._mp2k_pcm_render(p,p+4,p+5,1,127,a,b),1);
+      assert.equal(wasm._mp2k_pcm_render(p,p+4,p+5,1,frames-127,a+127,b+127),1);
+      assert.deepEqual(Buffer.from(wasm.HEAPU8.subarray(a,b+frames)),expected,name);
+    } finally {
+      if (reader) wasm._mp2k_pcm_reader_destroy(reader);
+      wasm._free(p);
+    }
+  }
+}
+console.log('MP2K readers: 72576 post-start FIFO bytes matched in six cases');

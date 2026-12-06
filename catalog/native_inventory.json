@@ -1353,9 +1353,19 @@
         "reference/mp2k_pcm/fixed-2-A.bin",
         "reference/mp2k_pcm/fixed-2-B.bin",
         "reference/mp2k_pcm/fixed-3-A.bin",
-        "reference/mp2k_pcm/fixed-3-B.bin"
+        "reference/mp2k_pcm/fixed-3-B.bin",
+        "reference/mp2k_pcm/reader-base-A.bin",
+        "reference/mp2k_pcm/reader-base-B.bin",
+        "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+        "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+        "reference/mp2k_pcm/reader-high-A.bin",
+        "reference/mp2k_pcm/reader-high-B.bin",
+        "reference/mp2k_pcm/reader-low-A.bin",
+        "reference/mp2k_pcm/reader-low-B.bin",
+        "reference/mp2k_pcm/reader-oneshot-short-A.bin",
+        "reference/mp2k_pcm/reader-oneshot-short-B.bin"
       ],
-      "verificationScope": "Signed 8-bit dry mix, resolved per-voice gains, compared with SkyEmu FIFO writes and Synth JS."
+      "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes."
     }
   ],
   "nativeOnlyInstruments": [

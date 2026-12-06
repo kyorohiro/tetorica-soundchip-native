@@ -3074,7 +3074,17 @@
         "reference/mp2k_pcm/fixed-2-A.bin",
         "reference/mp2k_pcm/fixed-2-B.bin",
         "reference/mp2k_pcm/fixed-3-A.bin",
-        "reference/mp2k_pcm/fixed-3-B.bin"
+        "reference/mp2k_pcm/fixed-3-B.bin",
+        "reference/mp2k_pcm/reader-base-A.bin",
+        "reference/mp2k_pcm/reader-base-B.bin",
+        "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+        "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+        "reference/mp2k_pcm/reader-high-A.bin",
+        "reference/mp2k_pcm/reader-high-B.bin",
+        "reference/mp2k_pcm/reader-low-A.bin",
+        "reference/mp2k_pcm/reader-low-B.bin",
+        "reference/mp2k_pcm/reader-oneshot-short-A.bin",
+        "reference/mp2k_pcm/reader-oneshot-short-B.bin"
       ],
       "licenseFiles": [
         "LICENSE"
@@ -3082,11 +3092,11 @@
       "files": [
         {
           "path": "native/src/mp2k_pcm.c",
-          "sha256": "f7f3d345600de0cf6ca7bd47ab8edaecc4186cc25259cf1eecf56bac04815615"
+          "sha256": "0971f701a73c512453bcc7e22e27c52be716810ad35df36cc33f581a5421b239"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
-          "sha256": "55b342fffbbd91c2dbbbbcbdc98a2e76c26182e394b3352e214fe9d96f30ae11"
+          "sha256": "d3f575b90415b503c86760df922e62f6f005b0fbb0a0ce0f77b279cdedeea421"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3115,6 +3125,46 @@
         {
           "path": "reference/mp2k_pcm/fixed-3-B.bin",
           "sha256": "2a6307701333a4a1c45515af7d2154b5dd96f0c8696ff677b6750ba3e44d616c"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-base-A.bin",
+          "sha256": "1c7fefffcdbeaa4cf48946b1089176b2e17824c2fd22046530ae90bcd2d7d713"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-base-B.bin",
+          "sha256": "cff4358f124d1a02443bae20858f903b0f7a8829a05cb2363b60ab7f8d874a5d"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+          "sha256": "d232974b9a79472777b3aa1c0288f474f3c1f44e8e52297372a106cede99299d"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+          "sha256": "41d615df90e2d851e69a61c9e7baf345f4ec95074a2fa1efc1c555a969f51052"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-high-A.bin",
+          "sha256": "aef1315493c94bd673b2fac26583427e139dd4873152c0b21ab4b3f0e0cf2713"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-high-B.bin",
+          "sha256": "bca57461ba04c2b8142d15620ea31cc80228acc0839735a5dc58d5090563b7b6"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-low-A.bin",
+          "sha256": "887163ab0fbec366cd2d59b8ba4d4224d44b19b2d3a251fd12a6546392e8bff7"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-low-B.bin",
+          "sha256": "70ba16c61d6787bc21132cd254bb1fe306df5981dcea1360e46f684d7ea8ec96"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-oneshot-short-A.bin",
+          "sha256": "8916362cf45b025bbb817b24d90957c41eafec83f9d5eaf0f9d768d3e6a2ccd5"
+        },
+        {
+          "path": "reference/mp2k_pcm/reader-oneshot-short-B.bin",
+          "sha256": "e11ab75ef987f0c71e4db14be647619e01b3ab91c754cd9d63c10d808f46ee50"
         },
         {
           "path": "LICENSE",
@@ -5043,7 +5093,7 @@
     {
       "id": "mp2k_pcm",
       "role": "instrument",
-      "kind": "MP2K dry PCM mixer",
+      "kind": "MP2K PCM sample readers and dry mixer",
       "chipIds": [],
       "format": "emscripten-es-module",
       "buildScript": "scripts/build_mp2k_pcm_wasm.sh",

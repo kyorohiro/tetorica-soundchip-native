@@ -5,6 +5,23 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct mp2k_pcm_reader mp2k_pcm_reader;
+#define MP2K_PCM_ONESHOT UINT32_MAX
+#define MP2K_PCM_FIXED_STEP UINT32_C(0x00800000)
+
+// Borrows the signed wave until destroy. end is exclusive and wave[end] must
+// exist for interpolation. For one-shot playback use end = size - 1.
+// For pitched playback step is the low 32 bits of frequency * rate coefficient.
+mp2k_pcm_reader *mp2k_pcm_reader_create(const int8_t *wave, uint32_t size,
+    uint32_t loop_start, uint32_t end, uint32_t step);
+void mp2k_pcm_reader_destroy(mp2k_pcm_reader *reader);
+void mp2k_pcm_reader_set_step(mp2k_pcm_reader *reader, uint32_t step);
+// Readers retain position across calls. Each active slot needs a separate
+// reader. Gain and output conventions match mp2k_pcm_mix.
+int mp2k_pcm_render(mp2k_pcm_reader *const *readers, const uint8_t *gain_a,
+    const uint8_t *gain_b, unsigned voices, uint32_t frames,
+    int8_t *fifo_a, int8_t *fifo_b);
+
 // Dry PCM stage. Each frame contains one signed sample per voice (0..12).
 // Gains are resolved byte coefficients, constant for this block. In the AKLE
 // reference FIFO A is right, FIFO B is left. Buffers must not overlap.
