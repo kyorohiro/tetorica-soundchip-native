@@ -3258,7 +3258,8 @@
         "reference/mp2k_pcm/wave-delay.json",
         "reference/mp2k_pcm/square-noise-delay.json",
         "reference/mp2k_pcm/transpose.json",
-        "reference/mp2k_pcm/key-split.json"
+        "reference/mp2k_pcm/key-split.json",
+        "reference/mp2k_pcm/drum-kit.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3426,7 +3427,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "a65c495a2bffaf2cb15b31d627c891281e36b03c67d22f848cb4142f8115d2dd"
+          "sha256": "d76561fe630768b07d5d1c388077495e53a487185c7aec8446648be3cee91701"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3482,11 +3483,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "864b8f0ac131c6a0f6e4d93cd517407cf356efd5c4eeed4ec770ae75e1936fdb"
+          "sha256": "dd5e60551627f5f12cb9554daafe32c658c757ccd9f7a28ae41162939f112936"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "02fc911161555ea4a616139027a3b687c26e2cf1ceabeef8308286adab20c0b6"
+          "sha256": "ae77783f895e8a67513db730b975642f47d8bb1814b3fa7ad9d9a8f1faaf66c3"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3563,6 +3564,10 @@
         {
           "path": "reference/mp2k_pcm/key-split.json",
           "sha256": "4c9525f0aa55c1cc7de88445c630f0aa7d2d00f5d1585d7f358f28a15da31d0f"
+        },
+        {
+          "path": "reference/mp2k_pcm/drum-kit.json",
+          "sha256": "2fcd437a804d82b903fd3c15c44e6df474a86607987727c0cb8385c3eab1240b"
         }
       ]
     }

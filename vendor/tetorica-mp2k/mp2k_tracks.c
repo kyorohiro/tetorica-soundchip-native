@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { KEY_SPLIT=0x40 };
+enum { KEY_SPLIT=0x40, DRUM_KIT=0x80 };
 struct program {
     unsigned type,shape,a,d,s,r;
     const int8_t *wave;
@@ -16,7 +16,7 @@ struct program {
     unsigned sweep;
     uint32_t rate1024;
     unsigned root_key;
-    union { uint8_t ram[16]; uint8_t key_map[128]; };
+    union { uint8_t ram[16]; struct { uint8_t programs[128], pitches[128]; } map; };
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key,play_key; };
@@ -27,7 +27,7 @@ struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
-    unsigned psg_route,psg_velocity[4];
+    unsigned psg_route,psg_velocity[4],psg_play_key[4];
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
     unsigned frames_left;
@@ -202,24 +202,34 @@ int mp2k_tracks_group_wave_program(mp2k_tracks *p,unsigned group,unsigned id,uin
     memcpy(p->bank[group][id].ram,packed,16);
     return 1;
 }
-int mp2k_tracks_group_key_split(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t map[128]) {
+static int set_mapping(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t map[128],const uint8_t *pitches) {
     if (!p || group>=2 || id>=128 || !map) return 0;
     for (unsigned i=0;i<128;i++) {
         unsigned child=map[i];
         if (child==255) continue;
-        if (child>=128 || child==id || !p->bank[group][child].type || p->bank[group][child].type==KEY_SPLIT) return 0;
+        if (child>=128 || child==id || !p->bank[group][child].type || p->bank[group][child].type>=KEY_SPLIT || (pitches && pitches[i]>127)) return 0;
     }
     struct program *split=&p->bank[group][id];
-    split->type=KEY_SPLIT;
-    memcpy(split->key_map,map,128);
+    split->type=pitches ? DRUM_KIT : KEY_SPLIT;
+    if (pitches) memcpy(split->map.pitches,pitches,128);
+    memcpy(split->map.programs,map,128);
     return 1;
 }
 
-static const struct program *key_program(const mp2k_tracks *p,unsigned slot,unsigned track,unsigned key) {
+int mp2k_tracks_group_key_split(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t map[128]) {
+    return set_mapping(p,group,id,map,NULL);
+}
+int mp2k_tracks_group_drum_kit(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t map[128],const uint8_t pitches[128]) {
+    return pitches && set_mapping(p,group,id,map,pitches);
+}
+
+static const struct program *key_program(const mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned *pitch) {
+    if (pitch) *pitch=key;
     const struct program *bank=p->bank[p->group[slot]];
     const struct program *program=&bank[p->selection[slot][track]];
-    if (program->type!=KEY_SPLIT) return program;
-    unsigned child=program->key_map[key];
+    if (program->type==DRUM_KIT && pitch) *pitch=program->map.pitches[key];
+    if (program->type<KEY_SPLIT) return program;
+    unsigned child=program->map.programs[key];
     return child<128 ? &bank[child] : NULL;
 }
 int mp2k_tracks_player_set_group(mp2k_tracks *p,unsigned slot,unsigned group) {
@@ -242,7 +252,7 @@ int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsi
 }
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
-    const struct program *program=key_program(p,slot,track,key);
+    const struct program *program=key_program(p,slot,track,key,NULL);
     if (!program) return 0;
     if (program->type==8)
         return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
@@ -297,7 +307,7 @@ static void update_psg_pitch(mp2k_tracks *p,unsigned slot,unsigned track,int mod
         const struct owner *owner=&p->psg[i];
         if (owner->state==GATE_IDLE || owner->track!=slot*16+track) continue;
         if (modulation && owner->state==GATE_RELEASE && !voice_env(p,i)->release) continue;
-        apply_psg_bend(p,i,owner->key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
+        apply_psg_bend(p,i,p->psg_play_key[i],p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
     }
 }
 
@@ -329,7 +339,8 @@ int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int 
 int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned velocity,unsigned priority,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255 || volume>127 || pan>127) return 0;
-    const struct program *v=key_program(p,slot,track,key);
+    unsigned play_key;
+    const struct program *v=key_program(p,slot,track,key,&play_key);
     if (!v || v->type<1 || v->type>4) return 0;
     unsigned order=slot*16+track;
     struct owner owner={order,key,GATE_HELD,priority};
@@ -345,16 +356,17 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     int ok;
     if (v->type==1) {
         mp2k_square_set_sweep(p->square1,v->sweep);
-        ok=mp2k_square_key_on(p->square1,key,v->shape,peak,v->a,v->d,v->s,v->r);
+        ok=mp2k_square_key_on(p->square1,play_key,v->shape,peak,v->a,v->d,v->s,v->r);
     } else if (v->type==3) {
         mp2k_wave_select(p->wave,v->identity,v->ram);
-        ok=mp2k_wave_key_on(p->wave,key,peak,v->a,v->d,v->s,v->r);
+        ok=mp2k_wave_key_on(p->wave,play_key,peak,v->a,v->d,v->s,v->r);
     } else if (v->type==2) {
-        ok=mp2k_square_key_on(p->square,key,v->shape,peak,v->a,v->d,v->s,v->r);
-    } else ok=mp2k_noise_key_on(p->noise,key,v->shape,peak,v->a,v->d,v->s,v->r);
+        ok=mp2k_square_key_on(p->square,play_key,v->shape,peak,v->a,v->d,v->s,v->r);
+    } else ok=mp2k_noise_key_on(p->noise,play_key,v->shape,peak,v->a,v->d,v->s,v->r);
     if (ok) {
         p->psg_lfo[slot][track].running=1;
-        apply_psg_bend(p,shift,key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
+        p->psg_play_key[shift]=play_key;
+        apply_psg_bend(p,shift,play_key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
         set_target_gain(voice_env(p,shift),velocity,volume,pan);
     }
     return ok;
@@ -369,12 +381,15 @@ int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsi
     return 1;
 }
 int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority) {
-    return mp2k_tracks_player_pcm_note_on_resolved(p,slot,track,key,key,velocity,priority);
+    if (!p || slot>=2 || track>=16 || key>127) return 0;
+    unsigned play_key;
+    key_program(p,slot,track,key,&play_key);
+    return mp2k_tracks_player_pcm_note_on_resolved(p,slot,track,key,play_key,velocity,priority);
 }
 int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned play_key,unsigned velocity,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || play_key>127 || velocity>127 || priority>255) return 0;
-    const struct program *v=key_program(p,slot,track,key);
+    const struct program *v=key_program(p,slot,track,key,NULL);
     if (!v || v->type!=8) return 0;
     unsigned order=slot*16+track;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);

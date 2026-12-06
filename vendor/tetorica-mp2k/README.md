@@ -172,3 +172,22 @@ mp2k_tracks_note_on(player,0,60);
 /* At a later driver update, release just the PCM key. */
 mp2k_tracks_note_off(player,0,59);
 ```
+
+For a drum kit, use two 128-byte tables. For example, assign input keys 60
+and 62 to the same pitched PCM program and playback key 67. Releasing key
+60 keeps key 62 sounding. Key 63 can select another sample at playback key
+72. Both child programs must already exist in the selected Voice Group.
+
+```c
+uint8_t programs[128], pitches[128] = {0};
+memset(programs, 255, sizeof(programs)); /* Unassigned keys. */
+programs[60] = programs[62] = 1;
+pitches[60] = pitches[62] = 67;
+programs[63] = 2;
+pitches[63] = 72;
+mp2k_tracks_group_drum_kit(player, 0, 0, programs, pitches);
+mp2k_tracks_select(player, 0, 0);
+```
+
+Both arrays are copied. Ordinary note-on looks up the child and playback
+key. The explicit resolved PCM note-on still accepts a caller-supplied pitch.

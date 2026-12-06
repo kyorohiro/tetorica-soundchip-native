@@ -533,6 +533,20 @@ static int check_transpose(const char *kind) {
     return ok?0:1;
 }
 
+static int check_drum_kit(void) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8];
+    uint8_t map[128],pitches[128]={0};
+    memset(map,255,sizeof(map));
+    map[60]=map[62]=1; map[63]=2;
+    pitches[60]=pitches[62]=67; pitches[63]=72;
+    for (unsigned i=0;i<8;i++) high[i]=-low[i];
+    int ok=mp2k_tracks_group_pitched_pcm_program(p,0,1,low,7,2,13379*1024,60,255,255,255,128) &&
+        mp2k_tracks_group_pitched_pcm_program(p,0,2,high,7,2,13379*1024,60,255,255,255,128) &&
+        mp2k_tracks_group_drum_kit(p,0,0,map,pitches) && mp2k_tracks_select(p,0,0);
+    return run_pcm_players(p,ok);
+}
+
 static int check_key_split(int tail) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8],a[224],b[224];
@@ -563,6 +577,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit();
     if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));
     if (argc==3 && !strcmp(argv[1],"transpose")) return check_transpose(argv[2]);
     if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));

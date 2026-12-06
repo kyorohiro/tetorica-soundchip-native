@@ -517,3 +517,20 @@ registers including trigger bits. Regenerate the recorded hashes and writes via
 `node tetorica-gba-mp2k-synth/reference/capture-native-key-split.mjs KLONOA_ZIP`.
 The split API is a copied, single-level SDK key map. The test compares sound
 and register behavior; it does not load the driver's binary instrument table.
+
+### Voice Group drum kit
+
+Three SkyEmu captures use the AKLE driver image identified by the assembled
+Title SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`.
+Keys 60 and 62 play the same looping PCM at key 67. Releasing either at
+update 8 leaves the other slot held until update 12. The releasing slot's
+level drops from 255 to 127. Key 63 selects a polarity-inverted sample
+at key 72 in both overlapping-note runs and in a separate solo control.
+
+Per backend, the test checks 43,008 FIFO bytes and 384 physical PCM slot
+snapshots (four slots at each of 32 updates across three runs). Snapshots
+include gate state, player, track, input key, priority and envelope level.
+The reference outputs contain digests and slot observations. Regenerate them
+with `node tetorica-gba-mp2k-synth/reference/capture-native-drum-kit.mjs KLONOA_ZIP`.
+These captures establish PCM behavior on AKLE. PSG drum-kit register traces
+and kit-specific pan overrides are outside this comparison.

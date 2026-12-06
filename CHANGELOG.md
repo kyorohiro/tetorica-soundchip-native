@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add per-key Voice Group drum programs and playback pitches with input-key release.
+
 - Add Voice Group key splits for mixed PCM and PSG programs.
 
 - Add live track KEYSH/TUNE and resolved PCM drum note-on.

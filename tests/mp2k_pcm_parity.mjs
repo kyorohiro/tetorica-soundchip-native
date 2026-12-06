@@ -1307,3 +1307,55 @@ for (const {name,frames,writes} of splits) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Key split: eight AKLE cases, 136192 FIFO bytes and Wave registers matched');
+
+const kits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/drum-kit.json',import.meta.url)));
+assert.deepEqual(kits.map(c=>c.name),['older','newer','neighbor']);
+for (const {name,blocks} of kits) {
+  const first=name==='older'?60:62;
+  const events=name==='neighbor'?[63,-63]:[60,62,-first,first===60?-62:-60,63,-63];
+  const commands=[], stride=448+4*6;
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4);
+  const buf=wasm && wasm._malloc(272+stride),out=buf+272;
+  function check(data,tick) {
+    for (const side of [0,1]) assert.equal(createHash('sha256').update(data.subarray(224*side,224*(side+1))).digest('hex'),
+      blocks[tick].fifo[side],name+' FIFO '+side+' tick '+tick);
+    assert.deepEqual(Array.from(data.subarray(448)),blocks[tick].slots,name+' slots tick '+tick);
+  }
+  try {
+    if (wasm) {
+      const wave=[-110,77,53,-91,118,7,-73,99],map=buf+16,pitch=map+128;
+      wasm.HEAPU8.set(wave,buf); wasm.HEAPU8.set(wave.map(x=>-x),buf+8);
+      for (const child of [1,2]) assert.equal(wasm._mp2k_tracks_group_pitched_pcm_program(p,0,child,buf+8*(child-1),7,2,13379*1024,60,255,255,255,128),1);
+      wasm.HEAPU8.fill(255,map,pitch); wasm.HEAPU8.fill(0,pitch,out);
+      for (const key of [60,62,63]) {
+        wasm.HEAPU8[map+key]=key===63?2:1; wasm.HEAPU8[pitch+key]=key===63?72:67;
+      }
+      assert.equal(wasm._mp2k_tracks_group_drum_kit(p,0,0,map,pitch),1);
+      wasm.HEAPU8[pitch+60]=128;
+      assert.equal(wasm._mp2k_tracks_group_drum_kit(p,0,0,map,pitch),0);
+      assert.equal(wasm._mp2k_tracks_select(p,0,0),1);
+      assert.equal(wasm._mp2k_tracks_note_on(p,0,61),0);
+    }
+    assert.equal(blocks.length,32);
+    for (let tick=0;tick<blocks.length;tick++) {
+      const event=tick%4===0 && events[tick/4];
+      if (event) {
+        commands.push([event>0?1:2,0,Math.abs(event),0]);
+        if (wasm && event>0) assert.equal(wasm._mp2k_tracks_note_on(p,0,event),1);
+        if (wasm && event<0) wasm._mp2k_tracks_note_off(p,0,-event);
+      }
+      commands.push([0,0,0,0]);
+      if (wasm) {
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
+        for (let i=0;i<4;i++) assert.equal(wasm._mp2k_tracks_player_pcm_status(p,i,out+448+i*6),1);
+        check(wasm.HEAPU8.subarray(out,out+stride),tick);
+      }
+    }
+    if (fixture) {
+      const data=execFileSync(resolve(fixture),['drum-kit'],{input:commands.map(row=>row.join(' ')).join('\n')});
+      assert.equal(data.length,stride*blocks.length);
+      blocks.forEach((_,tick)=>check(data.subarray(stride*tick,stride*(tick+1)),tick));
+    }
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Drum kit: three AKLE cases, 43008 FIFO bytes and 384 PCM slot snapshots matched');
