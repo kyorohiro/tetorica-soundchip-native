@@ -107,13 +107,13 @@ class Player {
         require(ok,"Invalid "+type+" program "+std::to_string(id));
     }
 
-    void load(const fs::path &path,const JsonValue &manifest,unsigned slot,unsigned group) {
+    void load(const fs::path &path,const JsonValue &manifest,unsigned slot,unsigned group,unsigned voices) {
         auto dir=path.parent_path();
         unsigned length=number(manifest["updateFrames"],704);
         require(length>0,"Empty mixer update");
         if (!tracks) {
             frames=length;
-            tracks.reset(mp2k_tracks_create(0,frames,hostRate,12));
+            tracks.reset(mp2k_tracks_create(0,frames,hostRate,voices));
         }
         require(length==frames && tracks && mp2k_tracks_player_set_group(tracks.get(),slot,group),"Incompatible player settings");
         require(manifest["programs"].isArray(),"Missing programs");
@@ -134,6 +134,8 @@ public:
         const bool paired=fs::exists(dir/"players.json");
         auto root=member(dir,paired?"players.json":"voice-group.json");
         auto manifest=json(root);
+        unsigned voices=number(manifest.get("pcmVoices",12),12);
+        require(voices>0,"Expected 1-12 PCM voices");
         if (paired) {
             const auto &players=manifest["players"];
             require(players.isArray() && players.size()==2,"Expected BGM and effect");
@@ -142,9 +144,9 @@ public:
                 require(v["role"].asString()==(slot?"effect":"bgm") && !(slot?effect:bgm) &&
                     number(v["group"],1)==slot,"Invalid player assignment");
                 auto path=member(dir,v["manifest"]);
-                load(path,json(path),slot,slot);
+                load(path,json(path),slot,slot,voices);
             }
-        } else load(root,manifest,0,0);
+        } else load(root,manifest,0,0,voices);
         unsigned master=number(manifest.get("pcmMaster",15),15);
         require(mp2k_tracks_set_pcm_master(tracks.get(),master),"Invalid PCM master");
         unsigned depth=number(manifest.get("reverbDepth",0),127);

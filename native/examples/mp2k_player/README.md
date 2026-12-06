@@ -22,4 +22,6 @@ This captures 40 updates and triggers the effect at zero-based updates 5 and 9. 
 
 The player reads the shared `reverbDepth` (0–127) from the root manifest before the first update. For a single song this is `voice-group.json`; for two players it is `players.json`. Older exports without this field start at depth 0. Triggering the effect preserves the shared reverb history.
 
+The root manifest sets the shared PCM voice count with `pcmVoices` (1–12). Older bundles omit this field and retain 12 voices. Both players allocate from the same pool.
+
 The root manifest also stores the MP2K driver's 4-bit PCM master as `pcmMaster`. The player applies it before playback and defaults to 15 when the field is absent. The driver scales the PCM envelope by `(pcmMaster + 1) / 16` with integer truncation, so 0 selects the lowest gain.
