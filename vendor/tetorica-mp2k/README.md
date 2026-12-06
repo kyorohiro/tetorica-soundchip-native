@@ -212,3 +212,11 @@ hold that level for the configured tail. Both fields accept 0..255. Level zero
 disables the tail and is the initial setting. Each PCM slot takes a copy at
 note-on, so changing the track settings while a note is held affects future
 notes. The duration is in driver updates, typically 224 samples each in AKLE.
+
+Call `mp2k_tracks_set_reverb(player, depth)` before rendering a depth change.
+Depth 0..127 controls the stereo PCM mix from both player slots. The initial
+depth is zero. The mixer retains PCM history at depth zero, so raising the
+depth after a key-off can still produce a tail. Continue calling
+`mp2k_tracks_pcm_render` to hear it. PSG output is separate. At update lengths
+outside the 12 supported AKLE reverb modes, nonzero depth returns 0 and dry
+playback remains available.

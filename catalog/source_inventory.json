@@ -3261,7 +3261,8 @@
         "reference/mp2k_pcm/key-split.json",
         "reference/mp2k_pcm/drum-kit.json",
         "reference/mp2k_pcm/psg-kit.json",
-        "reference/mp2k_pcm/note-echo.json"
+        "reference/mp2k_pcm/note-echo.json",
+        "reference/mp2k_pcm/shared-reverb.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3429,7 +3430,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "31857d898c49fc69d27f4a8ed4065d5e266f2460b4174c17e132dda5aab4f246"
+          "sha256": "d42d94d95f53e5d6bddfd481f8ad2319d8a74fd878067e16fe5795c21a565374"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3485,11 +3486,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "451725a4c37f51f13a39ec89a92dcb41cd32c70d3736cdc3f32bf93ef54d7ac4"
+          "sha256": "16c3ff0389862b7cb27bab7acf444fb474831ffa5549fb86a9e751beeec60404"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "1bf5ca27de1a2bf963dcb1b8583b16ac842b893ccc78868da5703663f93f1c6b"
+          "sha256": "1d7806d9dc417c29084c529187ece47e578861aaaeea38b0a060fc6f2d448559"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3578,6 +3579,10 @@
         {
           "path": "reference/mp2k_pcm/note-echo.json",
           "sha256": "d3a9902eef7db181dd3dd3ce96e9661da05638c031620559f383a8f256e7d658"
+        },
+        {
+          "path": "reference/mp2k_pcm/shared-reverb.json",
+          "sha256": "555c6558cc5f3452249f4d1baf9a4c3aac138d3bdfa23b0434a0df864d2c59fb"
         }
       ]
     }

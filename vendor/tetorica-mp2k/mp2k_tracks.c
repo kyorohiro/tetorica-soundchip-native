@@ -31,7 +31,8 @@ struct mp2k_tracks {
     unsigned psg_route,psg_velocity[4],psg_play_key[4],psg_pan[4];
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
-    unsigned frames_left;
+    unsigned frames_left,reverb_depth;
+    mp2k_pcm_reverb *reverb;
     int transpose[2][16]; /* KEYSH and TUNE in 1/64 semitones. */
     struct bend_control psg_bend[2][16];
     struct bend_control bend[2][16];
@@ -57,6 +58,7 @@ mp2k_tracks *mp2k_tracks_create(unsigned profile,unsigned frames,unsigned rate,u
     for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++)
         p->psg_gain[slot][track]=p->gain[slot][track]=(struct track_gain){127,64};
     p->frames=frames; p->slots=slots;
+    p->reverb=mp2k_pcm_reverb_create(frames);
     p->square=mp2k_square_create(2,rate);
     p->square1=mp2k_square_create(1,rate);
     p->wave=mp2k_wave_create(profile,rate);
@@ -70,6 +72,7 @@ void mp2k_tracks_destroy(mp2k_tracks *p) {
         mp2k_pcm_channel_destroy(p->channels[i]);
         mp2k_pcm_reader_destroy(p->readers[i]);
     }
+    mp2k_pcm_reverb_destroy(p->reverb);
     mp2k_square_destroy(p->square1); mp2k_wave_destroy(p->wave);
     mp2k_square_destroy(p->square); mp2k_noise_destroy(p->noise); free(p);
 }
@@ -526,6 +529,11 @@ unsigned mp2k_tracks_tick(mp2k_tracks *p,uint8_t writes[24]) {
 unsigned mp2k_tracks_square1_period(const mp2k_tracks *p) {
     return p ? mp2k_square_period(p->square1) : 0;
 }
+int mp2k_tracks_set_reverb(mp2k_tracks *p,unsigned depth) {
+    if (!p || depth>127 || (depth && !p->reverb)) return 0;
+    p->reverb_depth=depth;
+    return 1;
+}
 int mp2k_tracks_pcm_render(mp2k_tracks *p,unsigned frames,int8_t *a,int8_t *b) {
     if (!p) return 0;
     mp2k_pcm_channel *used[12];
@@ -538,7 +546,15 @@ int mp2k_tracks_pcm_render(mp2k_tracks *p,unsigned frames,int8_t *a,int8_t *b) {
             p->frames_left=p->frames;
         }
         unsigned n=frames<p->frames_left ? frames : p->frames_left;
-        if (!mp2k_pcm_channel_render(used,count,n,a,b)) return 0;
+        // Preserve the legacy same-buffer result (FIFO B) and retain both sides in history.
+        int8_t scratch[128];
+        int8_t *left=a;
+        if (a==b && p->reverb) {
+            left=scratch;
+            if (n>sizeof(scratch)) n=sizeof(scratch);
+        }
+        if (!mp2k_pcm_channel_render(used,count,n,left,b)) return 0;
+        if (p->reverb && !mp2k_pcm_reverb_process(p->reverb,p->reverb_depth,n,left,b)) return 0;
         frames-=n; p->frames_left-=n; a+=n; b+=n;
     }
     return 1;

@@ -584,3 +584,30 @@ two lead-in ticks. The paired controls distinguish the setting latched at
 note-on from later track edits. Regenerate with
 `python3 tetorica-gba-mp2k-synth/reference/build.py`, followed by
 `node tetorica-gba-mp2k-synth/reference/capture-native-note-echo.mjs KLONOA_ZIP`.
+
+### Shared reverb across player slots
+
+Two AKLE songs use distinct Voice Groups. A left-biased BGM note starts at
+update 0 and a right-biased effect at 4. The effect releases at 8 and BGM at
+10 with zero release coefficients. Both dry PCM slots have then stopped.
+In the live cases the probe writes the shared driver depth after mixer
+updates 12, 13 and 18. The FIFO blocks at 13, 14 and 19 first reflect those
+changes. The SDK test applies its depth setter before rendering those blocks.
+
+| Initial depth | Subsequent depths | First update after the last nonzero FIFO byte |
+| ---: | --- | ---: |
+| 0 (default) | none | 10 |
+| 64 | none | 43 |
+| 64 | 0, 127, 32 | 31 |
+| 0 | 0, 127, 32 | 30 |
+
+Each backend compares 114,688 FIFO bytes including the remaining silence,
+64 updates per case, 224 samples per side per update. Rendering each update
+in two calls of 73 and 151 samples exercises history across host buffers.
+The late-enable case verifies that dry samples from both players were fed
+into shared history before the first nonzero depth. These two-player tests
+use one update length on the fingerprinted AKLE driver. For the underlying
+delay lengths and other rate modes see the shared reverb measurements above.
+
+Regenerate with `python3 tetorica-gba-mp2k-synth/reference/build.py` and then
+`node tetorica-gba-mp2k-synth/reference/capture-native-shared-reverb.mjs KLONOA_ZIP`.

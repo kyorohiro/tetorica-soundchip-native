@@ -1434,3 +1434,67 @@ for (const {type,variant,frames} of psgKits) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('PSG drum kits: 512 AKLE updates matched for pitch, trigger, level and routing');
+
+const sharedReverb=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/shared-reverb.json',import.meta.url)));
+assert.deepEqual(sharedReverb.map(c=>c.mode),['dry','wet','live','late']);
+for (const {mode,blocks} of sharedReverb) {
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(458);
+  const out=buf+10, commands=[],sizes=[];
+  const fifo=[Buffer.alloc(64*224),Buffer.alloc(64*224)];
+  let pos=0;
+  function command(action,value) {
+    commands.push(action+' '+value);
+    if (action===0) {
+      sizes.push(value);
+      if (wasm) {
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,value,out,out+224),1);
+        for (const side of [0,1]) fifo[side].set(wasm.HEAPU8.subarray(out+side*224,out+side*224+value),pos);
+      }
+      pos+=value;
+    } else if (wasm) {
+      if (action===1) assert.equal(wasm._mp2k_tracks_player_note_on(p,value,0,value?72:48,8),1);
+      if (action===2) wasm._mp2k_tracks_player_note_off(p,value,0,value?72:48);
+      if (action===3) assert.equal(wasm._mp2k_tracks_set_reverb(p,value),1);
+    }
+  }
+  function check() {
+    assert.equal(blocks.length,64);
+    for (const [tick,expected] of blocks.entries()) for (const side of [0,1])
+      assert.equal(createHash('sha256').update(fifo[side].subarray(tick*224,(tick+1)*224)).digest('hex'),
+        expected[side],[mode,tick,side].join('/'));
+  }
+  try {
+    if (wasm) {
+      wasm.HEAPU8.fill(127,buf,buf+5); wasm.HEAPU8.fill(160,buf+5,out);
+      for (const i of [0,1]) {
+        assert.equal(wasm._mp2k_tracks_group_pcm_program(p,i,0,buf+i*5,4,0,255,255,255,0),1);
+        assert.equal(wasm._mp2k_tracks_player_set_group(p,i,i),1);
+        assert.equal(wasm._mp2k_tracks_player_pcm_gain(p,i,0,i?90:100,i?109:20),1);
+      }
+    }
+    if (mode==='wet' || mode==='live') command(3,64);
+    // The probe edits during updates 12, 13 and 18; AKLE mixes the next block at the new depth.
+    if (wasm) assert.equal(wasm._mp2k_tracks_set_reverb(p,128),0);
+    const changes=new Map([[13,0],[14,127],[19,32]]);
+    for (let tick=0;tick<64;tick++) {
+      if (tick===0 || tick===4) command(1,Number(tick===4));
+      if (tick===8 || tick===10) command(2,Number(tick===8));
+      if (changes.has(tick) && (mode==='live' || mode==='late')) {
+        command(3,changes.get(tick));
+      }
+      command(0,73); command(0,151);
+    }
+    if (wasm) check();
+    if (fixture) {
+      const bytes=execFileSync(resolve(fixture),['shared-reverb'],{input:commands.join('\n')});
+      let offset=0,sample=0;
+      for (const n of sizes) {
+        for (const side of [0,1]) { fifo[side].set(bytes.subarray(offset,offset+n),sample); offset+=n; }
+        sample+=n;
+      }
+      assert.equal(offset,bytes.length);
+      check();
+    }
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Shared reverb: four AKLE two-player cases, 114688 FIFO bytes matched');

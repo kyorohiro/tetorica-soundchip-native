@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Apply shared MP2K reverb to the combined PCM output of both player slots.
+
 - Latch per-track PCM pseudo-echo level and duration on ordinary note-on.
 
 - Support per-key PSG drum routing and gain for Square 1/2, Wave and Noise.
