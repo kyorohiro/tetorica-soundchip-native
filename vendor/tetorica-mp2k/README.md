@@ -53,7 +53,14 @@ track, input key and latched priority. A release belongs to its track and key.
 To share hardware between music and effects, use one track renderer and call
 `mp2k_tracks_player_select`, `mp2k_tracks_player_note_on` and
 `mp2k_tracks_player_note_off` with an ordered player slot (0 or 1) and
-local track (0–15). Each selects its own program from the shared bank.
+local track (0–15). Both slots initially select programs from group 0. For separate song banks,
+define a program with `mp2k_tracks_group_pcm_program` (or the group-specific
+PSG, Square 1 or Wave setter) and bind the effect player to group 1 with
+`mp2k_tracks_player_set_group(renderer, effect_slot, 1)`. Both players can
+then select program 0 on track 0 and sound different instruments. Both groups
+use the same physical voices. Keep borrowed sample memory valid while the
+program or any sounding note uses it. The SDK provides two groups of 128
+entries; existing program setters continue to populate group 0.
 The legacy calls target slot 0. Tick and render the shared hardware once.
 `mp2k_tracks_player_psg_status` returns state, slot, local track, key and
 priority. Assign slots according to driver player order; either can host BGM.

@@ -18,7 +18,8 @@ struct program {
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
-    struct program bank[128];
+    struct program bank[2][128];
+    unsigned group[2];
     unsigned selection[2][16], slots, frames;
     mp2k_pcm_reader *readers[12];
     mp2k_pcm_channel *channels[12];
@@ -53,35 +54,56 @@ void mp2k_tracks_destroy(mp2k_tracks *p) {
 }
 int mp2k_tracks_pcm_program(mp2k_tracks *p,unsigned id,const int8_t *wave,uint32_t len,uint32_t loop,
     unsigned a,unsigned d,unsigned s,unsigned r) {
-    if (!p || id>=128 || !wave || !len || len==UINT32_MAX || loop>=len || (a|d|s|r)>255) return 0;
-    p->bank[id]=(struct program){.type=8,.a=a,.d=d,.s=s,.r=r,.wave=wave,.length=len,.loop=loop};
+    return mp2k_tracks_group_pcm_program(p,0,id,wave,len,loop,a,d,s,r);
+}
+int mp2k_tracks_group_pcm_program(mp2k_tracks *p,unsigned group,unsigned id,const int8_t *wave,uint32_t len,uint32_t loop,
+    unsigned a,unsigned d,unsigned s,unsigned r) {
+    if (!p || group>=2 || id>=128 || !wave || !len || len==UINT32_MAX || loop>=len || (a|d|s|r)>255) return 0;
+    p->bank[group][id]=(struct program){.type=8,.a=a,.d=d,.s=s,.r=r,.wave=wave,.length=len,.loop=loop};
     return 1;
 }
 int mp2k_tracks_psg_program(mp2k_tracks *p,unsigned id,unsigned type,unsigned shape,
     unsigned a,unsigned d,unsigned s,unsigned r) {
-    if (!p || id>=128 || a>7 || d>7 || s>15 || r>7) return 0;
+    return mp2k_tracks_group_psg_program(p,0,id,type,shape,a,d,s,r);
+}
+int mp2k_tracks_group_psg_program(mp2k_tracks *p,unsigned group,unsigned id,unsigned type,unsigned shape,
+    unsigned a,unsigned d,unsigned s,unsigned r) {
+    if (!p || group>=2 || id>=128 || a>7 || d>7 || s>15 || r>7) return 0;
     if (!(type==2 && shape<=3) && !(type==4 && (shape==7 || shape==15))) return 0;
-    p->bank[id]=(struct program){.type=type,.shape=shape,.a=a,.d=d,.s=s,.r=r};
+    p->bank[group][id]=(struct program){.type=type,.shape=shape,.a=a,.d=d,.s=s,.r=r};
     return 1;
 }
 int mp2k_tracks_square1_program(mp2k_tracks *p,unsigned id,unsigned duty,unsigned sweep,
     unsigned a,unsigned d,unsigned s,unsigned r) {
-    if (!p || id>=128 || duty>3 || sweep>255 || a>7 || d>7 || s>15 || r>7) return 0;
-    p->bank[id]=(struct program){.type=1,.shape=duty,.sweep=sweep,.a=a,.d=d,.s=s,.r=r};
+    return mp2k_tracks_group_square1_program(p,0,id,duty,sweep,a,d,s,r);
+}
+int mp2k_tracks_group_square1_program(mp2k_tracks *p,unsigned group,unsigned id,unsigned duty,unsigned sweep,
+    unsigned a,unsigned d,unsigned s,unsigned r) {
+    if (!p || group>=2 || id>=128 || duty>3 || sweep>255 || a>7 || d>7 || s>15 || r>7) return 0;
+    p->bank[group][id]=(struct program){.type=1,.shape=duty,.sweep=sweep,.a=a,.d=d,.s=s,.r=r};
     return 1;
 }
 int mp2k_tracks_wave_program(mp2k_tracks *p,unsigned id,uint32_t identity,const uint8_t packed[16],
     unsigned a,unsigned d,unsigned s,unsigned r) {
-    if (!p || id>=128 || !packed || a>7 || d>7 || s>15 || r>7) return 0;
-    p->bank[id]=(struct program){.type=3,.identity=identity,.a=a,.d=d,.s=s,.r=r};
-    memcpy(p->bank[id].ram,packed,16);
+    return mp2k_tracks_group_wave_program(p,0,id,identity,packed,a,d,s,r);
+}
+int mp2k_tracks_group_wave_program(mp2k_tracks *p,unsigned group,unsigned id,uint32_t identity,const uint8_t packed[16],
+    unsigned a,unsigned d,unsigned s,unsigned r) {
+    if (!p || group>=2 || id>=128 || !packed || a>7 || d>7 || s>15 || r>7) return 0;
+    p->bank[group][id]=(struct program){.type=3,.identity=identity,.a=a,.d=d,.s=s,.r=r};
+    memcpy(p->bank[group][id].ram,packed,16);
+    return 1;
+}
+int mp2k_tracks_player_set_group(mp2k_tracks *p,unsigned slot,unsigned group) {
+    if (!p || slot>=2 || group>=2) return 0;
+    p->group[slot]=group;
     return 1;
 }
 int mp2k_tracks_select(mp2k_tracks *p,unsigned track,unsigned id) {
     return mp2k_tracks_player_select(p,0,track,id);
 }
 int mp2k_tracks_player_select(mp2k_tracks *p,unsigned slot,unsigned track,unsigned id) {
-    if (!p || slot>=2 || track>=16 || id>=128 || !p->bank[id].type) return 0;
+    if (!p || slot>=2 || track>=16 || id>=128 || !p->bank[p->group[slot]][id].type) return 0;
     p->selection[slot][track]=id; return 1;
 }
 int mp2k_tracks_note_on(mp2k_tracks *p,unsigned track,unsigned key) {
@@ -92,7 +114,7 @@ int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsi
 }
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
-    struct program v=p->bank[p->selection[slot][track]];
+    struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
     unsigned order=slot*16+track;
     struct owner owner={order,key,GATE_HELD,priority};
     if (v.type>=1 && v.type<=4) {

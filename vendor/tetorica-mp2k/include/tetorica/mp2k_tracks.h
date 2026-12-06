@@ -6,23 +6,34 @@
 extern "C" {
 #endif
 typedef struct mp2k_tracks mp2k_tracks;
-/* Two ordered player slots, 16 zero-based tracks per slot, 128 programs and 1..12 PCM slots.
+/* Two ordered player slots, 16 zero-based tracks per slot, 128 programs per group and 1..12 PCM slots.
    Noise profiles match mp2k_noise_profile. PCM sample memory is borrowed; packed Wave programs are copied. */
 mp2k_tracks *mp2k_tracks_create(unsigned profile, unsigned update_frames, unsigned host_rate, unsigned slots);
 void mp2k_tracks_destroy(mp2k_tracks *player);
 /* Fixed-rate looping PCM. wave has length+1 readable signed bytes. */
 int mp2k_tracks_pcm_program(mp2k_tracks *player,unsigned program,const int8_t *wave,
     uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+int mp2k_tracks_group_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,const int8_t *wave,
+    uint32_t length,uint32_t loop,unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+int mp2k_tracks_group_psg_program(mp2k_tracks *player,unsigned group,unsigned program,unsigned type,unsigned shape,
+    unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 int mp2k_tracks_square1_program(mp2k_tracks *player,unsigned program,unsigned duty,unsigned sweep,
+    unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+int mp2k_tracks_group_square1_program(mp2k_tracks *player,unsigned group,unsigned program,unsigned duty,unsigned sweep,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 /* identity denotes a source waveform, shared across programs referencing the same RAM image. */
 int mp2k_tracks_wave_program(mp2k_tracks *player,unsigned program,uint32_t identity,const uint8_t packed[16],
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
-/* Player slots 0 and 1 share the physical voices and program bank.
-   Select, note_on and note_off without a player slot address slot 0. */
+int mp2k_tracks_group_wave_program(mp2k_tracks *player,unsigned group,unsigned program,uint32_t identity,const uint8_t packed[16],
+    unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* Groups 0 and 1 share physical voices. Both players initially use group 0;
+   program setters without a group write group 0. Switching groups preserves track
+   program numbers and held voices. Empty entries reject new notes. */
+int mp2k_tracks_player_set_group(mp2k_tracks *p,unsigned slot,unsigned group);
+/* Select, note_on and note_off without a player slot address slot 0. */
 int mp2k_tracks_player_select(mp2k_tracks *p,unsigned slot,unsigned track,unsigned program);
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority);
 void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key);

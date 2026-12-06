@@ -271,13 +271,16 @@ static int check_tracks(unsigned profile,unsigned frames,int full) {
     return ok?0:1;
 }
 
-static int check_pcm_players(unsigned bg) {
+static int check_pcm_players(unsigned bg,int groups) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t waves[2][5],a[224],b[224];
     memset(waves[0],127,5); memset(waves[1],-96,5);
     int ok=p!=NULL;
-    for (unsigned i=0;i<2 && ok;i++)
-        ok=mp2k_tracks_pcm_program(p,i,waves[i],4,0,255,255,255,128) && mp2k_tracks_player_select(p,bg^i,0,i);
+    for (unsigned i=0;i<2 && ok;i++) {
+        if (groups) ok=mp2k_tracks_group_pcm_program(p,i,0,waves[i],4,0,255,255,255,i?64:128) &&
+            mp2k_tracks_player_set_group(p,bg^i,i) && mp2k_tracks_player_select(p,bg^i,0,0);
+        else ok=mp2k_tracks_pcm_program(p,i,waves[i],4,0,255,255,255,128) && mp2k_tracks_player_select(p,bg^i,0,i);
+    }
     unsigned action,player,key,priority;
     while (ok && scanf("%u %u %u %u",&action,&player,&key,&priority)==4) {
         if (action==1) mp2k_tracks_player_note_on(p,player,0,key,priority);
@@ -324,7 +327,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]));
+    if (argc == 3 && strcmp(argv[1],"pcm-players")==0) return check_pcm_players(atoi(argv[2]),0);
+    if (argc == 3 && strcmp(argv[1],"pcm-groups")==0) return check_pcm_players(atoi(argv[2]),1);
     if (argc == 3 && strcmp(argv[1],"psg-priority")==0) return check_psg_priority(atoi(argv[2]),0);
     if (argc == 3 && strcmp(argv[1],"psg-players")==0) return check_psg_priority(atoi(argv[2]),1);
     if (argc == 4 && (strcmp(argv[1],"tracks")==0 || strcmp(argv[1],"track-wave")==0)) return check_tracks(atoi(argv[2]),atoi(argv[3]),strcmp(argv[1],"track-wave")==0);

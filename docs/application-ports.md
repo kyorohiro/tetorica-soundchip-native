@@ -235,6 +235,26 @@ also changes the sample from +127 to −96. After the 480-byte FIFO lead,
 compare every byte on A and B and all four physical slot states after each of
 24 updates (224 samples per update). This matrix uses a shared voice group.
 
+### Separate Voice Groups for BGM and effects
+
+Using the same Klonoa AKLE image, the two synthetic song headers point at
+distinct voice tables. Both tracks explicitly select program 0. BGM uses
+a constant +127 PCM loop with release 128; the effect uses −96 with release 64.
+Constant samples make the sign and envelope of each voice identifiable in
+the FIFO without pitch or phase ambiguity. In the spare-slot case the effect
+is audible at update 5, releases at 12 and is idle at 15. Other held BGM notes
+continue throughout. At update 21 a new BGM key uses its original program.
+
+Regenerate `reference/mp2k_pcm/pcm-groups.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-pcm-players.mjs KLONOA_ZIP groups`.
+Swap player order, use a spare, full or releasing four-slot pool and vary effect
+priority (1, 8, 12). Compare 24 updates per case against Native and WASM:
+193,536 FIFO bytes and 1,728 physical slot snapshots. Admission still follows
+the shared physical pool rules. These measurements cover PCM and song-start
+group assignment on this driver. The two-group SDK limit and changing a group
+on a live player are host API choices. Separate-group PSG output has not been
+measured against this driver.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |

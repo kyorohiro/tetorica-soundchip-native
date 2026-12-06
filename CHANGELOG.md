@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Assign separate Voice Groups to BGM and effect players while retaining shared physical voices and the default program bank.
+
 - Expose physical PCM slot ownership and envelope level. Verify two-player arbitration against 18 AKLE RAM and stereo FIFO captures.
 
 - Share physical voices between two ordered MP2K players with independent track selections and release ownership.
