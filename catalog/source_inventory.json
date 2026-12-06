@@ -2824,6 +2824,35 @@
           "sha256": "70c6ccc363e2f9dd52ecd47129ad7381f3afea87cc3d230a8d03a848af05a5df"
         }
       ]
+    },
+    {
+      "id": "tetorica-t6w28",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "files": [
+        {
+          "path": "native/src/t6w28.c",
+          "sha256": "cf12e80b597556ded7b03e1df674db8ad534fabc469ac96892c449419d87523c"
+        },
+        {
+          "path": "native/include/tetorica/t6w28.h",
+          "sha256": "5f12fa782c95de366c8341e2e8ee64bc844d458205fc1aba168774c7900d808c"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "reference/t6w28/t6w28.mjs",
+          "sha256": "38cd44a8bdc1ac6bef963a59dca83a31d3161e2e3f82b97b822ed06d848bfdd6"
+        }
+      ],
+      "sourceFiles": [
+        "native/src/t6w28.c",
+        "native/include/tetorica/t6w28.h",
+        "reference/t6w28/t6w28.mjs"
+      ]
     }
   ],
   "artifacts": [
@@ -4596,6 +4625,26 @@
       ],
       "notes": [
         "Separate sidera-backed 8580 Preview raw sid8p C ABI; exact included Rust adapter, no Cargo dependency resolution. Native target requires opt-in TETORICA_ENABLE_SID8580=ON and installed Rust; raw WASM has no JavaScript factory. No C64 CPU, SID/RSID player or ROM linked. Native sid8580.hpp additionally provides a Web-matching float queue/DC blocker."
+      ]
+    },
+    {
+      "id": "t6w28",
+      "role": "instrument",
+      "kind": "Neo Geo Pocket T6W28 stereo PSG",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_t6w28_wasm.sh",
+      "buildFiles": [
+        "scripts/build_t6w28_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/t6w28.c",
+        "native/include/tetorica/t6w28.h"
+      ],
+      "licenseFiles": [
+        "LICENSE"
       ]
     }
   ]

@@ -16,6 +16,8 @@ Commercial projects can select cores under **BSD-3-Clause, zlib, MIT, and Apache
 
 ## Supported sources and build status
 
+The Neo Geo Pocket T6W28 stereo PSG is available as `tetorica::t6w28` and the `t6w28` WASM recipe. See the [register port mapping and PCM comparison](docs/application-ports.md#t6w28--integrated).
+
 Local development includes **C64 SID 6581 and 8580 Preview instruments**.
 Use `tetorica::sid` with `<tetorica/sid.h>` for the existing zlib m6581
 approximation. Enable `TETORICA_ENABLE_SID8580=ON` for `tetorica::sid8580`,

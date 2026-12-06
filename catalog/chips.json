@@ -2550,6 +2550,53 @@
         ],
         "status": "build-recipes-included"
       }
+    },
+    {
+      "id": "t6w28",
+      "kind": "Neo Geo Pocket T6W28 stereo PSG",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "native/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::t6w28",
+        "id": "t6w28",
+        "licenseFiles": [
+          "LICENSE"
+        ],
+        "publicHeader": "native/include/tetorica/t6w28.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "native/src/t6w28.c",
+          "native/include/tetorica/t6w28.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_t6w28",
+        "tests": [
+          "native/tests/t6w28_fixture.c",
+          "tests/t6w28_parity.mjs",
+          "reference/t6w28/t6w28.mjs"
+        ],
+        "verificationScope": "Stereo float32 parity with the Tetorica application model, two register ports, three tones and noise."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "native/src/t6w28.c",
+        "native/include/tetorica/t6w28.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_t6w28_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "t6w28"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
     }
   ],
   "javascriptReferences": [

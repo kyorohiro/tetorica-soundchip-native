@@ -104,6 +104,13 @@ jobs:
         run: rustup toolchain install 1.91.1 --profile minimal --target wasm32-unknown-unknown
       - name: Compile WASM and record its inputs
         run: sh scripts/build-wasm.sh ${{ matrix.artifact }} build/ci-wasm
+      - name: Compare T6W28 Native and WASM against the Synth renderer
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake -S . -B build/t6w28-native -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/t6w28-native --target tetorica_t6w28_fixture
+          sh scripts/build-wasm.sh t6w28 build/t6w28-wasm
+          node tests/t6w28_parity.mjs build/t6w28-wasm build/t6w28-native/native/tetorica_t6w28_fixture
       - name: Verify timestamped Nuked-OPN2 bus writes
         if: matrix.artifact == 'ym2612'
         run: |

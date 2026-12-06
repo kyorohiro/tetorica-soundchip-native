@@ -1139,6 +1139,31 @@
         "tests/sid8580_wasm_smoke.mjs"
       ],
       "verificationScope": "Opt-in Rust CPU-free 8580 Preview; exact parent sid8p raw ABI, owned handles, original register-write/render scenes, raw Native/WASM and Web-matching float queue/DC parity, reset/isolation. No C64 CPU/player/ROM or hardware-exact analog claim."
+    },
+    {
+      "id": "t6w28",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_t6w28",
+      "cmakeAlias": "tetorica::t6w28",
+      "publicHeader": "native/include/tetorica/t6w28.h",
+      "sourceFiles": [
+        "native/src/t6w28.c",
+        "native/include/tetorica/t6w28.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "tests": [
+        "native/tests/t6w28_fixture.c",
+        "tests/t6w28_parity.mjs",
+        "reference/t6w28/t6w28.mjs"
+      ],
+      "verificationScope": "Stereo float32 parity with the Tetorica application model, two register ports, three tones and noise."
     }
   ],
   "nativeOnlyInstruments": [

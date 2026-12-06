@@ -1,3 +1,7 @@
+## Unreleased — Neo Geo Pocket T6W28
+
+- Port the Synth stereo PSG to C11 and WASM with register, mute and render APIs. Add sample-exact regression checks against the application model.
+
 ## Unreleased — timestamped Nuked-OPN2 writes
 
 - Add the opt-in raw Native and WASM timed constructors. Rendering consumes audio generated during bus writes; existing constructors retain their synchronous behavior.
