@@ -12,6 +12,8 @@ Commercial projects can select cores under **BSD-3-Clause, zlib, MIT, and Apache
 
 **Application audio:** the original C11 CD-DA PCM device and MSM5205/PC Engine ADPCM module have Native targets and standalone WASM recipes. They are separate from the 24 chip IDs. Consumers explicitly choose when to update their pinned SDK sources.
 
+[Synth and Analyzer port candidates](docs/application-ports.md) tracks additional application engines and the timed Nuked-OPN2 integration.
+
 ## Supported sources and build status
 
 Local development includes **C64 SID 6581 and 8580 Preview instruments**.

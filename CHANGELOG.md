@@ -1,3 +1,7 @@
+## Unreleased — timestamped Nuked-OPN2 writes
+
+- Add the opt-in raw Native and WASM timed constructors. Rendering consumes audio generated during bus writes; existing constructors retain their synchronous behavior.
+
 ## Unreleased — DX7 and FM21290
 
 - MSFA edits now retarget the four operator envelope rates and levels on held notes and release tails.

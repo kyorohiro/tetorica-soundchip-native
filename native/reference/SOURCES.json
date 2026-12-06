@@ -164,11 +164,11 @@
       "sha256": "7834ca83834271574d58ba754061ca8eea619776a7acea6f702cfe3b811b3b31"
     },
     {
-      "adaptation": "SDK include-path relocation only",
+      "adaptation": "SDK include path and timed constructor symbol namespace",
       "file": "native/reference/tauri/native_genesis_nuked.cpp",
       "origin": "w/tetorica-fm2612-playground-tauri/src-tauri/src/native_genesis_nuked.cpp",
       "originSha256": "0b51f6ddae89e13534715b8e1b5a60d37d229e30d7eac3c87c96875a768d3271",
-      "sha256": "f062bc48b6a8c7898306f7652896d897d5ffbe02ae96e729afc39421d5667d35"
+      "sha256": "066b0bf7778143b32b12a18cb27ef9fe50e15d3772dfed6dfb991cc57dc4a639"
     },
     {
       "adaptation": "unchanged reference copy",

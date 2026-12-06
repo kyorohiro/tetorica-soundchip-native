@@ -28,6 +28,8 @@ void native_nuked_ym2612_get_state(void *, NativeYm2612State *);
 // each write advances 24 internal cycles. sample_rate returns clock/144.
 // All arrays passed to generate must have at least frames writable floats.
 void *tetorica_nuked_create(void);
+// Timed writes retain up to 4096 source frames until generate drains them.
+void *tetorica_nuked_create_timed(void);
 void tetorica_nuked_destroy(void *);
 void tetorica_nuked_reset(void *);
 void tetorica_nuked_write(void *, uint32_t offset, uint8_t value);

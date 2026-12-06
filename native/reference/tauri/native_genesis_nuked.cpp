@@ -21,6 +21,7 @@ extern "C" void tetorica_nuked_select_chip_type_once(uint32_t type) {
 #define OPN2_ReadIRQPin tetorica_nuked_OPN2_ReadIRQPin
 #define OPN2_Read tetorica_nuked_OPN2_Read
 #define ym2612_create tetorica_nuked_create
+#define ym2612_create_timed tetorica_nuked_create_timed
 #define ym2612_destroy tetorica_nuked_destroy
 #define ym2612_reset tetorica_nuked_reset
 #define ym2612_write tetorica_nuked_write

@@ -104,6 +104,11 @@ jobs:
         run: rustup toolchain install 1.91.1 --profile minimal --target wasm32-unknown-unknown
       - name: Compile WASM and record its inputs
         run: sh scripts/build-wasm.sh ${{ matrix.artifact }} build/ci-wasm
+      - name: Verify timestamped Nuked-OPN2 bus writes
+        if: matrix.artifact == 'ym2612'
+        run: |
+          sh scripts/build_nuked_opn2_wasm.sh build/nuked-timed
+          node tests/nuked_timed_wasm_smoke.mjs build/nuked-timed
       - name: Package and verify the WASM release and matching sources
         shell: python
         run: |

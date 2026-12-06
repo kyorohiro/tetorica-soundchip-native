@@ -1232,7 +1232,7 @@
         {
           "path": "wasm/nuked_opn2_wasm.c",
           "originPath": "wasm/nuked_opn2_wasm.c",
-          "sha256": "85cb336960d5bfbff1265268f732a48a426ecb943810e0165a1bbb1750839115"
+          "sha256": "134d22e0fcbec86742ba89afcd14b289d590df6cf303ffe46b40f5ab7dc840e7"
         },
         {
           "path": "wasm/okim6258_wasm.cpp",

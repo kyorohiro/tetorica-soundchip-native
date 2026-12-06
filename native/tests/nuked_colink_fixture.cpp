@@ -10,6 +10,30 @@
 #include <cstdio>
 #include <thread>
 
+static void check_timed_writes() {
+    void *plain = tetorica_nuked_create_timed(), *busy = tetorica_nuked_create_timed();
+    assert(plain && busy);
+    const auto write = [](void *chip, unsigned reg, unsigned value) {
+        tetorica_nuked_write(chip, 0, reg);
+        tetorica_nuked_write(chip, 1, value);
+    };
+    for (auto chip : {plain, busy}) {
+        write(chip, 0xb4, 0xc0); write(chip, 0xb0, 7); write(chip, 0x50, 31);
+        write(chip, 0x30, 1); write(chip, 0xa4, 0x22); write(chip, 0xa0, 0x69); write(chip, 0x28, 0x10);
+    }
+    float minimum = 1, maximum = -1;
+    for (unsigned i = 0; i < 1024; ++i) {
+        write(busy, 0x2a, i & 255);
+        std::array<float, 6> l, r, busy_l, busy_r;
+        tetorica_nuked_generate(plain, l.data(), r.data(), 6);
+        tetorica_nuked_generate(busy, busy_l.data(), busy_r.data(), 6);
+        assert(l == busy_l && r == busy_r);
+        for (float value : l) { if (value < minimum) minimum = value; if (value > maximum) maximum = value; }
+    }
+    assert(maximum - minimum > 0.01f);
+    tetorica_nuked_destroy(busy); tetorica_nuked_destroy(plain);
+}
+
 int main() {
     // The first construction is deliberately concurrent. All workers own their
     // own raw and Native handles; no test shares a handle between threads.
@@ -49,6 +73,7 @@ int main() {
             assert(pcm[id][i] == pcm[0][i]); energy += std::abs(pcm[id][i]);
         }
     assert(energy > 1);
+    check_timed_writes();
 
     void *regular = native_ym2612_create(48000), *regular_ref = native_ym2612_create(48000);
     void *nuked = native_nuked_ym2612_create(48000), *psg = native_game_gear_create(48000);
