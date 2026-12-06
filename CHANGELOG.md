@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Connect Square 1 sweep and Wave RAM programs to the track API with four separate PSG outputs.
+
 - Add track program selection and held-note release routing for fixed-rate PCM, Square 2 and Noise.
 
 - Add Noise key mapping, short/long LFSR output and envelope control for two measured driver images.

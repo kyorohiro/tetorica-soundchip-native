@@ -155,11 +155,25 @@ Regenerate `reference/mp2k_pcm/noise.json` with `node tetorica-gba-mp2k-synth/re
 
 ### Track program changes during mixed PCM and PSG playback
 
-The `mp2k_tracks` event API accepts resolved program selections and tied notes on 16 tracks. The current integration covers fixed-rate looping PCM, Square 2 and Noise at full velocity and centered pan. PCM and PSG have separate render clocks. The caller supplies driver updates and manages the host output mix. Same-voice contention between PSG tracks, overlapping repeats of an identical track/key, and other program types are outside this comparison.
+The `mp2k_tracks` event API accepts resolved program selections and tied notes on 16 tracks. The current integration covers fixed-rate looping PCM and all four PSG voices at full velocity and centered pan. PCM and PSG have separate render clocks. The caller supplies driver updates and manages the host output mix. Same-voice contention between PSG tracks, overlapping repeats of an identical track/key, and other program types are outside this comparison.
 
 Regenerate `reference/mp2k_pcm/tracks.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-tracks.mjs KLONOA_ZIP GUILTY_GEAR_ZIP`. The instrumented SkyEmu run records CPU cycle timestamps for both FIFO streams and PSG writes together. The synthetic score holds a constant looping PCM tone on track 0. Track 1 keys Square 2 at update 0, selects Noise at 4, keys Noise at 8, releases the square key at 12, then releases the noise key at 16 alongside the PCM key.
 
 Both drivers leave Square 2 sounding through the program change and noise key-on. Releasing its input key silences only Square 2. PCM stays at FIFO A/B levels 31/30 until its release, then falls through 15, 7, 3 and 1. Native and WASM tests compare every post-start FIFO byte and the ordered PSG writes per update. Startup FIFO lead is 480 bytes per side in Klonoa (224 bytes/update) and 224 in Guilty Gear (96 bytes/update), as in the earlier PCM program-switch capture. The first nonzero FIFO A write follows the first Square 2 duty write by 288632 and 313214 CPU cycles respectively. The standalone renderer models driver updates and exposes the PCM block immediately; reproducing DMA delivery at CPU-cycle precision remains outside the renderer.
+
+Run the same capture command with a final `mixed-track-wave` argument for
+`reference/mp2k_pcm/track-wave.json`. Square 1 plays key 60 with sweep 0x4b
+at update 0. Selecting Wave at update 4 and starting it at 8 leave the square
+sweeping until its key is released at 12. Both drivers traverse dividers
+1547, 1354, 1185, 1037, 908, 795 and 696. Wave writes 16 RAM bytes at
+update 8, reuses RAM on retrigger at 18, retains the current waveform when
+another program is selected at 20, and writes 16 new bytes at key-on at 24.
+A constant PCM bass continues to update 16. Native and WASM compare the
+two FIFO streams, ordered PSG writes on every update, audible channels,
+and the held square's sampled divider halfway through each update after
+advancing the PSG clock from boot. This verifies this sweep and program
+sequence at 48 kHz. Simultaneous notes contending for the same PSG voice
+remain uncharacterized by this test.
 
 ## Proposed order
 

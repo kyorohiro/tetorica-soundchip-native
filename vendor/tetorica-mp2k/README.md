@@ -34,12 +34,17 @@ returns up to six I/O offset/value pairs (base 0x04000000) in a 12-byte buffer.
 Render mono samples between updates with `mp2k_noise_render`.
 
 For a single player with mixed tracks, include `tetorica/mp2k_tracks.h`.
-Register a fixed-rate looping PCM, Square 2 or Noise program, select it on a
+Register fixed-rate looping PCM, Square 1 (duty and sweep), Square 2, Wave
+or Noise programs. Select a program on a
 zero-based track, then call note_on. Keep the PCM sample storage alive until
 all voices using it have finished. Send note_off with the original track and
-key even after selecting another program. Once per driver update call
-`mp2k_tracks_tick`, render one block of PCM at the configured update length,
-and render the two PSG outputs at the host rate for the same duration.
+key even after selecting another program. Use a stable waveform identity and 16 packed bytes with `mp2k_tracks_wave_program`.
+Once per driver update call `mp2k_tracks_tick_all` with a
+`MP2K_TRACKS_WRITE_BYTES` buffer, render one PCM block, and call
+`mp2k_tracks_psg_render_all` for the equivalent duration at the host rate.
+Its four output buffers are ordered Square 1, Square 2, Wave and Noise.
+Existing two-output callers can continue using `mp2k_tracks_tick` and
+`mp2k_tracks_psg_render`.
 The player supplies centered, full-volume notes and leaves output mixing to
 the host.
 

@@ -221,29 +221,50 @@ static int check_noise(unsigned profile) {
     return ok?0:1;
 }
 
-static int check_tracks(unsigned profile,unsigned frames) {
+static int check_tracks(unsigned profile,unsigned frames,int full) {
     mp2k_tracks *p=mp2k_tracks_create(profile,frames,48000,4);
     int8_t wave[257],a[224],b[224];
     memset(wave,64,sizeof(wave));
     int ok=frames<=224 && mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128) &&
         mp2k_tracks_psg_program(p,1,2,2,0,0,15,0) && mp2k_tracks_psg_program(p,2,4,7,0,0,15,0);
+    if (full) {
+        uint8_t ram[16];
+        ok=ok && mp2k_tracks_square1_program(p,1,2,0x4b,0,0,15,0);
+        for (unsigned id=2;id<=3;id++) {
+            for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(id==2?17*i:255-17*i);
+            ok=ok && mp2k_tracks_wave_program(p,id,id,ram,0,0,8,0);
+        }
+    }
     unsigned op,track,value;
     while (ok && scanf("%u %u %u",&op,&track,&value)==3) {
-        if (op==0) ok=mp2k_tracks_select(p,track,value);
+        if (op==4 && value<=805) {
+            float square[805],noise[805];
+            mp2k_tracks_psg_render(p,value,square,noise);
+        } else if (op==0) ok=mp2k_tracks_select(p,track,value);
         else if (op==1) ok=mp2k_tracks_note_on(p,track,value);
         else if (op==2) mp2k_tracks_note_off(p,track,value);
         else if (op==3 && track<=805 && value<=frames) {
-            uint8_t writes[24];
-            unsigned n=mp2k_tracks_tick(p,writes);
+            uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
+            unsigned n=full ? mp2k_tracks_tick_all(p,writes) : mp2k_tracks_tick(p,writes);
             float square[805],noise[805];
-            mp2k_tracks_psg_render(p,track,square,noise);
+            float square1[805],wav[805];
+            unsigned period=0;
+            if (full) {
+                unsigned half=track/2;
+                mp2k_tracks_psg_render_all(p,half,square1,square,wav,noise);
+                period=mp2k_tracks_square1_period(p);
+                mp2k_tracks_psg_render_all(p,track-half,square1+half,square+half,wav+half,noise+half);
+            } else mp2k_tracks_psg_render(p,track,square,noise);
             unsigned active=0;
             for (unsigned i=0;i<track;i++) {
                 if (square[i]!=0) active|=1;
                 if (noise[i]!=0) active|=2;
+                if (full && square1[i]!=0) active|=4;
+                if (full && wav[i]!=0) active|=8;
             }
             ok=mp2k_tracks_pcm_render(p,value,a,b) && putchar(n)!=EOF &&
                 fwrite(writes,2,n,stdout)==n && fwrite(a,1,value,stdout)==value && fwrite(b,1,value,stdout)==value && putchar(active)!=EOF;
+            if (full) ok=ok && putchar(period&255)!=EOF && putchar(period>>8)!=EOF;
         } else ok=0;
     }
     mp2k_tracks_destroy(p);
@@ -255,7 +276,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc == 4 && strcmp(argv[1],"tracks")==0) return check_tracks(atoi(argv[2]),atoi(argv[3]));
+    if (argc == 4 && (strcmp(argv[1],"tracks")==0 || strcmp(argv[1],"track-wave")==0)) return check_tracks(atoi(argv[2]),atoi(argv[3]),strcmp(argv[1],"track-wave")==0);
     if (argc == 3 && strcmp(argv[1],"noise")==0) return check_noise(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"wave")==0) return check_wave(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"sweep")==0) return check_sweep(atoi(argv[2]));
