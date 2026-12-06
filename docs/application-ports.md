@@ -478,3 +478,25 @@ workspace. Its 16 mid-note LFODL cases (two speeds, two gate patterns and
 four delay values) match the JavaScript renderer's track phase, physical
 slot frequencies and 458,752 FIFO A/B bytes. The SDK's separate PCM FIFO
 coverage is described under Track PCM vibrato above.
+
+### Live track KEYSH and TUNE
+
+The AKLE transpose stimulus holds a note while updating (KEYSH, TUNE, BEND)
+to (1,0,0), (1,16,0), (-2,-32,32), and (0,0,0), eight updates apart.
+The bend range is two semitones. Key-off follows at update 32.
+Native and WASM compare 40 updates from each of five SkyEmu captures,
+including eight after key-off. Each 224-byte FIFO block is hashed separately
+per side. The comparison covers 89,600 FIFO bytes per backend, including
+the silent FIFOs during the Wave case; Wave pitch is measured independently
+from the ordered NR33/NR34 writes and trigger bits.
+
+The low and alternate-root cases exercise pitched PCM; root key 48 in the
+SDK models the capture's doubled sample rate at key 60. The drum fixture
+resolves input key 62 to playback key 67 and releases on input key 62.
+The SDK accepts that resolved pair from the caller. The fixed PCM case
+keeps the same playback speed throughout, and the Wave pitch changes without
+an extra trigger. These five traces cover the indicated edits, not every
+possible combination of pitch controls or every driver build.
+
+Regenerate `reference/mp2k_pcm/transpose.json` using
+`node tetorica-gba-mp2k-synth/reference/capture-native-transpose.mjs KLONOA_ZIP`.

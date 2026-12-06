@@ -1192,3 +1192,54 @@ for (const {type=3,timing,speed,delay,gate,frames} of [...waveDelay,...squareNoi
 }
 assert.equal(delayCases.size,128);
 console.log('PSG LFO delay: 6144 AKLE updates matched for mid-note and pre-note commands');
+
+const tuningCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/transpose.json',import.meta.url)));
+const edits=[[1,0,0],[1,16,0],[-2,-32,32],[0,0,0]];
+assert.deepEqual(tuningCases.map(c=>c.kind),['low','drum','fixed','root','wave']);
+for (const {kind,frames,pitch} of tuningCases) {
+  const native=fixture && execFileSync(resolve(fixture),['transpose',kind],{input:edits.map(e=>e.join(' ')).join('\n')+'\n'});
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(16+448+84);
+  const out=buf+16,writes=out+448,wave=kind==='wave',drum=kind==='drum',key=wave?60:drum?62:59;
+  let pos=0;
+  try {
+    if (wasm) {
+      wasm.HEAPU8.set(wave?Array.from({length:16},(_,i)=>17*i):[-110,77,53,-91,118,7,-73,99],buf);
+      const ok=wave?wasm._mp2k_tracks_wave_program(p,0,1,buf,0,0,8,0):
+        kind==='fixed'?wasm._mp2k_tracks_pcm_program(p,0,buf,7,2,255,255,255,0):
+        wasm._mp2k_tracks_group_pitched_pcm_program(p,0,0,buf,7,2,13379*1024,kind==='root'?48:60,255,255,255,drum?128:0);
+      assert.equal(ok,1);
+    }
+    assert.equal(frames.length,40);
+    for (let tick=0;tick<frames.length;tick++) {
+      function check(fifo,raw) {
+        for (const side of [0,1]) assert.equal(createHash('sha256').update(fifo.subarray(side*224,(side+1)*224)).digest('hex'),
+          frames[tick][side],kind+' FIFO '+side+' tick '+tick);
+        if (wave) {
+          const observed=[];
+          for (let i=0;i<raw.length;i+=2) if (raw[i]===0x74 || raw[i]===0x75) observed.push(raw[i],raw[i+1]);
+          assert.deepEqual(observed,pitch[tick],kind+' tick '+tick);
+        }
+      }
+      if (native) {
+        const count=native[pos+448],end=pos+449+2*count;
+        check(native.subarray(pos,pos+448),native.subarray(pos+449,end));
+        pos=end;
+      }
+      if (wasm) {
+        if (tick<32 && tick%8===0) {
+          const [shift,tune,bend]=edits[tick/8];
+          assert.equal(wasm._mp2k_tracks_player_transpose(p,0,0,shift,tune),1);
+          assert.equal((wave?wasm._mp2k_tracks_player_psg_bend:wasm._mp2k_tracks_player_pcm_bend)(p,0,0,bend,2),1);
+        }
+        if (!tick) assert.equal(drum?wasm._mp2k_tracks_player_pcm_note_on_resolved(p,0,0,key,67,127,0):
+          wasm._mp2k_tracks_note_on(p,0,key),1);
+        if (tick===32) wasm._mp2k_tracks_note_off(p,0,key);
+        const count=wasm._mp2k_tracks_tick_all(p,writes);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
+        check(wasm.HEAPU8.subarray(out,writes),wasm.HEAPU8.subarray(writes,writes+count*2));
+      }
+    }
+    if (native) assert.equal(pos,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Track KEYSH/TUNE: five AKLE cases, 89600 FIFO bytes and ordered Wave pitch writes matched');

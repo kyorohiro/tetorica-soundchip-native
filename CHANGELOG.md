@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add live track KEYSH/TUNE and resolved PCM drum note-on.
+
 - Add per-track vibrato for the four PSG voices, including live speed, depth and bend.
 
 - Add per-track pitch bend and live bend range for all four PSG voices.

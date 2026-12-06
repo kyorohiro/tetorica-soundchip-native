@@ -149,3 +149,10 @@ before the driver tick. For example, speed 17 and depth 32 produce a triangle
 vibrato that combines with the current pitch bend. Both controls accept 0..127.
 Speed zero freezes the current pitch offset. Depth zero returns to the bent
 note pitch and resets the phase. PSG ticks advance modulation once per update.
+
+Use `mp2k_tracks_player_transpose(renderer, player, track, shift, tune)`
+to set KEYSH in semitones (-128..127) and TUNE in 1/64 semitones (-64..63).
+Both affect current and subsequent pitched voices together with bend and
+vibrato. Fixed-rate PCM keeps its playback rate. For a resolved drum mapping,
+`mp2k_tracks_player_pcm_note_on_resolved(renderer, player, track, key, play_key, velocity, priority)`
+preserves the input key for note-off while using the mapped key for pitch.

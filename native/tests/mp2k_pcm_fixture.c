@@ -506,11 +506,39 @@ static int check_psg_delay(unsigned type,unsigned speed,int overlap) {
     return ok?0:1;
 }
 
+static int check_transpose(const char *kind) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    const int8_t samples[]={-110,77,53,-91,118,7,-73,99};
+    uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
+    for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(17*i);
+    int wave=!strcmp(kind,"wave"), drum=!strcmp(kind,"drum");
+    unsigned key=wave?60:drum?62:59;
+    int ok=wave ? mp2k_tracks_wave_program(p,0,1,ram,0,0,8,0) :
+        !strcmp(kind,"fixed") ? mp2k_tracks_pcm_program(p,0,samples,7,2,255,255,255,0) :
+        mp2k_tracks_group_pitched_pcm_program(p,0,0,samples,7,2,13379*1024,!strcmp(kind,"root")?48:60,255,255,255,drum?128:0);
+    for (unsigned tick=0;ok && tick<40;tick++) {
+        if (tick<32 && tick%8==0) {
+            int shift,tune,bend;
+            ok=scanf("%d %d %d",&shift,&tune,&bend)==3 && mp2k_tracks_player_transpose(p,0,0,shift,tune) &&
+                (wave?mp2k_tracks_player_psg_bend(p,0,0,bend,2):mp2k_tracks_player_pcm_bend(p,0,0,bend,2));
+        }
+        if (!tick) ok=ok && (drum?mp2k_tracks_player_pcm_note_on_resolved(p,0,0,key,67,127,0):mp2k_tracks_note_on(p,0,key));
+        if (tick==32) mp2k_tracks_note_off(p,0,key);
+        unsigned count=mp2k_tracks_tick_all(p,writes);
+        int8_t a[224],b[224];
+        ok=ok && mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 &&
+            fwrite(b,1,224,stdout)==224 && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==3 && !strcmp(argv[1],"transpose")) return check_transpose(argv[2]);
     if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));
     if (argc==4 && !strcmp(argv[1],"wave-delay")) return check_psg_delay(3,atoi(argv[2]),!strcmp(argv[3],"overlap"));
     if (argc==4 && !strcmp(argv[1],"psg-bend")) return check_psg_pitch(atoi(argv[2]),atoi(argv[3]),0);

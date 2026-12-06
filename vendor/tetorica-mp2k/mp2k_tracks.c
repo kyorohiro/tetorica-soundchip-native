@@ -18,7 +18,7 @@ struct program {
     uint8_t ram[16];
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
-struct pitch_source { uint32_t rate1024; unsigned root_key; };
+struct pitch_source { uint32_t rate1024; unsigned root_key,play_key; };
 struct bend_control { int bend; unsigned range; };
 struct pitch_lfo { unsigned speed,depth,phase,running; int offset; };
 struct track_gain { uint8_t volume,pan; };
@@ -30,6 +30,7 @@ struct mp2k_tracks {
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
     unsigned frames_left;
+    int transpose[2][16]; /* KEYSH and TUNE in 1/64 semitones. */
     struct bend_control psg_bend[2][16];
     struct bend_control bend[2][16];
     struct pitch_source source[12];
@@ -106,15 +107,15 @@ static uint64_t semitone_ratio(int semitone) {
         UINT64_C(97184015999),UINT64_C(102962878312),UINT64_C(109085369661),
         UINT64_C(115571923290),UINT64_C(122444187470),UINT64_C(129725097744)
     };
-    // Offset by 22 octaves to keep the remainder nonnegative.
-    unsigned biased=(unsigned)(semitone+264);
-    int shift=14-((int)(biased/12)-22);
+    // Offset by 40 octaves to keep the remainder nonnegative.
+    unsigned biased=(unsigned)(semitone+480);
+    int shift=14-((int)(biased/12)-40);
     uint64_t value=semitones[biased%12];
     return shift>=0 ? value>>shift : value<<(-shift);
 }
-static uint32_t pcm_step(struct pitch_source source,unsigned key,struct bend_control control,int modulation,unsigned frames) {
+static uint32_t pcm_step(struct pitch_source source,struct bend_control control,int modulation,unsigned frames) {
     if (!source.rate1024) return MP2K_PCM_FIXED_STEP;
-    int offset=((int)key-(int)source.root_key)*64 + control.bend*(int)control.range + modulation;
+    int offset=((int)source.play_key-(int)source.root_key)*64 + control.bend*(int)control.range + modulation;
     int lower=offset>=0 ? offset/64 : -((63-offset)/64);
     unsigned fraction=(unsigned)(offset-lower*64);
     uint64_t ratio=semitone_ratio(lower);
@@ -128,7 +129,7 @@ static void update_track_pitch(mp2k_tracks *p,unsigned slot,unsigned track) {
         const struct owner *owner=&p->pcm[i];
         if (owner->track!=slot*16+track || !p->source[i].rate1024 ||
             mp2k_pcm_channel_stage(p->channels[i])==MP2K_PCM_IDLE) continue;
-        uint32_t step=pcm_step(p->source[i],owner->key,p->bend[slot][track],p->lfo[slot][track].offset,p->frames);
+        uint32_t step=pcm_step(p->source[i],p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames);
         mp2k_pcm_reader_set_step(p->readers[i],step);
     }
 }
@@ -273,8 +274,16 @@ static void update_psg_pitch(mp2k_tracks *p,unsigned slot,unsigned track,int mod
         const struct owner *owner=&p->psg[i];
         if (owner->state==GATE_IDLE || owner->track!=slot*16+track) continue;
         if (modulation && owner->state==GATE_RELEASE && !voice_env(p,i)->release) continue;
-        apply_psg_bend(p,i,owner->key,p->psg_bend[slot][track],p->psg_lfo[slot][track].offset);
+        apply_psg_bend(p,i,owner->key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
     }
+}
+
+int mp2k_tracks_player_transpose(mp2k_tracks *p,unsigned slot,unsigned track,int shift,int tune) {
+    if (!p || slot>=2 || track>=16 || shift< -128 || shift>127 || tune< -64 || tune>63) return 0;
+    p->transpose[slot][track]=shift*64+tune;
+    update_track_pitch(p,slot,track);
+    update_psg_pitch(p,slot,track,0);
+    return 1;
 }
 
 int mp2k_tracks_player_psg_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth) {
@@ -322,7 +331,7 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     } else ok=mp2k_noise_key_on(p->noise,key,v.shape,peak,v.a,v.d,v.s,v.r);
     if (ok) {
         p->psg_lfo[slot][track].running=1;
-        apply_psg_bend(p,shift,key,p->psg_bend[slot][track],p->psg_lfo[slot][track].offset);
+        apply_psg_bend(p,shift,key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
         set_target_gain(voice_env(p,shift),velocity,volume,pan);
     }
     return ok;
@@ -337,14 +346,18 @@ int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsi
     return 1;
 }
 int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority) {
-    if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255) return 0;
+    return mp2k_tracks_player_pcm_note_on_resolved(p,slot,track,key,key,velocity,priority);
+}
+int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
+    unsigned play_key,unsigned velocity,unsigned priority) {
+    if (!p || slot>=2 || track>=16 || key>127 || play_key>127 || velocity>127 || priority>255) return 0;
     const struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
     if (v.type!=8) return 0;
     unsigned order=slot*16+track;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
-    struct pitch_source source={v.rate1024,v.root_key};
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,key,p->bend[slot][track],p->lfo[slot][track].offset,p->frames));
+    struct pitch_source source={v.rate1024,v.root_key,play_key};
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames));
     if (!reader) return 0;
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }

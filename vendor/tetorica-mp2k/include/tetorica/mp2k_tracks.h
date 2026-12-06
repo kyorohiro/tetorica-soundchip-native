@@ -28,6 +28,11 @@ int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int 
 int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth);
 /* PCM volume and pan (0..127, centre 64), applied at the next envelope/mixer update. */
 int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan);
+/* KEYSH -128..127 semitones and TUNE -64..63 in 1/64 semitones, for PCM and PSG. */
+int mp2k_tracks_player_transpose(mp2k_tracks *p,unsigned slot,unsigned track,int shift,int tune);
+/* A resolved drum mapping keeps the input key for note-off and uses play_key for pitch. */
+int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
+    unsigned play_key,unsigned velocity,unsigned priority);
 /* Velocity belongs to the note (0..127); priority determines slot allocation (0..255). */
 int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority);
 /* PSG note-on/retrigger. Volume, pan and note velocity are 0..127, priority 0..255.
