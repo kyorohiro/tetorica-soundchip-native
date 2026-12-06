@@ -534,6 +534,28 @@ static int check_transpose(const char *kind) {
     return ok?0:1;
 }
 
+static int check_psg_kit(unsigned type,unsigned left,unsigned right,int hold) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    uint8_t map[128],pitch[128]={0},pan[128]={0},ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
+    memset(map,255,sizeof(map));
+    map[60]=map[62]=1; pitch[60]=60; pitch[62]=67; pan[60]=left; pan[62]=right;
+    for (int i=0;i<16;i++) ram[i]=i*17;
+    int ok=type==1 ? mp2k_tracks_square1_program(p,1,2,0,0,0,8,2) :
+           type==3 ? mp2k_tracks_wave_program(p,1,1,ram,0,0,8,2) :
+           mp2k_tracks_psg_program(p,1,type,type==4?15:2,0,0,8,2);
+    ok=ok && mp2k_tracks_group_drum_kit_pan(p,0,0,map,pitch,pan) && mp2k_tracks_select(p,0,0);
+    for (unsigned tick=0;tick<32 && ok;tick++) {
+        if (tick==0 || tick==4) ok=mp2k_tracks_note_on(p,0,tick?62:60);
+        if (tick==6 || tick==10) ok=mp2k_tracks_player_psg_gain(p,0,0,127,tick==6?48:64);
+        if (tick==8 && !hold) mp2k_tracks_note_off(p,0,60);
+        if (tick==12) mp2k_tracks_note_off(p,0,62);
+        unsigned n=mp2k_tracks_tick_all(p,writes);
+        ok=ok && putchar(mp2k_tracks_psg_route(p))!=EOF && putchar(n)!=EOF && fwrite(writes,2,n,stdout)==n;
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 static int check_drum_kit(int left,int right) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8];
@@ -583,6 +605,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
     if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1);
     if (argc==4 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(atoi(argv[2]),atoi(argv[3]));
     if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));

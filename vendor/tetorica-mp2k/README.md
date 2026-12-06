@@ -198,3 +198,10 @@ For example, set `pan[60] = 128 + 32` and `pan[62] = 128 + 96` for two
 different positions. The high bit enables the low seven bits; a clear high
 bit uses center (64). Each PCM slot keeps its own pan when track gain changes,
 including during release. Existing drum kits default to center.
+
+Use `mp2k_tracks_group_drum_kit_pan` with the same map, pitch and pan arrays
+when the kit includes PSG voices. For example, map keys 60 and 62 to one
+Square 1 program, with playback pitches 60 and 67 and pan bytes 160 and 224.
+At center track pan, the first note routes left and the second routes right.
+Once key 62 has taken Square 1, releasing key 60 leaves key 62 sounding.
+The PCM-only pan entry point preserves centered drum pan for PSG children.

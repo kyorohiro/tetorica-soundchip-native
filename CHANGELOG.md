@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Support per-key PSG drum routing and gain for Square 1/2, Wave and Noise.
+
 - Support per-key PCM drum pan with live track pan through release.
 
 - Add per-key Voice Group drum programs and playback pitches with input-key release.

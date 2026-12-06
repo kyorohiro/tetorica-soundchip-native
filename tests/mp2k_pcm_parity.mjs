@@ -1372,3 +1372,51 @@ for (const {name,blocks} of kits) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Drum kit: seven AKLE cases, 100352 FIFO bytes and 896 PCM slot snapshots matched');
+
+const psgKits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-kit.json',import.meta.url)));
+assert.equal(new Set(psgKits.map(c=>[c.type,c.variant].join('/'))).size,16);
+for (const {type,variant,frames} of psgKits) {
+  const pans={neutral:[0,0],stereo:[160,224],reverse:[224,160],hold:[160,224]}[variant];
+  const native=fixture && execFileSync(resolve(fixture),['psg-kit',type,...pans,Number(variant==='hold')].map(String));
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(400+84);
+  const map=buf+16,pitch=map+128,pan=pitch+128,out=pan+128;
+  const low=[100,108,116,124][type-1],level=[99,105,115,121][type-1];
+  let offset=0;
+  try {
+    if (wasm) {
+      wasm.HEAPU8.set(Array.from({length:16},(_,i)=>i*17),buf);
+      const ok=type===1?wasm._mp2k_tracks_square1_program(p,1,2,0,0,0,8,2):
+        type===3?wasm._mp2k_tracks_wave_program(p,1,1,buf,0,0,8,2):
+        wasm._mp2k_tracks_psg_program(p,1,type,type===4?15:2,0,0,8,2);
+      assert.equal(ok,1);
+      wasm.HEAPU8.fill(255,map,pitch); wasm.HEAPU8.fill(0,pitch,out);
+      for (const [i,key] of [60,62].entries()) {
+        wasm.HEAPU8[map+key]=1; wasm.HEAPU8[pitch+key]=i?67:60; wasm.HEAPU8[pan+key]=pans[i];
+      }
+      assert.equal(wasm._mp2k_tracks_group_drum_kit_pan(p,0,0,map,pitch,pan),1);
+      assert.equal(wasm._mp2k_tracks_select(p,0,0),1);
+    }
+    assert.equal(frames.length,32);
+    for (const [tick,expected] of frames.entries()) {
+      function check(route,raw) {
+        const writes=[];
+        for (let i=0;i<raw.length;i+=2) if ([low,low+1,level].includes(raw[i])) writes.push(raw[i],raw[i+1]);
+        assert.deepEqual({route,writes},expected,[type,variant,tick].join('/'));
+      }
+      if (native) {
+        const end=offset+2+native[offset+1]*2;
+        check(native[offset],native.subarray(offset+2,end)); offset=end;
+      }
+      if (wasm) {
+        if (tick===0 || tick===4) assert.equal(wasm._mp2k_tracks_note_on(p,0,tick?62:60),1);
+        if (tick===6 || tick===10) assert.equal(wasm._mp2k_tracks_player_psg_gain(p,0,0,127,tick===6?48:64),1);
+        if (tick===8 && variant!=='hold') wasm._mp2k_tracks_note_off(p,0,60);
+        if (tick===12) wasm._mp2k_tracks_note_off(p,0,62);
+        const n=wasm._mp2k_tracks_tick_all(p,out);
+        check(wasm._mp2k_tracks_psg_route(p),wasm.HEAPU8.subarray(out,out+2*n));
+      }
+    }
+    if (native) assert.equal(offset,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('PSG drum kits: 512 AKLE updates matched for pitch, trigger, level and routing');

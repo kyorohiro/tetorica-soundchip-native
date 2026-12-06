@@ -69,6 +69,9 @@ int mp2k_tracks_group_drum_kit(mp2k_tracks *p,unsigned group,unsigned program,co
    The table is copied; each PCM voice keeps its pan through release. */
 int mp2k_tracks_group_drum_kit_pcm_pan(mp2k_tracks *p,unsigned group,unsigned program,
     const uint8_t map[128],const uint8_t pitches[128],const uint8_t pan[128]);
+/* Apply the same per-key pan byte convention to PCM and all four PSG voices. */
+int mp2k_tracks_group_drum_kit_pan(mp2k_tracks *p,unsigned group,unsigned program,
+    const uint8_t map[128],const uint8_t pitches[128],const uint8_t pan[128]);
 /* Groups 0 and 1 share physical voices. Both players initially use group 0;
    program setters without a group write group 0. Switching groups preserves track
    program numbers and held voices. Empty entries reject new notes. */

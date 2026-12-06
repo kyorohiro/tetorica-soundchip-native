@@ -16,7 +16,7 @@ struct program {
     unsigned sweep;
     uint32_t rate1024;
     unsigned root_key;
-    union { uint8_t ram[16]; struct { uint8_t programs[128], pitches[128], pcm_pan[128]; } map; };
+    union { uint8_t ram[16]; struct { uint8_t programs[128], pitches[128], pan[128], apply_psg_pan; } map; };
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key,play_key; };
@@ -27,7 +27,7 @@ struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
-    unsigned psg_route,psg_velocity[4],psg_play_key[4];
+    unsigned psg_route,psg_velocity[4],psg_play_key[4],psg_pan[4];
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
     unsigned frames_left;
@@ -212,8 +212,9 @@ static int set_mapping(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t m
     struct program *split=&p->bank[group][id];
     split->type=pitches ? DRUM_KIT : KEY_SPLIT;
     if (pitches) memcpy(split->map.pitches,pitches,128);
-    if (pcm_pan) memcpy(split->map.pcm_pan,pcm_pan,128);
-    else memset(split->map.pcm_pan,0,128);
+    split->map.apply_psg_pan=0;
+    if (pcm_pan) memcpy(split->map.pan,pcm_pan,128);
+    else memset(split->map.pan,0,128);
     memcpy(split->map.programs,map,128);
     return 1;
 }
@@ -228,6 +229,20 @@ int mp2k_tracks_group_drum_kit(mp2k_tracks *p,unsigned group,unsigned id,const u
 int mp2k_tracks_group_drum_kit_pcm_pan(mp2k_tracks *p,unsigned group,unsigned id,
     const uint8_t map[128],const uint8_t pitches[128],const uint8_t pan[128]) {
     return pitches && pan && set_mapping(p,group,id,map,pitches,pan);
+}
+
+int mp2k_tracks_group_drum_kit_pan(mp2k_tracks *p,unsigned group,unsigned id,
+    const uint8_t map[128],const uint8_t pitches[128],const uint8_t pan[128]) {
+    if (!mp2k_tracks_group_drum_kit_pcm_pan(p,group,id,map,pitches,pan)) return 0;
+    p->bank[group][id].map.apply_psg_pan=1;
+    return 1;
+}
+
+static unsigned drum_pan(const mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,int psg) {
+    const struct program *v=&p->bank[p->group[slot]][p->selection[slot][track]];
+    if (v->type!=DRUM_KIT || (psg && !v->map.apply_psg_pan)) return 64;
+    unsigned raw=v->map.pan[key];
+    return raw & 128 ? raw & 127 : 64;
 }
 
 static const struct program *key_program(const mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned *pitch) {
@@ -274,10 +289,10 @@ static struct psg_envelope *voice_env(mp2k_tracks *p,unsigned index) {
     if (index==2) return mp2k_wave_env(p->wave);
     return mp2k_noise_env(p->noise);
 }
-static void set_target_gain(struct psg_envelope *target,unsigned velocity,unsigned volume,unsigned pan) {
-    // Track scaling truncates before velocity is applied, as for centred drum pan in PCM.
-    unsigned right=(((volume*(2*pan))>>7)*velocity*128)>>14;
-    unsigned left=(((volume*(255-2*pan))>>7)*velocity*127)>>14;
+static void set_target_gain(struct psg_envelope *target,unsigned velocity,unsigned volume,unsigned pan,unsigned note_pan) {
+    // Track scaling truncates before velocity is applied, as in the PCM gain calculation.
+    unsigned right=(((volume*(2*pan))>>7)*velocity*(2*note_pan))>>14 & 255;
+    unsigned left=(((volume*(255-2*pan))>>7)*velocity*(255-2*note_pan))>>14 & 255;
     target->target_peak=(right+left)>>4;
     target->target_route=right>=2*left ? 1 : left>=2*right ? 16 : 17;
     target->managed=1;
@@ -288,7 +303,7 @@ int mp2k_tracks_player_psg_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsi
     for (unsigned i=0;i<4;i++) {
         if (p->psg[i].state==GATE_IDLE || p->psg[i].track!=slot*16+track) continue;
         struct psg_envelope *e=voice_env(p,i);
-        set_target_gain(e,p->psg_velocity[i],volume,pan);
+        set_target_gain(e,p->psg_velocity[i],volume,pan,p->psg_pan[i]);
         e->dirty=1;
     }
     return 1;
@@ -356,9 +371,11 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
         (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
     *held=owner;
     struct psg_envelope gain={0};
-    set_target_gain(&gain,velocity,volume,pan);
+    unsigned note_pan=drum_pan(p,slot,track,key,1);
+    set_target_gain(&gain,velocity,volume,pan,note_pan);
     unsigned peak=gain.target_peak,shift=v->type-1;
     p->psg_velocity[shift]=velocity;
+    p->psg_pan[shift]=note_pan;
     p->psg_route=(p->psg_route & ~(17u<<shift)) | (gain.target_route<<shift);
     int ok;
     if (v->type==1) {
@@ -374,7 +391,7 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
         p->psg_lfo[slot][track].running=1;
         p->psg_play_key[shift]=play_key;
         apply_psg_bend(p,shift,play_key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
-        set_target_gain(voice_env(p,shift),velocity,volume,pan);
+        set_target_gain(voice_env(p,shift),velocity,volume,pan,note_pan);
     }
     return ok;
 }
@@ -410,9 +427,7 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};
     p->velocity[i]=(uint8_t)velocity;
     struct track_gain gain=p->gain[slot][track];
-    const struct program *selected=&p->bank[p->group[slot]][p->selection[slot][track]];
-    unsigned raw_pan=selected->type==DRUM_KIT ? selected->map.pcm_pan[key] : 0;
-    p->pcm_pan[i]=(raw_pan & 128) ? raw_pan & 127 : 64;
+    p->pcm_pan[i]=drum_pan(p,slot,track,key,0);
     mp2k_pcm_channel_controls(channel,gain.volume,gain.pan,velocity,p->pcm_pan[i],15);
     p->source[i]=source;
     if (source.rate1024) p->lfo[slot][track].running=1;

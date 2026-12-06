@@ -540,5 +540,23 @@ Bytes 160/224 select positions 32/96; a fourth run swaps those positions.
 The PCM mixer combines the per-note pan with track pan in each side's gain,
 including after either note is released. Native and WASM match both FIFOs
 and all four slots on each update (57,344 additional bytes, 512 snapshots
-per backend). These captures cover pitched PCM on AKLE. PSG kit pan remains
-unverified.
+per backend). These captures cover pitched PCM on AKLE.
+
+### PSG drum kits
+
+On AKLE, play input key 60 at pitch 60, then input key 62 at pitch 67 on
+the same physical PSG voice four updates later. Set track pan to 48 at
+update 6 and restore center at update 10. Release the first key at update
+8 and the second at update 12. Repeat with neutral child pan bytes, 160/224
+(left/right at center track pan), swapped bytes and a control that omits the
+first key release. The control and left/right case have identical observations
+for all 32 updates on Square 1, Square 2, Wave and Noise. Releasing the
+superseded key leaves the newer voice sounding. The second release enters
+the release envelope. Noise uses its mapped noise period register.
+
+Regenerate `reference/mp2k_pcm/psg-kit.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-psg-kit.mjs KLONOA_ZIP`.
+Per backend the test compares 512 update frames, including ordered pitch,
+trigger and envelope/level register writes and NR51 routing at each update.
+This checks register behavior for the captured driver and settings; analog
+audio and other driver revisions are outside this comparison.
