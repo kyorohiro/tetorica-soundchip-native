@@ -317,12 +317,14 @@ static int render_sequence_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequen
     return ok;
 }
 
-static int run_track_score(const mp2k_event *score,size_t count) {
+static int run_track_score(const mp2k_event *score,size_t count,int pitched) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t wave[257]={0};
     for (int i=0;i<256;i++) wave[i]=i-128;
     mp2k_sequence *seq=mp2k_sequence_create(p,0,75,score,count);
-    int ok=seq && mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128) &&
+    int program=pitched?mp2k_tracks_group_pitched_pcm_program(p,0,0,wave,256,0,13379*1024,60,255,255,255,128):
+        mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128);
+    int ok=seq && program &&
         mp2k_tracks_psg_program(p,1,2,2,0,0,8,0) && render_sequence_capture(p,seq,NULL);
     mp2k_sequence_destroy(seq); mp2k_tracks_destroy(p);
     return ok?0:1;
@@ -335,7 +337,7 @@ static int check_voice_order(int before) {
         {8,MP2K_NOTE_OFF,0,48}, {10,MP2K_NOTE_ON,0,67,127},
         {12,MP2K_NOTE_OFF,0,72}, {16,MP2K_NOTE_OFF,0,67}
     };
-    return run_track_score(score,7);
+    return run_track_score(score,7,0);
 }
 
 static int check_sequence_mix(const char *mode) {
@@ -350,7 +352,24 @@ static int check_sequence_mix(const char *mode) {
     if (!strcmp(mode,"volume") || !strcmp(mode,"both"))
         score[count++]=(mp2k_event){10,MP2K_VOL,0,32};
     score[count++]=(mp2k_event){16,MP2K_NOTE_OFF,0,72};
-    return run_track_score(score,count);
+    return run_track_score(score,count,0);
+}
+
+static int check_sequence_bend(int pitched,const char *change) {
+    mp2k_event score[9];
+    size_t count=0;
+    if (strcmp(change,"implicit")) score[count++]=(mp2k_event){0,MP2K_BENDR,0,2};
+    score[count++]=(mp2k_event){0,MP2K_NOTE_ON,0,48,100};
+    score[count++]=(mp2k_event){4,MP2K_VOICE,0,1};
+    score[count++]=(mp2k_event){4,MP2K_NOTE_ON,0,72,127};
+    if (strcmp(change,"control")) {
+        score[count++]=(mp2k_event){6,MP2K_BEND,0,96};
+        score[count++]=(mp2k_event){10,MP2K_BENDR,0,12};
+        score[count++]=(mp2k_event){14,MP2K_BEND,0,64};
+    }
+    score[count++]=(mp2k_event){18,MP2K_NOTE_OFF,0,48};
+    score[count++]=(mp2k_event){18,MP2K_NOTE_OFF,0,72};
+    return run_track_score(score,count,pitched);
 }
 
 static int check_tempo_duet(unsigned tempo,unsigned players) {
@@ -708,6 +727,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==4 && !strcmp(argv[1],"sequence-bend"))
+        return check_sequence_bend(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==3 && !strcmp(argv[1],"sequence-mix")) return check_sequence_mix(argv[2]);
     if (argc==3 && !strcmp(argv[1],"voice-order")) return check_voice_order(!strcmp(argv[2],"before"));
     if (argc==3 && !strcmp(argv[1],"tempo-duet")) return check_tempo_duet(atoi(argv[2]),0);

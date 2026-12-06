@@ -691,3 +691,18 @@ The AKLE experiment plays a fixed-rate PCM ramp on track 0, panned left, then se
 The PCM FIFO output moves to the other side at tick 6 and the level changes during the release tail at tick 10. On held Square 2, each control edit causes the driver to write the envelope and trigger registers again (0x69 = 0x88 and 0x6D = 0x87). The observed Square 2 routing bits stay at 0x20 after its attack, including after the pan change. These values describe this envelope and stimulus.
 
 Native and WASM each matched 40 driver updates per case, including both FIFO hashes per update (71,680 bytes across four cases), ordered Square 2 writes, and the final routing bits for each update. The SDK exposes routing as state. This experiment does not establish CPU-cycle timing for routing writes. Reproduce the [reference observations](../reference/mp2k_pcm/sequence-mix.json) with `node reference/capture-native-sequence-mix.mjs <local-AKLE-GSF-archive>` from the Synth project.
+
+### Sequenced pitch bend across a PCM to Square 2 program change
+
+On the AKLE Title driver in SkyEmu, track 0 holds PCM key 48, switches to Square 2 and adds key 72 at tick 4. Both notes release at tick 18. The following 11-bit Square 2 frequency register values were observed with a looped PCM ramp. The bend updates write frequency without retriggering Square 2.
+
+| Update | Operation | Offset in semitones | Square 2 register |
+| ---: | --- | ---: | --- |
+| 4 | Square 2 starts at centre | 0 | 0x705 |
+| 6 | BEND 96 with range 2 | +1 | 0x713 |
+| 10 | BENDR 12 while BEND remains 96 | +6 | 0x74E |
+| 14 | BEND 64 | 0 | 0x705 |
+
+Three scores (no bend, explicit initial range 2, omitted initial range) were captured for each of pitched PCM and fixed-rate PCM. Omitting the initial range produced the same FIFO output and Square 2 writes as setting it to 2. The fixed PCM output matched its unbent control throughout. For pitched PCM, the comparison follows the accumulated sample phase, including after the return to centre. Native and WASM each matched both FIFO streams for all 40 updates per case (107,520 bytes total) and all ordered Square 2 writes. This comparison covers one upward bend and range change at 224 samples per driver update.
+
+Reproduce the [observations](../reference/mp2k_pcm/sequence-bend.json) with `node reference/capture-native-sequence-bend.mjs <local-AKLE-GSF-archive>` from the Synth project.

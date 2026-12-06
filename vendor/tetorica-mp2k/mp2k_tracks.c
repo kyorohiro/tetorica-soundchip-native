@@ -55,8 +55,10 @@ mp2k_tracks *mp2k_tracks_create(unsigned profile,unsigned frames,unsigned rate,u
     if (!slots || slots>12 || !frames) return NULL;
     mp2k_tracks *p=calloc(1,sizeof(*p));
     if (!p) return NULL;
-    for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++)
+    for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++) {
+        p->psg_bend[slot][track].range=p->bend[slot][track].range=2;
         p->psg_gain[slot][track]=p->gain[slot][track]=(struct track_gain){127,64};
+    }
     p->frames=frames; p->slots=slots; p->pcm_master=15;
     p->reverb=mp2k_pcm_reverb_create(frames);
     p->square=mp2k_square_create(2,rate);
@@ -608,7 +610,7 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
         } else if ((e->kind!=MP2K_NOTE_ON && e->kind!=MP2K_NOTE_OFF && e->kind!=MP2K_VOICE &&
-                    e->kind!=MP2K_VOL && e->kind!=MP2K_PAN) ||
+                    e->kind!=MP2K_VOL && e->kind!=MP2K_PAN && e->kind!=MP2K_BEND && e->kind!=MP2K_BENDR) ||
             e->track>=16 || e->value>127 || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
@@ -629,6 +631,14 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_BEND || e->kind==MP2K_BENDR) {
+                struct bend_control pcm=seq->player->bend[seq->slot][e->track];
+                struct bend_control psg=seq->player->psg_bend[seq->slot][e->track];
+                if (e->kind==MP2K_BEND) pcm.bend=psg.bend=(int)e->value-64;
+                else pcm.range=psg.range=e->value;
+                mp2k_tracks_player_pcm_bend(seq->player,seq->slot,e->track,pcm.bend,pcm.range);
+                mp2k_tracks_player_psg_bend(seq->player,seq->slot,e->track,psg.bend,psg.range);
+            }
             else if (e->kind==MP2K_VOL || e->kind==MP2K_PAN) {
                 struct track_gain pcm=seq->player->gain[seq->slot][e->track];
                 struct track_gain psg=seq->player->psg_gain[seq->slot][e->track];

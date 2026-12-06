@@ -1544,18 +1544,29 @@ for (const c of mixCases) {
   notes.push([16,2,0,72,0]);
   duets.push({...c,name:'track mix '+c.mix,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes} of duets) {
+const bendCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-bend.json',import.meta.url)));
+assert.equal(bendCases.length,6);
+for (const c of bendCases) {
+  const notes=c.change==='implicit'?[]:[[0,8,0,2,0]];
+  notes.push([0,1,0,48,100],[4,4,0,1,0],[4,1,0,72,127]);
+  if (c.change!=='control') notes.push([6,7,0,96,0],[10,8,0,12,0],[14,7,0,64,0]);
+  notes.push([18,2,0,48,0],[18,2,0,72,0]);
+  duets.push({...c,name:'bend '+c.source+' '+c.change,notes,observed:notes.map(n=>n[0]),bpm:150});
+}
+for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes,source,change} of duets) {
   const tempo=bpm/2;
   if (browser) assert.deepEqual(browser,observed);
   const schedule=browser?[...observed,4]:observed; // Six note events and the tempo event at tick 4.
-  const native=fixture && execFileSync(resolve(fixture),mix?['sequence-mix',mix]:order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]);
+  const native=fixture && execFileSync(resolve(fixture),change?['sequence-bend',source,change]:mix?['sequence-mix',mix]:order?['voice-order',order]:players?['player-clocks',String(players)]:['tempo-duet',String(tempo)]);
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(1024);
-  const events=buf+260,regs=events+96,out=regs+84;
+  const events=buf+260,regs=events+108,out=regs+84;
   let seq=0,effect=0,pos=0;
   try {
     if (wasm) {
       wasm.HEAPU8.set(Array.from({length:257},(_,i)=>i===256?0:i-128),buf);
-      assert.equal(wasm._mp2k_tracks_pcm_program(p,0,buf,256,0,255,255,255,128),1);
+      if (source==='pitched')
+        assert.equal(wasm._mp2k_tracks_group_pitched_pcm_program(p,0,0,buf,256,0,13379*1024,60,255,255,255,128),1);
+      else assert.equal(wasm._mp2k_tracks_pcm_program(p,0,buf,256,0,255,255,255,128),1);
       const slot=players?1:0, program=players?0:1;
       assert.equal(wasm._mp2k_tracks_group_psg_program(p,slot,program,2,2,0,0,8,0),1);
       assert.equal(wasm._mp2k_tracks_player_set_group(p,slot,slot),1);
@@ -1602,3 +1613,4 @@ console.log('Sequencer tempo: three AKLE duets, note timing, Square 2 writes and
 console.log('Player clocks: bass alone, Square 2 alone and both matched AKLE across 40 updates each');
 console.log('Sequenced VOICE before/after note-on: Square 2 writes and 35840 FIFO bytes matched AKLE');
 console.log('Sequenced VOL/PAN: four AKLE controls, PSG routing and writes, 71680 FIFO bytes matched');
+console.log('Sequenced BEND/BENDR: six AKLE cases, Square 2 registers and 107520 FIFO bytes matched');

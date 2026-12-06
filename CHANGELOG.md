@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule pitch bend and bend range on held pitched PCM and PSG notes.
+
 - Schedule track volume and pan changes across PCM and PSG voices on Native and WASM.
 
 - Schedule track program changes with MP2K_VOICE on Native and WASM.

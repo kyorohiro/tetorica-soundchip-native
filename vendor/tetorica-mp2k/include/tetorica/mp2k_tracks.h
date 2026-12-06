@@ -9,11 +9,13 @@ extern "C" {
 typedef struct mp2k_tracks mp2k_tracks;
 /* A tick-based score for one player. Events at equal ticks run in array order.
    Tempo uses the MP2K TEMPO operand (1..255, 75 = nominal 150 BPM at 24 PPQ).
+   BEND uses a raw operand (64 = centre); BENDR is the range in semitones (initially 2).
    VOL and PAN set one track control (0..127, pan centre 64) for PCM and PSG.
    VOICE selects program value (0..127) on track for subsequent notes.
    An undefined program leaves the previous selection in place.
    Note-on uses the track's selected program and controls. */
-enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3, MP2K_VOICE=4, MP2K_VOL=5, MP2K_PAN=6 };
+enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3, MP2K_VOICE=4, MP2K_VOL=5, MP2K_PAN=6,
+    MP2K_BEND=7, MP2K_BENDR=8 };
 typedef struct {
     uint32_t tick;
     uint8_t kind,track,value,velocity,priority,reserved[3];
