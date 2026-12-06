@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add programmable Square 1 sweep, resolved pitch writes and audible-level inspection.
+
 - Add Square 1/2 note, ADSR, register writes and mono rendering.
 - Make eight C11 components independently copyable from vendor with their licenses and CMake targets.
 

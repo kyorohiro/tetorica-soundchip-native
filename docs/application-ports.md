@@ -127,14 +127,22 @@ To reproduce the 20 AKLE comparisons, use the capture command above with 60 bloc
 
 ### Square 1 and Square 2
 
-Use `tetorica/mp2k_square.h` from the MP2K component. Supply a MIDI key, duty code, resolved peak level and ADSR codes. Advance both physical channels on the driver clock (280896 GBA clocks per update). Each tick emits ordered PSG address/value pairs and updates the mono renderer. Square 1 initializes the sweep register to 8. Programmable sweep, track priority, panning and sequencing remain separate work.
+Use `tetorica/mp2k_square.h` from the MP2K component. Supply a MIDI key, duty code, resolved peak level and ADSR codes. Advance both physical channels on the driver clock (280896 GBA clocks per update). Each tick emits ordered PSG address/value pairs and updates the mono renderer. The default Square 1 sweep register is 8. Track priority, panning and sequencing remain separate work.
 
 The AKLE test compares 30 original-driver traces across both channels. For each channel the basic 3-key × 4-duty grid checks note-on, eight updates of sustain, key-off and pulse transitions at 48 kHz. Six further traces exercise attack, decay and nonzero release, including early key-off. Register offsets, values, write order and update numbers match exactly. Pulse edges before the final partial cycle are compared relative to the first audible sample with a two-sample tolerance; final silence is checked within one millisecond. These checks do not establish exact CPU instruction timing or analog output amplitude. To regenerate the data run `node tetorica-gba-mp2k-synth/reference/capture-native-squares.mjs PATH_TO_ZIP` from hello_ymfm after rebuilding its reference probe.
+
+### Programmable Square 1 sweep
+
+Set the raw instrument byte with `mp2k_square_set_sweep` before key-on. The AKLE driver writes values 0x10–0x7f directly to NR10 and substitutes 0x08 for the other tested inputs. With a nonzero time and shift, the 128 Hz sweep timer periodically adds or subtracts a shifted copy of the oscillator period register. An upward sweep can mute immediately on trigger or after a later step. A resolved pitch write during sustain updates the oscillator without restarting the sweep timer or reviving a muted voice. A new trigger restarts it.
+
+The native and WASM fixtures replay 18 sweep settings and eight bend/LFO streams at 48 kHz, comparing ordered register writes, oscillator register transitions, output-level transitions and full wave periods in stable intervals. Timing tolerance is four host samples for frequency and level changes and two samples for wave periods. Measurement begins at the trigger. Low and high pitch bytes are emitted in order during a tick; the renderer applies the complete period. The tests supply resolved pitch edits from the Synth track controller at the observed write times. Full track command generation, instruction-level bus timing and physical hardware behavior are outside this comparison.
+
+Regenerate the synthetic measurements with `node tetorica-gba-mp2k-synth/reference/capture-native-sweep.mjs PATH_TO_ZIP` using the same AKLE archive and reference probe as the square tests.
 
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Next compare programmable square sweep, wave, noise and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Next compare wave, noise and scheduling. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

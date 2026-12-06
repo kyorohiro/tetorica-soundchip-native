@@ -411,3 +411,62 @@ for (const c of squares) {
   } finally { if (wasm) { wasm._free(scratch); wasm._mp2k_square_destroy(handle); } }
 }
 console.log('MP2K square 1/2: '+squares.length+' AKLE register traces, pulse edges at 48 kHz');
+
+const sweeps=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sweep.json',import.meta.url)));
+for (const {raw,control,commands,freq,level,edges} of sweeps) {
+  const label='Square 1 sweep '+raw+' '+control;
+  const codes={on:'N',off:'K',pitch:'P',tick:'T'};
+  const first=commands[0].at, end=commands.at(-1).at;
+  const script=commands.map(c=>[c.at,codes[c.op],c.period,c.writes.length/2,...c.writes].join(' ')).join('\n');
+  const states=fixture ? execFileSync(resolve(fixture),['sweep',String(raw)],{input:script}) : Buffer.alloc(end*4);
+  assert.equal(states.length,end*4);
+  if (wasm) {
+    const s=wasm._mp2k_square_create(1,48000), p=wasm._malloc(16);
+    assert.ok(s && p);
+    let pos=0;
+    try {
+      assert.equal(wasm._mp2k_square_set_sweep(s,raw),1);
+      for (const c of commands) {
+        while (pos<c.at) {
+          wasm._mp2k_square_render(s,p,1);
+          const period=wasm._mp2k_square_period(s);
+          const data=[period&255,period>>8,wasm._mp2k_square_output_level(s),1+Math.sign(wasm.HEAPF32[p/4])];
+          if (fixture) {
+            for (let j=0;j<4;j++) assert.equal(states[4*pos+j],data[j],label);
+          } else states.set(data,4*pos);
+          pos++;
+        }
+        if (c.op==='on') assert.equal(wasm._mp2k_square_key_on(s,60,2,15,0,0,15,0),1);
+        if (c.op==='off') wasm._mp2k_square_key_off(s);
+        if (c.op==='pitch') assert.equal(wasm._mp2k_square_set_period(s,c.period),1);
+        const n=wasm._mp2k_square_tick(s,p);
+        assert.deepEqual(Array.from(wasm.HEAPU8.subarray(p,p+2*n)),c.writes,label);
+      }
+    } finally { wasm._mp2k_square_destroy(s); wasm._free(p); }
+  }
+  const freqChanges=[],levelChanges=[],waveEdges=[];
+  let lastSign=0;
+  for (let i=first;i<end-5;i++) {
+    const reg=states.readUInt16LE(i*4), vol=states[i*4+2], sign=states[i*4+3]-1;
+    if (freqChanges.at(-1)?.[1]!==reg) freqChanges.push([i,reg]);
+    if ((levelChanges.at(-1)?.[1] ?? 0)!==vol) levelChanges.push([i,vol]);
+    if (sign!==lastSign) waveEdges.push(i);
+    lastSign=sign;
+  }
+  for (const [actual,reference] of [[freqChanges,freq],[levelChanges,level]]) {
+    assert.deepEqual(actual.map(x=>x[1]),reference.map(x=>x[1]),label);
+    actual.forEach(([at],i)=>assert.ok(Math.abs(at-reference[i][0])<=4,label+' transition '+at));
+  }
+  const refEdges=edges.map(e=>e[0]);
+  for (let j=0;j<freq.length;j++) {
+    const start=freq[j][0]+5, stop=(freq[j+1]?.[0] ?? end)-5;
+    // Allow for different oscillator phase at a pitch write. Two periods
+    // leave a full cycle inside the interval regardless of starting phase.
+    if (stop-start<2*(2048-freq[j][1])*48000/131072+4) continue;
+    const k=refEdges.findIndex(i=>i>=start), l=waveEdges.findIndex(i=>i>=start);
+    if (k<0 || !(refEdges[k+2]<stop)) continue;
+    assert.ok(l>=0 && waveEdges[l+2]<stop+4,label+' missing wave cycle');
+    assert.ok(Math.abs((refEdges[k+2]-refEdges[k])-(waveEdges[l+2]-waveEdges[l]))<=2,label+' wave period');
+  }
+}
+console.log('MP2K Square 1 sweep: 18 settings and 8 resolved bend/LFO streams match AKLE');

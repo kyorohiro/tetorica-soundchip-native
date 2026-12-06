@@ -143,11 +143,43 @@ static int check_square(char **argv) {
     return ok ? 0 : 1;
 }
 
+// Replay driver updates at the audio sample containing the recorded CPU write.
+static int check_sweep(unsigned raw) {
+    mp2k_square *s=mp2k_square_create(1,48000);
+    unsigned pos=0, at, period, expected;
+    char op;
+    int ok=mp2k_square_set_sweep(s,raw);
+    while (ok && scanf("%u %c %u %u",&at,&op,&period,&expected)==4) {
+        if (at<pos || expected>6) { ok=0; break; }
+        while (pos<at) {
+            float sample;
+            mp2k_square_render(s,&sample,1);
+            unsigned hzreg=mp2k_square_period(s);
+            uint8_t state[4]={(uint8_t)hzreg,(uint8_t)(hzreg>>8),
+                (uint8_t)mp2k_square_output_level(s),(uint8_t)(1+(sample>0)-(sample<0))};
+            if (fwrite(state,1,4,stdout)!=4) { ok=0; break; }
+            pos++;
+        }
+        if (op=='N') ok=mp2k_square_key_on(s,60,2,15,0,0,15,0);
+        if (op=='P') ok=mp2k_square_set_period(s,period);
+        if (op=='K') mp2k_square_key_off(s);
+        uint8_t writes[12];
+        if (mp2k_square_tick(s,writes)!=expected) ok=0;
+        for (unsigned i=0;ok && i<2*expected;i++) {
+            unsigned byte;
+            ok=scanf("%u",&byte)==1 && writes[i]==byte;
+        }
+    }
+    mp2k_square_destroy(s);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"sweep")==0) return check_sweep(atoi(argv[2]));
     if (argc == 10 && strcmp(argv[1],"square")==0) return check_square(argv);
     if (argc == 3 && strcmp(argv[1],"reverb")==0) return check_reverb(atoi(argv[2]));
     if (argc == 4 && strcmp(argv[1],"allocate")==0) return check_allocation(atoi(argv[2]),atoi(argv[3]));
