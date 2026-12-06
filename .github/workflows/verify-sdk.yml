@@ -111,6 +111,12 @@ jobs:
           cmake --build build/t6w28-native --target tetorica_t6w28_fixture
           sh scripts/build-wasm.sh t6w28 build/t6w28-wasm
           node tests/t6w28_parity.mjs build/t6w28-wasm build/t6w28-native/native/tetorica_t6w28_fixture
+      - name: Compare MEA8000 speech frames with the JS voice
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake --build build/t6w28-native --target tetorica_mea8000_fixture
+          sh scripts/build-wasm.sh mea8000 build/mea8000-wasm
+          node tests/mea8000_parity.mjs build/mea8000-wasm build/t6w28-native/native/tetorica_mea8000_fixture
       - name: Verify timestamped Nuked-OPN2 bus writes
         if: matrix.artifact == 'ym2612'
         run: |

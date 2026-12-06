@@ -2597,6 +2597,54 @@
         ],
         "status": "build-recipes-included"
       }
+    },
+    {
+      "id": "mea8000",
+      "kind": "MEA8000 speech frame instrument",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "native/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::mea8000",
+        "id": "mea8000",
+        "licenseFiles": [
+          "LICENSE"
+        ],
+        "publicHeader": "native/include/tetorica/mea8000.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "native/src/mea8000.c",
+          "native/include/tetorica/mea8000.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_mea8000",
+        "tests": [
+          "native/tests/mea8000_fixture.c",
+          "tests/mea8000_parity.mjs",
+          "reference/mea8000/frames.js",
+          "reference/mea8000/voice.js"
+        ],
+        "verificationScope": "8 kHz mono JS voice model, frame transitions and seeded noise. No hardware bus or host resampling."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "native/src/mea8000.c",
+        "native/include/tetorica/mea8000.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_mea8000_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "mea8000"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
     }
   ],
   "javascriptReferences": [

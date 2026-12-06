@@ -1164,6 +1164,32 @@
         "reference/t6w28/t6w28.mjs"
       ],
       "verificationScope": "Stereo float32 parity with the Tetorica application model, two register ports, three tones and noise."
+    },
+    {
+      "id": "mea8000",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_mea8000",
+      "cmakeAlias": "tetorica::mea8000",
+      "publicHeader": "native/include/tetorica/mea8000.h",
+      "sourceFiles": [
+        "native/src/mea8000.c",
+        "native/include/tetorica/mea8000.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "tests": [
+        "native/tests/mea8000_fixture.c",
+        "tests/mea8000_parity.mjs",
+        "reference/mea8000/frames.js",
+        "reference/mea8000/voice.js"
+      ],
+      "verificationScope": "8 kHz mono JS voice model, frame transitions and seeded noise. No hardware bus or host resampling."
     }
   ],
   "nativeOnlyInstruments": [

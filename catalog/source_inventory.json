@@ -2853,6 +2853,40 @@
         "native/include/tetorica/t6w28.h",
         "reference/t6w28/t6w28.mjs"
       ]
+    },
+    {
+      "id": "tetorica-mea8000",
+      "sourceFiles": [
+        "native/src/mea8000.c",
+        "native/include/tetorica/mea8000.h",
+        "reference/mea8000/frames.js",
+        "reference/mea8000/voice.js"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "files": [
+        {
+          "path": "native/src/mea8000.c",
+          "sha256": "6a6d63675eacacebb328269a72c3c25829b0ad43a4f6e08072e5b4c6cb0e4003"
+        },
+        {
+          "path": "native/include/tetorica/mea8000.h",
+          "sha256": "8f4517d2c926f7fa76275151581350b75f43d3f2035a2d71f0d595dd7e7b665a"
+        },
+        {
+          "path": "reference/mea8000/frames.js",
+          "sha256": "209b3edabdd231d3bd5a7628aaf2e5d8bfd51acb025aa106a1fe64842ba329d0"
+        },
+        {
+          "path": "reference/mea8000/voice.js",
+          "sha256": "8477f7bc5e606aa1a2e1fd433ca04b4837ebf9af901d4c456832b92ba228fd9b"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4642,6 +4676,26 @@
       "sourceFiles": [
         "native/src/t6w28.c",
         "native/include/tetorica/t6w28.h"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "mea8000",
+      "role": "instrument",
+      "kind": "MEA8000 speech frame instrument",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_mea8000_wasm.sh",
+      "buildFiles": [
+        "scripts/build_mea8000_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/mea8000.c",
+        "native/include/tetorica/mea8000.h"
       ],
       "licenseFiles": [
         "LICENSE"

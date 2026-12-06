@@ -21,14 +21,26 @@ sh scripts/build-wasm.sh t6w28 build/t6w28-wasm
 node tests/t6w28_parity.mjs build/t6w28-wasm build/t6w28-native/native/tetorica_t6w28_fixture
 ```
 
+## MEA8000 — integrated
+
+Use the BSD-3-Clause C11 target `tetorica::mea8000` and header `tetorica/mea8000.h`. Supply packed four-byte frames with `mea8000_set_frames`, start the voice with its pitch byte, and render mono float PCM at 8000 Hz. Frame replacement during speech takes effect at a frame boundary. The host handles output resampling and any note-off fade.
+
+The reference files in `reference/mea8000` come from hello_ymfm at `6d8dcd5ca60cf579ab56b0756646b7ed0b3cfea8`. Six cases exercise pitch, amplitude, formants, voiced/noise transitions, live frame replacement and stop/retrigger. Both Native and WASM matched the JavaScript float32 output over 7478 samples with zero measured peak error. The noise case supplies identical seeded excitation to both implementations. Hardware accuracy and the physical chip bus remain unverified.
+
+```sh
+cmake -S . -B build/mea8000-native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/mea8000-native --target tetorica_mea8000_fixture
+sh scripts/build-wasm.sh mea8000 build/mea8000-wasm
+node tests/mea8000_parity.mjs build/mea8000-wasm build/mea8000-native/native/tetorica_mea8000_fixture
+```
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MEA8000 | docs/synth-mea8000/frames.js and voice.js | Compare voiced frame transitions at the native filter rate; establish a repeatable noise input for noise tests. |
-| 2 | C140 and C219 | docs/vgm_analyzer/c140_playback.js and c219_playback.js | Compare ROM addressing, sample decoding, looping and pan separately for each variant. |
-| 3 | K053260 and K054539 | docs/vgm_analyzer/k053260_playback.js and k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
-| 4 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
-| 5 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
+| 1 | C140 and C219 | docs/vgm_analyzer/c140_playback.js and c219_playback.js | Compare ROM addressing, sample decoding, looping and pan separately for each variant. |
+| 2 | K053260 and K054539 | docs/vgm_analyzer/k053260_playback.js and k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
+| 3 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
+| 4 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

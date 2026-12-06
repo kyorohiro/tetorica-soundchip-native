@@ -1,3 +1,7 @@
+## Unreleased — MEA8000 speech voice
+
+- Add the 8 kHz Native and WASM voice with live frame replacement and repeatable noise excitation. Compare six playback cases with the browser Synth core.
+
 ## Unreleased — Neo Geo Pocket T6W28
 
 - Port the Synth stereo PSG to C11 and WASM with register, mute and render APIs. Add sample-exact regression checks against the application model.
