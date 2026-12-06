@@ -3255,7 +3255,8 @@
         "reference/mp2k_pcm/psg-live-gain.json",
         "reference/mp2k_pcm/psg-bend.json",
         "reference/mp2k_pcm/psg-lfo.json",
-        "reference/mp2k_pcm/wave-delay.json"
+        "reference/mp2k_pcm/wave-delay.json",
+        "reference/mp2k_pcm/square-noise-delay.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3548,6 +3549,10 @@
         {
           "path": "reference/mp2k_pcm/wave-delay.json",
           "sha256": "7ff13d157b6ad2a6a4dac7ba19b67d8d8004faaab3981cedc14db0bec908a175"
+        },
+        {
+          "path": "reference/mp2k_pcm/square-noise-delay.json",
+          "sha256": "d940a21eeb43ce09fee7bde776962ad95f1996cd6df29c18fa38a9edd7378641"
         }
       ]
     }

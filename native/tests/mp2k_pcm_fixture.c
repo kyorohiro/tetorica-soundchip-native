@@ -488,13 +488,17 @@ static int check_psg_pitch(unsigned type,unsigned key,int lfo) {
     return ok?0:1;
 }
 
-static int check_wave_delay(unsigned speed,int overlap) {
+static int check_psg_delay(unsigned type,unsigned speed,int overlap) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     uint8_t ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
     for (unsigned i=0;i<16;i++) ram[i]=(uint8_t)(17*i);
-    int ok=mp2k_tracks_wave_program(p,0,1,ram,2,0,8,2) && mp2k_tracks_player_psg_lfo(p,0,0,speed,8);
+    int ok=type==1 ? mp2k_tracks_square1_program(p,0,2,0,2,0,8,2) :
+        type==3 ? mp2k_tracks_wave_program(p,0,1,ram,2,0,8,2) :
+        mp2k_tracks_psg_program(p,0,type,type==4?15:2,2,0,8,2);
+    ok=ok && mp2k_tracks_player_psg_lfo(p,0,0,speed,type==4?32:8);
+    unsigned first=type==4?67:60,second=type==4?72:64;
     for (unsigned tick=0;tick<48 && ok;tick++) {
-        if (!tick || (overlap && tick==13)) ok=mp2k_tracks_player_note_on(p,0,0,tick?64:60,8);
+        if (!tick || (overlap && tick==13)) ok=mp2k_tracks_player_note_on(p,0,0,tick?second:first,8);
         unsigned count=mp2k_tracks_tick_all(p,writes);
         ok=ok && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
     }
@@ -507,7 +511,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc==4 && !strcmp(argv[1],"wave-delay")) return check_wave_delay(atoi(argv[2]),!strcmp(argv[3],"overlap"));
+    if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));
+    if (argc==4 && !strcmp(argv[1],"wave-delay")) return check_psg_delay(3,atoi(argv[2]),!strcmp(argv[3],"overlap"));
     if (argc==4 && !strcmp(argv[1],"psg-bend")) return check_psg_pitch(atoi(argv[2]),atoi(argv[3]),0);
     if (argc==4 && !strcmp(argv[1],"psg-lfo")) return check_psg_pitch(atoi(argv[2]),atoi(argv[3]),1);
     if (argc==5 && !strcmp(argv[1],"psg-live")) return check_psg_live(atoi(argv[2]),argv[3],!strcmp(argv[4],"pan"));

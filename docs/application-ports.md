@@ -456,3 +456,25 @@ Native and WASM replay the same Wave notes and LFO speed/depth for all delay
 operands and match all 1,536 updates. The SDK therefore needs no additional
 delay processing for these cases. Internal driver state, other PSG voices,
 PCM and other driver builds were outside this comparison.
+
+### Square and Noise LFODL comparison
+
+On the same AKLE image, the Square 1, Square 2 and Noise pitch, trigger
+and envelope writes matched the zero-delay trace for LFODL 1, 4 and 12.
+The matrix uses the Wave timing and gate cases above. The squares use
+keys 60 and 64 with depth 8. Noise uses keys 67 and 72 with depth 32,
+so the vibrato crosses a discrete NR43 boundary before the second note.
+For example, with speed 8, NR43 is 0x25 at update 1 and 0x24 at update 3.
+
+Regenerate `reference/mp2k_pcm/square-noise-delay.json` by passing
+`square-noise` after the archive path to `capture-native-wave-delay.mjs`.
+The capture checks for distinct Noise clock writes during the first held
+note in each zero-delay control. Native and WASM match all 4,608 additional
+updates, bringing the four-voice PSG comparison to 128 cases and 6,144
+updates. This records the behavior of the tested driver and commands.
+
+For Direct Sound, rerun `reference/check-lfo.mjs KLONOA_ZIP` in the Synth
+workspace. Its 16 mid-note LFODL cases (two speeds, two gate patterns and
+four delay values) match the JavaScript renderer's track phase, physical
+slot frequencies and 458,752 FIFO A/B bytes. The SDK's separate PCM FIFO
+coverage is described under Track PCM vibrato above.

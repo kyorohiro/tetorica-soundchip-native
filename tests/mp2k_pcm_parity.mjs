@@ -1148,25 +1148,31 @@ console.log('PSG track bend: 4860 AKLE updates matched, including repeated write
 console.log('PSG vibrato: 1536 AKLE updates matched');
 
 const waveDelay=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/wave-delay.json',import.meta.url)));
+const squareNoiseDelay=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/square-noise-delay.json',import.meta.url)));
 const delayCases=new Set();
-for (const {timing,speed,delay,gate,frames} of waveDelay) {
-  const label=[timing,speed,delay,gate].join('/');
+for (const {type=3,timing,speed,delay,gate,frames} of [...waveDelay,...squareNoiseDelay]) {
+  const label=[type,timing,speed,delay,gate].join('/');
   delayCases.add(label);
   assert.equal(frames.length,48);
-  const native=fixture && execFileSync(resolve(fixture),['wave-delay',String(speed),gate]);
+  const native=fixture && execFileSync(resolve(fixture),['psg-delay',String(type),String(speed),gate]);
   const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(84);
+  const level=[0x63,0x69,0x73,0x79][type-1],low=[0x64,0x6c,0x74,0x7c][type-1];
+  const first=type===4?67:60,second=type===4?72:64;
   let offset=0;
   try {
     if (wasm) {
       wasm.HEAPU8.set(Array.from({length:16},(_,i)=>17*i),buf);
-      assert.equal(wasm._mp2k_tracks_wave_program(p,0,1,buf,2,0,8,2),1);
-      assert.equal(wasm._mp2k_tracks_player_psg_lfo(p,0,0,speed,8),1);
+      const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,2,0,8,2) :
+        type===3 ? wasm._mp2k_tracks_wave_program(p,0,1,buf,2,0,8,2) :
+        wasm._mp2k_tracks_psg_program(p,0,type,type===4?15:2,2,0,8,2);
+      assert.equal(ok,1);
+      assert.equal(wasm._mp2k_tracks_player_psg_lfo(p,0,0,speed,type===4?32:8),1);
     }
     for (const [tick,expected] of frames.entries()) {
       function check(raw) {
         const writes=[];
         for (let i=0;i<raw.length;i+=2)
-          if (raw[i]>=0x73 && raw[i]<=0x75) writes.push(raw[i],raw[i+1]);
+          if (raw[i]===level || raw[i]===low || raw[i]===low+1) writes.push(raw[i],raw[i+1]);
         assert.equal(Buffer.from(writes).toString('hex'),expected,label+' tick '+tick);
       }
       if (native) {
@@ -1176,7 +1182,7 @@ for (const {timing,speed,delay,gate,frames} of waveDelay) {
       }
       if (wasm) {
         if (!tick || (tick===13 && gate==='overlap'))
-          assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,tick?64:60,8),1);
+          assert.equal(wasm._mp2k_tracks_player_note_on(p,0,0,tick?second:first,8),1);
         const count=wasm._mp2k_tracks_tick_all(p,buf);
         check(wasm.HEAPU8.subarray(buf,buf+2*count));
       }
@@ -1184,5 +1190,5 @@ for (const {timing,speed,delay,gate,frames} of waveDelay) {
     if (native) assert.equal(offset,native.length);
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
-assert.equal(delayCases.size,32);
-console.log('Wave LFO delay: 1536 AKLE updates matched for mid-note and pre-note commands');
+assert.equal(delayCases.size,128);
+console.log('PSG LFO delay: 6144 AKLE updates matched for mid-note and pre-note commands');
