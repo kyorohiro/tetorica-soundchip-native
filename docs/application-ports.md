@@ -728,3 +728,21 @@ The AKLE Title reference in SkyEmu played PCM key 48 from tick 0 and Square 2 ke
 In each capture, releasing original key 48 at tick 14 put the PCM slot into release without an accompanying Square 2 write. Square 2 released when original key 72 was released at tick 20. Fixed-rate PCM matched its control through the release tail. Pitched PCM changed at tick 6. Native and WASM each matched all 40 updates of both FIFOs per score (107,520 bytes in total) and the ordered Square 2 writes. These comparisons cover the tested intervals and this driver build.
 
 Regenerate the [FIFO hashes and register writes](../reference/mp2k_pcm/sequence-transpose.json) with `node reference/capture-native-sequence-transpose.mjs <local-AKLE-GSF-archive>` from the Synth project. The capture checks the PCM slot's key and release update directly.
+
+### Track priority at PCM note admission
+
+The AKLE Title driver ran two players sharing one PCM slot in SkyEmu. BGM used base priority 4 and a positive constant sample. The effect used base priority 8 and a negative constant sample. At update 2 BGM requested key 48, at 6 the effect requested key 72, and at 28 BGM requested key 61.
+
+| Change to BGM track priority byte | Priority at update 2 | Owner at update 6 | Priority at update 28 |
+| --- | ---: | --- | ---: |
+| No edit | 4 | Effect | 4 |
+| Write 8 before key 48 | 12 | BGM | 12 |
+| Write 8 immediately after key 48 | 4 | Effect | 12 |
+| Write 4 before key 48 | 8 | Effect (tie) | 8 |
+| Write 254 before key 48 | 2 | Effect | 2 |
+
+The four writes above target byte 29 of the BGM track in emulated RAM. The owner and FIFO observations support addition modulo 256 at note admission. A held slot retains its allocation priority. In the tie, the effect used player slot 0 and BGM slot 1.
+
+Two additional scores placed bytes `BA 08` on either side of key 48 and restored tempo with an explicit tempo event on the same tick. Both matched the control in slot state and FIFO output. The mapping of this byte sequence to a track-priority command remains unconfirmed for AKLE. The SDK's explicit PRIO event models the observed track-byte writes.
+
+Reproduce the [seven cases](../reference/mp2k_pcm/sequence-priority.json) with `node reference/capture-native-sequence-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. Native and WASM each compare 40 updates per case, including owner, key, allocation priority, envelope level and both 224-byte FIFO blocks.

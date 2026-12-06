@@ -254,3 +254,5 @@ Use `MP2K_BEND` with the unsigned MP2K operand (0–127, centre 64) and `MP2K_BE
 Use `MP2K_LFOS` for vibrato speed and `MP2K_MOD` for depth (0–127). Set both on the track, then start the note. Changes apply during playback. A depth of zero restores the track pitch and clears the modulation phase. The sequencer accepts `MP2K_LFODL`; on the tested AKLE driver, values 0 and 4 yielded identical pitched PCM and Square 2 output.
 
 Use `MP2K_KEYSH` to shift by signed whole semitones encoded in one byte (12 for +12, 244 for −12). Use `MP2K_TUNE` for a fine offset of (value − 64)/64 semitones. Each event preserves the other setting on that player and track. For example, KEYSH 12 then TUNE 32 gives +11.5 semitones on held pitched voices. Send note-off with the original note-on key.
+
+`MP2K_PRIO` sets a sequence's track priority offset (0–255, initially zero). At note-on, the SDK adds this offset to the event's priority byte modulo 256. For example, scheduling `{2, MP2K_PRIO, 0, 8}` before `{2, MP2K_NOTE_ON, 0, 48, 127, 4}` requests priority 12. Reversing these two events leaves that note at 4. The next note uses the new offset.

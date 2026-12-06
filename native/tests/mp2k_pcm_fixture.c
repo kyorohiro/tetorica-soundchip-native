@@ -401,6 +401,41 @@ static int check_sequence_transpose(int pitched,const char *direction) {
     return run_track_score(score,count,pitched);
 }
 
+/* Accept the same two scores used by the WASM parity test. */
+static int check_sequence_priority(void) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,1);
+    mp2k_sequence *seq[2]={0};
+    int8_t waves[2][5],a[224],b[224];
+    uint8_t writes[MP2K_TRACKS_WRITE_BYTES],status[6];
+    memset(waves[0],127,5);
+    memset(waves[1],-96,5);
+    int ok=p!=NULL;
+    for (unsigned group=0;ok && group<2;group++) {
+        mp2k_event events[16]={0};
+        unsigned count;
+        ok=mp2k_tracks_group_pcm_program(p,group,0,waves[group],4,0,255,255,255,group?64:128) &&
+            mp2k_tracks_player_set_group(p,1-group,group) && mp2k_tracks_player_select(p,1-group,0,0) &&
+            scanf("%u",&count)==1 && count<=16;
+        for (unsigned i=0;ok && i<count;i++) {
+            unsigned tick,kind,track,value,velocity,priority;
+            ok=scanf("%u %u %u %u %u %u",&tick,&kind,&track,&value,&velocity,&priority)==6;
+            if (ok) events[i]=(mp2k_event){tick,kind,track,value,velocity,priority};
+        }
+        if (ok) ok=(seq[1-group]=mp2k_sequence_create(p,1-group,75,events,count))!=NULL;
+    }
+    for (unsigned f=0;ok && f<40;f++) {
+        mp2k_sequence_step(seq[0]);
+        mp2k_sequence_step(seq[1]);
+        mp2k_tracks_tick_all(p,writes);
+        ok=mp2k_tracks_pcm_render(p,224,a,b) && mp2k_tracks_player_pcm_status(p,0,status) &&
+            fwrite(status,1,6,stdout)==6 && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+    }
+    mp2k_sequence_destroy(seq[0]);
+    mp2k_sequence_destroy(seq[1]);
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 static int check_tempo_duet(unsigned tempo,unsigned players) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t wave[257]={0};
@@ -756,6 +791,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==2 && !strcmp(argv[1],"sequence-priority")) return check_sequence_priority();
     if (argc==4 && !strcmp(argv[1],"sequence-transpose"))
         return check_sequence_transpose(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==4 && !strcmp(argv[1],"sequence-lfo"))

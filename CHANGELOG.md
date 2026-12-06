@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule per-track priority offsets for subsequent notes and verify single-slot PCM contention on Native and WASM.
+
 - Schedule independent KEYSH and TUNE edits on held PCM and PSG voices.
 
 - Schedule track vibrato speed and depth and accept the AKLE-tested LFODL operand.

@@ -1639,3 +1639,44 @@ console.log('Sequenced VOL/PAN: four AKLE controls, PSG routing and writes, 7168
 console.log('Sequenced BEND/BENDR: six AKLE cases, Square 2 registers and 107520 FIFO bytes matched');
 console.log('Sequenced LFOS/MOD/LFODL: four AKLE captures, Square 2 writes and 71680 FIFO bytes matched');
 console.log('Sequenced KEYSH/TUNE: six AKLE captures, Square 2 writes and 107520 FIFO bytes matched');
+
+const priorityCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-priority.json',import.meta.url)));
+assert.deepEqual(priorityCases.map(c=>c.mode),['control','before','after','ram-before','ram-after','ram-tie','ram-high']);
+for (const {mode,states,fifo} of priorityCases) {
+  const bg=[[2,1,0,48,127,4],[10,1,0,55,127,4],[18,2,0,55,0,0],[28,1,0,61,127,4],[30,2,0,61,0,0]];
+  const fx=[[6,1,0,72,127,8],[14,2,0,72,0,0]];
+  // Only the RAM interventions have an observed track-priority change.
+  if (mode.startsWith('ram-')) bg.splice(mode==='ram-after'?1:0,0,[2,14,0,mode==='ram-high'?254:mode==='ram-tie'?4:8,0,0]);
+  const input=[bg,fx].map(score=>[score.length,...score.map(e=>e.join(' '))].join('\n')).join('\n');
+  const native=fixture && execFileSync(resolve(fixture),['sequence-priority'],{input});
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,1), buf=wasm && wasm._malloc(1024), seq=[];
+  try {
+    if (wasm) for (const [group,score] of [bg,fx].entries()) {
+      const wave=buf+5*group, events=buf+16, slot=1-group;
+      wasm.HEAPU8.fill(group?160:127,wave,wave+5);
+      assert.equal(wasm._mp2k_tracks_group_pcm_program(p,group,0,wave,4,0,255,255,255,group?64:128),1);
+      assert.equal(wasm._mp2k_tracks_player_set_group(p,slot,group),1);
+      assert.equal(wasm._mp2k_tracks_player_select(p,slot,0,0),1);
+      score.forEach(([tick,...args],i)=>wasm.HEAPU8.set([tick,0,0,0,...args,0,0,0],events+i*12));
+      seq[slot]=wasm._mp2k_sequence_create(p,slot,75,events,score.length);
+      assert.ok(seq[slot]);
+    }
+    if (native) assert.equal(native.length,40*454);
+    for (let f=0;f<40;f++) {
+      function check(bytes) {
+        assert.deepEqual(Array.from(bytes.subarray(0,6)),states[f],mode+' slot at '+f);
+        for (const side of [0,1]) assert.equal(createHash('sha256').update(bytes.subarray(6+224*side,230+224*side)).digest('hex'),
+          fifo[f][side],mode+' FIFO '+side+' at '+f);
+      }
+      if (native) check(native.subarray(454*f,454*(f+1)));
+      if (wasm) {
+        wasm._mp2k_sequence_step(seq[0]); wasm._mp2k_sequence_step(seq[1]);
+        wasm._mp2k_tracks_tick_all(p,buf+128);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,224,buf+262,buf+486),1);
+        assert.equal(wasm._mp2k_tracks_player_pcm_status(p,0,buf+256),1);
+        check(wasm.HEAPU8.subarray(buf+256,buf+710));
+      }
+    }
+  } finally { if (wasm) { for (const handle of seq) wasm._mp2k_sequence_destroy(handle); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Sequence priority: seven AKLE captures, single-slot ownership and 125440 FIFO bytes matched');
