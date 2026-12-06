@@ -227,3 +227,18 @@ their envelope gain update, including during release. New voices and track
 volume/pan edits use the same setting. Envelope scaling uses
 `(level * (master + 1)) >> 4`, so the lowest setting can still produce sound.
 Shared reverb history continues at its existing depth.
+
+### Scheduling by tick
+
+Configure instruments and track programs before starting. For example, the following score holds track 0 across a tempo change from 150 to 90 BPM (TEMPO operands 75 and 45).
+
+```c
+const mp2k_event score[] = {
+    {.tick=0, .kind=MP2K_NOTE_ON, .track=0, .value=48, .velocity=100},
+    {.tick=4, .kind=MP2K_TEMPO, .value=45},
+    {.tick=12, .kind=MP2K_NOTE_OFF, .track=0, .value=48}
+};
+mp2k_sequence *sequence = mp2k_sequence_create(player, 0, 75, score, 3);
+```
+
+Check for a null return. Call `mp2k_sequence_step(sequence)` once before each normal driver update, starting with update zero. Equal-tick events execute in array order. Continue rendering after the last event to hear releases. Call `mp2k_sequence_destroy(sequence)` before destroying the player. The sequence copies the score.

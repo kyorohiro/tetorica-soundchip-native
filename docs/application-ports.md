@@ -361,7 +361,7 @@ timing within the update.
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player and two players sharing four slots. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Scheduling remains open. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player and two players sharing four slots. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Tick-based note-on/off timing across a tempo change verified on AKLE. Other sequencer commands remain open. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.
 
@@ -632,3 +632,17 @@ setter is called in the two control runs.
 
 Regenerate with `python3 tetorica-gba-mp2k-synth/reference/build.py`, then
 `node tetorica-gba-mp2k-synth/reference/capture-native-shared-reverb.mjs KLONOA_ZIP master`.
+
+### MP2K tempo across a held bass note
+
+The test starts at 150 BPM (24 ticks per quarter) and sets the tempo again at tick 4. A fixed-rate PCM bass starts at tick 0 and releases at tick 12. Square 2 plays two notes at ticks 6–10 and 14–17. The following driver update numbers are relative to the bass attack.
+
+| Tempo after tick 4 | Bass release | First Square 2 on/off | Second Square 2 on/off |
+| --- | ---: | --- | --- |
+| 150 BPM | 12 | 6 / 10 | 14 / 17 |
+| 90 BPM | 18 | 8 / 14 | 21 / 26 |
+| 240 BPM | 9 | 6 / 8 | 11 / 13 |
+
+SkyEmu ran the AKLE driver with synthetic instruments. The browser's `compileSong` produced the observed event times in these three cases. Native and WASM each reproduced the ordered Square 2 register writes and the hashes of both FIFO streams for 40 updates per case (224 bytes per FIFO per update). This comparison covers a single tempo change on one player. Repeated tempo changes over long songs and other sequencer commands require further verification.
+
+Reproduce the observations with `node tetorica-gba-mp2k-synth/reference/capture-native-tempo-duet.mjs <local-AKLE-archive>` in hello_ymfm. The SDK test `tests/mp2k_pcm_parity.mjs` reads the resulting [timings, register writes and FIFO hashes](../reference/mp2k_pcm/tempo-duet.json).

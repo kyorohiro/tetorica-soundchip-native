@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule PCM and PSG note-on, note-off and tempo changes by tick on Native and WASM.
+
 - Expose the shared 4-bit MP2K PCM master through the track renderer.
 
 - Apply shared MP2K reverb to the combined PCM output of both player slots.

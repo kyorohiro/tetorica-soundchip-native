@@ -303,6 +303,31 @@ static int check_track_shot(int pitched,unsigned length) {
     return run_pcm_players(p,ok);
 }
 
+static int check_tempo_duet(unsigned tempo) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t wave[257]={0},a[224],b[224];
+    uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
+    for (int i=0;i<256;i++) wave[i]=i-128;
+    const mp2k_event score[]={
+        {0,MP2K_NOTE_ON,0,48,100,0,{0}}, {4,MP2K_TEMPO,0,tempo,0,0,{0}},
+        {6,MP2K_NOTE_ON,1,72,127,0,{0}}, {10,MP2K_NOTE_OFF,1,72,0,0,{0}},
+        {12,MP2K_NOTE_OFF,0,48,0,0,{0}}, {14,MP2K_NOTE_ON,1,67,127,0,{0}},
+        {17,MP2K_NOTE_OFF,1,67,0,0,{0}}
+    };
+    mp2k_sequence *seq=mp2k_sequence_create(p,0,75,score,sizeof(score)/sizeof(score[0]));
+    int ok=seq && mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128) &&
+        mp2k_tracks_psg_program(p,1,2,2,0,0,8,0) && mp2k_tracks_select(p,1,1) &&
+        mp2k_tracks_player_pcm_gain(p,0,0,127,40) && mp2k_tracks_player_psg_gain(p,0,1,127,127);
+    for (unsigned f=0;ok && f<40;f++) {
+        unsigned events=(unsigned)mp2k_sequence_step(seq);
+        unsigned n=mp2k_tracks_tick_all(p,writes);
+        ok=mp2k_tracks_pcm_render(p,224,a,b) && putchar(events)!=EOF && putchar(n)!=EOF &&
+            fwrite(writes,2,n,stdout)==n && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+    }
+    mp2k_sequence_destroy(seq); mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 static int check_shared_reverb(int master_case) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t waves[2][5],a[224],b[224];
@@ -632,6 +657,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==3 && !strcmp(argv[1],"tempo-duet")) return check_tempo_duet(atoi(argv[2]));
     if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb(0);
     if (argc==2 && !strcmp(argv[1],"track-master")) return check_shared_reverb(1);
     if (argc==2 && !strcmp(argv[1],"drum-kit")) return check_drum_kit(-1,-1);

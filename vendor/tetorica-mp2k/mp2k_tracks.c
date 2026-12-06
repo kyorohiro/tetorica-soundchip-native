@@ -277,14 +277,17 @@ int mp2k_tracks_note_on(mp2k_tracks *p,unsigned track,unsigned key) {
 int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsigned priority) {
     return mp2k_tracks_player_note_on(p,0,track,key,priority);
 }
-int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
+static int track_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
     const struct program *program=key_program(p,slot,track,key,NULL);
     if (!program) return 0;
     if (program->type==8)
-        return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
+        return mp2k_tracks_player_pcm_note_on(p,slot,track,key,velocity,priority);
     struct track_gain gain=p->psg_gain[slot][track];
-    return mp2k_tracks_player_psg_note_on(p,slot,track,key,127,priority,gain.volume,gain.pan);
+    return mp2k_tracks_player_psg_note_on(p,slot,track,key,velocity,priority,gain.volume,gain.pan);
+}
+int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
+    return track_note_on(p,slot,track,key,127,priority);
 }
 unsigned mp2k_tracks_psg_route(const mp2k_tracks *p) { return p ? p->psg_route : 0; }
 
@@ -585,4 +588,51 @@ void mp2k_tracks_psg_render_all(mp2k_tracks *p,unsigned frames,float *square1,fl
     mp2k_square_render(p->square,square2,frames);
     mp2k_wave_render(p->wave,wave,frames);
     mp2k_noise_render(p->noise,noise,frames);
+}
+
+struct mp2k_sequence {
+    mp2k_tracks *player;
+    unsigned slot,tempo,phase;
+    uint64_t tick;
+    size_t next,count;
+    mp2k_event events[];
+};
+
+mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initial_tempo,
+    const mp2k_event *events,size_t count) {
+    if (!p || slot>=2 || !initial_tempo || initial_tempo>255 || (count && !events) ||
+        count>(SIZE_MAX-sizeof(mp2k_sequence))/sizeof(mp2k_event)) return NULL;
+    for (size_t i=0;i<count;i++) {
+        const mp2k_event *e=&events[i];
+        if (i && e->tick<events[i-1].tick) return NULL;
+        if (e->kind==MP2K_TEMPO) {
+            if (!e->value) return NULL;
+        } else if ((e->kind!=MP2K_NOTE_ON && e->kind!=MP2K_NOTE_OFF) ||
+            e->track>=16 || e->value>127 || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
+    }
+    mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
+    if (!seq) return NULL;
+    seq->player=p; seq->slot=slot; seq->tempo=initial_tempo; seq->count=count;
+    if (count) memcpy(seq->events,events,count*sizeof(*events));
+    return seq;
+}
+
+void mp2k_sequence_destroy(mp2k_sequence *seq) { free(seq); }
+
+size_t mp2k_sequence_step(mp2k_sequence *seq) {
+    if (!seq || seq->next==seq->count) return 0;
+    size_t before=seq->next;
+    seq->phase+=seq->tick ? 2*seq->tempo : 150;
+    while (seq->phase>=150 && seq->next<seq->count) {
+        seq->phase-=150;
+        while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
+            const mp2k_event *e=&seq->events[seq->next++];
+            if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_NOTE_OFF)
+                mp2k_tracks_player_note_off(seq->player,seq->slot,e->track,e->value);
+            else track_note_on(seq->player,seq->slot,e->track,e->value,e->velocity,e->priority);
+        }
+        seq->tick++;
+    }
+    return seq->next-before;
 }

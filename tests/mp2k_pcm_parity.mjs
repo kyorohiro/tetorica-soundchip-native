@@ -1513,3 +1513,50 @@ for (const {mode,blocks} of [...sharedReverb,...masters]) {
 }
 console.log('Shared reverb: four AKLE two-player cases, 114688 FIFO bytes matched');
 console.log('PCM master: four AKLE two-player cases, 114688 FIFO bytes matched');
+
+const duets=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/tempo-duet.json',import.meta.url)));
+assert.deepEqual(duets.map(d=>d.bpm),[150,90,240]);
+for (const {name,bpm,observed,browser,registers,fifo} of duets) {
+  const tempo=bpm/2;
+  assert.deepEqual(browser,observed);
+  const schedule=[...observed,4]; // Six note events and the tempo event at tick 4.
+  const native=fixture && execFileSync(resolve(fixture),['tempo-duet',String(tempo)]);
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(1024);
+  const events=buf+260,regs=events+84,out=regs+84;
+  let seq=0,pos=0;
+  try {
+    if (wasm) {
+      wasm.HEAPU8.set(Array.from({length:257},(_,i)=>i===256?0:i-128),buf);
+      assert.equal(wasm._mp2k_tracks_pcm_program(p,0,buf,256,0,255,255,255,128),1);
+      assert.equal(wasm._mp2k_tracks_psg_program(p,1,2,2,0,0,8,0),1);
+      assert.equal(wasm._mp2k_tracks_select(p,1,1),1);
+      assert.equal(wasm._mp2k_tracks_player_pcm_gain(p,0,0,127,40),1);
+      assert.equal(wasm._mp2k_tracks_player_psg_gain(p,0,1,127,127),1);
+      const score=[[0,1,0,48,100],[4,3,0,tempo,0],[6,1,1,72,127],[10,2,1,72,0],
+        [12,2,0,48,0],[14,1,1,67,127],[17,2,1,67,0]];
+      score.forEach(([tick,...data],i)=>wasm.HEAPU8.set([tick,0,0,0,...data,0,0,0,0],events+i*12));
+      seq=wasm._mp2k_sequence_create(p,0,75,events,score.length);
+      assert.ok(seq);
+      wasm.HEAPU8.fill(0,events,regs);
+    }
+    for (let f=0;f<40;f++) {
+      const check=(count,raw,pcm)=>{
+        assert.equal(count,schedule.filter(n=>n===f).length,name+' events '+f);
+        assert.deepEqual(Array.from(raw),registers[f],name+' Square 2 '+f);
+        for (const side of [0,1]) assert.equal(createHash('sha256').update(pcm.subarray(side*224,(side+1)*224)).digest('hex'),
+          fifo[f][side],name+' FIFO '+side+' update '+f);
+      };
+      if (native) {
+        const start=pos+2,end=start+2*native[pos+1];
+        check(native[pos],native.subarray(start,end),native.subarray(end,end+448)); pos=end+448;
+      }
+      if (wasm) {
+        const count=wasm._mp2k_sequence_step(seq),n=wasm._mp2k_tracks_tick_all(p,regs);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
+        check(count,wasm.HEAPU8.subarray(regs,regs+2*n),wasm.HEAPU8.subarray(out,out+448));
+      }
+    }
+    if (native) assert.equal(pos,native.length);
+  } finally { if (wasm) { wasm._mp2k_sequence_destroy(seq); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Sequencer tempo: three AKLE duets, note timing, Square 2 writes and 53760 FIFO bytes matched');

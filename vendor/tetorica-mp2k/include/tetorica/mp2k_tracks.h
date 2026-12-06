@@ -2,10 +2,28 @@
 #ifndef TETORICA_MP2K_TRACKS_H
 #define TETORICA_MP2K_TRACKS_H
 #include "mp2k_pcm.h"
+#include <stddef.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
 typedef struct mp2k_tracks mp2k_tracks;
+/* A tick-based score for one player. Events at equal ticks run in array order.
+   Tempo uses the MP2K TEMPO operand (1..255, 75 = nominal 150 BPM at 24 PPQ).
+   Note-on uses the track's selected program and controls. */
+enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3 };
+typedef struct {
+    uint32_t tick;
+    uint8_t kind,track,value,velocity,priority,reserved[3];
+} mp2k_event;
+typedef struct mp2k_sequence mp2k_sequence;
+/* Copies the ordered events. The tracks instance must outlive the sequence. */
+mp2k_sequence *mp2k_sequence_create(mp2k_tracks *player,unsigned slot,unsigned initial_tempo,
+    const mp2k_event *events,size_t count);
+void mp2k_sequence_destroy(mp2k_sequence *sequence);
+/* Call once before each driver update; returns the number of events dispatched.
+   The first update dispatches tick zero. After the last event, audio renders
+   continue normally and this function returns zero. */
+size_t mp2k_sequence_step(mp2k_sequence *sequence);
 /* Two ordered player slots, 16 zero-based tracks per slot, 128 programs per group and 1..12 PCM slots.
    Noise profiles match mp2k_noise_profile. PCM sample memory is borrowed; packed Wave programs are copied. */
 mp2k_tracks *mp2k_tracks_create(unsigned profile, unsigned update_frames, unsigned host_rate, unsigned slots);
