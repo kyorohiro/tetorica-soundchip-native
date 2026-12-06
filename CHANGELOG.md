@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule track program changes with MP2K_VOICE on Native and WASM.
+
 - Schedule PCM and PSG note-on, note-off and tempo changes by tick on Native and WASM.
 
 - Expose the shared 4-bit MP2K PCM master through the track renderer.

@@ -660,3 +660,19 @@ A second AKLE experiment uses two song headers and separate voice groups. Progra
 Across 40 updates, both FIFO streams in the combined capture matched the bass-only capture. The ordered Square 2 writes matched the effect-only capture within each driver update. Exact CPU cycles differed when the second player was active. The SDK regression runs the same three cases with one sequence per player on Native and WASM, checking every update including the release tail. These tracks use separate hardware voices; this experiment does not measure contention between them.
 
 Run `reference/capture-native-player-clocks.mjs` in the Synth project with Node and the local AKLE GSF archive to reproduce the controls and [combined reference data](../reference/mp2k_pcm/player-clocks.json).
+
+### Sequenced program changes on one track
+
+The SkyEmu AKLE experiment uses a fixed-rate ramp (program 0) and Square 2 (program 1) with a single track at 150 BPM. PCM key 48 starts at tick 0. Only the order of the two tick-4 events changes.
+
+| Tick | VOICE then note-on | Note-on then VOICE |
+| ---: | --- | --- |
+| 4 | Key 72 starts on Square 2 | Key 72 starts on a second PCM slot |
+| 8 | Key 48 enters PCM release | Key 48 enters PCM release |
+| 10 | Square 2 retriggers with key 67 | Square 2 starts key 67 |
+| 12 | Releasing key 72 leaves Square 2 key 67 sounding | PCM key 72 enters release while Square 2 key 67 continues |
+| 16 | Square 2 key 67 releases | Square 2 key 67 releases |
+
+The sequencer dispatches equal-tick events in input order. For these two scores, Native and WASM reproduced the ordered Square 2 register writes and 35,840 signed PCM FIFO bytes across 40 updates per case. This experiment measures timing by driver update. Undefined programs are an SDK policy and were outside the AKLE experiment.
+
+Reproduce the [observed PCM release ticks, register writes and FIFO hashes](../reference/mp2k_pcm/voice-order.json) with `node reference/capture-native-voice-order.mjs <local-AKLE-GSF-archive>` in the Synth project. The driver image is the fingerprinted AKLE Title reference used by the tempo experiments.

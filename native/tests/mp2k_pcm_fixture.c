@@ -303,10 +303,40 @@ static int check_track_shot(int pitched,unsigned length) {
     return run_pcm_players(p,ok);
 }
 
+static int render_sequence_capture(mp2k_tracks *p,mp2k_sequence *seq,mp2k_sequence *effect) {
+    int8_t a[224],b[224];
+    uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
+    int ok=1;
+    for (unsigned f=0;ok && f<40;f++) {
+        unsigned events=(unsigned)mp2k_sequence_step(seq);
+        events+=(unsigned)mp2k_sequence_step(effect);
+        unsigned n=mp2k_tracks_tick_all(p,writes);
+        ok=mp2k_tracks_pcm_render(p,224,a,b) && putchar(events)!=EOF && putchar(n)!=EOF &&
+            fwrite(writes,2,n,stdout)==n && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
+    }
+    return ok;
+}
+
+static int check_voice_order(int before) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t wave[257]={0};
+    for (int i=0;i<256;i++) wave[i]=i-128;
+    const mp2k_event voice={4,MP2K_VOICE,0,1}, note={4,MP2K_NOTE_ON,0,72,127};
+    const mp2k_event score[]={
+        {0,MP2K_NOTE_ON,0,48,100}, before?voice:note, before?note:voice,
+        {8,MP2K_NOTE_OFF,0,48}, {10,MP2K_NOTE_ON,0,67,127},
+        {12,MP2K_NOTE_OFF,0,72}, {16,MP2K_NOTE_OFF,0,67}
+    };
+    mp2k_sequence *seq=mp2k_sequence_create(p,0,75,score,7);
+    int ok=seq && mp2k_tracks_pcm_program(p,0,wave,256,0,255,255,255,128) &&
+        mp2k_tracks_psg_program(p,1,2,2,0,0,8,0) && render_sequence_capture(p,seq,NULL);
+    mp2k_sequence_destroy(seq); mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 static int check_tempo_duet(unsigned tempo,unsigned players) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
-    int8_t wave[257]={0},a[224],b[224];
-    uint8_t writes[MP2K_TRACKS_WRITE_BYTES];
+    int8_t wave[257]={0};
     for (int i=0;i<256;i++) wave[i]=i-128;
     const mp2k_event score[]={
         {0,MP2K_NOTE_ON,0,48,100,0,{0}}, {4,MP2K_TEMPO,0,tempo,0,0,{0}},
@@ -325,13 +355,7 @@ static int check_tempo_duet(unsigned tempo,unsigned players) {
         mp2k_tracks_player_set_group(p,!!players,!!players) &&
         mp2k_tracks_player_select(p,!!players,1,!players) &&
         mp2k_tracks_player_pcm_gain(p,0,0,127,40) && mp2k_tracks_player_psg_gain(p,!!players,1,127,127);
-    for (unsigned f=0;ok && f<40;f++) {
-        unsigned events=(unsigned)mp2k_sequence_step(seq);
-        events+=(unsigned)mp2k_sequence_step(effect);
-        unsigned n=mp2k_tracks_tick_all(p,writes);
-        ok=mp2k_tracks_pcm_render(p,224,a,b) && putchar(events)!=EOF && putchar(n)!=EOF &&
-            fwrite(writes,2,n,stdout)==n && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
-    }
+    if (ok) ok=render_sequence_capture(p,seq,effect);
     mp2k_sequence_destroy(effect); mp2k_sequence_destroy(seq); mp2k_tracks_destroy(p);
     return ok?0:1;
 }
@@ -665,6 +689,7 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==3 && !strcmp(argv[1],"voice-order")) return check_voice_order(!strcmp(argv[2],"before"));
     if (argc==3 && !strcmp(argv[1],"tempo-duet")) return check_tempo_duet(atoi(argv[2]),0);
     if (argc==3 && !strcmp(argv[1],"player-clocks")) return check_tempo_duet(45,atoi(argv[2]));
     if (argc==2 && !strcmp(argv[1],"shared-reverb")) return check_shared_reverb(0);
