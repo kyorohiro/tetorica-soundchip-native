@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add Noise key mapping, short/long LFSR output and envelope control for two measured driver images.
+
 - Add the Wave channel, program selection and two measured driver envelope profiles.
 
 - Add programmable Square 1 sweep, resolved pitch writes and audible-level inspection.

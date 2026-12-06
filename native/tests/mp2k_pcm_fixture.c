@@ -2,6 +2,7 @@
 #include "tetorica/mp2k_pcm.h"
 #include "tetorica/mp2k_square.h"
 #include "tetorica/mp2k_wave.h"
+#include "tetorica/mp2k_noise.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -200,11 +201,31 @@ static int check_wave(unsigned profile) {
     return ok ? 0 : 1;
 }
 
+static int check_noise(unsigned profile) {
+    mp2k_noise *s=mp2k_noise_create(profile,48000);
+    unsigned action,key,width,env,frames;
+    float block[4096];
+    int ok=s!=NULL;
+    while (ok && scanf("%u %u %u %u %u",&action,&key,&width,&env,&frames)==5) {
+        if (frames>4096) { ok=0; break; }
+        if (action==1) ok=mp2k_noise_key_on(s,key,width,15,env,env?2:0,env?5:15,env?3:0);
+        if (action==2) mp2k_noise_key_off(s);
+        uint8_t writes[12];
+        unsigned n=action==3 ? 0 : mp2k_noise_tick(s,writes);
+        ok=ok && putchar(n)!=EOF && fwrite(writes,2,n,stdout)==n;
+        mp2k_noise_render(s,block,frames);
+        for (unsigned i=0;i<frames;i++) ok=ok && putchar((int)(block[i]*15)+15)!=EOF;
+    }
+    mp2k_noise_destroy(s);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"noise")==0) return check_noise(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"wave")==0) return check_wave(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"sweep")==0) return check_sweep(atoi(argv[2]));
     if (argc == 10 && strcmp(argv[1],"square")==0) return check_square(argv);

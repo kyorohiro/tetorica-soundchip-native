@@ -50,4 +50,4 @@ listed target. Public headers are under the component's `include/tetorica/`.
 | tetorica-k054539 | K054539 | tetorica::k054539 |
 | tetorica-ymz280b | YMZ280B | tetorica::ymz280b |
 | tetorica-x1-010 | X1-010 | tetorica::x1_010 |
-| tetorica-mp2k | GBA MP2K PCM, square and Wave channels | tetorica::mp2k_pcm |
+| tetorica-mp2k | GBA MP2K PCM, square, Wave and Noise channels | tetorica::mp2k_pcm |

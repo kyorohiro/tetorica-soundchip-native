@@ -534,3 +534,66 @@ for (const {driver,mode,writes,levels,edges,peaks} of waveCases) {
   } finally { if (wasm) { wasm._free(p); wasm._mp2k_wave_destroy(w); } }
 }
 console.log('MP2K Wave: '+waveCases.length+' two-driver comparisons of Wave RAM, gate, ADSR and waveform');
+
+const noiseProfiles=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/noise.json',import.meta.url)));
+for (const [profile,{pitches,cases}] of noiseProfiles.entries()) {
+  function compareNoise(blocks,inspect) {
+    const native=fixture && execFileSync(resolve(fixture),['noise',String(profile)],{input:blocks.map(b=>b.join(' ')).join('\n')});
+    const s=wasm && wasm._mp2k_noise_create(profile,48000), p=wasm && wasm._malloc(4096*4);
+    let cursor=0;
+    try {
+      for (const [i,[action,key,width,env,frames]] of blocks.entries()) {
+        let writes,pcm;
+        if (native) {
+          const size=native[cursor++]*2;
+          writes=Array.from(native.subarray(cursor,cursor+size)); cursor+=size;
+          pcm=Array.from(native.subarray(cursor,cursor+frames),v=>v-15); cursor+=frames;
+        }
+        if (wasm) {
+          assert.ok(s && p);
+          if (action===1) assert.equal(wasm._mp2k_noise_key_on(s,key,width,15,env,env?2:0,env?5:15,env?3:0),1);
+          if (action===2) wasm._mp2k_noise_key_off(s);
+          const n=action===3?0:wasm._mp2k_noise_tick(s,p);
+          const pairs=Array.from(wasm.HEAPU8.subarray(p,p+n*2));
+          wasm._mp2k_noise_render(s,p,frames);
+          const samples=Array.from(wasm.HEAPF32.subarray(p/4,p/4+frames),v=>Math.round(v*15)+0);
+          if (native) { assert.deepEqual(pairs,writes); assert.deepEqual(samples,pcm); }
+          writes=pairs; pcm=samples;
+        }
+        inspect(i,writes,pcm);
+      }
+    } finally { if (wasm) { wasm._free(p); wasm._mp2k_noise_destroy(s); } }
+  }
+  compareNoise(pitches.map((_,k)=>[1,k,15,0,0]),(k,pairs)=>assert.equal(pairs[5],pitches[k]));
+  for (const {gate,key,width,origin,writes,levels,edges} of cases) {
+    const env=Number(gate==='env'), blocks=[[3,key,width,env,origin]];
+    const boundary=t=>Math.round(t*280896*48000/16777216);
+    for (let t=0;t<(env?120:20);t++) {
+      const on=t===0 || (gate==='again' && t===9);
+      const off=t===(env?96:8) || (gate==='again' && t===17);
+      blocks.push([on?1:off?2:0,key,width,env,boundary(t+1)-boundary(t)]);
+    }
+    const label=[profile,gate,key,width].join('/'), actual=[], transitions=[], signs=[];
+    let time=0, level=0, sign=0;
+    compareNoise(blocks,(i,pairs,pcm)=>{
+      if (!i) return;
+      for (let j=0;j<pairs.length;j+=2) actual.push([i-1,pairs[j],pairs[j+1]]);
+      for (const v of pcm) {
+        if (level!==Math.abs(v)) { level=Math.abs(v); transitions.push([time,level]); }
+        if (sign!==Math.sign(v)) { sign=Math.sign(v); signs.push([time,sign]); }
+        time++;
+      }
+    });
+    assert.deepEqual(actual,writes,label+' registers');
+    // Compare settled levels; individual CPU writes can straddle one output sample.
+    const stable=levels.filter(([t],j)=>!levels[j+1] || levels[j+1][0]-t>=4);
+    assert.deepEqual(transitions.map(v=>v[1]),stable.map(v=>v[1]),label+' levels');
+    stable.forEach(([at],i)=>assert.ok(Math.abs(at-transitions[i][0])<=16,label+' envelope timing '+[at,transitions[i][0]]));
+    // Oscillator phase at first audible attack depends on the sub-frame trigger time.
+    if (!env) edges.forEach(([at,value],i)=>{
+      assert.equal(signs[i][1],value,label+' polarity');
+      assert.ok(Math.abs(at-signs[i][0])<=5,label+' noise timing '+i);
+    });
+  }
+}
+console.log('MP2K Noise: 256 key mappings and 60 envelope, width and retrigger captures');

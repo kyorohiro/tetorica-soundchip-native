@@ -147,10 +147,16 @@ The two profiles reproduce the specific Klonoa and Guilty Gear images in the ref
 
 Run `node tetorica-gba-mp2k-synth/reference/capture-native-wave.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` from hello_ymfm to regenerate the captures. The assembled Guilty Gear image SHA-256 is `5ac50aa60a628341af739f6ffd010c69ae7a4aef98aa8116d1199c63dac33340`. For each driver, 29 cases cover program switching, repeated notes, Wave entering during a square note, all 16 sustain values, attack interruption, retrigger and release speeds 1–7. Compare every Wave RAM/register write in the test window (value, order and driver update), software levels at observed lookup times, initial sample transitions within four samples at 48 kHz and output peaks over 560 samples within each update. These captures exercise the 32-sample mode. Track arbitration, modulation and general GBA Wave bank switching remain outside the API.
 
+### Noise channel
+
+The CH4 key table depends on the measured driver image. For example, playback key 67 produces NR43 0x25 in Klonoa and 0 in Guilty Gear at width 15. Width 7 sets bit 3 in both. With envelope codes (1,2,5,3) and release at update 96, Klonoa writes 0x53 to NR42 on release and 0x08 at update 110. Guilty Gear retains the sustain register until update 99 and writes 0x08 there.
+
+Regenerate `reference/mp2k_pcm/noise.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-noise.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` in hello_ymfm. For each image the fixture checks all 128 pitch codes plus five keys × two widths × three gates (short, envelope, and retrigger one update after release). Tests compare ordered register writes per update, settled audible level transitions within 16 output samples, and the first 40 short-gate/retrigger waveform edges within five samples at 48 kHz. Transitions lasting fewer than four samples between CPU writes are excluded from the level comparison. The oscillator models the observed 48 kHz SkyEmu sampling limit. Accuracy on physical GBA hardware, other driver images, and live noise pitch edits remains unmeasured.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Next compare noise and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Noise key mappings, envelope writes and initial noise edges verified on the same two images. Scheduling remains open. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

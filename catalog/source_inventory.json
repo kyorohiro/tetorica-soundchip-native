@@ -3184,7 +3184,11 @@
         "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
         "vendor/tetorica-mp2k/mp2k_psg_internal.h",
         "native/include/tetorica/mp2k_wave.h",
-        "reference/mp2k_pcm/wave.json"
+        "reference/mp2k_pcm/wave.json",
+        "vendor/tetorica-mp2k/mp2k_noise.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
+        "native/include/tetorica/mp2k_noise.h",
+        "reference/mp2k_pcm/noise.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3208,7 +3212,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/CMakeLists.txt",
-          "sha256": "61883e1f7f792d62e34f607d20f11bf081305cf79eb34e8219cdaa79f7b63c83"
+          "sha256": "c99efbf0032e36d0e9f8bcc9088bd413a952f603362fb276ed454ccdf57c351c"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3352,7 +3356,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "08c531719d804dbd6ab9c9639c8387f0458b71ff3056682765ac77cc4946eaac"
+          "sha256": "b7bbd87854a65db9498917620fdedaa6e41cb26b891d4f69c6f6dac79ab4e984"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3389,6 +3393,22 @@
         {
           "path": "vendor/tetorica-mp2k/LICENSE",
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/mp2k_noise.c",
+          "sha256": "80eb436bba2f42cfd102ae03accd115f6870e0f335a4dacbfb3dc0f81e4ec3dd"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
+          "sha256": "a5aa49d5bc0c71252f2441b68458f971ba936f0f00b2cc1ccd912c0138cd8949"
+        },
+        {
+          "path": "native/include/tetorica/mp2k_noise.h",
+          "sha256": "13c9d686749b79faf744ff7bbd89838a4d37af2710dcac686322a7ea4ee220c4"
+        },
+        {
+          "path": "reference/mp2k_pcm/noise.json",
+          "sha256": "dd24fe2662b26d77c412f85cf9f43dfccc2c485e773539ca04b77d85693998c5"
         }
       ]
     }
@@ -5329,7 +5349,9 @@
         "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
         "vendor/tetorica-mp2k/mp2k_wave.c",
         "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
-        "vendor/tetorica-mp2k/mp2k_psg_internal.h"
+        "vendor/tetorica-mp2k/mp2k_psg_internal.h",
+        "vendor/tetorica-mp2k/mp2k_noise.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"

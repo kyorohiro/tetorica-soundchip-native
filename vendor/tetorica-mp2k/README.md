@@ -26,6 +26,13 @@ with a 48-byte register-write buffer, and `mp2k_wave_render` for mono output.
 Wave register offsets use 0x04000000 as their base. Software sustain is a
 table index: in these captures, level 8 is audible and level 15 is silent.
 
+For Noise (CH4), include `tetorica/mp2k_noise.h`. Create one instance per
+physical channel using the matching driver profile. Pass the resolved playback
+key (0–127), width (7 or 15), peak (0–15), and four PSG envelope codes to
+`mp2k_noise_key_on`. Tick once per driver update, including rests. Each tick
+returns up to six I/O offset/value pairs (base 0x04000000) in a 12-byte buffer.
+Render mono samples between updates with `mp2k_noise_render`.
+
 Original BSD-3-Clause Tetorica implementation. The parity measurements use
-synthetic stimuli on the AKLE driver in SkyEmu. Game and SDK assets are not
+synthetic stimuli on fingerprinted driver images in SkyEmu. Game and SDK assets are not
 required to build or use this directory.
