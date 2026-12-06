@@ -156,3 +156,19 @@ Both affect current and subsequent pitched voices together with bend and
 vibrato. Fixed-rate PCM keeps its playback rate. For a resolved drum mapping,
 `mp2k_tracks_player_pcm_note_on_resolved(renderer, player, track, key, play_key, velocity, priority)`
 preserves the input key for note-off while using the mapped key for pitch.
+
+To split a keyboard, first define the child programs in one Voice Group.
+For example, with PCM program 1 and Wave program 2 in group 0, install
+program 0 as follows. Each map entry is a program number; 255 leaves a key
+unassigned. A held note keeps its voice when the map changes.
+
+```c
+uint8_t map[128];
+for (unsigned key=0; key<128; ++key) map[key]=key<60 ? 1 : 2;
+mp2k_tracks_group_key_split(player,0,0,map);
+mp2k_tracks_select(player,0,0);
+mp2k_tracks_note_on(player,0,59);
+mp2k_tracks_note_on(player,0,60);
+/* At a later driver update, release just the PCM key. */
+mp2k_tracks_note_off(player,0,59);
+```

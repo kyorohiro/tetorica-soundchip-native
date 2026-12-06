@@ -500,3 +500,20 @@ possible combination of pitch controls or every driver build.
 
 Regenerate `reference/mp2k_pcm/transpose.json` using
 `node tetorica-gba-mp2k-synth/reference/capture-native-transpose.mjs KLONOA_ZIP`.
+
+### Voice Group key splits
+
+The AKLE test uses a single track and program. Keys 0..59 select pitched
+PCM, 60..71 select Wave, and 72..127 select a second PCM waveform with
+inverted samples. Native and WASM play 59/60/72 together and release them
+in all six orders. A sequential run plays 59, 60, 71 and 72 across both
+boundaries. A final case holds 59 and 60, releases the PCM key at update 8
+with release 128, and holds Wave until update 24. All eight cases use ordinary
+note-on and note-off without a program change.
+
+The fixture compares 38 updates per case, 224 bytes per FIFO per update
+(136,192 bytes per backend), plus the ordered Wave DAC enable, level and pitch
+registers including trigger bits. Regenerate the recorded hashes and writes via
+`node tetorica-gba-mp2k-synth/reference/capture-native-key-split.mjs KLONOA_ZIP`.
+The split API is a copied, single-level SDK key map. The test compares sound
+and register behavior; it does not load the driver's binary instrument table.

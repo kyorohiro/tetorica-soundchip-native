@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add Voice Group key splits for mixed PCM and PSG programs.
+
 - Add live track KEYSH/TUNE and resolved PCM drum note-on.
 
 - Add per-track vibrato for the four PSG voices, including live speed, depth and bend.

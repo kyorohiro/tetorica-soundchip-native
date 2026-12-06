@@ -60,6 +60,9 @@ int mp2k_tracks_wave_program(mp2k_tracks *player,unsigned program,uint32_t ident
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
 int mp2k_tracks_group_wave_program(mp2k_tracks *player,unsigned group,unsigned program,uint32_t identity,const uint8_t packed[16],
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* Copy a 128-key map of ordinary program numbers in the same group. 255 leaves a key silent.
+   Children must already exist. Mapping is resolved from the input key at note-on. */
+int mp2k_tracks_group_key_split(mp2k_tracks *p,unsigned group,unsigned program,const uint8_t map[128]);
 /* Groups 0 and 1 share physical voices. Both players initially use group 0;
    program setters without a group write group 0. Switching groups preserves track
    program numbers and held voices. Empty entries reject new notes. */

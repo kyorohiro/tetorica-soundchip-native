@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+enum { KEY_SPLIT=0x40 };
 struct program {
     unsigned type,shape,a,d,s,r;
     const int8_t *wave;
@@ -15,7 +16,7 @@ struct program {
     unsigned sweep;
     uint32_t rate1024;
     unsigned root_key;
-    uint8_t ram[16];
+    union { uint8_t ram[16]; uint8_t key_map[128]; };
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key,play_key; };
@@ -201,6 +202,26 @@ int mp2k_tracks_group_wave_program(mp2k_tracks *p,unsigned group,unsigned id,uin
     memcpy(p->bank[group][id].ram,packed,16);
     return 1;
 }
+int mp2k_tracks_group_key_split(mp2k_tracks *p,unsigned group,unsigned id,const uint8_t map[128]) {
+    if (!p || group>=2 || id>=128 || !map) return 0;
+    for (unsigned i=0;i<128;i++) {
+        unsigned child=map[i];
+        if (child==255) continue;
+        if (child>=128 || child==id || !p->bank[group][child].type || p->bank[group][child].type==KEY_SPLIT) return 0;
+    }
+    struct program *split=&p->bank[group][id];
+    split->type=KEY_SPLIT;
+    memcpy(split->key_map,map,128);
+    return 1;
+}
+
+static const struct program *key_program(const mp2k_tracks *p,unsigned slot,unsigned track,unsigned key) {
+    const struct program *bank=p->bank[p->group[slot]];
+    const struct program *program=&bank[p->selection[slot][track]];
+    if (program->type!=KEY_SPLIT) return program;
+    unsigned child=program->key_map[key];
+    return child<128 ? &bank[child] : NULL;
+}
 int mp2k_tracks_player_set_group(mp2k_tracks *p,unsigned slot,unsigned group) {
     if (!p || slot>=2 || group>=2) return 0;
     p->group[slot]=group;
@@ -221,7 +242,9 @@ int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsi
 }
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
-    if (p->bank[p->group[slot]][p->selection[slot][track]].type==8)
+    const struct program *program=key_program(p,slot,track,key);
+    if (!program) return 0;
+    if (program->type==8)
         return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
     struct track_gain gain=p->psg_gain[slot][track];
     return mp2k_tracks_player_psg_note_on(p,slot,track,key,127,priority,gain.volume,gain.pan);
@@ -306,29 +329,29 @@ int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int 
 int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned velocity,unsigned priority,unsigned volume,unsigned pan) {
     if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255 || volume>127 || pan>127) return 0;
-    const struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
-    if (v.type<1 || v.type>4) return 0;
+    const struct program *v=key_program(p,slot,track,key);
+    if (!v || v->type<1 || v->type>4) return 0;
     unsigned order=slot*16+track;
     struct owner owner={order,key,GATE_HELD,priority};
-    struct owner *held=&p->psg[v.type-1];
+    struct owner *held=&p->psg[v->type-1];
     if (held->state==GATE_HELD && order>=held->track &&
         (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
     *held=owner;
     struct psg_envelope gain={0};
     set_target_gain(&gain,velocity,volume,pan);
-    unsigned peak=gain.target_peak,shift=v.type-1;
+    unsigned peak=gain.target_peak,shift=v->type-1;
     p->psg_velocity[shift]=velocity;
     p->psg_route=(p->psg_route & ~(17u<<shift)) | (gain.target_route<<shift);
     int ok;
-    if (v.type==1) {
-        mp2k_square_set_sweep(p->square1,v.sweep);
-        ok=mp2k_square_key_on(p->square1,key,v.shape,peak,v.a,v.d,v.s,v.r);
-    } else if (v.type==3) {
-        mp2k_wave_select(p->wave,v.identity,v.ram);
-        ok=mp2k_wave_key_on(p->wave,key,peak,v.a,v.d,v.s,v.r);
-    } else if (v.type==2) {
-        ok=mp2k_square_key_on(p->square,key,v.shape,peak,v.a,v.d,v.s,v.r);
-    } else ok=mp2k_noise_key_on(p->noise,key,v.shape,peak,v.a,v.d,v.s,v.r);
+    if (v->type==1) {
+        mp2k_square_set_sweep(p->square1,v->sweep);
+        ok=mp2k_square_key_on(p->square1,key,v->shape,peak,v->a,v->d,v->s,v->r);
+    } else if (v->type==3) {
+        mp2k_wave_select(p->wave,v->identity,v->ram);
+        ok=mp2k_wave_key_on(p->wave,key,peak,v->a,v->d,v->s,v->r);
+    } else if (v->type==2) {
+        ok=mp2k_square_key_on(p->square,key,v->shape,peak,v->a,v->d,v->s,v->r);
+    } else ok=mp2k_noise_key_on(p->noise,key,v->shape,peak,v->a,v->d,v->s,v->r);
     if (ok) {
         p->psg_lfo[slot][track].running=1;
         apply_psg_bend(p,shift,key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
@@ -351,15 +374,15 @@ int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
 int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned play_key,unsigned velocity,unsigned priority) {
     if (!p || slot>=2 || track>=16 || key>127 || play_key>127 || velocity>127 || priority>255) return 0;
-    const struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
-    if (v.type!=8) return 0;
+    const struct program *v=key_program(p,slot,track,key);
+    if (!v || v->type!=8) return 0;
     unsigned order=slot*16+track;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
-    struct pitch_source source={v.rate1024,v.root_key,play_key};
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames));
+    struct pitch_source source={v->rate1024,v->root_key,play_key};
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames));
     if (!reader) return 0;
-    mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
+    mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v->a,v->d,v->s,v->r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};

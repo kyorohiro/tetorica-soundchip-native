@@ -1243,3 +1243,67 @@ for (const {kind,frames,pitch} of tuningCases) {
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Track KEYSH/TUNE: five AKLE cases, 89600 FIFO bytes and ordered Wave pitch writes matched');
+
+const splits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/key-split.json',import.meta.url)));
+const orders={'low-first':[59,60,72],'wave-first':[60,72,59],'high-first':[72,59,60],
+  'low-reverse':[59,72,60],'wave-reverse':[60,59,72],'high-reverse':[72,60,59]};
+assert.deepEqual(splits.map(c=>c.name),[...Object.keys(orders),'boundary-run','pcm-tail']);
+for (const {name,frames,writes} of splits) {
+  const tail=name==='pcm-tail', keys=[59,60,71,72];
+  const events=Array.from({length:38},()=>[]);
+  const on=(tick,key)=>events[tick].push(key+1),off=(tick,key)=>events[tick].push(-(key+1));
+  if (tail) { on(0,59); on(0,60); off(8,59); off(24,60); }
+  else if (name==='boundary-run') keys.forEach((key,i)=>{on(8*i,key);off(8*i+8,key);});
+  else {
+    for (const key of [59,60,72]) on(0,key);
+    orders[name].forEach((key,i)=>off(8*i+8,key));
+  }
+  const native=fixture && execFileSync(resolve(fixture),['key-split',String(Number(tail))],
+    {input:events.flatMap(row=>[...row,0]).join(' ')});
+  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,4),buf=wasm && wasm._malloc(160+448+84);
+  const out=buf+160,regs=out+448;
+  let pos=0;
+  try {
+    if (wasm) {
+      const low=[-110,77,53,-91,118,7,-73,99];
+      wasm.HEAPU8.set(low,buf); wasm.HEAPU8.set(low.map(x=>-x),buf+8);
+      wasm.HEAPU8.set(Array.from({length:16},(_,i)=>17*i),buf+16);
+      wasm.HEAPU8.set(Array.from({length:128},(_,i)=>i<60?1:i<72?2:3),buf+32);
+      assert.equal(wasm._mp2k_tracks_group_pitched_pcm_program(p,0,1,buf,7,2,13379*1024,60,255,255,255,tail?128:0),1);
+      assert.equal(wasm._mp2k_tracks_wave_program(p,2,1,buf+16,0,0,8,0),1);
+      assert.equal(wasm._mp2k_tracks_group_pitched_pcm_program(p,0,3,buf+8,7,2,13379*1024,60,255,255,255,0),1);
+      assert.equal(wasm._mp2k_tracks_group_key_split(p,0,0,buf+32),1);
+      wasm.HEAPU8[buf+32]=0; // Self-reference must reject the replacement atomically.
+      assert.equal(wasm._mp2k_tracks_group_key_split(p,0,0,buf+32),0);
+      wasm.HEAPU8.fill(255,buf+32,buf+160);
+      assert.equal(wasm._mp2k_tracks_group_key_split(p,1,0,buf+32),1);
+      assert.equal(wasm._mp2k_tracks_player_set_group(p,1,1),1);
+      assert.equal(wasm._mp2k_tracks_player_note_on(p,1,0,60,0),0);
+      assert.equal(wasm._mp2k_tracks_select(p,0,0),1);
+    }
+    for (const [tick,row] of events.entries()) {
+      function check(fifo,raw) {
+        for (const side of [0,1]) assert.equal(createHash('sha256').update(fifo.subarray(side*224,(side+1)*224)).digest('hex'),
+          frames[tick][side],name+' FIFO '+side+' tick '+tick);
+        const observed=[];
+        for (let i=0;i<raw.length;i+=2) if ([112,115,116,117].includes(raw[i])) observed.push(raw[i],raw[i+1]);
+        assert.deepEqual(observed,writes[tick],name+' Wave tick '+tick);
+      }
+      if (native) {
+        const end=pos+449+native[pos+448]*2;
+        check(native.subarray(pos,pos+448),native.subarray(pos+449,end)); pos=end;
+      }
+      if (wasm) {
+        for (const event of row) {
+          if (event>0) assert.equal(wasm._mp2k_tracks_note_on(p,0,event-1),1);
+          else wasm._mp2k_tracks_note_off(p,0,-event-1);
+        }
+        const count=wasm._mp2k_tracks_tick_all(p,regs);
+        assert.equal(wasm._mp2k_tracks_pcm_render(p,224,out,out+224),1);
+        check(wasm.HEAPU8.subarray(out,regs),wasm.HEAPU8.subarray(regs,regs+count*2));
+      }
+    }
+    if (native) assert.equal(pos,native.length);
+  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+}
+console.log('Key split: eight AKLE cases, 136192 FIFO bytes and Wave registers matched');

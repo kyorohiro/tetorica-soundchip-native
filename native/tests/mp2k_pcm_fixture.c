@@ -533,11 +533,37 @@ static int check_transpose(const char *kind) {
     return ok?0:1;
 }
 
+static int check_key_split(int tail) {
+    mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
+    int8_t low[]={-110,77,53,-91,118,7,-73,99},high[8],a[224],b[224];
+    uint8_t map[128],ram[16],writes[MP2K_TRACKS_WRITE_BYTES];
+    for (unsigned i=0;i<8;i++) high[i]=-low[i];
+    for (unsigned i=0;i<16;i++) ram[i]=17*i;
+    for (unsigned i=0;i<128;i++) map[i]=i<60?1:i<72?2:3;
+    int ok=mp2k_tracks_group_pitched_pcm_program(p,0,1,low,7,2,13379*1024,60,255,255,255,tail?128:0) &&
+        mp2k_tracks_wave_program(p,2,1,ram,0,0,8,0) &&
+        mp2k_tracks_group_pitched_pcm_program(p,0,3,high,7,2,13379*1024,60,255,255,255,0) &&
+        mp2k_tracks_group_key_split(p,0,0,map) && mp2k_tracks_select(p,0,0);
+    int event;
+    while (ok && scanf("%d",&event)==1) {
+        if (event>0) ok=mp2k_tracks_note_on(p,0,event-1);
+        else if (event<0) mp2k_tracks_note_off(p,0,-event-1);
+        else {
+            unsigned count=mp2k_tracks_tick_all(p,writes);
+            ok=mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 &&
+                fwrite(b,1,224,stdout)==224 && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count;
+        }
+    }
+    mp2k_tracks_destroy(p);
+    return ok?0:1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc==3 && !strcmp(argv[1],"key-split")) return check_key_split(atoi(argv[2]));
     if (argc==3 && !strcmp(argv[1],"transpose")) return check_transpose(argv[2]);
     if (argc==5 && !strcmp(argv[1],"psg-delay")) return check_psg_delay(atoi(argv[2]),atoi(argv[3]),!strcmp(argv[4],"overlap"));
     if (argc==4 && !strcmp(argv[1],"wave-delay")) return check_psg_delay(3,atoi(argv[2]),!strcmp(argv[3],"overlap"));
