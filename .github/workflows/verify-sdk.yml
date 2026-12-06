@@ -117,6 +117,12 @@ jobs:
           cmake --build build/t6w28-native --target tetorica_mea8000_fixture
           sh scripts/build-wasm.sh mea8000 build/mea8000-wasm
           node tests/mea8000_parity.mjs build/mea8000-wasm build/t6w28-native/native/tetorica_mea8000_fixture
+      - name: Compare C140 and C219 with the Analyzer
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake --build build/t6w28-native --target tetorica_namco_pcm_fixture
+          sh scripts/build-wasm.sh namco_pcm build/namco_pcm-wasm
+          node tests/namco_pcm_parity.mjs build/namco_pcm-wasm build/t6w28-native/native/tetorica_namco_pcm_fixture
       - name: Verify timestamped Nuked-OPN2 bus writes
         if: matrix.artifact == 'ym2612'
         run: |

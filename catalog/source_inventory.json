@@ -2887,6 +2887,45 @@
           "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
         }
       ]
+    },
+    {
+      "id": "tetorica-namco_pcm",
+      "sourceFiles": [
+        "native/src/namco_pcm.c",
+        "native/include/tetorica/namco_pcm.h",
+        "reference/namco_pcm/c140_playback.js",
+        "reference/namco_pcm/c219_playback.js"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/namco_pcm/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "native/src/namco_pcm.c",
+          "sha256": "b57ad57eaf651dbdf74be3ffa1218f2bafd9b40ab0274c47bee54fad49110401"
+        },
+        {
+          "path": "native/include/tetorica/namco_pcm.h",
+          "sha256": "597de013d70a1181a7da932581e40af816c5dc080acaafb807adbde0ff0904bd"
+        },
+        {
+          "path": "reference/namco_pcm/c140_playback.js",
+          "sha256": "e6bb2bdc91fdd285300e21192d1c4681025217f2076384fb21b6c1f39c149589"
+        },
+        {
+          "path": "reference/namco_pcm/c219_playback.js",
+          "sha256": "040ed1339600afc72ce86aa7cd70eb29799c67aae4b08a442d7f665e733afa06"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "reference/namco_pcm/NOTICE",
+          "sha256": "c02b5473132d1b678786914c7147d3875abc0db2706ea36482fb7e822abc125e"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4699,6 +4738,27 @@
       ],
       "licenseFiles": [
         "LICENSE"
+      ]
+    },
+    {
+      "id": "namco_pcm",
+      "role": "instrument",
+      "kind": "Namco C140 and C219 stereo PCM",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_namco_pcm_wasm.sh",
+      "buildFiles": [
+        "scripts/build_namco_pcm_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/namco_pcm.c",
+        "native/include/tetorica/namco_pcm.h"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/namco_pcm/NOTICE"
       ]
     }
   ]

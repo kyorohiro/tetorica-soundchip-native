@@ -1,3 +1,7 @@
+## Unreleased — C140 and C219
+
+- Add stereo PCM rendering, VGM-order ROM block loading, register writes and per-voice mute for both Analyzer engines.
+
 ## Unreleased — MEA8000 speech voice
 
 - Add the 8 kHz Native and WASM voice with live frame replacement and repeatable noise excitation. Compare six playback cases with the browser Synth core.

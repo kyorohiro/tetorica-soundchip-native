@@ -34,13 +34,25 @@ sh scripts/build-wasm.sh mea8000 build/mea8000-wasm
 node tests/mea8000_parity.mjs build/mea8000-wasm build/mea8000-native/native/tetorica_mea8000_fixture
 ```
 
+## C140 and C219
+
+Use `tetorica::namco_pcm` and `tetorica/namco_pcm.h`. Choose the C140 System 2, C140 System 21 or C219 model at creation. Load VGM-order ROM blocks using the declared total size and byte offset. Render stereo at the rate returned by `namco_pcm_sample_rate` for the VGM clock. Reset keeps the ROM and mute settings. Muted voices continue advancing.
+
+The BSD-3-Clause Analyzer references are pinned to hello_ymfm commit `6cec62b5fd352b8ad0314c52e358fa9539ae6696`. The fixture compares both output channels for linear and compressed decoding, bank addressing, pan, one-shot and looped playback, mute, partial ROM updates and reset. C219 also exercises mirrored bank registers, inversion and multiple voices using the shared noise generator. Using synthetic ROM data, Native and WASM each matched both JS output channels exactly across 2,632 frames per C140 configuration and 3,188 C219 frames. Physical hardware remains unmeasured.
+
+```sh
+cmake -S . -B build/namco-native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/namco-native --target tetorica_namco_pcm_fixture
+sh scripts/build-wasm.sh namco_pcm build/namco-wasm
+node tests/namco_pcm_parity.mjs build/namco-wasm build/namco-native/native/tetorica_namco_pcm_fixture
+```
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | C140 and C219 | docs/vgm_analyzer/c140_playback.js and c219_playback.js | Compare ROM addressing, sample decoding, looping and pan separately for each variant. |
-| 2 | K053260 and K054539 | docs/vgm_analyzer/k053260_playback.js and k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
-| 3 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
-| 4 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
+| 1 | K053260 and K054539 | docs/vgm_analyzer/k053260_playback.js and k054539_playback.js | Compare per-voice ROM decode and stereo output; exercise K054539 reverb separately. |
+| 2 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
+| 3 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

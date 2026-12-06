@@ -2645,6 +2645,56 @@
         ],
         "status": "build-recipes-included"
       }
+    },
+    {
+      "id": "namco_pcm",
+      "kind": "Namco C140 and C219 stereo PCM",
+      "licenseFiles": [
+        "LICENSE",
+        "reference/namco_pcm/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "native/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::namco_pcm",
+        "id": "namco_pcm",
+        "licenseFiles": [
+          "LICENSE",
+          "reference/namco_pcm/NOTICE"
+        ],
+        "publicHeader": "native/include/tetorica/namco_pcm.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "native/src/namco_pcm.c",
+          "native/include/tetorica/namco_pcm.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_namco_pcm",
+        "tests": [
+          "native/tests/namco_pcm_fixture.c",
+          "tests/namco_pcm_parity.mjs",
+          "reference/namco_pcm/c140_playback.js",
+          "reference/namco_pcm/c219_playback.js"
+        ],
+        "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "native/src/namco_pcm.c",
+        "native/include/tetorica/namco_pcm.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_namco_pcm_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "namco_pcm"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
     }
   ],
   "javascriptReferences": [

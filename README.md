@@ -16,6 +16,8 @@ Commercial projects can select cores under **BSD-3-Clause, zlib, MIT, and Apache
 
 ## Supported sources and build status
 
+C140 (System 2 and System 21) and C219 share the Native target `tetorica::namco_pcm` and the `namco_pcm` WASM recipe. See the [ROM and voice API](docs/application-ports.md#c140-and-c219).
+
 The MEA8000 speech voice renders at 8000 Hz through `tetorica::mea8000` or the `mea8000` WASM recipe. See the [API and comparison results](docs/application-ports.md#mea8000--integrated).
 
 The Neo Geo Pocket T6W28 stereo PSG is available as `tetorica::t6w28` and the `t6w28` WASM recipe. See the [register port mapping and PCM comparison](docs/application-ports.md#t6w28--integrated).
