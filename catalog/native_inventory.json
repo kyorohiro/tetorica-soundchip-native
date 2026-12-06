@@ -1271,6 +1271,33 @@
         "reference/k054539/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
+    },
+    {
+      "id": "ymz280b",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_ymz280b",
+      "cmakeAlias": "tetorica::ymz280b",
+      "publicHeader": "native/include/tetorica/ymz280b.h",
+      "sourceFiles": [
+        "native/src/ymz280b.c",
+        "native/include/tetorica/ymz280b.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/ymz280b/NOTICE"
+      ],
+      "tests": [
+        "native/tests/ymz280b_fixture.c",
+        "tests/ymz280b_parity.mjs",
+        "tests/konami_pcm_compare.mjs",
+        "reference/ymz280b/playback.js"
+      ],
+      "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     }
   ],
   "nativeOnlyInstruments": [

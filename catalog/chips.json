@@ -2795,6 +2795,56 @@
         ],
         "status": "build-recipes-included"
       }
+    },
+    {
+      "id": "ymz280b",
+      "kind": "YMZ280B stereo sample playback",
+      "licenseFiles": [
+        "LICENSE",
+        "reference/ymz280b/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "native/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::ymz280b",
+        "id": "ymz280b",
+        "licenseFiles": [
+          "LICENSE",
+          "reference/ymz280b/NOTICE"
+        ],
+        "publicHeader": "native/include/tetorica/ymz280b.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "native/src/ymz280b.c",
+          "native/include/tetorica/ymz280b.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_ymz280b",
+        "tests": [
+          "native/tests/ymz280b_fixture.c",
+          "tests/ymz280b_parity.mjs",
+          "tests/konami_pcm_compare.mjs",
+          "reference/ymz280b/playback.js"
+        ],
+        "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "native/src/ymz280b.c",
+        "native/include/tetorica/ymz280b.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_ymz280b_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "ymz280b"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
     }
   ],
   "javascriptReferences": [

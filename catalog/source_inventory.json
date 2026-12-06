@@ -2994,6 +2994,40 @@
           "sha256": "34b0ee2ff6d2a39bdb3ec306baebc9360e500b6166b57f440248de167ce65469"
         }
       ]
+    },
+    {
+      "id": "tetorica-ymz280b",
+      "sourceFiles": [
+        "native/src/ymz280b.c",
+        "native/include/tetorica/ymz280b.h",
+        "reference/ymz280b/playback.js"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/ymz280b/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "native/src/ymz280b.c",
+          "sha256": "33a22c3587f0ab449ffa6af1b80292bde2e34fa70aa18cd3731172e2dcf22a23"
+        },
+        {
+          "path": "native/include/tetorica/ymz280b.h",
+          "sha256": "ad9b33ee4356a0d424f3862fba63b68dbea8590ff30e6ff8573fdd7a5de5099f"
+        },
+        {
+          "path": "reference/ymz280b/playback.js",
+          "sha256": "348239ce4889189896aa3090240c19c568915bdd67dd8fcae14add178ccc756a"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "reference/ymz280b/NOTICE",
+          "sha256": "a2c0723b8e070cbf082bb67683212fea97c7998ffd14e4eb7680866e55c602d3"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4869,6 +4903,27 @@
       "licenseFiles": [
         "LICENSE",
         "reference/k054539/NOTICE"
+      ]
+    },
+    {
+      "id": "ymz280b",
+      "role": "instrument",
+      "kind": "YMZ280B stereo sample playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_ymz280b_wasm.sh",
+      "buildFiles": [
+        "scripts/build_ymz280b_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/ymz280b.c",
+        "native/include/tetorica/ymz280b.h"
+      ],
+      "licenseFiles": [
+        "LICENSE",
+        "reference/ymz280b/NOTICE"
       ]
     }
   ]

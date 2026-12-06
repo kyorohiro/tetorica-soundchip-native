@@ -66,11 +66,15 @@ sh scripts/build-wasm.sh k054539 build/konami-wasm
 node tests/k054539_parity.mjs build/konami-wasm build/konami-native/native/tetorica_k054539_fixture
 ```
 
+## YMZ280B
+
+Use `tetorica::ymz280b` and `tetorica/ymz280b.h` for eight voices at clock/192. The test compares the Analyzer's interpolated ADPCM, signed 8-bit PCM and little-endian 16-bit PCM with Native and WASM using synthetic ROM blocks. A 13-byte ADPCM loop at half the output rate repeats every 52 frames. Interpolation retains the preceding sample on first entry. The test compares successive settled periods and checks the resumed waveform after muting for 17 frames. It also exercises indirect ROM writes, pan, gain, pitch, global enable and key-off decay.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | YMZ280B and X1-010 | docs/vgm_analyzer/ymz280b_playback.js and x1_010_playback.js | Compare YMZ280B sample modes and X1-010 PCM and wavetable modes with original fixtures. |
+| 1 | X1-010 | docs/vgm_analyzer/x1_010_playback.js | Compare X1-010 PCM and wavetable modes with original fixtures. |
 | 2 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

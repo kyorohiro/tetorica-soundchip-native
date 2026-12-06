@@ -129,6 +129,12 @@ jobs:
           cmake --build build/t6w28-native --target tetorica_k054539_fixture
           sh scripts/build-wasm.sh k054539 build/k054539-wasm
           node tests/k054539_parity.mjs build/k054539-wasm build/t6w28-native/native/tetorica_k054539_fixture
+      - name: Compare YMZ280B with the Analyzer
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake --build build/t6w28-native --target tetorica_ymz280b_fixture
+          sh scripts/build-wasm.sh ymz280b build/ymz280b-wasm
+          node tests/ymz280b_parity.mjs build/ymz280b-wasm build/t6w28-native/native/tetorica_ymz280b_fixture
       - name: Compare C140 and C219 with the Analyzer
         if: matrix.artifact == 'ym2612'
         run: |
