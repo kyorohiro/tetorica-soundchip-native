@@ -436,3 +436,23 @@ speed continues the triangle from its previous position. Noise follows the
 same track modulation while quantizing pitch to its noise-register mapping.
 The captures compare register writes, including repeated values and trigger
 bits. Delayed vibrato onset and other driver builds are outside these cases.
+
+### Wave vibrato and the LFO delay command
+
+On the Klonoa AKLE Title image identified above, changing the 0xC3 (LFODL)
+operand produced identical ordered NR32, NR33 and NR34 writes at delay 0, 1,
+4 and 12. In one set, the track issues LFODL at update 7 while holding key 60.
+In the control set the track issues it before key-on. Both sets use speed 8
+or 16, depth 8, and either hold key 60 or retrigger on key 64 at update 13.
+Even with pre-note delay 12, the first pitch update and the subsequent
+vibrato follow the zero-delay trace. NR32 is zero at the attack, so pitch is
+measured from NR33/NR34 independently of audibility.
+
+Regenerate the 32 traces with
+`node tetorica-gba-mp2k-synth/reference/capture-native-wave-delay.mjs KLONOA_ZIP`.
+Each hex string in `reference/mp2k_pcm/wave-delay.json` contains ordered
+address/value pairs for one driver update, with the NR34 trigger bit intact.
+Native and WASM replay the same Wave notes and LFO speed/depth for all delay
+operands and match all 1,536 updates. The SDK therefore needs no additional
+delay processing for these cases. Internal driver state, other PSG voices,
+PCM and other driver builds were outside this comparison.
