@@ -387,6 +387,20 @@ static int check_sequence_lfo(int duet,unsigned delay) {
     return run_track_score(score,count,1);
 }
 
+static int check_sequence_transpose(int pitched,const char *direction) {
+    mp2k_event score[7]={{0,MP2K_NOTE_ON,0,48,100},{4,MP2K_VOICE,0,1},
+        {4,MP2K_NOTE_ON,0,72,127}};
+    size_t count=3;
+    if (strcmp(direction,"control")) {
+        int up=!strcmp(direction,"up");
+        score[count++]=(mp2k_event){6,MP2K_KEYSH,0,up?12:244};
+        score[count++]=(mp2k_event){10,MP2K_TUNE,0,up?32:96};
+    }
+    score[count++]=(mp2k_event){14,MP2K_NOTE_OFF,0,48};
+    score[count++]=(mp2k_event){20,MP2K_NOTE_OFF,0,72};
+    return run_track_score(score,count,pitched);
+}
+
 static int check_tempo_duet(unsigned tempo,unsigned players) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     int8_t wave[257]={0};
@@ -742,6 +756,8 @@ int main(int argc, char **argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     if (argc==6 && !strcmp(argv[1],"psg-kit")) return check_psg_kit(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),atoi(argv[5]));
+    if (argc==4 && !strcmp(argv[1],"sequence-transpose"))
+        return check_sequence_transpose(!strcmp(argv[2],"pitched"),argv[3]);
     if (argc==4 && !strcmp(argv[1],"sequence-lfo"))
         return check_sequence_lfo(!strcmp(argv[2],"duet"),atoi(argv[3]));
     if (argc==4 && !strcmp(argv[1],"sequence-bend"))

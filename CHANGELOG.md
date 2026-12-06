@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Schedule independent KEYSH and TUNE edits on held PCM and PSG voices.
+
 - Schedule track vibrato speed and depth and accept the AKLE-tested LFODL operand.
 
 - Schedule pitch bend and bend range on held pitched PCM and PSG notes.

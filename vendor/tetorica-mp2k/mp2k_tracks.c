@@ -33,7 +33,7 @@ struct mp2k_tracks {
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
     unsigned frames_left,reverb_depth,pcm_master;
     mp2k_pcm_reverb *reverb;
-    int transpose[2][16]; /* KEYSH and TUNE in 1/64 semitones. */
+    struct { int shift,tune; } transpose[2][16];
     struct bend_control psg_bend[2][16];
     struct bend_control bend[2][16];
     struct pitch_source source[12];
@@ -132,12 +132,15 @@ static uint32_t pcm_step(struct pitch_source source,struct bend_control control,
     uint64_t hz=(ratio>>32)*source.rate1024+(((uint64_t)(uint32_t)ratio*source.rate1024)>>32);
     return (uint32_t)hz*rate_coefficient(frames);
 }
+static int track_transpose(const mp2k_tracks *p,unsigned slot,unsigned track) {
+    return 64*p->transpose[slot][track].shift+p->transpose[slot][track].tune;
+}
 static void update_track_pitch(mp2k_tracks *p,unsigned slot,unsigned track) {
     for (unsigned i=0;i<p->slots;i++) {
         const struct owner *owner=&p->pcm[i];
         if (owner->track!=slot*16+track || !p->source[i].rate1024 ||
             mp2k_pcm_channel_stage(p->channels[i])==MP2K_PCM_IDLE) continue;
-        uint32_t step=pcm_step(p->source[i],p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames);
+        uint32_t step=pcm_step(p->source[i],p->bend[slot][track],track_transpose(p,slot,track)+p->lfo[slot][track].offset,p->frames);
         mp2k_pcm_reader_set_step(p->readers[i],step);
     }
 }
@@ -339,13 +342,14 @@ static void update_psg_pitch(mp2k_tracks *p,unsigned slot,unsigned track,int mod
         const struct owner *owner=&p->psg[i];
         if (owner->state==GATE_IDLE || owner->track!=slot*16+track) continue;
         if (modulation && owner->state==GATE_RELEASE && !voice_env(p,i)->release) continue;
-        apply_psg_bend(p,i,p->psg_play_key[i],p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
+        apply_psg_bend(p,i,p->psg_play_key[i],p->psg_bend[slot][track],track_transpose(p,slot,track)+p->psg_lfo[slot][track].offset);
     }
 }
 
 int mp2k_tracks_player_transpose(mp2k_tracks *p,unsigned slot,unsigned track,int shift,int tune) {
     if (!p || slot>=2 || track>=16 || shift< -128 || shift>127 || tune< -64 || tune>63) return 0;
-    p->transpose[slot][track]=shift*64+tune;
+    p->transpose[slot][track].shift=shift;
+    p->transpose[slot][track].tune=tune;
     update_track_pitch(p,slot,track);
     update_psg_pitch(p,slot,track,0);
     return 1;
@@ -400,7 +404,7 @@ int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
     if (ok) {
         p->psg_lfo[slot][track].running=1;
         p->psg_play_key[shift]=play_key;
-        apply_psg_bend(p,shift,play_key,p->psg_bend[slot][track],p->transpose[slot][track]+p->psg_lfo[slot][track].offset);
+        apply_psg_bend(p,shift,play_key,p->psg_bend[slot][track],track_transpose(p,slot,track)+p->psg_lfo[slot][track].offset);
         set_target_gain(voice_env(p,shift),velocity,volume,pan,note_pan);
     }
     return ok;
@@ -446,7 +450,7 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
     struct pitch_source source={v->rate1024,v->root_key,play_key};
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],p->transpose[slot][track]+p->lfo[slot][track].offset,p->frames));
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],track_transpose(p,slot,track)+p->lfo[slot][track].offset,p->frames));
     if (!reader) return 0;
     struct note_echo echo=p->echo[slot][track];
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create_with_echo(reader,p->frames,v->a,v->d,v->s,v->r,echo.level,echo.updates);
@@ -609,8 +613,8 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
         if (i && e->tick<events[i-1].tick) return NULL;
         if (e->kind==MP2K_TEMPO) {
             if (!e->value) return NULL;
-        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_LFODL ||
-            e->track>=16 || e->value>127 || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
+        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_TUNE ||
+            e->track>=16 || (e->kind!=MP2K_KEYSH && e->value>127) || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
     if (!seq) return NULL;
@@ -630,6 +634,13 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
+            else if (e->kind==MP2K_KEYSH || e->kind==MP2K_TUNE) {
+                int shift=seq->player->transpose[seq->slot][e->track].shift;
+                int tune=seq->player->transpose[seq->slot][e->track].tune;
+                if (e->kind==MP2K_KEYSH) shift=e->value<128?e->value:(int)e->value-256;
+                else tune=(int)e->value-64;
+                mp2k_tracks_player_transpose(seq->player,seq->slot,e->track,shift,tune);
+            }
             else if (e->kind==MP2K_LFOS || e->kind==MP2K_MOD) {
                 struct pitch_lfo *pcm=&seq->player->lfo[seq->slot][e->track];
                 struct pitch_lfo *psg=&seq->player->psg_lfo[seq->slot][e->track];

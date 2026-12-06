@@ -714,3 +714,17 @@ SkyEmu ran four scores on the fingerprinted AKLE Title driver at 150 BPM. All fo
 The 40-update PCM FIFO traces are identical across all four cases. Adding Square 2 leaves the bass vibrato uninterrupted. Square 2 starts at frequency register 0x70B, follows the track modulation to 0x700 at tick 15, and returns to its unmodulated 0x705 at tick 16. No further frequency writes occur before release. Both LFODL operands produce identical Square 2 writes, so the SDK accepts the operand without introducing a delay in this profile.
 
 Native and WASM each matched all ordered Square 2 writes and 71,680 bytes of FIFO A/B output. These observations cover pitch modulation, this driver image and a constant tempo at 224 samples per update. Other modulation destinations and tempo changes during vibrato are outside this comparison. Regenerate the [observations](../reference/mp2k_pcm/sequence-lfo.json) with `node reference/capture-native-sequence-lfo.mjs <local-AKLE-GSF-archive>` from the Synth project.
+
+### Sequenced KEYSH and TUNE on held notes
+
+The AKLE Title reference in SkyEmu played PCM key 48 from tick 0 and Square 2 key 72 from tick 4 on the same track at 150 BPM. Six scores combine pitched or fixed PCM with unchanged tuning, an upward octave followed by a negative half-semitone adjustment, or the reverse. KEYSH uses a signed byte. TUNE uses a biased byte (centre 64).
+
+| Score | Square 2 at tick 4 | After KEYSH at tick 6 | After TUNE at tick 10 |
+| --- | --- | --- | --- |
+| Control | 0x705 | unchanged | unchanged |
+| +12 then −32/64 semitones | 0x705 | 0x782 | 0x77E |
+| −12 then +32/64 semitones | 0x705 | 0x60B | 0x619 |
+
+In each capture, releasing original key 48 at tick 14 put the PCM slot into release without an accompanying Square 2 write. Square 2 released when original key 72 was released at tick 20. Fixed-rate PCM matched its control through the release tail. Pitched PCM changed at tick 6. Native and WASM each matched all 40 updates of both FIFOs per score (107,520 bytes in total) and the ordered Square 2 writes. These comparisons cover the tested intervals and this driver build.
+
+Regenerate the [FIFO hashes and register writes](../reference/mp2k_pcm/sequence-transpose.json) with `node reference/capture-native-sequence-transpose.mjs <local-AKLE-GSF-archive>` from the Synth project. The capture checks the PCM slot's key and release update directly.

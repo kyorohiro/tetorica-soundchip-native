@@ -1563,6 +1563,19 @@ for (const c of lfoCases) {
   duets.push({...c,name:'vibrato '+c.group+' delay '+c.delay,source:'pitched',notes,
     fixtureArgs:['sequence-lfo',c.group,String(c.delay)],observed:notes.map(n=>n[0]),bpm:150});
 }
+const transposeCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-transpose.json',import.meta.url)));
+assert.deepEqual(transposeCases.map(c=>[c.source,c.direction]),
+  ['pitched','fixed'].flatMap(source=>['control','up','down'].map(direction=>[source,direction])));
+for (const c of transposeCases) {
+  const notes=[[0,1,0,48,100],[4,4,0,1,0],[4,1,0,72,127]];
+  if (c.direction!=='control') {
+    const up=c.direction==='up';
+    notes.push([6,12,0,up?12:244,0],[10,13,0,up?32:96,0]);
+  }
+  notes.push([14,2,0,48,0],[20,2,0,72,0]);
+  duets.push({...c,name:'transpose '+c.source+' '+c.direction,notes,
+    fixtureArgs:['sequence-transpose',c.source,c.direction],observed:notes.map(n=>n[0]),bpm:150});
+}
 for (const {name,bpm,observed,browser,registers,fifo,players=0,notes,order,mix,routes,source,change,fixtureArgs} of duets) {
   const tempo=bpm/2;
   if (browser) assert.deepEqual(browser,observed);
@@ -1625,3 +1638,4 @@ console.log('Sequenced VOICE before/after note-on: Square 2 writes and 35840 FIF
 console.log('Sequenced VOL/PAN: four AKLE controls, PSG routing and writes, 71680 FIFO bytes matched');
 console.log('Sequenced BEND/BENDR: six AKLE cases, Square 2 registers and 107520 FIFO bytes matched');
 console.log('Sequenced LFOS/MOD/LFODL: four AKLE captures, Square 2 writes and 71680 FIFO bytes matched');
+console.log('Sequenced KEYSH/TUNE: six AKLE captures, Square 2 writes and 107520 FIFO bytes matched');
