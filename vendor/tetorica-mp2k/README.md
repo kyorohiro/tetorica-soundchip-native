@@ -17,6 +17,15 @@ call `mp2k_square_set_sweep(square1, 0x1b)` before key-on. During a held note,
 Read `mp2k_square_period` and `mp2k_square_output_level` after rendering to
 inspect the current hardware sweep and overflow mute state.
 
+For the physical Wave channel, include `tetorica/mp2k_wave.h`. Create one
+instance with the Klonoa or Guilty Gear profile. Select a program using
+`mp2k_wave_select(w, id, packed)`, with 16 bytes containing 32 samples (high
+nibble first). Key-on snapshots the selection. Keep the ID stable to reuse
+Wave RAM on repeated notes. Call `mp2k_wave_tick` once per driver update
+with a 48-byte register-write buffer, and `mp2k_wave_render` for mono output.
+Wave register offsets use 0x04000000 as their base. Software sustain is a
+table index: in these captures, level 8 is audible and level 15 is silent.
+
 Original BSD-3-Clause Tetorica implementation. The parity measurements use
 synthetic stimuli on the AKLE driver in SkyEmu. Game and SDK assets are not
 required to build or use this directory.

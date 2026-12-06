@@ -3179,7 +3179,12 @@
         "vendor/tetorica-mp2k/README.md",
         "native/include/tetorica/mp2k_pcm.h",
         "native/include/tetorica/mp2k_square.h",
-        "reference/mp2k_pcm/sweep.json"
+        "reference/mp2k_pcm/sweep.json",
+        "vendor/tetorica-mp2k/mp2k_wave.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+        "vendor/tetorica-mp2k/mp2k_psg_internal.h",
+        "native/include/tetorica/mp2k_wave.h",
+        "reference/mp2k_pcm/wave.json"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
@@ -3195,7 +3200,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_square.c",
-          "sha256": "cc0c7db34d03a8bb91ec2ba866948a223fd01b7e8363bb9025d314dee96601b7"
+          "sha256": "ddf15f4f077a58dd7bdf9ae3e26f70946c680f0e3eed3f18eda922be137b308a"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
@@ -3203,7 +3208,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/CMakeLists.txt",
-          "sha256": "821567a177b8bddbd0992c32b3c3ec089229a4d83b27a7e39cf8411c6e3fee5d"
+          "sha256": "61883e1f7f792d62e34f607d20f11bf081305cf79eb34e8219cdaa79f7b63c83"
         },
         {
           "path": "reference/mp2k_pcm/pcm-mixer.mjs",
@@ -3347,7 +3352,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "e97b14ce91bd56806681eaad988a1f7e198f31124b306496bd9ab534ef28aeba"
+          "sha256": "08c531719d804dbd6ab9c9639c8387f0458b71ff3056682765ac77cc4946eaac"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3360,6 +3365,26 @@
         {
           "path": "reference/mp2k_pcm/sweep.json",
           "sha256": "a9c4be9cc5c0a4b11a27b96e9d37c32aeb1a7db45e628a06a7c7d0053c08cfa1"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/mp2k_wave.c",
+          "sha256": "3ba742542263ecee51a4e1dbc43f1f220f07e7f4c382b8b141cd0ffe2baaa770"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+          "sha256": "8f43af639d2936b15acdb7c606c2067db580c8cc65afeee34eda77824cc80dc4"
+        },
+        {
+          "path": "vendor/tetorica-mp2k/mp2k_psg_internal.h",
+          "sha256": "6ef1c5eeac84f4803cc3a4ce744fb29a78eaeabff59062869f330f21c5fe3a8a"
+        },
+        {
+          "path": "native/include/tetorica/mp2k_wave.h",
+          "sha256": "fd1967cc35e2057bbef43cd584b5c6dd3bb53cb230cd5aa1f07e1941d99d1345"
+        },
+        {
+          "path": "reference/mp2k_pcm/wave.json",
+          "sha256": "ee07cf9c5dc830b98334c8636083d26a45f7f501ab555b17aa771aa4837fd137"
         },
         {
           "path": "vendor/tetorica-mp2k/LICENSE",
@@ -5288,7 +5313,7 @@
     {
       "id": "mp2k_pcm",
       "role": "instrument",
-      "kind": "MP2K PCM instrument and PSG square channels",
+      "kind": "MP2K PCM instrument and PSG square and Wave channels",
       "chipIds": [],
       "format": "emscripten-es-module",
       "buildScript": "scripts/build_mp2k_pcm_wasm.sh",
@@ -5301,7 +5326,10 @@
         "vendor/tetorica-mp2k/mp2k_pcm.c",
         "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
         "vendor/tetorica-mp2k/mp2k_square.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h"
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+        "vendor/tetorica-mp2k/mp2k_wave.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+        "vendor/tetorica-mp2k/mp2k_psg_internal.h"
       ],
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"

@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add the Wave channel, program selection and two measured driver envelope profiles.
+
 - Add programmable Square 1 sweep, resolved pitch writes and audible-level inspection.
 
 - Add Square 1/2 note, ADSR, register writes and mono rendering.

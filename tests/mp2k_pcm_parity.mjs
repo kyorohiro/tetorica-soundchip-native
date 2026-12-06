@@ -470,3 +470,67 @@ for (const {raw,control,commands,freq,level,edges} of sweeps) {
   }
 }
 console.log('MP2K Square 1 sweep: 18 settings and 8 resolved bend/LFO streams match AKLE');
+
+const waveCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/wave.json',import.meta.url)));
+for (const {driver,mode,writes,levels,edges,peaks} of waveCases) {
+  const profile=Number(driver==='guilty'), name=driver+' '+mode;
+  const duet=mode==='wave-duet', env=mode.startsWith('wave-env');
+  const [attack,decay,sustain,release]=env?mode.split('-').slice(2,6).map(Number):[0,0,15,0];
+  const gate=env&&!mode.endsWith('short')?96:8;
+  const duration=mode.endsWith('again')?160:env?gate+96:20;
+  const first=duet?4:0, blocks=[];
+  for (let tick=0;tick<duration;tick++) {
+    const shape=tick===0?(duet?2:1):tick===4&&mode==='wave-switch'?2:0;
+    const retrigger=(!duet && !env && tick===10) || (tick===99 && mode.endsWith('again'));
+    const key=tick===first ? (duet?48:60) : retrigger?60:0;
+    const off=Number(tick===(duet?12:gate)||(!env&&!duet&&tick===18));
+    const boundary=t=>Math.round(t*280896*48000/16777216);
+    blocks.push([shape,key,off,attack,decay,sustain,release,boundary(tick+1)-boundary(tick)]);
+  }
+  const native=fixture && execFileSync(resolve(fixture),['wave',String(profile)],{input:blocks.map(b=>b.join(' ')).join('\n')});
+  const w=wasm && wasm._mp2k_wave_create(profile,48000), p=wasm && wasm._malloc(805*4);
+  let cursor=0;
+  try {
+    for (const [tick,[shape,key,off,a,d,s,r,frames]] of blocks.entries()) {
+      let pairs,level,mono;
+      if (native) {
+        const bytes=2*native[cursor++];
+        pairs=Array.from(native.subarray(cursor,cursor+bytes)); cursor+=bytes;
+        level=native[cursor++]; mono=native.subarray(cursor,cursor+frames); cursor+=frames;
+      }
+      if (wasm) {
+        assert.ok(w && p);
+        if (shape) {
+          const ram=Uint8Array.from({length:16},(_,i)=>shape===1?i*17:i<8?i*34+1:(15-i)*34+16);
+          wasm.HEAPU8.set(ram,p);
+          assert.equal(wasm._mp2k_wave_select(w,shape,p),1);
+        }
+        if (key) assert.equal(wasm._mp2k_wave_key_on(w,key,15,a,d,s,r),1);
+        if (off) wasm._mp2k_wave_key_off(w);
+        const n=wasm._mp2k_wave_tick(w,p);
+        const got=Array.from(wasm.HEAPU8.subarray(p,p+2*n)), vol=wasm._mp2k_wave_level(w);
+        wasm._mp2k_wave_render(w,p,frames);
+        const quantized=Buffer.from(Array.from(wasm.HEAPF32.subarray(p/4,p/4+frames),v=>8+8*v));
+        if (native) { assert.deepEqual(got,pairs); assert.equal(vol,level); assert.deepEqual(quantized,mono); }
+        pairs=got; level=vol; mono=quantized;
+      }
+      assert.deepEqual(pairs,writes.filter(x=>x[0]===tick).flatMap(x=>x.slice(1)),name+' writes tick '+tick);
+      for (const lookup of levels.filter(x=>x[0]===tick)) assert.equal(level,lookup[1],name+' software level');
+      let peak=0;
+      for (const byte of mono.subarray(120,680)) peak=Math.max(peak,Math.abs(byte-8));
+      assert.equal(peak,peaks[tick],name+' output peak at tick '+tick);
+      if (tick===first && edges.length) {
+        const transitions=[];
+        for (let i=0;i<500;i++) if (!i || mono[i]!==mono[i-1]) transitions.push([i,mono[i]-8]);
+        const visible=edges.filter(e=>e[0]<496), got=transitions.filter(e=>e[0]<496);
+        for (let i=0;i<Math.min(visible.length,got.length);i++) {
+          assert.equal(got[i][1],visible[i][1],name);
+          assert.ok(Math.abs(got[i][0]-visible[i][0])<=4,name+' wave step');
+        }
+        assert.ok(Math.abs(visible.length-got.length)<=1 && Math.abs(visible.at(-1)[0]-got.at(-1)[0])<=4,name+' final step');
+      }
+    }
+    if (native) assert.equal(cursor,native.length);
+  } finally { if (wasm) { wasm._free(p); wasm._mp2k_wave_destroy(w); } }
+}
+console.log('MP2K Wave: '+waveCases.length+' two-driver comparisons of Wave RAM, gate, ADSR and waveform');

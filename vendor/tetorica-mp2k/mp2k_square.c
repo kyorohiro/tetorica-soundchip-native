@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "tetorica/mp2k_square.h"
 #include <stdlib.h>
+#include "mp2k_psg_internal.h"
 
-enum stage { IDLE, ATTACK, DECAY, SUSTAIN, RELEASE };
 struct mp2k_square {
-    unsigned channel, rate, frame, duty, period, peak;
-    unsigned attack, decay, sustain, release, level, remaining;
-    enum stage stage;
+    unsigned channel, rate, frame, duty, period;
+    struct psg_envelope env;
     unsigned next_duty, next_period, pending_on, pending_off, hardware_level, envelope, timer, clock;
     unsigned sweep_setting, sweep, sweep_timer, sweep_muted, sweep_clock;
     unsigned oscillator_period, pending_pitch;
@@ -21,23 +20,12 @@ mp2k_square *mp2k_square_create(unsigned channel, unsigned sample_rate) {
 }
 void mp2k_square_destroy(mp2k_square *s) { free(s); }
 
-static unsigned key_period(unsigned key) {
-    static const unsigned divisors[] = {2004,1891,1785,1685,1591,1501,1417,1337,1262,1192,1125,1062};
-    if (key < 2) return 2016;
-    if (key < 5) return 1922;
-    if (key < 12 || key == 89 || key >= 94) return 44;
-    if (key >= 24 && key < 28) return 0;
-    unsigned steps = key < 24 ? key-12 : key < 36 ? key-16 : key-36;
-    unsigned divisor = 1u << (steps/12);
-    return 2048 - (divisors[steps%12] + divisor-1)/divisor;
-}
-
 int mp2k_square_key_on(mp2k_square *s, unsigned key, unsigned duty, unsigned peak,
     unsigned attack, unsigned decay, unsigned sustain, unsigned release) {
     if (!s || key > 127 || duty > 3 || peak > 15 || attack > 7 || decay > 7 ||
         sustain > 15 || release > 7) return 0;
-    s->next_period=key_period(key); s->next_duty=duty; s->peak=peak;
-    s->attack=attack; s->decay=decay; s->sustain=sustain; s->release=release;
+    s->next_period=key_period(key); s->next_duty=duty; s->env.peak=peak;
+    s->env.attack=attack; s->env.decay=decay; s->env.sustain=sustain; s->env.release=release;
     s->pending_on=1; s->pending_off=0;
     return 1;
 }
@@ -48,7 +36,7 @@ int mp2k_square_set_sweep(mp2k_square *s, unsigned raw) {
 }
 
 int mp2k_square_set_period(mp2k_square *s, unsigned period) {
-    if (!s || period > 2047 || (!s->pending_on && s->stage == IDLE)) return 0;
+    if (!s || period > 2047 || (!s->pending_on && s->env.stage == IDLE)) return 0;
     s->next_period = period;
     s->pending_pitch = 1;
     return 1;
@@ -67,39 +55,6 @@ static int upward_overflow(const mp2k_square *s) {
 
 void mp2k_square_key_off(mp2k_square *s) { if (s) s->pending_off=1; }
 
-static unsigned sustain_level(const mp2k_square *s) { return (s->peak*s->sustain+15)/16; }
-static void enter_sustain(mp2k_square *s) {
-    s->stage=s->sustain ? SUSTAIN : IDLE;
-    s->level=sustain_level(s); s->remaining=0;
-}
-static void enter_decay(mp2k_square *s) {
-    s->stage=DECAY; s->level=s->peak; s->remaining=s->decay;
-    if (!s->decay) enter_sustain(s);
-}
-static unsigned advance_level(mp2k_square *s) {
-    if (!s->remaining || --s->remaining) return 0;
-    if (s->stage==ATTACK) {
-        s->remaining=s->attack;
-        if (++s->level < s->peak) return 0;
-        enter_decay(s);
-    } else if (s->stage==DECAY) {
-        s->remaining=s->decay;
-        if (s->level > sustain_level(s)+1) { --s->level; return 0; }
-        enter_sustain(s);
-    } else {
-        s->remaining=s->release;
-        if (--s->level) return 0;
-        s->stage=IDLE; s->remaining=0;
-    }
-    return 1;
-}
-
-static void emit(uint8_t *buffer, unsigned *n, unsigned addr, unsigned byte) {
-    buffer[2*(*n)] = (uint8_t)addr;
-    buffer[2*(*n)+1] = (uint8_t)byte;
-    ++*n;
-}
-
 unsigned mp2k_square_tick(mp2k_square *s, uint8_t writes[12]) {
     if (!s || !writes) return 0;
     unsigned n=0, changed=s->pending_on;
@@ -115,27 +70,27 @@ unsigned mp2k_square_tick(mp2k_square *s, uint8_t writes[12]) {
         emit(writes,&n,lo+1,s->period>>8);
     }
     if (s->pending_on) {
-        if (s->attack) { s->stage=ATTACK; s->level=0; s->remaining=s->attack; }
-        else enter_decay(s);
+        if (s->env.attack) { s->env.stage=ATTACK; s->env.level=0; s->env.remaining=s->env.attack; }
+        else enter_decay(&s->env);
     }
-    if (s->pending_off && s->stage!=IDLE && s->stage!=RELEASE) {
-        if (s->release && s->level) { s->stage=RELEASE; s->remaining=s->release; }
-        else { s->stage=IDLE; s->level=0; s->remaining=0; }
+    if (s->pending_off && s->env.stage!=IDLE && s->env.stage!=RELEASE) {
+        if (s->env.release && s->env.level) { s->env.stage=RELEASE; s->env.remaining=s->env.release; }
+        else { s->env.stage=IDLE; s->env.level=0; s->env.remaining=0; }
         changed=1;
     }
     unsigned ticks = !changed + (s->frame==14);
-    while (ticks--) changed |= advance_level(s);
+    while (ticks--) changed |= advance_level(&s->env);
     if (changed) {
-        unsigned speed=s->stage==ATTACK ? s->attack : s->stage==DECAY ? s->decay :
-            s->stage==RELEASE ? s->release : 0;
-        unsigned up=s->stage==ATTACK || s->stage==SUSTAIN || s->stage==IDLE;
-        s->envelope=(s->level<<4)|(up<<3)|speed;
+        unsigned speed=s->env.stage==ATTACK ? s->env.attack : s->env.stage==DECAY ? s->env.decay :
+            s->env.stage==RELEASE ? s->env.release : 0;
+        unsigned up=s->env.stage==ATTACK || s->env.stage==SUSTAIN || s->env.stage==IDLE;
+        s->envelope=(s->env.level<<4)|(up<<3)|speed;
         emit(writes,&n,duty+1,s->envelope);
-        emit(writes,&n,lo+1,128|(s->stage==IDLE ? 0 : s->period>>8));
+        emit(writes,&n,lo+1,128|(s->env.stage==IDLE ? 0 : s->period>>8));
         s->oscillator_period=s->period;
         s->sweep_timer=s->sweep>>4;
         s->sweep_muted=upward_overflow(s);
-        s->phase=0; s->hardware_level=s->level; s->timer=1;
+        s->phase=0; s->hardware_level=s->env.level; s->timer=1;
     }
     s->pending_pitch=s->pending_off=s->pending_on=0;
     s->frame=(s->frame+1)%15;
@@ -159,7 +114,7 @@ void mp2k_square_render(mp2k_square *s, float *samples, uint32_t count) {
         s->sweep_clock+=128;
         while (s->sweep_clock>=s->rate) {
             s->sweep_clock-=s->rate;
-            if (s->stage!=IDLE && !s->sweep_muted && (s->sweep&7) && s->sweep_timer &&
+            if (s->env.stage!=IDLE && !s->sweep_muted && (s->sweep&7) && s->sweep_timer &&
                 --s->sweep_timer==0) {
                 unsigned delta=s->oscillator_period>>(s->sweep&7);
                 s->sweep_timer=s->sweep>>4;

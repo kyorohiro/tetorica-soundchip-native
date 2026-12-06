@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 #include "tetorica/mp2k_pcm.h"
 #include "tetorica/mp2k_square.h"
+#include "tetorica/mp2k_wave.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -174,11 +175,37 @@ static int check_sweep(unsigned raw) {
     return ok ? 0 : 1;
 }
 
+static int check_wave(unsigned profile) {
+    mp2k_wave *w=mp2k_wave_create(profile,48000);
+    unsigned shape,key,off,a,d,s,r,frames;
+    int ok=w!=NULL;
+    while (ok && scanf("%u %u %u %u %u %u %u %u",&shape,&key,&off,&a,&d,&s,&r,&frames)==8) {
+        if (shape) {
+            uint8_t ram[16];
+            for (unsigned i=0;i<16;i++)
+                ram[i]=(uint8_t)(shape==1 ? i*17 : i<8 ? i*34+1 : (15-i)*34+16);
+            ok=mp2k_wave_select(w,shape,ram);
+        }
+        if (key) ok=ok && mp2k_wave_key_on(w,key,15,a,d,s,r);
+        if (off) mp2k_wave_key_off(w);
+        uint8_t writes[48];
+        unsigned count=mp2k_wave_tick(w,writes);
+        ok=ok && putchar(count)!=EOF && fwrite(writes,2,count,stdout)==count && putchar(mp2k_wave_level(w))!=EOF;
+        float mono[805];
+        if (frames>805) { ok=0; break; }
+        mp2k_wave_render(w,mono,frames);
+        for (unsigned i=0;ok && i<frames;i++) ok=putchar((int)(8*mono[i])+8)!=EOF;
+    }
+    mp2k_wave_destroy(w);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
+    if (argc == 3 && strcmp(argv[1],"wave")==0) return check_wave(atoi(argv[2]));
     if (argc == 3 && strcmp(argv[1],"sweep")==0) return check_sweep(atoi(argv[2]));
     if (argc == 10 && strcmp(argv[1],"square")==0) return check_square(argv);
     if (argc == 3 && strcmp(argv[1],"reverb")==0) return check_reverb(atoi(argv[2]));

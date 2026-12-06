@@ -2912,7 +2912,7 @@
     },
     {
       "id": "mp2k_pcm",
-      "kind": "MP2K PCM instrument and PSG square channels",
+      "kind": "MP2K PCM instrument and PSG square and Wave channels",
       "licenseFiles": [
         "vendor/tetorica-mp2k/LICENSE"
       ],
@@ -2935,7 +2935,11 @@
           "vendor/tetorica-mp2k/mp2k_square.c",
           "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
           "native/include/tetorica/mp2k_pcm.h",
-          "native/include/tetorica/mp2k_square.h"
+          "native/include/tetorica/mp2k_square.h",
+          "vendor/tetorica-mp2k/mp2k_wave.c",
+          "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+          "vendor/tetorica-mp2k/mp2k_psg_internal.h",
+          "native/include/tetorica/mp2k_wave.h"
         ],
         "status": "verified",
         "target": "tetorica_native_mp2k_pcm",
@@ -2977,16 +2981,20 @@
           "reference/mp2k_pcm/allocation.json",
           "reference/mp2k_pcm/reverb.json",
           "reference/mp2k_pcm/squares.json",
-          "reference/mp2k_pcm/sweep.json"
+          "reference/mp2k_pcm/sweep.json",
+          "reference/mp2k_pcm/wave.json"
         ],
-        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams."
+        "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams. Wave RAM, note gates, NR32 envelopes and mono rendering compared across 58 Klonoa and Guilty Gear traces."
       },
       "role": "instrument",
       "sourceFiles": [
         "vendor/tetorica-mp2k/mp2k_pcm.c",
         "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
         "vendor/tetorica-mp2k/mp2k_square.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h"
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
+        "vendor/tetorica-mp2k/mp2k_wave.c",
+        "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+        "vendor/tetorica-mp2k/mp2k_psg_internal.h"
       ],
       "wasm": {
         "artifacts": [

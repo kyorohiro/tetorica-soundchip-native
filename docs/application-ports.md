@@ -139,10 +139,18 @@ The native and WASM fixtures replay 18 sweep settings and eight bend/LFO streams
 
 Regenerate the synthetic measurements with `node tetorica-gba-mp2k-synth/reference/capture-native-sweep.mjs PATH_TO_ZIP` using the same AKLE archive and reference probe as the square tests.
 
+### Wave channel and program changes
+
+`mp2k_wave` models one 32-step GBA Wave channel as driven by MP2K. The first note for a program selects the writable bank and loads 16 packed bytes. Changing the selected program during a held note preserves the current RAM and gate. The next key-on loads the new waveform. Repeating a note using the same program reuses RAM. Callers supply a stable program identity, a resolved peak (0–15) and the ADSR codes. The API returns ordered address/value pairs and renders signed mono samples.
+
+The two profiles reproduce the specific Klonoa and Guilty Gear images in the reference harness. Both write NR32 using a table indexed by software envelope level. At level 9 Klonoa writes 0x00 and Guilty Gear writes 0x40. At levels 10–12 Guilty Gear writes 0x80. The mono renderer matches the pinned SkyEmu probe for those codes; this does not establish the physical DAC output for forced volume. With nonzero release, Klonoa continues stepping the envelope. The tested Guilty Gear notes hold their last volume code until the first release step, then disable the channel. SDK revision numbers for the two drivers are unknown.
+
+Run `node tetorica-gba-mp2k-synth/reference/capture-native-wave.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` from hello_ymfm to regenerate the captures. The assembled Guilty Gear image SHA-256 is `5ac50aa60a628341af739f6ffd010c69ae7a4aef98aa8116d1199c63dac33340`. For each driver, 29 cases cover program switching, repeated notes, Wave entering during a square note, all 16 sustain values, attack interruption, retrigger and release speeds 1–7. Compare every Wave RAM/register write in the test window (value, order and driver update), software levels at observed lookup times, initial sample transitions within four samples at 48 kHz and output peaks over 560 samples within each update. These captures exercise the 32-sample mode. Track arbitration, modulation and general GBA Wave bank switching remain outside the API.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Next compare wave, noise and scheduling. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Fixed and pitched PCM reading and dry mixing verified. Channel gain and ordinary ADSR verified at 224 samples per update. Pseudo-echo verified. Voice allocation verified for a single player. Shared reverb verified across 12 update lengths. Square 1/2 basic note and envelope control verified. Programmable Square 1 sweep verified. Wave RAM and envelopes verified on two driver images. Next compare noise and scheduling. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.
