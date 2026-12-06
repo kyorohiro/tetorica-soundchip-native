@@ -12,7 +12,7 @@ if(!names||((['sid','sid8580'].includes(id)||Object.hasOwn(artifact,'outputs'))&
 const sourceFiles=[];
 for(const name of [...new Set([...artifact.sourceFiles,...(artifact.buildFiles??[artifact.buildScript])])].sort()){const bytes=await readFile(path.join(root,name));sourceFiles.push({path:name,sha256:digest(bytes),size:bytes.length});}
 const outputs=[];for(const name of names){const file=path.join(out,name);outputs.push({path:name,sha256:digest(await readFile(file)),size:(await stat(file)).size});}
-const compiler=id==='sid8580'?(process.env.RUSTC??'rustc'):['nuked_opn2','t6w28','mea8000','k053260','k054539','ymz280b','x1_010','namco_pcm'].includes(id)||artifact.format==='standalone-audio-wasm'?(process.env.EMCC??'emcc'):(process.env.EMXX??'em++');
+const compiler=id==='sid8580'?(process.env.RUSTC??'rustc'):['nuked_opn2','t6w28','mea8000','k053260','k054539','ymz280b','x1_010','mp2k_pcm','namco_pcm'].includes(id)||artifact.format==='standalone-audio-wasm'?(process.env.EMCC??'emcc'):(process.env.EMXX??'em++');
 const record={id,format:artifact.format,sourceFingerprint:digest(JSON.stringify(sourceFiles)),sourceFiles,outputs,
  compiler:{command:compiler,version:execFileSync(compiler,['--version'],{encoding:'utf8'}).trim()},verification:'compiled from the included source snapshot; runtime smoke is reported separately'};
 const target=path.join(out,'build-info.json');let previous={schemaVersion:1,artifacts:[]};try{previous=JSON.parse(await readFile(target,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}

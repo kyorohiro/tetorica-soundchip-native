@@ -141,6 +141,12 @@ jobs:
           cmake --build build/t6w28-native --target tetorica_x1_010_fixture
           sh scripts/build-wasm.sh x1_010 build/x1_010-wasm
           node tests/x1_010_parity.mjs build/x1_010-wasm build/t6w28-native/native/tetorica_x1_010_fixture
+      - name: Compare MP2K dry mixer with reference FIFO bytes
+        if: matrix.artifact == 'ym2612'
+        run: |
+          cmake --build build/t6w28-native --target tetorica_mp2k_pcm_fixture
+          sh scripts/build-wasm.sh mp2k_pcm build/mp2k_pcm-wasm
+          node tests/mp2k_pcm_parity.mjs build/mp2k_pcm-wasm build/t6w28-native/native/tetorica_mp2k_pcm_fixture
       - name: Compare C140 and C219 with the Analyzer
         if: matrix.artifact == 'ym2612'
         run: |

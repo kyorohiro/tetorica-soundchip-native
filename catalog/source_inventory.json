@@ -3062,6 +3062,65 @@
           "sha256": "fce33452de7a33ea6eb99918beb9a622324f3ad9bc235a744f2f447d1ffd55f5"
         }
       ]
+    },
+    {
+      "id": "tetorica-mp2k_pcm",
+      "sourceFiles": [
+        "native/src/mp2k_pcm.c",
+        "native/include/tetorica/mp2k_pcm.h",
+        "reference/mp2k_pcm/pcm-mixer.mjs",
+        "reference/mp2k_pcm/fixed-1-A.bin",
+        "reference/mp2k_pcm/fixed-1-B.bin",
+        "reference/mp2k_pcm/fixed-2-A.bin",
+        "reference/mp2k_pcm/fixed-2-B.bin",
+        "reference/mp2k_pcm/fixed-3-A.bin",
+        "reference/mp2k_pcm/fixed-3-B.bin"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "files": [
+        {
+          "path": "native/src/mp2k_pcm.c",
+          "sha256": "f7f3d345600de0cf6ca7bd47ab8edaecc4186cc25259cf1eecf56bac04815615"
+        },
+        {
+          "path": "native/include/tetorica/mp2k_pcm.h",
+          "sha256": "55b342fffbbd91c2dbbbbcbdc98a2e76c26182e394b3352e214fe9d96f30ae11"
+        },
+        {
+          "path": "reference/mp2k_pcm/pcm-mixer.mjs",
+          "sha256": "3327ba244fdb664758caf5f1b1e850e3eef1980ea66e3d167c844c2f6970a083"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-1-A.bin",
+          "sha256": "e164aa789b048ac29504dd038678b216a40fad2d64314e53c02596d7f085be39"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-1-B.bin",
+          "sha256": "8e14206e3b7b58f4147a5f296aff9ebb4b9fb0974070576ba6590d2ed1807dcf"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-2-A.bin",
+          "sha256": "0209b8a689a5ba59cb17d6eb5259df20dc8c39cb518cb3b7334c2d655decea27"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-2-B.bin",
+          "sha256": "aa830c3f783deeccb2c4712e6c8c52d803fa736b618c1df82470e21b64833e6c"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-3-A.bin",
+          "sha256": "d39f0220cb60e2a3cd6d374acdda2ddd93544969b4aef4baedfb434425b06684"
+        },
+        {
+          "path": "reference/mp2k_pcm/fixed-3-B.bin",
+          "sha256": "2a6307701333a4a1c45515af7d2154b5dd96f0c8696ff677b6750ba3e44d616c"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        }
+      ]
     }
   ],
   "artifacts": [
@@ -4979,6 +5038,26 @@
       "licenseFiles": [
         "LICENSE",
         "reference/x1_010/NOTICE"
+      ]
+    },
+    {
+      "id": "mp2k_pcm",
+      "role": "instrument",
+      "kind": "MP2K dry PCM mixer",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_mp2k_pcm_wasm.sh",
+      "buildFiles": [
+        "scripts/build_mp2k_pcm_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "native/src/mp2k_pcm.c",
+        "native/include/tetorica/mp2k_pcm.h"
+      ],
+      "licenseFiles": [
+        "LICENSE"
       ]
     }
   ]

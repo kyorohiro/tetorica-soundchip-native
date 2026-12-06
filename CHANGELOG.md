@@ -1,3 +1,7 @@
+## Unreleased — MP2K_PCM
+
+- Add the Native and WASM dry integer mixer with original-driver FIFO comparisons.
+
 ## Unreleased — X1_010
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.

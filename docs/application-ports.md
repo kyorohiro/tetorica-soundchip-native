@@ -76,10 +76,25 @@ Use `tetorica::x1_010` and `tetorica/x1_010.h` for 16 channels at clock/512. PCM
 
 To reproduce either this comparison or the YMZ280B comparison, configure CMake with testing enabled, build `tetorica_CHIP_fixture`, run `sh scripts/build-wasm.sh CHIP build/CHIP-wasm`, then `node tests/CHIP_parity.mjs build/CHIP-wasm PATH_TO_FIXTURE`. Substitute `x1_010` or `ymz280b` for CHIP.
 
+## MP2K dry PCM mixer
+
+Use `tetorica::mp2k_pcm` and `tetorica/mp2k_pcm.h`. Supply frame-major signed PCM samples and one resolved byte gain per voice for each FIFO. The mixer rounds each product down after division by 256, sums the contributions for each side, and writes the low eight bits. Split a render at a gain change. The API accepts 0–12 voices and allocates no memory.
+
+The reference is the original driver in the assembled AGB-AKLE-USA Klonoa Title image, SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`. Its SDK version is unidentified. The hello_ymfm harness uses SkyEmu revision `b64903f0fde8104d0796546b96859e9f682311b7` and substitutes a synthetic signed ramp and track in memory. In that configuration FIFO A is right, FIFO B is left, and the effective centre gains are 125 and 123. The first 480 bytes of each capture are startup silence.
+
+To repeat a capture from hello_ymfm with a local reference archive, run `node tetorica-gba-mp2k-synth/reference/capture.mjs PATH_TO_ZIP '01b Title.minigsf' 12 3 fixed`. Repeat with voice counts 1 and 2. The six raw files in `reference/mp2k_pcm` contain the signed byte values of the accepted W events in order for the indicated FIFO. The SDK test needs only those synthetic outputs. Each backend matched 39,168 capture bytes and 6,682 additional bytes from the Synth JS mixer across 0–12 voices.
+
+```sh
+cmake -S . -B build/mp2k-native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/mp2k-native --target tetorica_mp2k_pcm_fixture
+sh scripts/build-wasm.sh mp2k_pcm build/mp2k-wasm
+node tests/mp2k_pcm_parity.mjs build/mp2k-wasm build/mp2k-native/native/tetorica_mp2k_pcm_fixture
+```
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |
 |---|---|---|---|
-| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Start with the existing FIFO A/B reference vectors and voice-allocation cases; scope PSG, scheduling and the public host API separately. |
+| 1 | MP2K software instrument | tetorica-gba-mp2k-synth/instrument.mjs and pcm-*.mjs | Dry mixing verified. Port the fixed and pitched sample readers next, including interpolation and loop boundaries. Gain/envelope updates, voice allocation, reverb, PSG and scheduling remain separate work. |
 
 Each candidate still needs source and license inventory, an explicit public API, a build target and comparison against the current application renderer. Keep third-party notices with each adaptation and use original stimuli in redistributable tests.

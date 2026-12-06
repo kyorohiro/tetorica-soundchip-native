@@ -24,6 +24,8 @@ The Analyzer’s YMZ280B playback core is available as `tetorica::ymz280b` and t
 
 The Analyzer’s X1_010 playback core is available as `tetorica::x1_010` and the `x1_010` WASM recipe.
 
+The MP2K dry PCM mixer is available as `tetorica::mp2k_pcm` and the `mp2k_pcm` WASM recipe.
+
 C140 (System 2 and System 21) and C219 share the Native target `tetorica::namco_pcm` and the `namco_pcm` WASM recipe. See the [ROM and voice API](docs/application-ports.md#c140-and-c219).
 
 The MEA8000 speech voice renders at 8000 Hz through `tetorica::mea8000` or the `mea8000` WASM recipe. See the [API and comparison results](docs/application-ports.md#mea8000--integrated).

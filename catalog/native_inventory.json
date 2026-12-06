@@ -1325,6 +1325,37 @@
         "reference/x1_010/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
+    },
+    {
+      "id": "mp2k_pcm",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_mp2k_pcm",
+      "cmakeAlias": "tetorica::mp2k_pcm",
+      "publicHeader": "native/include/tetorica/mp2k_pcm.h",
+      "sourceFiles": [
+        "native/src/mp2k_pcm.c",
+        "native/include/tetorica/mp2k_pcm.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "native/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "tests": [
+        "native/tests/mp2k_pcm_fixture.c",
+        "tests/mp2k_pcm_parity.mjs",
+        "reference/mp2k_pcm/pcm-mixer.mjs",
+        "reference/mp2k_pcm/fixed-1-A.bin",
+        "reference/mp2k_pcm/fixed-1-B.bin",
+        "reference/mp2k_pcm/fixed-2-A.bin",
+        "reference/mp2k_pcm/fixed-2-B.bin",
+        "reference/mp2k_pcm/fixed-3-A.bin",
+        "reference/mp2k_pcm/fixed-3-B.bin"
+      ],
+      "verificationScope": "Signed 8-bit dry mix, resolved per-voice gains, compared with SkyEmu FIFO writes and Synth JS."
     }
   ],
   "nativeOnlyInstruments": [
