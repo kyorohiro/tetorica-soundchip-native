@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 typedef struct mp2k_tracks mp2k_tracks;
-/* One player, 16 zero-based tracks, 128 programs and 1..12 PCM slots.
+/* Two ordered player slots, 16 zero-based tracks per slot, 128 programs and 1..12 PCM slots.
    Noise profiles match mp2k_noise_profile. PCM sample memory is borrowed; packed Wave programs are copied. */
 mp2k_tracks *mp2k_tracks_create(unsigned profile, unsigned update_frames, unsigned host_rate, unsigned slots);
 void mp2k_tracks_destroy(mp2k_tracks *player);
@@ -21,6 +21,13 @@ int mp2k_tracks_square1_program(mp2k_tracks *player,unsigned program,unsigned du
 /* identity denotes a source waveform, shared across programs referencing the same RAM image. */
 int mp2k_tracks_wave_program(mp2k_tracks *player,unsigned program,uint32_t identity,const uint8_t packed[16],
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* Player slots 0 and 1 share the physical voices and program bank.
+   Select, note_on and note_off without a player slot address slot 0. */
+int mp2k_tracks_player_select(mp2k_tracks *p,unsigned slot,unsigned track,unsigned program);
+int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority);
+void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key);
+/* Five bytes: state, player slot, local track, key, priority. */
+int mp2k_tracks_player_psg_status(const mp2k_tracks *p,unsigned type,uint8_t status[5]);
 int mp2k_tracks_select(mp2k_tracks *player,unsigned track,unsigned program);
 /* Full velocity, centered pan, full volume. Call before the relevant driver tick. */
 /* Resolved MP2K priority byte. Returns 0 for a rejected or invalid note.

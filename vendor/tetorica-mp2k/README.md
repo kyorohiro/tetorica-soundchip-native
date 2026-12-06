@@ -33,7 +33,7 @@ key (0–127), width (7 or 15), peak (0–15), and four PSG envelope codes to
 returns up to six I/O offset/value pairs (base 0x04000000) in a 12-byte buffer.
 Render mono samples between updates with `mp2k_noise_render`.
 
-For a single player with mixed tracks, include `tetorica/mp2k_tracks.h`.
+For mixed tracks, include `tetorica/mp2k_tracks.h`.
 Register fixed-rate looping PCM, Square 1 (duty and sweep), Square 2, Wave
 or Noise programs. Select a program on a
 zero-based track, then call note_on. Keep the PCM sample storage alive until
@@ -50,6 +50,13 @@ resolved 0–255 note priority. A rejected note returns zero and leaves the
 current voice intact. Ordinary note_on uses priority 0. After each tick,
 `mp2k_tracks_psg_status` reports the physical voice's gate state, owning
 track, input key and latched priority. A release belongs to its track and key.
+To share hardware between music and effects, use one track renderer and call
+`mp2k_tracks_player_select`, `mp2k_tracks_player_note_on` and
+`mp2k_tracks_player_note_off` with an ordered player slot (0 or 1) and
+local track (0–15). Each selects its own program from the shared bank.
+The legacy calls target slot 0. Tick and render the shared hardware once.
+`mp2k_tracks_player_psg_status` returns state, slot, local track, key and
+priority. Assign slots according to driver player order; either can host BGM.
 The player supplies centered, full-volume notes and leaves output mixing to
 the host.
 

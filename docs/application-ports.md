@@ -195,6 +195,28 @@ voice and 16 were rejected. Rendering retains the track API's centered pan.
 This matrix covers one driver image and one player. Cross-player arbitration
 and explicit same-track priority changes are outside the matrix.
 
+### Two players sharing the PSG
+
+In the Klonoa AKLE driver, BGM and effect songs can each use local track 0.
+The reference assigned each role to each player slot in turn. The measured
+tie-break follows player slot order, regardless of the BGM/effect role.
+A note in slot 0 can replace a held note in slot 1 at lower priority; a
+slot 1 request needs higher priority to replace a held slot 0 note.
+Both can replace a releasing voice. A displaced note does not resume when
+the new note ends. An explicit BGM key-on at update 32 starts a fresh note.
+
+Regenerate `reference/mp2k_pcm/psg-players.json` with
+`node tetorica-gba-mp2k-synth/reference/capture-native-psg-priority.mjs KLONOA_ZIP two-players`.
+The 192 cases cover each physical voice, both role assignments, both onset
+orders, priorities 2/8/12 against 8, held/releasing gates and same/different
+keys. In the held same-key cases the old player releases at update 10 while
+the new note is still held until 12. Stereo routing identifies the owner,
+and RAM records the key, gate and priority. Native and WASM compare admission,
+ownership through update 47 and the ordered trigger bytes for every update.
+160 later notes took ownership and 32 were rejected. This reference tests PSG
+on local track 0 in both players. Cross-player PCM allocation and distinct
+per-song voice group banks are outside this comparison.
+
 ## Proposed order
 
 | Order | Engine | Application source | First parity check for a Native port |

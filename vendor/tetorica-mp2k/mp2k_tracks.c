@@ -19,7 +19,7 @@ enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[128];
-    unsigned selection[16], slots, frames;
+    unsigned selection[2][16], slots, frames;
     mp2k_pcm_reader *readers[12];
     mp2k_pcm_channel *channels[12];
     uint32_t track_order[12];
@@ -78,21 +78,28 @@ int mp2k_tracks_wave_program(mp2k_tracks *p,unsigned id,uint32_t identity,const 
     return 1;
 }
 int mp2k_tracks_select(mp2k_tracks *p,unsigned track,unsigned id) {
-    if (!p || track>=16 || id>=128 || !p->bank[id].type) return 0;
-    p->selection[track]=id; return 1;
+    return mp2k_tracks_player_select(p,0,track,id);
+}
+int mp2k_tracks_player_select(mp2k_tracks *p,unsigned slot,unsigned track,unsigned id) {
+    if (!p || slot>=2 || track>=16 || id>=128 || !p->bank[id].type) return 0;
+    p->selection[slot][track]=id; return 1;
 }
 int mp2k_tracks_note_on(mp2k_tracks *p,unsigned track,unsigned key) {
     return mp2k_tracks_note_on_priority(p,track,key,0);
 }
 int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsigned priority) {
-    if (!p || track>=16 || key>127 || priority>255) return 0;
-    struct program v=p->bank[p->selection[track]];
-    struct owner owner={track,key,GATE_HELD,priority};
+    return mp2k_tracks_player_note_on(p,0,track,key,priority);
+}
+int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
+    if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
+    struct program v=p->bank[p->selection[slot][track]];
+    unsigned order=slot*16+track;
+    struct owner owner={order,key,GATE_HELD,priority};
     if (v.type>=1 && v.type<=4) {
         struct owner *held=&p->psg[v.type-1];
         // An earlier track can claim a held voice even at lower priority.
-        if (held->state==GATE_HELD && track>=held->track &&
-            (priority<held->priority || (priority==held->priority && track>held->track))) return 0;
+        if (held->state==GATE_HELD && order>=held->track &&
+            (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
         *held=owner;
     }
     if (v.type==1) {
@@ -110,14 +117,14 @@ int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsi
         return mp2k_noise_key_on(p->noise,key,v.shape,15,v.a,v.d,v.s,v.r);
     }
     if (v.type!=8) return 0;
-    int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,track,priority);
+    int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
     mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,MP2K_PCM_FIXED_STEP);
     if (!reader) return 0;
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
-    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=track; p->pcm[i]=owner;
+    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=owner;
     p->pcm_priorities[i]=(uint8_t)priority;
     return 1;
 }
@@ -127,13 +134,17 @@ static int release(struct owner *owner,unsigned track,unsigned key) {
     return 1;
 }
 void mp2k_tracks_note_off(mp2k_tracks *p,unsigned track,unsigned key) {
-    if (!p) return;
+    mp2k_tracks_player_note_off(p,0,track,key);
+}
+void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key) {
+    if (!p || slot>=2 || track>=16 || key>127) return;
+    unsigned order=slot*16+track;
     for (unsigned i=0;i<p->slots;i++)
-        if (release(&p->pcm[i],track,key)) mp2k_pcm_channel_key_off(p->channels[i]);
-    if (release(&p->psg[0],track,key)) mp2k_square_key_off(p->square1);
-    if (release(&p->psg[2],track,key)) mp2k_wave_key_off(p->wave);
-    if (release(&p->psg[1],track,key)) mp2k_square_key_off(p->square);
-    if (release(&p->psg[3],track,key)) mp2k_noise_key_off(p->noise);
+        if (release(&p->pcm[i],order,key)) mp2k_pcm_channel_key_off(p->channels[i]);
+    if (release(&p->psg[0],order,key)) mp2k_square_key_off(p->square1);
+    if (release(&p->psg[2],order,key)) mp2k_wave_key_off(p->wave);
+    if (release(&p->psg[1],order,key)) mp2k_square_key_off(p->square);
+    if (release(&p->psg[3],order,key)) mp2k_noise_key_off(p->noise);
 }
 unsigned mp2k_tracks_tick_all(mp2k_tracks *p,uint8_t writes[MP2K_TRACKS_WRITE_BYTES]) {
     if (!p || !writes) return 0;
@@ -153,8 +164,16 @@ int mp2k_tracks_psg_status(const mp2k_tracks *p,unsigned type,uint8_t status[4])
     const struct owner *o=&p->psg[type-1];
     memset(status,0,4);
     if (o->state!=GATE_IDLE) {
-        status[0]=o->state; status[1]=o->track; status[2]=o->key; status[3]=o->priority;
+        status[0]=o->state; status[1]=o->track%16; status[2]=o->key; status[3]=o->priority;
     }
+    return 1;
+}
+int mp2k_tracks_player_psg_status(const mp2k_tracks *p,unsigned type,uint8_t status[5]) {
+    uint8_t local[4];
+    if (!status || !mp2k_tracks_psg_status(p,type,local)) return 0;
+    status[0]=local[0];
+    status[1]=local[0] ? p->psg[type-1].track/16 : 0;
+    memcpy(status+2,local+1,3);
     return 1;
 }
 unsigned mp2k_tracks_tick(mp2k_tracks *p,uint8_t writes[24]) {

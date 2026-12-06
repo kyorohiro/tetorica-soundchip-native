@@ -696,65 +696,79 @@ for (const file of ['tracks','track-wave']) {
 }
 console.log('MP2K mixed tracks: PCM FIFO, four PSG voices, sweep and Wave RAM reuse on two drivers');
 
-const priorityCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-priority.json',import.meta.url)));
-let replacements=0;
-for (const {type,first,priority,release,same,events} of priorityCases) {
-  const lateKey=same?67:72, label=[type,first,priority,release,same].join('/');
-  const commands=Array.from({length:50},(_,i)=>{
-    switch (i-2) {
-      case 0: return [1,first,67,8];
-      case 8: return [1,1-first,lateKey,priority];
-      case (release?4:12): return [2,first,67,0];
-      case 16: return [2,1-first,lateKey,0];
-      default: return [0,0,0,0];
-    }
-  });
-  const native=fixture && execFileSync(resolve(fixture),['psg-priority',String(type)],
-    {input:commands.map(c=>c.join(' ')).join('\n')});
-  const p=wasm && wasm._mp2k_tracks_create(0,224,48000,1), buf=wasm && wasm._malloc(100);
-  let cursor=0, owner=0, state=0, key=0, storedPriority=0;
-  try {
-    if (wasm) {
-      assert.ok(p && buf);
-      wasm.HEAPU8.set(Uint8Array.from({length:16},(_,i)=>17*i),buf);
-      const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,0,0,8,3) :
-        type===3 ? wasm._mp2k_tracks_wave_program(p,0,0,buf,0,0,8,3) :
-        wasm._mp2k_tracks_psg_program(p,0,type,type===2?2:15,0,0,8,3);
-      assert.equal(ok,1);
-    }
-    for (const [i,[action,track,input,pr]] of commands.entries()) {
-      const tick=i-2, triggers=[];
-      for (const [t,event,a,b,c] of events) {
-        if (t!==tick) continue;
-        if (event==='trigger') triggers.push(a);
-        if (event==='owner') owner=a;
-        if (event==='state') { state=a; key=b; storedPriority=c; }
+for (const dual of [false,true]) {
+  const file=dual?'psg-players':'psg-priority';
+  const priorityCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/'+file+'.json',import.meta.url)));
+  let replacements=0;
+  for (const {type,first,priority,release,same,bg,events} of priorityCases) {
+    const earlyKey=dual && !same && first!==bg?72:67;
+    const lateKey=same?67:earlyKey===67?72:67;
+    const preTicks=dual?0:2, size=dual?5:4, r=dual?1:3;
+    const label=[file,type,first,priority,release,same,bg].join('/');
+    const commands=Array.from({length:48+preTicks},(_,i)=>{
+      if (dual && i===32) return [1,bg,75,bg===first?8:priority];
+      if (dual && i===36) return [2,bg,75,0];
+      switch (i-preTicks) {
+        case 0: return [1,first,earlyKey,8];
+        case 8: return [1,1-first,lateKey,priority];
+        case (release?4:dual?(same?10:24):12): return [2,first,earlyKey,0];
+        case (dual?12:16): return [2,1-first,lateKey,0];
+        default: return [0,0,0,0];
       }
-      const accepted=Number(action===1 && owner===track);
-      if (tick===8) replacements+=accepted;
-      const status=state ? [state&64?2:1,owner,key,storedPriority] : [0,0,0,0];
-      function check(result,observed,pairs) {
-        assert.equal(result,accepted,label+' acceptance '+tick);
-        assert.deepEqual(observed,status,label+' slot '+tick);
-        const got=[];
-        for (let j=0;j<pairs.length;j+=2) {
-          if (pairs[j]===[0,0x65,0x6d,0x75,0x7d][type] && pairs[j+1]&128) got.push(pairs[j+1]);
-        }
-        assert.deepEqual(got,triggers,label+' triggers '+tick);
-      }
-      if (native) {
-        const result=native[cursor++], observed=Array.from(native.subarray(cursor,cursor+4)); cursor+=4;
-        const n=native[cursor++]*2; check(result,observed,native.subarray(cursor,cursor+n)); cursor+=n;
-      }
+    });
+    const native=fixture && execFileSync(resolve(fixture),[file,String(type)],
+      {input:commands.map(c=>c.join(' ')).join('\n')});
+    const p=wasm && wasm._mp2k_tracks_create(0,224,48000,1), buf=wasm && wasm._malloc(100);
+    let cursor=0, owner=0, state=0, key=0, storedPriority=0;
+    try {
       if (wasm) {
-        const result=action===1?wasm._mp2k_tracks_note_on_priority(p,track,input,pr):0;
-        if (action===2) wasm._mp2k_tracks_note_off(p,track,input);
-        const n=wasm._mp2k_tracks_tick_all(p,buf);
-        assert.equal(wasm._mp2k_tracks_psg_status(p,type,buf+84),1);
-        check(result,Array.from(wasm.HEAPU8.subarray(buf+84,buf+88)),wasm.HEAPU8.subarray(buf,buf+2*n));
+        assert.ok(p && buf);
+        wasm.HEAPU8.set(Uint8Array.from({length:16},(_,i)=>17*i),buf);
+        const ok=type===1 ? wasm._mp2k_tracks_square1_program(p,0,2,0,0,0,8,r) :
+          type===3 ? wasm._mp2k_tracks_wave_program(p,0,0,buf,0,0,8,r) :
+          wasm._mp2k_tracks_psg_program(p,0,type,type===2?2:15,0,0,8,r);
+        assert.equal(ok,1);
+        if (dual) for (const slot of [0,1]) assert.equal(wasm._mp2k_tracks_player_select(p,slot,0,0),1);
       }
-    }
-    if (native) assert.equal(cursor,native.length);
-  } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+      for (const [i,[action,track,input,pr]] of commands.entries()) {
+        const tick=i-preTicks, triggers=[];
+        for (const [t,event,a,b,c] of events) {
+          if (t!==tick) continue;
+          if (event==='trigger') triggers.push(a);
+          if (event==='owner') owner=a;
+          if (event==='state') { state=a; key=b; storedPriority=c; }
+        }
+        const accepted=Number(action===1 && owner===track);
+        if (tick===8) replacements+=accepted;
+        const status=state ? [state&64?2:1,owner,...(dual?[0]:[]),key,storedPriority] : Array(size).fill(0);
+        function check(result,observed,pairs) {
+          assert.equal(result,accepted,label+' acceptance '+tick);
+          assert.deepEqual(observed,status,label+' slot '+tick);
+          const got=[];
+          for (let j=0;j<pairs.length;j+=2) {
+            if (pairs[j]===[0,0x65,0x6d,0x75,0x7d][type] && pairs[j+1]&128) got.push(pairs[j+1]);
+          }
+          assert.deepEqual(got,triggers,label+' triggers '+tick);
+        }
+        if (native) {
+          const result=native[cursor++], observed=Array.from(native.subarray(cursor,cursor+size)); cursor+=size;
+          const n=native[cursor++]*2; check(result,observed,native.subarray(cursor,cursor+n)); cursor+=n;
+        }
+        if (wasm) {
+          let result=0;
+          if (action===1) result=dual ? wasm._mp2k_tracks_player_note_on(p,track,0,input,pr) :
+            wasm._mp2k_tracks_note_on_priority(p,track,input,pr);
+          if (action===2) {
+            if (dual) wasm._mp2k_tracks_player_note_off(p,track,0,input);
+            else wasm._mp2k_tracks_note_off(p,track,input);
+          }
+          const n=wasm._mp2k_tracks_tick_all(p,buf);
+          assert.equal((dual?wasm._mp2k_tracks_player_psg_status:wasm._mp2k_tracks_psg_status)(p,type,buf+84),1);
+          check(result,Array.from(wasm.HEAPU8.subarray(buf+84,buf+84+size)),wasm.HEAPU8.subarray(buf,buf+2*n));
+        }
+      }
+      if (native) assert.equal(cursor,native.length);
+    } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
+  }
+  console.log(file+': '+priorityCases.length+' AKLE captures, '+replacements+' replacements');
 }
-console.log('MP2K single-player PSG arbitration: '+priorityCases.length+' AKLE captures, '+replacements+' replacements');

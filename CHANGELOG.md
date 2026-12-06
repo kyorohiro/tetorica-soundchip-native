@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Share physical voices between two ordered MP2K players with independent track selections and release ownership.
+
 - Add resolved note priorities and per-voice ownership to the MP2K track player, checked against 96 single-player PSG conflicts.
 
 - Connect Square 1 sweep and Wave RAM programs to the track API with four separate PSG outputs.
