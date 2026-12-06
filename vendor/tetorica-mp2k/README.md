@@ -71,7 +71,7 @@ The legacy calls target slot 0. Tick and render the shared hardware once.
 priority. Assign slots according to driver player order; either can host BGM.
 After rendering PCM, `mp2k_tracks_player_pcm_status` reports each physical slot’s
 gate, player, local track, input key, priority and envelope level. Idle slots return six zeros.
-The player supplies centered, full-volume notes and leaves output mixing to
+By default the player supplies centered, full-volume notes and leaves output mixing to
 the host.
 
 Original BSD-3-Clause Tetorica implementation. The parity measurements use
@@ -104,3 +104,20 @@ Both parameters range from 0 to 127. Speed 0 holds the current pitch offset;
 depth 0 clears the modulation and resets phase. Overlapping pitched notes on
 the track share the modulation, which adds to manual bend. The PCM renderer
 advances the oscillator at driver update boundaries across host render calls.
+
+For PCM, set track volume and pan with
+`mp2k_tracks_player_pcm_gain(renderer, player, track, volume, pan)`.
+Both are 0..127, with pan 64 at centre. Each sounding note keeps its own
+velocity when gain changes, including during release. Volume zero lets the
+reader and envelope keep advancing. For example, on a track with a PCM program:
+
+```c
+mp2k_tracks_player_pcm_gain(renderer, 0, 0, 97, 13);
+mp2k_tracks_player_pcm_note_on(renderer, 0, 0, 60, 33, 8);  // soft C4, priority 8
+mp2k_tracks_player_pcm_note_on(renderer, 0, 0, 64, 110, 8); // stronger E4
+mp2k_tracks_player_pcm_gain(renderer, 0, 0, 97, 127);      // pan both right
+```
+
+Call the setters before the intended driver update. The existing
+`mp2k_tracks_player_note_on` uses velocity 127. The velocity-taking PCM
+entry point returns zero when the track has a PSG program selected.

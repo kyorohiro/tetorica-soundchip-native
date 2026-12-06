@@ -26,6 +26,10 @@ int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,uns
 int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
 /* Per-track PCM vibrato, speed and depth 0..127. Speed zero freezes phase; depth zero resets it. */
 int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth);
+/* PCM volume and pan (0..127, centre 64), applied at the next envelope/mixer update. */
+int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan);
+/* Velocity belongs to the note (0..127); priority determines slot allocation (0..255). */
+int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
@@ -51,7 +55,7 @@ void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,uns
 /* Five bytes: state, player slot, local track, key, priority. */
 int mp2k_tracks_player_psg_status(const mp2k_tracks *p,unsigned type,uint8_t status[5]);
 int mp2k_tracks_select(mp2k_tracks *player,unsigned track,unsigned program);
-/* Full velocity, centered pan, full volume. Call before the relevant driver tick. */
+/* Full velocity. Default PCM gain is full volume, centred pan. Call before the relevant driver tick. */
 /* Resolved MP2K priority byte. Returns 0 for a rejected or invalid note.
    The ordinary note_on uses priority zero. Existing voices retain their priority. */
 int mp2k_tracks_note_on_priority(mp2k_tracks *player,unsigned track,unsigned key,unsigned priority);

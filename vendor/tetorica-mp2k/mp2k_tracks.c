@@ -21,6 +21,7 @@ enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
 struct pitch_source { uint32_t rate1024; unsigned root_key; };
 struct bend_control { int bend; unsigned range; };
 struct pitch_lfo { unsigned speed,depth,phase,running; int offset; };
+struct track_gain { uint8_t volume,pan; };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
@@ -29,6 +30,8 @@ struct mp2k_tracks {
     unsigned frames_left;
     struct bend_control bend[2][16];
     struct pitch_source source[12];
+    struct track_gain gain[2][16];
+    uint8_t velocity[12];
     unsigned selection[2][16], slots, frames;
     mp2k_pcm_reader *readers[12];
     mp2k_pcm_channel *channels[12];
@@ -44,6 +47,8 @@ mp2k_tracks *mp2k_tracks_create(unsigned profile,unsigned frames,unsigned rate,u
     if (!slots || slots>12 || !frames) return NULL;
     mp2k_tracks *p=calloc(1,sizeof(*p));
     if (!p) return NULL;
+    for (unsigned slot=0;slot<2;slot++) for (unsigned track=0;track<16;track++)
+        p->gain[slot][track]=(struct track_gain){127,64};
     p->frames=frames; p->slots=slots;
     p->square=mp2k_square_create(2,rate);
     p->square1=mp2k_square_create(1,rate);
@@ -232,7 +237,22 @@ int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     if (v.type==4) {
         return mp2k_noise_key_on(p->noise,key,v.shape,15,v.a,v.d,v.s,v.r);
     }
+    return mp2k_tracks_player_pcm_note_on(p,slot,track,key,127,priority);
+}
+int mp2k_tracks_player_pcm_gain(mp2k_tracks *p,unsigned slot,unsigned track,unsigned volume,unsigned pan) {
+    if (!p || slot>=2 || track>=16 || volume>127 || pan>127) return 0;
+    p->gain[slot][track]=(struct track_gain){(uint8_t)volume,(uint8_t)pan};
+    for (unsigned i=0;i<p->slots;i++) {
+        if (p->channels[i] && p->pcm[i].track==slot*16+track)
+            mp2k_pcm_channel_controls(p->channels[i],volume,pan,p->velocity[i],64,15);
+    }
+    return 1;
+}
+int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority) {
+    if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255) return 0;
+    const struct program v=p->bank[p->group[slot]][p->selection[slot][track]];
     if (v.type!=8) return 0;
+    unsigned order=slot*16+track;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
     struct pitch_source source={v.rate1024,v.root_key};
@@ -241,7 +261,10 @@ int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
-    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=owner;
+    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};
+    p->velocity[i]=(uint8_t)velocity;
+    struct track_gain gain=p->gain[slot][track];
+    mp2k_pcm_channel_controls(channel,gain.volume,gain.pan,velocity,64,15);
     p->source[i]=source;
     if (source.rate1024) p->lfo[slot][track].running=1;
     p->pcm_priorities[i]=(uint8_t)priority;

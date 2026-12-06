@@ -326,6 +326,19 @@ The six captures match 64,512 FIFO bytes per backend;
 the WASM test divides each vibrato block into 73 and 151 samples.
 These comparisons cover PCM pitch modulation on AKLE at the captured tempo.
 
+### PCM track volume, pan and note velocity
+
+The track-keys capture also includes pitched and fixed BGM gain cases and a
+muted-BGM control on AKLE. Player 0 starts C4 at velocity 33, adds E4 at
+110 on update 2 and pans both right on update 4. Player 1 plays a fixed hit
+at velocity 74 with volume 90 and pan 25. With BGM muted at updates 6 and
+7 both FIFOs match the effect-only control. Restoring BGM at update 8
+preserves the readers and envelopes. After releasing E4 at update 10 and
+C4 at 16, volume and pan writes at 11 and 17 affect the release output.
+All three cases compare 24 updates of 224 samples per side, 32,256 FIFO
+bytes per backend. The prior 20 key, bend and vibrato captures also exercise
+the existing full-velocity note API with its default gain.
+
 ### PCM one-shots from track programs
 
 Regenerate `reference/mp2k_pcm/track-shots.json` with

@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Add PCM note velocity and per-track live volume and pan for held notes and release tails.
+
 - Add per-track PCM vibrato with shared phase across overlapping notes and release tails.
 
 - Play fixed-rate and key-tracked one-shots from PCM track programs.

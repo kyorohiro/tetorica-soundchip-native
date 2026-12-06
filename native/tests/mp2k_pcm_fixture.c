@@ -366,6 +366,25 @@ static int check_group_voices(unsigned type,unsigned bg,int mixed) {
     return ok?0:1;
 }
 
+static int track_gain_event(mp2k_tracks *p,unsigned tick,unsigned key,int silent) {
+    switch (tick) {
+    case 0: return mp2k_tracks_player_pcm_gain(p,0,0,silent?0:97,13) &&
+                   mp2k_tracks_player_pcm_gain(p,1,0,90,25) &&
+                   mp2k_tracks_player_pcm_note_on(p,0,0,key,33,8);
+    case 2: return mp2k_tracks_player_pcm_note_on(p,0,0,64,110,8);
+    case 4: return mp2k_tracks_player_pcm_gain(p,0,0,silent?0:97,127) &&
+                   mp2k_tracks_player_pcm_note_on(p,1,0,key,74,8);
+    case 6: return mp2k_tracks_player_pcm_gain(p,0,0,0,127);
+    case 8: mp2k_tracks_player_note_off(p,1,0,key);
+            return mp2k_tracks_player_pcm_gain(p,0,0,silent?0:97,0);
+    case 10: mp2k_tracks_player_note_off(p,0,0,64); break;
+    case 11: return mp2k_tracks_player_pcm_gain(p,0,0,silent?0:41,91);
+    case 16: mp2k_tracks_player_note_off(p,0,0,key); break;
+    case 17: return mp2k_tracks_player_pcm_gain(p,0,0,silent?0:119,17);
+    }
+    return 1;
+}
+
 static int check_track_key(int pitched,unsigned key,const char *mode) {
     mp2k_tracks *p=mp2k_tracks_create(0,224,48000,4);
     const int8_t bass[]={-110,77,53,-91,118,7,-73,99},hit[]={-96,64,-32,16,-96};
@@ -390,8 +409,11 @@ static int check_track_key(int pitched,unsigned key,const char *mode) {
             unsigned idx=tick/2-1;
             if (!mp2k_tracks_player_pcm_bend(p,0,0,values[idx],ranges[idx])) { ok=0; break; }
         }
-        if (tick==0 || tick==4) ok=mp2k_tracks_player_note_on(p,tick==4,0,key,8);
-        if (tick==8 || tick==16) mp2k_tracks_player_note_off(p,tick==8,0,key);
+        if (strstr(mode,"gain")) ok=track_gain_event(p,tick,key,!strcmp(mode,"gainfx"));
+        else {
+            if (tick==0 || tick==4) ok=mp2k_tracks_player_note_on(p,tick==4,0,key,8);
+            if (tick==8 || tick==16) mp2k_tracks_player_note_off(p,tick==8,0,key);
+        }
         int8_t a[224],b[224];
         ok=ok && mp2k_tracks_pcm_render(p,224,a,b) && fwrite(a,1,224,stdout)==224 && fwrite(b,1,224,stdout)==224;
     }
