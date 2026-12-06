@@ -86,3 +86,9 @@ and `root_key = 60`. Select the program and pass keys 60, 64 and 67 to
 and their lookahead byte alive while in use. Existing PCM program setters
 still consume one sample per output frame at every key. The pitched setter
 returns zero on unsupported mixer update lengths.
+
+Before rendering an update, call
+`mp2k_tracks_player_pcm_bend(renderer, player, track, bend, range)` to
+retune held and subsequent pitched PCM on that track. Supply both controls
+on each call. With a range of 2 semitones, bend +32 raises the note one
+semitone. Bend 0 returns to centre. Fixed-rate percussion keeps its step.

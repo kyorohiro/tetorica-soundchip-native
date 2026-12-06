@@ -18,10 +18,14 @@ struct program {
     uint8_t ram[16];
 };
 enum gate_state { GATE_IDLE, GATE_HELD, GATE_RELEASE };
+struct pitch_source { uint32_t rate1024; unsigned root_key; };
+struct bend_control { int bend; unsigned range; };
 struct owner { unsigned track,key,state,priority; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
+    struct bend_control bend[2][16];
+    struct pitch_source source[12];
     unsigned selection[2][16], slots, frames;
     mp2k_pcm_reader *readers[12];
     mp2k_pcm_channel *channels[12];
@@ -83,8 +87,7 @@ int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *p,unsigned group,unsigned
     p->bank[group][id].root_key=root_key;
     return 1;
 }
-static uint32_t pcm_step(const struct program *v,unsigned key,unsigned frames) {
-    if (!v->rate1024) return MP2K_PCM_FIXED_STEP;
+static uint64_t semitone_ratio(int semitone) {
     // floor(2^(n/12) * 2^36), n=0..11. Shift to the Q22 ratio for this octave.
     static const uint64_t semitones[12]={
         UINT64_C(68719476736),UINT64_C(72805749465),UINT64_C(77135004615),
@@ -92,12 +95,33 @@ static uint32_t pcm_step(const struct program *v,unsigned key,unsigned frames) {
         UINT64_C(97184015999),UINT64_C(102962878312),UINT64_C(109085369661),
         UINT64_C(115571923290),UINT64_C(122444187470),UINT64_C(129725097744)
     };
-    unsigned biased=key+132-v->root_key;
-    int octave=(int)(biased/12)-11;
-    uint64_t ratio=semitones[biased%12]>>(14-octave);
+    // Offset by 22 octaves to keep the remainder nonnegative.
+    unsigned biased=(unsigned)(semitone+264);
+    int shift=14-((int)(biased/12)-22);
+    uint64_t value=semitones[biased%12];
+    return shift>=0 ? value>>shift : value<<(-shift);
+}
+static uint32_t pcm_step(struct pitch_source source,unsigned key,struct bend_control control,unsigned frames) {
+    if (!source.rate1024) return MP2K_PCM_FIXED_STEP;
+    int offset=((int)key-(int)source.root_key)*64 + control.bend*(int)control.range;
+    int lower=offset>=0 ? offset/64 : -((63-offset)/64);
+    unsigned fraction=(unsigned)(offset-lower*64);
+    uint64_t ratio=semitone_ratio(lower);
+    if (fraction) ratio+=(semitone_ratio(lower+1)-ratio)*fraction/64;
     // Header units are 1/1024 Hz. Split the product to avoid overflowing 64 bits.
-    uint64_t hz=(ratio>>32)*v->rate1024+(((uint64_t)(uint32_t)ratio*v->rate1024)>>32);
+    uint64_t hz=(ratio>>32)*source.rate1024+(((uint64_t)(uint32_t)ratio*source.rate1024)>>32);
     return (uint32_t)hz*rate_coefficient(frames);
+}
+int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range) {
+    if (!p || slot>=2 || track>=16 || bend < -64 || bend>63 || range>127) return 0;
+    struct bend_control control={bend,range};
+    p->bend[slot][track]=control;
+    for (unsigned i=0;i<p->slots;i++) {
+        const struct owner *owner=&p->pcm[i];
+        if (owner->state==GATE_HELD && owner->track==slot*16+track && p->source[i].rate1024)
+            mp2k_pcm_reader_set_step(p->readers[i],pcm_step(p->source[i],owner->key,control,p->frames));
+    }
+    return 1;
 }
 int mp2k_tracks_psg_program(mp2k_tracks *p,unsigned id,unsigned type,unsigned shape,
     unsigned a,unsigned d,unsigned s,unsigned r) {
@@ -178,12 +202,14 @@ int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsig
     if (v.type!=8) return 0;
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(&v,key,p->frames));
+    struct pitch_source source={v.rate1024,v.root_key};
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v.wave,v.length+1,v.loop,v.length,pcm_step(source,key,p->bend[slot][track],p->frames));
     if (!reader) return 0;
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create(reader,p->frames,v.a,v.d,v.s,v.r);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
     p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=owner;
+    p->source[i]=source;
     p->pcm_priorities[i]=(uint8_t)priority;
     return 1;
 }

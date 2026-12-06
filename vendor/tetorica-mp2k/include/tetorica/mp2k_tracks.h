@@ -20,6 +20,9 @@ int mp2k_tracks_group_pcm_program(mp2k_tracks *player,unsigned group,unsigned pr
 int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,unsigned program,
     const int8_t *wave,uint32_t length,uint32_t loop,uint32_t rate1024,unsigned root_key,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);
+/* Apply before rendering the target update. Signed bend -64..63, range 0..127
+   semitones. Applies to held and subsequent pitched PCM notes on this track. */
+int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
 /* type 2 = Square 2 (shape = duty 0..3), type 4 = Noise (shape = 7 or 15). */
 int mp2k_tracks_psg_program(mp2k_tracks *player,unsigned program,unsigned type,unsigned shape,
     unsigned attack,unsigned decay,unsigned sustain,unsigned release);

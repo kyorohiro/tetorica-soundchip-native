@@ -907,10 +907,10 @@ for (const {type,bg,kind,priority,states,writes,fifo} of groupVoices) {
 console.log('Voice Groups: 32 AKLE mixed PCM/PSG and PSG conflict captures matched');
 
 const trackKeys=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-keys.json',import.meta.url)));
-assert.equal(trackKeys.length,12);
+assert.equal(trackKeys.length,14);
 for (const {mode,key,fifo} of trackKeys) {
-  const pitched=mode==='pitched',frames=224;
-  const native=fixture && execFileSync(resolve(fixture),['track-key',pitched?'1':'0',String(key)]);
+  const pitched=!mode.startsWith('fixed'),bend=mode.endsWith('bend'),frames=224;
+  const native=fixture && execFileSync(resolve(fixture),['track-key',pitched?'1':'0',String(key),...(bend?['bend']:[])]);
   const p=wasm && wasm._mp2k_tracks_create(0,frames,48000,4);
   const buf=wasm && wasm._malloc(13+2*frames),a=buf+13,b=a+frames;
   try {
@@ -928,6 +928,10 @@ for (const {mode,key,fifo} of trackKeys) {
     if (native) assert.equal(native.length,24*frames*2);
     for (let tick=0;tick<24;tick++) {
       if (wasm) {
+        if (bend && tick>=2 && tick<=12 && tick%2===0) {
+          const [value,range]=[[32,2],[32,12],[-17,12],[-17,0],[-17,2],[0,2]][tick/2-1];
+          assert.equal(wasm._mp2k_tracks_player_pcm_bend(p,0,0,value,range),1);
+        }
         if (tick===0 || tick===4) assert.equal(wasm._mp2k_tracks_player_note_on(p,Number(tick===4),0,key,8),1);
         if (tick===8 || tick===16) wasm._mp2k_tracks_player_note_off(p,Number(tick===8),0,key);
         assert.equal(wasm._mp2k_tracks_pcm_render(p,frames,a,b),1);
@@ -943,4 +947,4 @@ for (const {mode,key,fifo} of trackKeys) {
     }
   } finally { if (wasm) { wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
-console.log('Track PCM pitch: fixed and pitched programs, six keys, 129024 AKLE FIFO bytes matched');
+console.log('Track PCM pitch: fixed and pitched programs, six keys and live bends, 150528 AKLE FIFO bytes matched');

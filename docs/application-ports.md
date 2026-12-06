@@ -296,7 +296,16 @@ voice releases at 16. Repeat with the first voice fixed. Compare SHA-256 of
 each 224-byte FIFO A and B block for 24 updates from the first sounding block
 (480-byte lead). Each backend matches 129,024 reference bytes; fixed renders
 agree across all six keys. These captures cover note-on pitch on this driver
-and rate mode. Live bend, LFO and one-shot track playback remain separate work.
+and rate mode. Two additional captures apply BEND +32, keep it latched while widening BENDR
+from 2 to 12, set BEND to -17, set the range to zero and back to 2, then
+return BEND to centre. Each write is two updates apart. The same fixed
+percussion enters on update 4 and releases on update 8. Across the two
+captures both backends match another 21,504 FIFO bytes. The fixed-program
+control matches its unbent recording throughout. The pitched reader changes
+step at the update boundary while retaining its position and fractional phase.
+For fractional semitones, interpolate between adjacent Q22 ratios and round
+down before applying the header rate. Changes during release tails, track
+LFO and one-shot track playback are outside these bend captures.
 
 ## Proposed order
 

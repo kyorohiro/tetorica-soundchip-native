@@ -1,5 +1,7 @@
 ## Unreleased — MP2K PCM
 
+- Apply live pitch bend and bend range per player and track to held pitched PCM.
+
 - Play key-tracked looping PCM from an MP2K track alongside fixed-rate percussion.
 
 - Verify separate Voice Groups in simultaneous PCM/PSG playback and same-key conflicts for all four PSG channels.
