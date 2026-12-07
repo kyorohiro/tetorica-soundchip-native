@@ -269,3 +269,13 @@ nonzero little-endian 24-bit ID in bytes 9–11. A release matches the player,
 track, input key and ID of a held voice. A rejected or stolen note's release
 therefore leaves the surviving voice alone. The original key-based note-off
 and the public note-off API still release all held matches for that track/key.
+
+For PCM pan modulation measured with the Fire Emblem AE7J driver, call
+`mp2k_tracks_player_pcm_pan_lfo(player, slot, track, speed, depth, delay)`.
+The three controls are 0–127. Delay counts mixer updates after a note-on.
+A new note with nonzero delay holds the previous modulation until the delay
+expires. With zero delay the phase continues. The ordinary track pan sets the
+centre while the note plays. The pitch LFO API selects pitch again.
+Compiled scores encode these controls in MP2K_PCM_PAN_LFO (20), with speed
+in value, depth in velocity, and delay in priority. Existing AKLE LFODL
+events keep their original interpretation.

@@ -93,6 +93,7 @@ struct mp2k_pcm_channel {
     mp2k_pcm_reader *reader;
     uint32_t update_frames, remaining;
     uint8_t attack, decay, sustain, release, level;
+    int pan_offset;
     unsigned volume, pan, velocity, drum_pan, master, gain_a, gain_b;
     uint8_t echo_level, echo_remaining, key_released;
     enum mp2k_pcm_stage stage;
@@ -131,10 +132,15 @@ int mp2k_pcm_channel_controls(mp2k_pcm_channel *c, unsigned volume,
     if (!c || volume>127 || pan>127 || velocity>127 || drum_pan>127 || master>15) return 0;
     c->volume = volume;
     c->pan = pan;
+    c->pan_offset = 0;
     c->velocity = velocity;
     c->drum_pan = drum_pan;
     c->master = master;
     return 1;
+}
+
+void mp2k_pcm_channel_pan_offset(mp2k_pcm_channel *c,int offset) {
+    if (c && offset>=-127 && offset<=127) c->pan_offset=offset;
 }
 
 void mp2k_pcm_channel_key_off(mp2k_pcm_channel *c) {
@@ -178,8 +184,9 @@ static void advance_channel(mp2k_pcm_channel *c) {
             break;
     }
     c->level = (uint8_t)level;
-    unsigned right = (c->volume*(2*c->pan)) >> 7;
-    unsigned left = (c->volume*(255-2*c->pan)) >> 7;
+    int pan=2*(int)c->pan+c->pan_offset;
+    unsigned right=((unsigned)((int)c->volume*pan)>>7)&255;
+    unsigned left=((unsigned)((int)c->volume*(255-pan))>>7)&255;
     right = ((right*c->velocity*(2*c->drum_pan)) >> 14) & 255;
     left = ((left*c->velocity*(255-2*c->drum_pan)) >> 14) & 255;
     unsigned scaled = (level*(c->master+1)) >> 4;

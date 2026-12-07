@@ -25,7 +25,7 @@ typedef struct mp2k_tracks mp2k_tracks;
 enum mp2k_event_kind { MP2K_NOTE_ON=1, MP2K_NOTE_OFF=2, MP2K_TEMPO=3, MP2K_VOICE=4, MP2K_VOL=5, MP2K_PAN=6,
     MP2K_BEND=7, MP2K_BENDR=8, MP2K_LFOS=9, MP2K_MOD=10, MP2K_LFODL=11,
     MP2K_KEYSH=12, MP2K_TUNE=13, MP2K_PRIO=14, MP2K_PCM_ECHO=15, MP2K_REVERB=16, MP2K_PCM_MASTER=17,
-    MP2K_TAGGED_NOTE_ON=18, MP2K_TAGGED_NOTE_OFF=19 };
+    MP2K_TAGGED_NOTE_ON=18, MP2K_TAGGED_NOTE_OFF=19, MP2K_PCM_PAN_LFO=20 };
 typedef struct {
     uint32_t tick;
     uint8_t kind,track,value,velocity,priority,reserved[3];
@@ -65,6 +65,8 @@ int mp2k_tracks_group_pitched_pcm_program(mp2k_tracks *player,unsigned group,uns
    semitones. Applies to held and subsequent pitched PCM notes on this track. */
 int mp2k_tracks_player_pcm_bend(mp2k_tracks *p,unsigned slot,unsigned track,int bend,unsigned range);
 /* Per-track PCM vibrato, speed and depth 0..127. Speed zero freezes phase; depth zero resets it. */
+/* AE7J PCM pan modulation; delay counts mixer updates after note-on. */
+int mp2k_tracks_player_pcm_pan_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned delay);
 int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth);
 /* Latch the track's pseudo-echo settings on subsequent PCM note-ons.
    Level and duration in driver updates are 0..255. Level zero disables the tail. */
