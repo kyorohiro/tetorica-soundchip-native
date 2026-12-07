@@ -600,7 +600,10 @@ struct mp2k_sequence {
     mp2k_tracks *player;
     unsigned slot,tempo,initial_tempo,phase;
     uint64_t tick;
-    size_t next,count;
+    size_t next,count,loop_first;
+    uint64_t denominator,loop_remainder,shift_ticks,shift_remainder;
+    uint32_t loop_ticks;
+    uint64_t *fractions;
     uint8_t track_priority[16];
     mp2k_event events[];
 };
@@ -628,7 +631,42 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
     return seq;
 }
 
-void mp2k_sequence_destroy(mp2k_sequence *seq) { free(seq); }
+int mp2k_sequence_set_loop(mp2k_sequence *seq,size_t first,uint32_t whole,uint64_t remainder,
+        uint64_t denominator,const uint64_t *fractions,size_t count) {
+    if (!seq || seq->tick || first>=seq->count || count!=seq->count-first || !whole ||
+        !fractions || !denominator || denominator>UINT64_MAX/2 || remainder>=denominator ||
+        seq->initial_tempo!=75 || count>SIZE_MAX/sizeof(*fractions)) return 0;
+    for (size_t i=0;i<seq->count;i++) if (seq->events[i].kind==MP2K_TEMPO) return 0;
+    uint64_t last_whole=0,last_fraction=0;
+    for (size_t i=0;i<count;i++) {
+        uint64_t tick=seq->events[first+i].tick,f=fractions[i];
+        if (f>=denominator || (f && !tick)) return 0;
+        tick-=f!=0;
+        if (tick<last_whole || (tick==last_whole && f<last_fraction)) return 0;
+        last_whole=tick;last_fraction=f;
+    }
+    uint64_t f=fractions[0]+remainder;
+    uint64_t next_whole=(uint64_t)seq->events[first].tick-(fractions[0]!=0)+whole+f/denominator;
+    if (next_whole<last_whole || (next_whole==last_whole && f%denominator<last_fraction)) return 0;
+    uint64_t *copy=malloc(count*sizeof(*copy));
+    if (!copy) return 0;
+    memcpy(copy,fractions,count*sizeof(*copy));
+    free(seq->fractions);seq->fractions=copy;
+    seq->loop_first=first;seq->loop_ticks=whole;seq->loop_remainder=remainder;seq->denominator=denominator;
+    return 1;
+}
+
+static uint64_t event_tick(const mp2k_sequence *seq) {
+    uint64_t tick=seq->events[seq->next].tick+seq->shift_ticks;
+    if (!seq->shift_remainder) return tick;
+    uint64_t f=seq->fractions[seq->next-seq->loop_first];
+    return tick+(!f || f+seq->shift_remainder>seq->denominator);
+}
+
+void mp2k_sequence_destroy(mp2k_sequence *seq) {
+    if (seq) free(seq->fractions);
+    free(seq);
+}
 
 void mp2k_sequence_restart(mp2k_sequence *seq) {
     if (!seq) return;
@@ -658,18 +696,26 @@ void mp2k_sequence_restart(mp2k_sequence *seq) {
         p->echo[slot][t]=(struct note_echo){0};
     }
     seq->tempo=seq->initial_tempo;
+    seq->shift_ticks=seq->shift_remainder=0;
     seq->tick=seq->phase=seq->next=0;
     memset(seq->track_priority,0,sizeof(seq->track_priority));
 }
 
 size_t mp2k_sequence_step(mp2k_sequence *seq) {
     if (!seq || seq->next==seq->count) return 0;
-    size_t before=seq->next;
+    size_t dispatched=0;
     seq->phase+=seq->tick ? 2*seq->tempo : 150;
     while (seq->phase>=150 && seq->next<seq->count) {
         seq->phase-=150;
-        while (seq->next<seq->count && seq->events[seq->next].tick==seq->tick) {
+        while (seq->next<seq->count && event_tick(seq)==seq->tick) {
             const mp2k_event *e=&seq->events[seq->next++];
+            dispatched++;
+            if (seq->next==seq->count && seq->fractions) {
+                seq->next=seq->loop_first;
+                seq->shift_remainder+=seq->loop_remainder;
+                seq->shift_ticks+=seq->loop_ticks+seq->shift_remainder/seq->denominator;
+                seq->shift_remainder%=seq->denominator;
+            }
             if (e->kind==MP2K_TEMPO) seq->tempo=e->value;
             else if (e->kind==MP2K_PCM_MASTER) mp2k_tracks_set_pcm_master(seq->player,e->value);
             else if (e->kind==MP2K_REVERB) mp2k_tracks_set_reverb(seq->player,e->value);
@@ -726,5 +772,5 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
         }
         seq->tick++;
     }
-    return seq->next-before;
+    return dispatched;
 }

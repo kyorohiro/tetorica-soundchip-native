@@ -36,8 +36,12 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *player,unsigned slot,unsigned i
    Both players retain their groups and the shared master/reverb history. Call between updates. */
 void mp2k_sequence_restart(mp2k_sequence *sequence);
 void mp2k_sequence_destroy(mp2k_sequence *sequence);
+/* Repeat the suffix of a compiled (tempo 75) score. Fractions are the positive
+   remainders of exact event ticks before ceiling. Configure before stepping. */
+int mp2k_sequence_set_loop(mp2k_sequence *seq,size_t first,uint32_t whole,uint64_t remainder,
+    uint64_t denominator,const uint64_t *fractions,size_t count);
 /* Call once before each driver update; returns the number of events dispatched.
-   The first update dispatches tick zero. After the last event, audio renders
+   The first update dispatches tick zero. After the last finite event, audio renders
    continue normally and this function returns zero. */
 size_t mp2k_sequence_step(mp2k_sequence *sequence);
 /* Two ordered player slots, 16 zero-based tracks per slot, 128 programs per group and 1..12 PCM slots.

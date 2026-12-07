@@ -241,7 +241,7 @@ const mp2k_event score[] = {
 mp2k_sequence *sequence = mp2k_sequence_create(player, 0, 75, score, 3);
 ```
 
-Check for a null return. Call `mp2k_sequence_step(sequence)` once before each normal driver update, starting with update zero. Equal-tick events execute in array order. Continue rendering after the last event to hear releases. Call `mp2k_sequence_destroy(sequence)` before destroying the player. The sequence copies the score.
+Check for a null return. Call `mp2k_sequence_step(sequence)` once before each normal driver update, starting with update zero. Equal-tick events execute in array order. Continue rendering after the last event to hear releases. Call `mp2k_sequence_destroy(sequence)` before destroying the player. The sequence copies the score. A bundle with a `loop` object also calls `mp2k_sequence_set_loop` before the first step. Pass its first event row, whole driver updates per pass, fractional duration numerator, common denominator, and one uint64 remainder per suffix row. Times are rounded up after adding elapsed passes. The sequence copies the remainder array; restart rewinds both the intro and the fractional phase. Compiled loop scores use tempo 75 with tempo changes already resolved into update times.
 
 For BGM and an effect with independent tempos, create one sequence for each player slot on the same tracks instance. Step both sequences in player order before advancing the shared renderer once. Each player keeps its own tick position and tempo accumulator.
 

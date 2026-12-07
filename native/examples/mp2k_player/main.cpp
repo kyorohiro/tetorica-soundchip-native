@@ -131,6 +131,20 @@ class Player {
         auto &seq=slot?effect:bgm;
         seq.reset(mp2k_sequence_create(tracks.get(),slot,number(manifest["initialTempo"],255),events.data(),events.size()));
         require(bool(seq),"Invalid native score");
+        if (manifest.isMember("loop")) {
+            const auto &loop=manifest["loop"];
+            auto first=number(loop["firstRow"]);
+            const auto &values=loop["fractions"];
+            require(first<events.size() && values.isArray() && values.size()==events.size()-first &&
+                loop["denominator"].isUInt64() && loop["remainder"].isUInt64(),"Invalid loop timing");
+            std::vector<uint64_t> fractions;
+            for (const auto &v:values) {
+                require(v.isUInt64(),"Invalid loop fraction");
+                fractions.push_back(v.asUInt64());
+            }
+            require(mp2k_sequence_set_loop(seq.get(),first,number(loop["whole"]),loop["remainder"].asUInt64(),
+                loop["denominator"].asUInt64(),fractions.data(),fractions.size()),"Invalid score loop");
+        }
     }
 public:
     explicit Player(const fs::path &dir) {

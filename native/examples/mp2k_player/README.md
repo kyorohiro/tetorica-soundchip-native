@@ -1,6 +1,6 @@
 # MP2K bundle player
 
-Open a folder extracted from the GBA MP2K Synth's **Export → Native score + voices…** ZIP. BGM starts immediately. With a two-player ZIP, press **Enter** in the player window to trigger the effect or restart it mid-note. Press **Esc** or close the window to quit. A finite BGM plays once. The window stays open so the effect can still be triggered.
+Open a folder extracted from the GBA MP2K Synth's **Export → Native score + voices…** ZIP. BGM starts immediately. With a two-player ZIP, press **Enter** in the player window to trigger the effect or restart it mid-note. Press **Esc** or close the window to quit. A finite BGM plays once. A BGM with loop metadata plays its intro once and repeats the marked section until exit. Triggering an effect leaves its loop phase intact. The window stays open so the effect can still be triggered.
 
 Build from the Native SDK repository root with CMake, a C++17 compiler, pkg-config, SDL2 and JsonCpp development files installed. SDL2 and JsonCpp are linked by this example only.
 

@@ -1799,3 +1799,26 @@ for (const {bg,mode,frames} of squarePriority) {
   } finally { if (wasm) { for (const handle of seq) wasm._mp2k_sequence_destroy(handle); wasm._free(buf); wasm._mp2k_tracks_destroy(p); } }
 }
 console.log('Sequenced Square 2 priority: eight AKLE captures, ownership, routing and ordered writes matched');
+
+if (wasm) {
+  const w=wasm, p=w._mp2k_tracks_create(0,224,48000,2), buf=w._malloc(32);
+  const data=new DataView(w.HEAPU8.buffer,buf,32);
+  // Intro at zero; first loop event at 1/4 update, every 2 + 1/2 updates.
+  for (let i=0;i<2;i++) {
+    data.setUint32(12*i,i,true);
+    w.HEAPU8.set([17,0,15,0,0,0,0,0],buf+12*i+4);
+  }
+  data.setBigUint64(24,1n,true);
+  const seq=w._mp2k_sequence_create(p,0,75,buf,2);
+  try {
+    assert.ok(seq);
+    assert.equal(w._mp2k_sequence_set_loop(seq,1,0,0n,4n,buf+24,1),0);
+    assert.equal(w._mp2k_sequence_set_loop(seq,1,2,2n,4n,buf+24,1),1);
+    for (let pass=0;pass<2;pass++) {
+      const due=[];
+      for(let i=0;i<12;i++) if(w._mp2k_sequence_step(seq)) due.push(i);
+      assert.deepEqual(due,[0,1,3,6,8,11]);
+      w._mp2k_sequence_restart(seq);
+    }
+  } finally {w._mp2k_sequence_destroy(seq);w._free(buf);w._mp2k_tracks_destroy(p);}
+}
