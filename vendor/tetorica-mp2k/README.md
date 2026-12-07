@@ -262,3 +262,10 @@ Schedule PCM pseudo echo with `MP2K_PCM_ECHO`. For example, `{4, MP2K_PCM_ECHO, 
 Schedule shared PCM reverb with `{14, MP2K_REVERB, 0, 127}` to set depth 127 at tick 14. Depth ranges from 0 to 127. The track field is ignored. Step each player before rendering the update so changes from either score affect the same mixer and residual tail. Sequence creation rejects a nonzero depth when the mixer update length does not support reverb.
 
 Schedule the driver's shared PCM master with `{9, MP2K_PCM_MASTER, 0, 7}` to set it to 7 at tick 9. Either player can set it. The initial value is 15 and scores accept levels 0–15. At level 0 the integer mixer can still produce nonzero samples.
+
+Compiled scores can use MP2K_TAGGED_NOTE_ON (18) and MP2K_TAGGED_NOTE_OFF (19)
+for overlapping notes of the same track and key. Both records carry a matching
+nonzero little-endian 24-bit ID in bytes 9–11. A release matches the player,
+track, input key and ID of a held voice. A rejected or stolen note's release
+therefore leaves the surviving voice alone. The original key-based note-off
+and the public note-off API still release all held matches for that track/key.

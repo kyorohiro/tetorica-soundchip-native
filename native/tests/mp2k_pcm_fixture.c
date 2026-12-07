@@ -468,7 +468,7 @@ static mp2k_sequence *read_compiled_player(mp2k_tracks *p,unsigned slot,int pair
     while (ok && (!paired || count<limit) && (n=fread(bytes,1,sizeof(bytes),stdin))!=0) {
         if (n!=sizeof(bytes) || count==128) { ok=0; break; }
         uint32_t tick=bytes[0]|((uint32_t)bytes[1]<<8)|((uint32_t)bytes[2]<<16)|((uint32_t)bytes[3]<<24);
-        events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8]};
+        events[count++]=(mp2k_event){tick,bytes[4],bytes[5],bytes[6],bytes[7],bytes[8],{bytes[9],bytes[10],bytes[11]}};
     }
     if (!ok || ferror(stdin) || (paired && count!=limit)) return NULL;
     return mp2k_sequence_create(p,slot,tempo,events,count);

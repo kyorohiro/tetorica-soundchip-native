@@ -24,7 +24,7 @@ struct bend_control { int bend; unsigned range; };
 struct pitch_lfo { unsigned speed,depth,phase,running; int offset; };
 struct note_echo { uint8_t level,updates; };
 struct track_gain { uint8_t volume,pan; };
-struct owner { unsigned track,key,state,priority; };
+struct owner { unsigned track,key,state,priority,tag; };
 struct mp2k_tracks {
     struct program bank[2][128];
     unsigned group[2];
@@ -282,17 +282,21 @@ int mp2k_tracks_note_on(mp2k_tracks *p,unsigned track,unsigned key) {
 int mp2k_tracks_note_on_priority(mp2k_tracks *p,unsigned track,unsigned key,unsigned priority) {
     return mp2k_tracks_player_note_on(p,0,track,key,priority);
 }
-static int track_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority) {
+static int psg_note_on(mp2k_tracks *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+static int pcm_note_on(mp2k_tracks *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+
+static int track_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned velocity,unsigned priority,unsigned tag) {
     if (!p || slot>=2 || track>=16 || key>127 || priority>255) return 0;
-    const struct program *program=key_program(p,slot,track,key,NULL);
+    unsigned play_key;
+    const struct program *program=key_program(p,slot,track,key,&play_key);
     if (!program) return 0;
     if (program->type==8)
-        return mp2k_tracks_player_pcm_note_on(p,slot,track,key,velocity,priority);
+        return pcm_note_on(p,slot,track,key,play_key,velocity,priority,tag);
     struct track_gain gain=p->psg_gain[slot][track];
-    return mp2k_tracks_player_psg_note_on(p,slot,track,key,velocity,priority,gain.volume,gain.pan);
+    return psg_note_on(p,slot,track,key,velocity,priority,gain.volume,gain.pan,tag);
 }
 int mp2k_tracks_player_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned priority) {
-    return track_note_on(p,slot,track,key,127,priority);
+    return track_note_on(p,slot,track,key,127,priority,0);
 }
 unsigned mp2k_tracks_psg_route(const mp2k_tracks *p) { return p ? p->psg_route : 0; }
 
@@ -374,12 +378,16 @@ int mp2k_tracks_player_psg_bend(mp2k_tracks *p,unsigned slot,unsigned track,int 
 }
 int mp2k_tracks_player_psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned velocity,unsigned priority,unsigned volume,unsigned pan) {
+    return psg_note_on(p,slot,track,key,velocity,priority,volume,pan,0);
+}
+static int psg_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
+    unsigned velocity,unsigned priority,unsigned volume,unsigned pan,unsigned tag) {
     if (!p || slot>=2 || track>=16 || key>127 || velocity>127 || priority>255 || volume>127 || pan>127) return 0;
     unsigned play_key;
     const struct program *v=key_program(p,slot,track,key,&play_key);
     if (!v || v->type<1 || v->type>4) return 0;
     unsigned order=slot*16+track;
-    struct owner owner={order,key,GATE_HELD,priority};
+    struct owner owner={order,key,GATE_HELD,priority,tag};
     struct owner *held=&p->psg[v->type-1];
     if (held->state==GATE_HELD && order>=held->track &&
         (priority<held->priority || (priority==held->priority && order>held->track))) return 0;
@@ -443,6 +451,10 @@ int mp2k_tracks_player_pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,u
 }
 int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     unsigned play_key,unsigned velocity,unsigned priority) {
+    return pcm_note_on(p,slot,track,key,play_key,velocity,priority,0);
+}
+static int pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
+    unsigned play_key,unsigned velocity,unsigned priority,unsigned tag) {
     if (!p || slot>=2 || track>=16 || key>127 || play_key>127 || velocity>127 || priority>255) return 0;
     const struct program *v=key_program(p,slot,track,key,NULL);
     if (!v || v->type!=8) return 0;
@@ -456,7 +468,7 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create_with_echo(reader,p->frames,v->a,v->d,v->s,v->r,echo.level,echo.updates);
     if (!channel) { mp2k_pcm_reader_destroy(reader); return 0; }
     mp2k_pcm_channel_destroy(p->channels[i]); mp2k_pcm_reader_destroy(p->readers[i]);
-    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority};
+    p->channels[i]=channel; p->readers[i]=reader; p->track_order[i]=order; p->pcm[i]=(struct owner){order,key,GATE_HELD,priority,tag};
     p->velocity[i]=(uint8_t)velocity;
     p->pcm_pan[i]=drum_pan(p,slot,track,key,0);
     apply_pcm_gain(p,i);
@@ -465,23 +477,26 @@ int mp2k_tracks_player_pcm_note_on_resolved(mp2k_tracks *p,unsigned slot,unsigne
     p->pcm_priorities[i]=(uint8_t)priority;
     return 1;
 }
-static int release(struct owner *owner,unsigned track,unsigned key) {
-    if (owner->state!=GATE_HELD || owner->track!=track || owner->key!=key) return 0;
+static int release(struct owner *owner,unsigned track,unsigned key,unsigned tag) {
+    if (owner->state!=GATE_HELD || owner->track!=track || owner->key!=key || (tag && owner->tag!=tag)) return 0;
     owner->state=GATE_RELEASE;
     return 1;
 }
 void mp2k_tracks_note_off(mp2k_tracks *p,unsigned track,unsigned key) {
     mp2k_tracks_player_note_off(p,0,track,key);
 }
-void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key) {
+static void release_key(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,unsigned tag) {
     if (!p || slot>=2 || track>=16 || key>127) return;
     unsigned order=slot*16+track;
     for (unsigned i=0;i<p->slots;i++)
-        if (release(&p->pcm[i],order,key)) mp2k_pcm_channel_key_off(p->channels[i]);
-    if (release(&p->psg[0],order,key)) mp2k_square_key_off(p->square1);
-    if (release(&p->psg[2],order,key)) mp2k_wave_key_off(p->wave);
-    if (release(&p->psg[1],order,key)) mp2k_square_key_off(p->square);
-    if (release(&p->psg[3],order,key)) mp2k_noise_key_off(p->noise);
+        if (release(&p->pcm[i],order,key,tag)) mp2k_pcm_channel_key_off(p->channels[i]);
+    if (release(&p->psg[0],order,key,tag)) mp2k_square_key_off(p->square1);
+    if (release(&p->psg[2],order,key,tag)) mp2k_wave_key_off(p->wave);
+    if (release(&p->psg[1],order,key,tag)) mp2k_square_key_off(p->square);
+    if (release(&p->psg[3],order,key,tag)) mp2k_noise_key_off(p->noise);
+}
+void mp2k_tracks_player_note_off(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key) {
+    release_key(p,slot,track,key,0);
 }
 unsigned mp2k_tracks_tick_all(mp2k_tracks *p,uint8_t writes[MP2K_TRACKS_WRITE_BYTES]) {
     if (!p || !writes) return 0;
@@ -608,6 +623,10 @@ struct mp2k_sequence {
     mp2k_event events[];
 };
 
+static unsigned event_tag(const mp2k_event *e) {
+    return e->reserved[0] | ((unsigned)e->reserved[1]<<8) | ((unsigned)e->reserved[2]<<16);
+}
+
 mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initial_tempo,
     const mp2k_event *events,size_t count) {
     if (!p || slot>=2 || !initial_tempo || initial_tempo>255 || (count && !events) ||
@@ -621,8 +640,9 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
             if (e->value>15) return NULL;
         } else if (e->kind==MP2K_REVERB) {
             if (e->value>127 || (e->value && !p->reverb)) return NULL;
-        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PCM_ECHO ||
-            e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->kind!=MP2K_PCM_ECHO && e->value>127) || (e->kind==MP2K_NOTE_ON && e->velocity>127)) return NULL;
+        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_TAGGED_NOTE_OFF ||
+            e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->kind!=MP2K_PCM_ECHO && e->value>127) || ((e->kind==MP2K_NOTE_ON || e->kind==MP2K_TAGGED_NOTE_ON) && e->velocity>127) ||
+            (e->kind>=MP2K_TAGGED_NOTE_ON && !event_tag(e))) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
     if (!seq) return NULL;
@@ -760,14 +780,14 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
                 mp2k_tracks_player_pcm_pseudo_echo(seq->player,seq->slot,e->track,e->value,e->velocity);
             else if (e->kind==MP2K_PRIO)
                 seq->track_priority[e->track]=e->value;
-            else if (e->kind==MP2K_NOTE_OFF)
-                mp2k_tracks_player_note_off(seq->player,seq->slot,e->track,e->value);
+            else if (e->kind==MP2K_NOTE_OFF || e->kind==MP2K_TAGGED_NOTE_OFF)
+                release_key(seq->player,seq->slot,e->track,e->value,e->kind==MP2K_TAGGED_NOTE_OFF?event_tag(e):0);
             else {
                 /* Both output paths follow the playing track, even before its first PSG note. */
                 seq->player->lfo[seq->slot][e->track].running=1;
                 seq->player->psg_lfo[seq->slot][e->track].running=1;
                 track_note_on(seq->player,seq->slot,e->track,e->value,e->velocity,
-                    (uint8_t)(e->priority+seq->track_priority[e->track]));
+                    (uint8_t)(e->priority+seq->track_priority[e->track]),e->kind==MP2K_TAGGED_NOTE_ON?event_tag(e):0);
             }
         }
         seq->tick++;

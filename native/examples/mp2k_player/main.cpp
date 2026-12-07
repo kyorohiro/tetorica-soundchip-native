@@ -126,7 +126,7 @@ class Player {
         std::vector<mp2k_event> events;
         for (size_t i=0;i<raw.size();i+=12) {
             uint32_t tick=raw[i] | uint32_t(raw[i+1])<<8 | uint32_t(raw[i+2])<<16 | uint32_t(raw[i+3])<<24;
-            events.push_back({tick,raw[i+4],raw[i+5],raw[i+6],raw[i+7],raw[i+8],{}});
+            events.push_back({tick,raw[i+4],raw[i+5],raw[i+6],raw[i+7],raw[i+8],{raw[i+9],raw[i+10],raw[i+11]}});
         }
         auto &seq=slot?effect:bgm;
         seq.reset(mp2k_sequence_create(tracks.get(),slot,number(manifest["initialTempo"],255),events.data(),events.size()));
