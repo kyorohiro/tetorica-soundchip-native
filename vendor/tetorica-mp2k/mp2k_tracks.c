@@ -31,7 +31,7 @@ struct mp2k_tracks {
     unsigned psg_route,psg_velocity[4],psg_play_key[4],psg_pan[4];
     struct track_gain psg_gain[2][16];
     struct pitch_lfo lfo[2][16],psg_lfo[2][16];
-    struct { unsigned pan,delay,remaining; } modulation[2][16];
+    struct { unsigned target,delay,remaining; } modulation[2][16];
     unsigned frames_left,reverb_depth,pcm_master;
     mp2k_pcm_reverb *reverb;
     struct { int shift,tune; } transpose[2][16];
@@ -141,7 +141,7 @@ static void update_track_pitch(mp2k_tracks *p,unsigned slot,unsigned track) {
         const struct owner *owner=&p->pcm[i];
         if (owner->track!=slot*16+track || !p->source[i].rate1024 ||
             mp2k_pcm_channel_stage(p->channels[i])==MP2K_PCM_IDLE) continue;
-        uint32_t step=pcm_step(p->source[i],p->bend[slot][track],track_transpose(p,slot,track)+(p->modulation[slot][track].pan?0:p->lfo[slot][track].offset),p->frames);
+        uint32_t step=pcm_step(p->source[i],p->bend[slot][track],track_transpose(p,slot,track)+(p->modulation[slot][track].target?0:p->lfo[slot][track].offset),p->frames);
         mp2k_pcm_reader_set_step(p->readers[i],step);
     }
 }
@@ -158,21 +158,25 @@ static void update_pcm_modulation(mp2k_tracks *p,unsigned slot,unsigned track) {
     for (unsigned i=0;i<p->slots;i++)
         if (p->channels[i] && p->pcm[i].track==slot*16+track) apply_pcm_gain(p,i);
 }
-static int configure_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned pan,unsigned delay);
+static int configure_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned target,unsigned delay);
+enum { LFO_PITCH, LFO_VOLUME, LFO_PAN };
+int mp2k_tracks_player_pcm_volume_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned delay) {
+    return configure_pcm_lfo(p,slot,track,speed,depth,LFO_VOLUME,delay);
+}
 int mp2k_tracks_player_pcm_pan_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned delay) {
-    return configure_pcm_lfo(p,slot,track,speed,depth,1,delay);
+    return configure_pcm_lfo(p,slot,track,speed,depth,LFO_PAN,delay);
 }
 int mp2k_tracks_player_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth) {
-    return configure_pcm_lfo(p,slot,track,speed,depth,0,0);
+    return configure_pcm_lfo(p,slot,track,speed,depth,LFO_PITCH,0);
 }
-static int configure_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned pan,unsigned delay) {
+static int configure_pcm_lfo(mp2k_tracks *p,unsigned slot,unsigned track,unsigned speed,unsigned depth,unsigned target,unsigned delay) {
     if (!p || slot>=2 || track>=16 || (speed|depth|delay)>127) return 0;
-    int changed=p->modulation[slot][track].pan!=pan;
-    p->modulation[slot][track].pan=pan;
+    int changed=p->modulation[slot][track].target!=target;
+    p->modulation[slot][track].target=target;
     p->modulation[slot][track].delay=delay;
     struct pitch_lfo *lfo=&p->lfo[slot][track];
     lfo->speed=speed; lfo->depth=depth;
-    if (pan && !lfo->running) {
+    if (target && !lfo->running) {
         for (unsigned i=0;i<p->slots;i++)
             if (p->pcm[i].track==slot*16+track && p->channels[i] &&
                 mp2k_pcm_channel_stage(p->channels[i])!=MP2K_PCM_IDLE) lfo->running=1;
@@ -203,7 +207,7 @@ static void advance_lfos(mp2k_tracks *p) {
             continue;
         }
         if (step_lfo(lfo)) {
-            if (p->modulation[slot][track].pan) {
+            if (p->modulation[slot][track].target) {
                 for (unsigned i=0;i<p->slots;i++)
                     if (p->channels[i] && p->pcm[i].track==slot*16+track) apply_pcm_gain(p,i);
             } else update_track_pitch(p,slot,track);
@@ -456,8 +460,11 @@ static void apply_pcm_gain(mp2k_tracks *p,unsigned i) {
     unsigned owner=p->pcm[i].track;
     struct track_gain gain=p->gain[owner/16][owner%16];
     mp2k_pcm_channel_controls(p->channels[i],gain.volume,gain.pan,p->velocity[i],p->pcm_pan[i],p->pcm_master);
-    if (p->modulation[owner/16][owner%16].pan)
-        mp2k_pcm_channel_pan_offset(p->channels[i],p->lfo[owner/16][owner%16].offset/4);
+    int offset=p->lfo[owner/16][owner%16].offset/4;
+    if (p->modulation[owner/16][owner%16].target==LFO_VOLUME)
+        mp2k_pcm_channel_volume_offset(p->channels[i],offset);
+    else if (p->modulation[owner/16][owner%16].target==LFO_PAN)
+        mp2k_pcm_channel_pan_offset(p->channels[i],offset);
 }
 int mp2k_tracks_set_pcm_master(mp2k_tracks *p,unsigned master) {
     if (!p || master>15) return 0;
@@ -494,7 +501,7 @@ static int pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     int i=mp2k_pcm_choose_slot(p->channels,p->track_order,p->pcm_priorities,p->slots,order,priority);
     if (i<0) return 0;
     struct pitch_source source={v->rate1024,v->root_key,play_key};
-    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],track_transpose(p,slot,track)+(p->modulation[slot][track].pan?0:p->lfo[slot][track].offset),p->frames));
+    mp2k_pcm_reader *reader=mp2k_pcm_reader_create(v->wave,v->length+1,v->loop,v->length,pcm_step(source,p->bend[slot][track],track_transpose(p,slot,track)+(p->modulation[slot][track].target?0:p->lfo[slot][track].offset),p->frames));
     if (!reader) return 0;
     struct note_echo echo=p->echo[slot][track];
     mp2k_pcm_channel *channel=mp2k_pcm_channel_create_with_echo(reader,p->frames,v->a,v->d,v->s,v->r,echo.level,echo.updates);
@@ -505,12 +512,18 @@ static int pcm_note_on(mp2k_tracks *p,unsigned slot,unsigned track,unsigned key,
     p->pcm_pan[i]=drum_pan(p,slot,track,key,0);
     apply_pcm_gain(p,i);
     p->source[i]=source;
-    if (p->modulation[slot][track].pan) {
+    if (p->modulation[slot][track].target) {
         unsigned delay=p->modulation[slot][track].delay;
         p->modulation[slot][track].remaining=delay;
-        if (delay) p->lfo[slot][track].phase=0;
+        if (delay) {
+            p->lfo[slot][track].phase=0;
+            if (p->modulation[slot][track].target==LFO_VOLUME) {
+                p->lfo[slot][track].offset=0;
+                update_pcm_modulation(p,slot,track);
+            }
+        }
     }
-    if (source.rate1024 || p->modulation[slot][track].pan) p->lfo[slot][track].running=1;
+    if (source.rate1024 || p->modulation[slot][track].target) p->lfo[slot][track].running=1;
     p->pcm_priorities[i]=(uint8_t)priority;
     return 1;
 }
@@ -677,10 +690,10 @@ mp2k_sequence *mp2k_sequence_create(mp2k_tracks *p,unsigned slot,unsigned initia
             if (e->value>15) return NULL;
         } else if (e->kind==MP2K_REVERB) {
             if (e->value>127 || (e->value && !p->reverb)) return NULL;
-        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PCM_PAN_LFO ||
+        } else if (e->kind<MP2K_NOTE_ON || e->kind>MP2K_PCM_VOLUME_LFO ||
             e->track>=16 || (e->kind!=MP2K_KEYSH && e->kind!=MP2K_PRIO && e->kind!=MP2K_PCM_ECHO && e->value>127) || ((e->kind==MP2K_NOTE_ON || e->kind==MP2K_TAGGED_NOTE_ON) && e->velocity>127) ||
             ((e->kind==MP2K_TAGGED_NOTE_ON || e->kind==MP2K_TAGGED_NOTE_OFF) && !event_tag(e)) ||
-            (e->kind==MP2K_PCM_PAN_LFO && (e->velocity|e->priority)>127)) return NULL;
+            (e->kind>=MP2K_PCM_PAN_LFO && (e->velocity|e->priority)>127)) return NULL;
     }
     mp2k_sequence *seq=calloc(1,sizeof(*seq)+count*sizeof(*events));
     if (!seq) return NULL;
@@ -794,8 +807,9 @@ size_t mp2k_sequence_step(mp2k_sequence *seq) {
                 mp2k_tracks_player_psg_lfo(seq->player,seq->slot,e->track,
                     speed?e->value:psg->speed,speed?psg->depth:e->value);
             }
-            else if (e->kind==MP2K_PCM_PAN_LFO) {
-                mp2k_tracks_player_pcm_pan_lfo(seq->player,seq->slot,e->track,e->value,e->velocity,e->priority);
+            else if (e->kind==MP2K_PCM_PAN_LFO || e->kind==MP2K_PCM_VOLUME_LFO) {
+                configure_pcm_lfo(seq->player,seq->slot,e->track,e->value,e->velocity,
+                    e->kind==MP2K_PCM_PAN_LFO?LFO_PAN:LFO_VOLUME,e->priority);
                 mp2k_tracks_player_psg_lfo(seq->player,seq->slot,e->track,0,0);
             }
             else if (e->kind==MP2K_LFODL) {

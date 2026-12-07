@@ -44,6 +44,7 @@ uint8_t mp2k_pcm_channel_level(const mp2k_pcm_channel *channel);
 void mp2k_pcm_channel_destroy(mp2k_pcm_channel *channel);
 // Applied at the next update. Volume, pan, velocity and drum pan are 0..127;
 // master is 0..15. Defaults are 127, 64, 127, 64 and 15 respectively.
+void mp2k_pcm_channel_volume_offset(mp2k_pcm_channel *channel,int offset);
 void mp2k_pcm_channel_pan_offset(mp2k_pcm_channel *channel,int offset);
 int mp2k_pcm_channel_controls(mp2k_pcm_channel *channel, unsigned volume,
     unsigned pan, unsigned velocity, unsigned drum_pan, unsigned master);

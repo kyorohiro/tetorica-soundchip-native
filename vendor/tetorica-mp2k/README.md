@@ -279,3 +279,10 @@ centre while the note plays. The pitch LFO API selects pitch again.
 Compiled scores encode these controls in MP2K_PCM_PAN_LFO (20), with speed
 in value, depth in velocity, and delay in priority. Existing AKLE LFODL
 events keep their original interpretation.
+
+Sonic Advance ASOJ PCM volume modulation uses
+`mp2k_tracks_player_pcm_volume_lfo(player,slot,track,speed,depth,delay)`.
+All three controls are 0–127. A note with nonzero delay resets the volume
+modulation amount to zero before counting down. A zero-delay note continues
+the phase. Native score event MP2K_PCM_VOLUME_LFO (21) uses the same field
+layout as PCM_PAN_LFO. The reference used 176 samples per mixer update.
