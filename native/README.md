@@ -1,6 +1,6 @@
 # Native C and C++ integration
 
-Find the [device implementation and its license](../README.md#systems-and-sound-cores), then choose its [CMake target and public header](api.md). This directory connects those cores to the Native SDK.
+Choose your device and CMake target in the [system table](../README.md#systems-and-sound-cores). Include its [public SDK header](include/tetorica/) from your application.
 
 For example, a Game Boy application links `tetorica::gameboy`. See the [APU implementation](../vendor/mame-gameboy/), [Native API](api.md#embed-game-boy-dmg-audio) and [WAV example](examples/gameboy_wav.cpp).
 
