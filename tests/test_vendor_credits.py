@@ -39,8 +39,8 @@ class VendorCredits(unittest.TestCase):
         for directory in index.parent.iterdir():
             if directory.is_dir():
                 self.assertIn(f"]({directory.name}/)", index.read_text())
-        cores = VENDOR.parent / "cores"
-        for record in [index, *cores.rglob("README.md"), *VENDOR.glob("*/*.md")]:
+        root = VENDOR.parent
+        for record in [index, root / "README.md", root / "native/README.md", root / "wasm/README.md", VENDOR / "README.md", *VENDOR.glob("*/*.md")]:
             for link in re.findall(r"\]\(([^ )]+)\)", record.read_text()):
                 if link.startswith(("#", "https:", "http:", "mailto:")):
                     continue

@@ -432,7 +432,7 @@ foreach(msfa_file IN LISTS TETORICA_DX7_MSFA_SOURCES TETORICA_DX7_MSFA_HEADERS)
     list(APPEND TETORICA_DX7_ASSEMBLED_SOURCES "${TETORICA_DX7_MSFA_DIR}/${msfa_file}")
   endif()
 endforeach()
-add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-fm21290" fm21290)
+add_subdirectory("${TETORICA_SDK_ROOT}/vendor/tetorica-fm21290" fm21290)
 
 add_library(tetorica_native_dx7 STATIC
   reference/tauri/native_genesis_dx7.cpp

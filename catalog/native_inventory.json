@@ -1437,28 +1437,28 @@
       "cmakeAlias": "tetorica::fm21290",
       "publicHeader": "native/include/tetorica/fm21290.h",
       "sourceFiles": [
-        "cores/tetorica-fm21290/include/tetorica/fm21290.h",
+        "vendor/tetorica-fm21290/include/tetorica/fm21290.h",
         "native/include/tetorica/fm21290.h",
-        "cores/tetorica-fm21290/fm21290.cpp",
-        "cores/tetorica-fm21290/fm21290_algorithms.inc"
+        "vendor/tetorica-fm21290/fm21290.cpp",
+        "vendor/tetorica-fm21290/fm21290_algorithms.inc"
       ],
       "buildFiles": [
         "CMakeLists.txt",
         "native/CMakeLists.txt",
-        "cores/tetorica-fm21290/CMakeLists.txt"
+        "vendor/tetorica-fm21290/CMakeLists.txt"
       ],
       "licenseFiles": [
         "LICENSE",
         "vendor/msfa/COPYING",
-        "cores/tetorica-fm21290/LICENSE",
-        "cores/tetorica-fm21290/LICENSE-MSFA"
+        "vendor/tetorica-fm21290/LICENSE",
+        "vendor/tetorica-fm21290/LICENSE-MSFA"
       ],
       "licenseStatus": "declared",
       "declaredFileLicenses": {
         "native/include/tetorica/fm21290.h": "BSD-3-Clause",
-        "cores/tetorica-fm21290/fm21290.cpp": "BSD-3-Clause",
-        "cores/tetorica-fm21290/fm21290_algorithms.inc": "Apache-2.0",
-        "cores/tetorica-fm21290/include/tetorica/fm21290.h": "BSD-3-Clause"
+        "vendor/tetorica-fm21290/fm21290.cpp": "BSD-3-Clause",
+        "vendor/tetorica-fm21290/fm21290_algorithms.inc": "Apache-2.0",
+        "vendor/tetorica-fm21290/include/tetorica/fm21290.h": "BSD-3-Clause"
       },
       "tests": [
         "native/tests/fm21290_fixture.cpp"

@@ -1,2 +1,2 @@
 // Compatibility path for existing SDK source builds.
-#include "../../cores/tetorica-fm21290/fm21290_algorithms.inc"
+#include "../../vendor/tetorica-fm21290/fm21290_algorithms.inc"

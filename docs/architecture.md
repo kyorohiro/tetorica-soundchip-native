@@ -2,6 +2,21 @@
 
 `tetorica-soundchip-native` distributes sound-chip cores and their low-level Native and WASM bridges as versioned source snapshots. It incorporates changes developed and verified in `tetorica-fm2612` and Playground Tauri, with provenance, component licenses and backend differences recorded alongside the code.
 
+## Repository layout
+
+| Start here | What it contains |
+|---|---|
+| [Systems and devices](../README.md#systems-and-sound-cores) | Find a console, identify its sound core and follow its license. |
+| [vendor/](../vendor/) | Sound implementations and accompanying licenses and source records. Standalone components carry their own build files. |
+| [native/](../native/) and [wasm/](../wasm/) | Two ways to call the cores. Native also contains public SDK headers, examples and imported host adapters. |
+| [reference/](../reference/) and [tests/](../tests/) | Comparison sources and executable checks. |
+| [catalog/](../catalog/) | Machine-readable build inputs, checksums and license mappings. |
+| [scripts/](../scripts/) | Build, verification and packaging tools. Local builds and distributable artifacts go under `build/` and `dist/`. |
+
+For example, the [Game Boy APU](../vendor/mame-gameboy/) contains the renderer and upstream credits. The [Native example](../native/examples/gameboy_wav.cpp) calls the SDK to render a WAV, and the [WebAssembly adapter](../wasm/gameboy_apu_wasm.cpp) exposes the device to browser code.
+
+## Related projects
+
 | Project | Responsibility |
 | --- | --- |
 | `tetorica-soundchip-native` | Source snapshots, low-level bridges, standalone build targets, provenance and license records, verification and release archives |
@@ -90,7 +105,7 @@ Hosts feed raw counts at `clock/(cycle-1)`, center duty around `cycle/2` and
 serialize access. The Native guide gives the rate/clock guards and exact
 control/FIFO behavior; no sample buffer is borrowed.
 
-DX7 links the unchanged `native_genesis_dx7.cpp` wrapper with a generated Native MSFA tree under the CMake binary directory. Explicit copy-only assembly selects the same six Native override files and the other 24 shared files, so quoted local includes resolve against matching Native headers. The SDK narrowly corrects `synth_unit.cc` panic to reset preallocated notes in place, clearing feedback history without allocation/free or slot-address changes; shared vendor files, the wrapper and WASM build remain unchanged. Each handle owns 16 preallocated six-operator notes, copied 155-byte voices, a shared LFO/filter and pending PCM; the core stays at 44.1 kHz while the wrapper accepts 8–384 kHz output. Caller-serialized voice/note/slot controls retain identity-scoped live edits, released tails, mask-protected allocation and kill buffering; panic clears all pending output immediately. No scheduler, ownership queue or portable snapshot is imported. The core, overrides and explicitly licensed wrapper retain Apache-2.0, while the public forwarder/integration use the BSD default. See the [Native guide](../native/README.md#embed-dx7) for voice validation and ownership contracts.
+DX7 links the unchanged `native_genesis_dx7.cpp` wrapper with a generated Native MSFA tree under the CMake binary directory. Explicit copy-only assembly selects the same six Native override files and the other 24 shared files, so quoted local includes resolve against matching Native headers. The SDK narrowly corrects `synth_unit.cc` panic to reset preallocated notes in place, clearing feedback history without allocation/free or slot-address changes; shared vendor files, the wrapper and WASM build remain unchanged. Each handle owns 16 preallocated six-operator notes, copied 155-byte voices, a shared LFO/filter and pending PCM; the core stays at 44.1 kHz while the wrapper accepts 8–384 kHz output. Caller-serialized voice/note/slot controls retain identity-scoped live edits, released tails, mask-protected allocation and kill buffering; panic clears all pending output immediately. No scheduler, ownership queue or portable snapshot is imported. The core, overrides and explicitly licensed wrapper retain Apache-2.0, while the public forwarder/integration use the BSD default. See the [Native guide](../native/api.md#embed-dx7) for voice validation and ownership contracts.
 
 SNES S-DSP links the unchanged Native wrapper with only the accurate `SPC_DSP.cpp` in `tetorica::snes`; SPC700 execution, IPL and SPC-file loading stay outside this target. Each handle owns 64 KiB RAM and eight stereo BRR voices with ADSR/GAIN, noise, pitch modulation and echo. Bounded uploads copy synchronously; a read-only RAM view requires the caller to exclude mutation. Native synthesis stays at 32 kHz with integer-phase output interpolation. Stop restores instrument registers and clears gates/history while retaining RAM; echo contents can remain audible. Reset clears RAM and DSP state. The optional timeline borrows validated immutable initial RAM, 128 DSP bytes and four-word clocked events through pause/end until replacement/reset/global Stop/destruction. Hosts validate ordering/bounds, retain buffers and serialize access. The SDK supplies no player CPU, trace capture, scheduler or lifetime manager. The core, wrapper and included ABI header retain LGPL-2.1-or-later notices in this separate library; the new public forwarder/integration use the SDK BSD default.
 
