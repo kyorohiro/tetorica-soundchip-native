@@ -353,6 +353,7 @@
         "native/reference/tauri/native_genesis_pwm.cpp",
         "native/reference/tauri/native_genesis_pwm.h",
         "native/include/tetorica/pwm.hpp",
+        "vendor/mame-32x-pwm/pwm32x_core.h",
         "wasm/pwm32x_core.h"
       ],
       "status": "verified",
@@ -372,10 +373,11 @@
       "declaredFileLicenses": {
         "native/reference/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
         "native/reference/tauri/native_genesis_pwm.h": "BSD-3-Clause",
-        "wasm/pwm32x_core.h": "BSD-3-Clause"
+        "vendor/mame-32x-pwm/pwm32x_core.h": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
-        "native/include/tetorica/pwm.hpp"
+        "native/include/tetorica/pwm.hpp",
+        "wasm/pwm32x_core.h"
       ],
       "buildFiles": [
         "CMakeLists.txt",
@@ -1435,23 +1437,28 @@
       "cmakeAlias": "tetorica::fm21290",
       "publicHeader": "native/include/tetorica/fm21290.h",
       "sourceFiles": [
+        "cores/tetorica-fm21290/include/tetorica/fm21290.h",
         "native/include/tetorica/fm21290.h",
-        "native/src/fm21290.cpp",
-        "native/src/fm21290_algorithms.inc"
+        "cores/tetorica-fm21290/fm21290.cpp",
+        "cores/tetorica-fm21290/fm21290_algorithms.inc"
       ],
       "buildFiles": [
         "CMakeLists.txt",
-        "native/CMakeLists.txt"
+        "native/CMakeLists.txt",
+        "cores/tetorica-fm21290/CMakeLists.txt"
       ],
       "licenseFiles": [
         "LICENSE",
-        "vendor/msfa/COPYING"
+        "vendor/msfa/COPYING",
+        "cores/tetorica-fm21290/LICENSE",
+        "cores/tetorica-fm21290/LICENSE-MSFA"
       ],
       "licenseStatus": "declared",
       "declaredFileLicenses": {
         "native/include/tetorica/fm21290.h": "BSD-3-Clause",
-        "native/src/fm21290.cpp": "BSD-3-Clause",
-        "native/src/fm21290_algorithms.inc": "Apache-2.0"
+        "cores/tetorica-fm21290/fm21290.cpp": "BSD-3-Clause",
+        "cores/tetorica-fm21290/fm21290_algorithms.inc": "Apache-2.0",
+        "cores/tetorica-fm21290/include/tetorica/fm21290.h": "BSD-3-Clause"
       },
       "tests": [
         "native/tests/fm21290_fixture.cpp"

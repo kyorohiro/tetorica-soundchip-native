@@ -1,5 +1,7 @@
 # Included cores
 
+Find the implementation for a machine or chip in the [sound core index](../cores/README.md).
+
 These directories are source snapshots, not external dependencies. Builds do
 not fetch upstream repositories. `catalog/source_inventory.json` records the
 original workspace path and SHA-256 of every included component file. Its
@@ -21,7 +23,7 @@ dependencies and libvgm files omitted because no license is declared. Those
 upstream references are not standalone SDK targets. `nuked-opn2/` and `snes-spc/`
 retain their LGPL texts. `tetorica-nes/` retains the Apache-2.0 JSNES and MIT FDS
 notices for its C++ port. The optional 32X reference source is kept under
-`mame-32x-pwm/`; its compiled shared implementation is `wasm/pwm32x_core.h`.
+`mame-32x-pwm/`; its compiled shared implementation is `vendor/mame-32x-pwm/pwm32x_core.h`.
 
 `msfa/` is the source corresponding to the imported standalone DX7 package
 0.3.1. The reference Native port changed six files for portability; those exact

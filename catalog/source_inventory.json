@@ -1176,7 +1176,7 @@
         "wasm/okim6258_wasm.cpp",
         "wasm/opn_state.h",
         "wasm/opn_variant_wasm.cpp",
-        "wasm/pwm32x_core.h",
+        "vendor/mame-32x-pwm/pwm32x_core.h",
         "wasm/pwm32x_wasm.cpp",
         "wasm/rf5c164_wasm.cpp",
         "wasm/segapcm_wasm.cpp",
@@ -1194,7 +1194,8 @@
         "wasm/ym3812_wasm.cpp",
         "wasm/ymf262_wasm.cpp",
         "wasm/ymf278b_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "wasm/ymfm_wasm_interface.h",
+        "wasm/pwm32x_core.h"
       ],
       "licenseFiles": [
         "LICENSE",
@@ -1256,7 +1257,7 @@
           "sha256": "3fc9abd084029938d8dbe1d73d30a92fe42e7dd7a0cc9e49f6395c35453c689d"
         },
         {
-          "path": "wasm/pwm32x_core.h",
+          "path": "vendor/mame-32x-pwm/pwm32x_core.h",
           "originPath": "wasm/pwm32x_core.h",
           "sha256": "5ad3e58e1d0133d676ffcc2e332840fb57f19d97cc52b6302b1914b084b8927c"
         },
@@ -1362,6 +1363,10 @@
           "sha256": "e1f78911e0ce5795dd0963782f53a7a41e4f749c456a7fa93289ef286793f8d7",
           "originalSha256": "1a9d1e769c1333627c06451a53d638db7f90d5b7a0e26f9eb88887677ef6cb46",
           "amendmentNote": "SDK-local vendor paths and dist/wasm default; compilation flags and C ABI retained. Uses the shared SDK build receipt instead of the standalone receipt."
+        },
+        {
+          "path": "wasm/pwm32x_core.h",
+          "sha256": "f144a27a7cffac86ccf790381dc68e33fb09b7530b725689a0568413bbde496e"
         }
       ]
     },
@@ -3280,11 +3285,11 @@
       "files": [
         {
           "path": "vendor/tetorica-mp2k/mp2k_pcm.c",
-          "sha256": "9907bdb0037070fa6a5c486b4b1fa48ca8dadf45d99022ed4fbb4a22e1d9ec9f"
+          "sha256": "db0aa33669ee7d535f9331bd4fb183e55f114cf63908e122015e0527b878e754"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
-          "sha256": "0b23e8c17149231d661bb5deb88bd1882ab054223da64eafcfaef8410e5d13ba"
+          "sha256": "be824685a30e53141dad0ed762ee05867bd418f6df47c505336d198e28590d02"
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_square.c",
@@ -3440,7 +3445,7 @@
         },
         {
           "path": "vendor/tetorica-mp2k/README.md",
-          "sha256": "c8b6bf7db1038dff049fc90700938d58492759dade6d531913c8b0a10ae2abaf"
+          "sha256": "3a74a9dc9f93af7b4ad9d83a9a9090599f2c51dede8f66a52c83c2fad60ba84c"
         },
         {
           "path": "native/include/tetorica/mp2k_pcm.h",
@@ -3496,11 +3501,11 @@
         },
         {
           "path": "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "sha256": "e8c61f12edfed680ebe77b2a50e963c2b5d781977f0c887ad17aa8985820f310"
+          "sha256": "3ae1ddd5cc017ac10f35719ac9c8ca3c1d23b97b121415ddbadc374cdba44c3d"
         },
         {
           "path": "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "sha256": "436eeba8d80c3c118cae8297070f682fc0b6580b227f1a520a1cb77936201b40"
+          "sha256": "4006d1fb24bcac831bf26fe6627fa92620a243306747eb2eb6a83bca2d9df19f"
         },
         {
           "path": "native/include/tetorica/mp2k_tracks.h",
@@ -3913,9 +3918,10 @@
       ],
       "sourceFiles": [
         "wasm/pwm32x_wasm.cpp",
-        "wasm/pwm32x_core.h",
+        "vendor/mame-32x-pwm/pwm32x_core.h",
         "vendor/mame-32x-pwm/upstream/mega32x.cpp",
-        "vendor/mame-32x-pwm/upstream/mega32x.h"
+        "vendor/mame-32x-pwm/upstream/mega32x.h",
+        "wasm/pwm32x_core.h"
       ],
       "licenseFiles": [
         "LICENSE",

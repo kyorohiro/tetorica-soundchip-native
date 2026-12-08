@@ -8,82 +8,17 @@ The collection includes the required core sources, component licenses, local mod
 
 Commercial projects can select cores under **BSD-3-Clause, zlib, MIT, and Apache-2.0**. The default YM2612 backend uses BSD-3-Clause **ymfm**. Optional **Nuked-OPN2 and SNES/SPC** components retain their **LGPL** terms, including the applicable distribution and relinking requirements. Select the components you need and follow their licenses; [LICENSES.md](LICENSES.md) maps the sources and terms.
 
-**SDK 0.1.6** adds the standalone PlayStation SPU instrument alongside POKEY and the C11 CD-DA/MSM5205 modules. Sources, licenses, CMake target and a WASM recipe are included. The matching version tag runs all five Native and six selected WASM checks before publication through the [release workflow](docs/releases.md). Consumers explicitly adopt the published source archive and its checksum to update their SDK pins.
+## Find a sound core
 
-**Application audio:** the original C11 CD-DA PCM device and MSM5205/PC Engine ADPCM module have Native targets and standalone WASM recipes. They are separate from the 24 chip IDs. Consumers explicitly choose when to update their pinned SDK sources.
+Start with **[systems, sound cores, upstream projects and licenses](cores/README.md)**. Each row links to the component you can inspect or embed. The index covers hardware devices and software engines such as GBA MP2K.
 
-[Synth and Analyzer port candidates](docs/application-ports.md) tracks additional application engines and the timed Nuked-OPN2 integration.
+- **Embed in C/C++** — [public interfaces and targets](native/README.md), [runnable examples by system](native/examples/).
+- **Build for the web** — [WebAssembly build instructions](#build-webassembly).
+- **Copy one component** — [self-contained cores](cores/README.md#use-one-core).
+- **Check a dependency** — [component licenses](LICENSES.md), [source origins and credits](vendor/README.md#component-origins-and-credits).
+- **Check coverage and releases** — [verification results](docs/verification.md), [application integration status](docs/application-ports.md), [published versions](https://github.com/kyorohiro/tetorica-soundchip-native/releases).
 
-## Supported sources and build status
-
-The Analyzer’s K053260 playback core is available as `tetorica::k053260` and the `k053260` WASM recipe.
-
-The Analyzer’s K054539 playback core is available as `tetorica::k054539` and the `k054539` WASM recipe.
-
-The Analyzer’s YMZ280B playback core is available as `tetorica::ymz280b` and the `ymz280b` WASM recipe.
-
-The Analyzer’s X1_010 playback core is available as `tetorica::x1_010` and the `x1_010` WASM recipe.
-
-Eight C11 components, including MP2K, can be copied and built individually. See the [component directory and CMake target list](vendor/README.md#copyable-c11-components).
-
-The MP2K fixed and pitched PCM readers, channel gain and ADSR, physical voice allocation, dry mixer, and shared PCM reverb are available as `tetorica::mp2k_pcm` and the `mp2k_pcm` WASM recipe.
-
-C140 (System 2 and System 21) and C219 share the Native target `tetorica::namco_pcm` and the `namco_pcm` WASM recipe. See the [ROM and voice API](docs/application-ports.md#c140-and-c219).
-
-The MEA8000 speech voice renders at 8000 Hz through `tetorica::mea8000` or the `mea8000` WASM recipe. See the [API and comparison results](docs/application-ports.md#mea8000--integrated).
-
-The Neo Geo Pocket T6W28 stereo PSG is available as `tetorica::t6w28` and the `t6w28` WASM recipe. See the [register port mapping and PCM comparison](docs/application-ports.md#t6w28--integrated).
-
-Local development includes **C64 SID 6581 and 8580 Preview instruments**.
-Use `tetorica::sid` with `<tetorica/sid.h>` for the existing zlib m6581
-approximation. Enable `TETORICA_ENABLE_SID8580=ON` for `tetorica::sid8580`,
-the MIT sidera-based Rust core with a C ABI and optional C++ host.
-Both have standalone raw-WASM recipes. These are CPU-free instruments;
-PSID/RSID song playback and the C64 CPU/CIA/VIC environment are separate.
-See the [SID integration guide](native/README.md#embed-c64-sid) for timing,
-output formats and toolchain requirements. This addition is not yet published;
-SDK 0.1.6 assets and application pins remain unchanged.
-
-Local development also includes an [experimental SCSP instrument](vendor/mame-scsp/README.md)
-with 32 PCM slots, a `tetorica::scsp` CMake target and Native/WASM sine parity.
-This is not a published SDK release or application integration. CPU-free PCM
-is the verified initial scope; retained FM/LFO/DSP paths need further tests.
-SCSP source/WASM archive validation requires its extracted Native fixture and
-actual PCM parity. The CI matrix includes SCSP; local development is not a
-claim that the remote CI has run or an SDK release has been published.
-
-The source catalog covers 24 chip API identifiers:
-
-- **Yamaha FM:** YM2612, YM2203, YM2608, YM2610, YM2610B, YM2151, YM2413, YM3526, YM3812, Y8950, and YMF262.
-- **PSG:** Sega PSG, AY-3-8910 and Atari POKEY.
-- **Console audio:** Game Boy, NES with optional FDS, SNES S-DSP, SPC700/S-DSP playback, PC Engine HuC6280, and WonderSwan.
-- **PCM and ADPCM:** RF5C164, OKIM6258, and Sega 32X PWM.
-- **FM synthesizer:** MSFA-based DX7.
-
-Additional WASM recipes cover YM3438, YMF276, YMF288, YMF278B, Sega PCM, and K051649. YM2612 also includes the optional Nuked-OPN2 engine.
-
-[Tetorica Sega PSG](vendor/tetorica_sega_psg/README.md) is an original BSD-3-Clause implementation, maintained separately from upstream ymfm. Its component directory includes the license, source provenance and credit to Maxim and the contributors to [SMS Power! SN76489 documentation](https://www.smspower.org/Development/SN76489).
-
-A separate **PlayStation SPU instrument** uses the [BSD-3-Clause MAME-derived port](vendor/mame-ps1-spu/README.md): 24 ADPCM voices, stereo fixed volume, pitch, ADSR, noise/modulation and preset-based reverb, with 512 KiB private RAM and fixed 44,100 Hz output. Native and WASM expose the same synchronous `ps1_spu_*` C ABI. This is a CPU-free instrument, without BIOS, game assets, PSF playback or XA/CD streaming; it is cataloged under `instruments`, rather than the generic chip-factory IDs.
-
-Two application-audio modules complement those chips: [CD-DA stereo PCM playback](vendor/tetorica-cdda/README.md) and [MSM5205 raw decoding / PC Engine ADPCM RAM playback](vendor/tetorica-msm5205/README.md). Both use allocation-free C11 cores, public C headers and their original function names. CD-DA is a PCM device, and these modules do not add generic chip-factory IDs.
-
-The VGM Analyzer's **MSM5205 and OKIM6295 JavaScript references** remain unchanged. MSM5205 now also has the separate compiled module above; OKIM6295 remains reference-only. The separately pinned upstream C/C++ files under [libvgm-msm5205](vendor/libvgm-msm5205/) and [mame-okim6295](vendor/mame-okim6295/) remain provenance/reference material rather than compiled providers.
-
-The upstream references include files explicitly marked BSD-3-Clause. libvgm support files without an explicit license declaration are omitted, following the [upstream licensing status](https://github.com/ValleyBell/libvgm/issues/129). The component READMEs and snapshot manifests describe the omissions and framework dependencies. These reference-only files are separate from the self-contained build targets and runnable JavaScript engines.
-
-| Deliverable | Current status |
-| --- | --- |
-| Standalone native CMake targets | **YM2612, YM2151, YM2413, YM2203, YM2608, YM2610/YM2610B and YM3526/YM3812/YMF262/Y8950 using ymfm, plus Sega PSG, AY-3-8910, OKIM6258, RF5C164, Game Boy, HuC6280, NES with optional FDS, 32X PWM, MSFA DX7, SNES S-DSP, SPC700/S-DSP playback and WonderSwan, plus Atari POKEY**, with the alternative Nuked YM2612 engine: 24 chip IDs in 21 chip libraries, plus the two application-audio libraries, with offline test fixtures |
-| Application audio | `tetorica::cdda` and `tetorica::msm5205`; two C11 libraries with C/C++ callers and standalone WASM bridges |
-| Standalone instruments | PlayStation SPU, experimental SCSP, SID 6581 and opt-in SID 8580 Preview; separate from the 24 generic chip IDs |
-| WASM build recipes | 29 sound-chip artifacts, 2 application-audio recipes and 4 standalone instruments (35 total); the inventories and verification record identify completed builds |
-| Initial compiled WASM archive | YM2612, with its matching source archive embedded |
-| JavaScript references | Unchanged MSM5205 and OKIM6295 ES modules; OKIM6295 has no compiled SDK integration |
-
-Source availability does not imply that every adapter is ready to link unchanged. The [chip differences](docs/chip-differences.md) document records required combinations and SDK amendments, including the applied Game Boy friend declaration for state observation and gate-only Stop. See the [machine-readable catalog](catalog/chips.json) and [verification record](docs/verification.md) for details.
-
-[Verify SDK](.github/workflows/verify-sdk.yml) runs on pushes, pull requests and manual dispatch. Its Native matrix is configured for Windows x64, Linux x64/ARM64 and macOS Intel/Apple Silicon. Each job builds the complete extracted source ZIP, including the opt-in Rust SID 8580 target, runs its CTest fixtures, renders offline WAV examples and checks the JavaScript references. Nine Ubuntu WASM jobs include both SID models, audit their matching source archives and ABIs, and rebuild from extracted sources. See the [verification record](docs/verification.md) for completed runs; configuring a job does not establish an unrun platform result.
+This index describes the checked-out source tree. When embedding a released archive, use the catalog and notices shipped with that version.
 
 ## Build the native libraries
 

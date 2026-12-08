@@ -432,10 +432,7 @@ foreach(msfa_file IN LISTS TETORICA_DX7_MSFA_SOURCES TETORICA_DX7_MSFA_HEADERS)
     list(APPEND TETORICA_DX7_ASSEMBLED_SOURCES "${TETORICA_DX7_MSFA_DIR}/${msfa_file}")
   endif()
 endforeach()
-add_library(tetorica_native_fm21290 STATIC src/fm21290.cpp)
-add_library(tetorica::fm21290 ALIAS tetorica_native_fm21290)
-target_compile_features(tetorica_native_fm21290 PUBLIC cxx_std_17)
-target_include_directories(tetorica_native_fm21290 PUBLIC "${CMAKE_CURRENT_LIST_DIR}/include")
+add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-fm21290" fm21290)
 
 add_library(tetorica_native_dx7 STATIC
   reference/tauri/native_genesis_dx7.cpp
