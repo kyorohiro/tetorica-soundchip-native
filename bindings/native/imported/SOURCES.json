@@ -57,13 +57,13 @@
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/912fded2cab58fb8cd3da7bcc72cae464a9cf48d/src-tauri/src/native_genesis_extra_okim6258.h"
     },
     {
-      "adaptation": "Remove eighteen redundant explicit OPL/OPL2/OPL3 method and observation-helper instantiations and their stale ownership comment, adding a Native-provider ownership comment. The existing complete Native OPL provider supplies their definitions. This carries the Tauri linkage fix; vendor DSP and the exported C ABI remain unchanged.",
+      "adaptation": "Remove eighteen redundant explicit OPL/OPL2/OPL3 method and observation-helper instantiations and their stale ownership comment, adding a Native-provider ownership comment. The existing complete Native OPL provider supplies their definitions. This carries the Tauri linkage fix; vendor DSP and the exported C ABI remain unchanged. Adapted for December 2026 ymfm ADPCM-B bus and held-output behavior.",
       "amendmentOriginCommit": "83bfba8cbbc272a02279aba250b13e4c0f6ca57b",
       "amendmentOriginSha256": "7ff0773d52cd192df60d806b23817ef8d17f27128ccb67e21f40fab0be68b1e4",
       "file": "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
       "origin": "w/tetorica-fm2612-playground-tauri/src-tauri/src/native_genesis_extra_opl.cpp",
       "originSha256": "41c4591e031b5a80837a53d308e0e4ed30a0f4c00d8b9d3254f16cc56be8d6de",
-      "sha256": "7ff507d217a3137536a05450944af46892abeccb1f35b0c8b4e6b72ce70b0d03",
+      "sha256": "70deec0aa8c0785de5c5cbbe845e0ce4e593714902174b8fcbc847268607f817",
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/4ed52b5d4fb5ea82789d6559ac81e8cec1466d3f/src-tauri/src/native_genesis_extra_opl.cpp"
     },
     {
@@ -203,11 +203,11 @@
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/a0afd9d9701bf2467224968ddedaa5fb009d242d/src-tauri/src/native_genesis_nuked_ym2612.inc"
     },
     {
-      "adaptation": "unchanged reference copy",
+      "adaptation": "Adapted for December 2026 ymfm ADPCM-B bus and held-output behavior",
       "file": "bindings/native/imported/tauri/native_genesis_opl.cpp",
       "origin": "w/tetorica-fm2612-playground-tauri/src-tauri/src/native_genesis_opl.cpp",
       "originSha256": "b192315473e6b7e6efca999b131ef310e209c5be9bb01a13317f1dc04e24d1f3",
-      "sha256": "b192315473e6b7e6efca999b131ef310e209c5be9bb01a13317f1dc04e24d1f3",
+      "sha256": "1e7ffd405d8403874b4eac1db79177a8f0db8d074bc06ea0d4c50c9cdab86ef9",
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/4ed52b5d4fb5ea82789d6559ac81e8cec1466d3f/src-tauri/src/native_genesis_opl.cpp"
     },
     {
@@ -559,12 +559,12 @@
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/83bfba8cbbc272a02279aba250b13e4c0f6ca57b/src-tauri/src/native_genesis_ym2203_fixture.cpp"
     },
     {
-      "adaptation": "Include the SDK public header; run both primary and additional constructor profiles from the default self-test. Extend six-FM-channel stereo, observational and instance-isolation checks; distinguish exact reset-profile held frames; test memory copy ownership, zero-size/null/overflow ranges and rejected-write rollback; verify ROM/RAM retention across Stop/reset, synthetic rhythm/ADPCM-B output and observational EOS/IRQ versus raw extended-status reads. Retain the optional --extra PCM CLI and nine-plane observation layout.",
+      "adaptation": "Include the SDK public header; run both primary and additional constructor profiles from the default self-test. Extend six-FM-channel stereo, observational and instance-isolation checks; distinguish exact reset-profile held frames; test memory copy ownership, zero-size/null/overflow ranges and rejected-write rollback; verify ROM/RAM retention across Stop/reset, synthetic rhythm/ADPCM-B output and observational EOS/IRQ versus raw extended-status reads. Retain the optional --extra PCM CLI and nine-plane observation layout. Adapted for December 2026 ymfm ADPCM-B bus and held-output behavior.",
       "file": "bindings/native/tests/ym2608_fixture.cpp",
       "origin": "w/tetorica-fm2612-playground-tauri/src-tauri/src/native_genesis_ym2608_fixture.cpp",
       "originCommit": "83bfba8cbbc272a02279aba250b13e4c0f6ca57b",
       "originSha256": "87d04749340fbfa3cce7bb96d6c343b1bc436bda1ef429b7c58442df22155421",
-      "sha256": "c22d389ba84b5fd6dd3a735a56391cca2a4fb7abae0ab0bc986921eb5b9d18bc",
+      "sha256": "61e0708cfffddd2f494c316b466ae04a49c693097f2977bf466aa6de487503aa",
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/83bfba8cbbc272a02279aba250b13e4c0f6ca57b/src-tauri/src/native_genesis_ym2608_fixture.cpp"
     },
     {
