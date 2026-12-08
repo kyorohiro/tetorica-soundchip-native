@@ -164,7 +164,7 @@ def check_collection(root=ROOT):
             verify_record(root, record["path"], record)
             recorded_sources.add(record["path"])
             count += 1
-    for entry in read_json(root / "bindings/native/reference/SOURCES.json")["entries"]:
+    for entry in read_json(root / "bindings/native/imported/SOURCES.json")["entries"]:
         verify_record(root, entry["file"], entry)
         count += 1
     # Provenance URLs and originPath are descriptive metadata. Build/catalog

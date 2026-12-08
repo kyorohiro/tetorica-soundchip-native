@@ -42,7 +42,7 @@ See [its license](cores/mame-scsp/LICENSE); the standalone glue is also BSD-3-Cl
 - [catalog/native_inventory.json](catalog/native_inventory.json) maps Native
   wrappers to their sources and records existing file-level declarations and the
   BSD default for Tetorica-authored glue.
-- [bindings/native/reference/SOURCES.json](bindings/native/reference/SOURCES.json) records the
+- [bindings/native/imported/SOURCES.json](bindings/native/imported/SOURCES.json) records the
   origin and original/packaged hashes of imported Native wrappers and overrides.
 - `cores/<component>/` contains the component's license text and accompanying
   README, NOTICE, authorship, or upstream records.
@@ -85,10 +85,10 @@ Analyzer engines, with no sample ROM or third-party music bundled. Their vendor 
 
 libvgm's unmarked integration headers, support implementation, and player code are not included. Its [license discussion](https://github.com/ValleyBell/libvgm/issues/129) reports incomplete per-module assignment; the license of an emulator source file is not extended to the surrounding framework. MAME's included OKIM6295/ADPCM files likewise retain their own BSD declarations; the complete MAME framework is not bundled.
 
-The [comparison source index](reference/README.md) maps the SDK fixtures to
+The [comparison source index](tests/reference/README.md) maps the SDK fixtures to
 the Synth and Analyzer models and their credits. For imported Native wrappers,
 headers, fixtures and MSFA overrides, find the SDK path in
-[bindings/native/reference/SOURCES.json](bindings/native/reference/SOURCES.json). Each
+[bindings/native/imported/SOURCES.json](bindings/native/imported/SOURCES.json). Each
 `sourceUrl` opens a Git revision whose file bytes match `originSha256`.
 Where the original import revision was unrecorded, this identifies a verified
 copy of the source bytes. The `adaptation` field describes the SDK changes.

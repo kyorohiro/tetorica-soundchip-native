@@ -2,7 +2,7 @@
 
 Tetorica’s [JavaScript implementation at import](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/okim6295audioengine.js) credits Mirko Buffoni, Aaron Giles and Andrew Gardner. The [upstream OKIM6295 source](https://github.com/ValleyBell/libvgm/blob/bad50c571db45b872304bdcd0603dd2214f0663e/emu/cores/okim6295.c) is pinned for inspection.
 
-[The JavaScript engine](../../reference/javascript/okim6295audioengine.js) is an adaptation of the command handling,
+[The JavaScript engine](../../tests/reference/javascript/okim6295audioengine.js) is an adaptation of the command handling,
 ADPCM decoder and VGM bank mapping in these BSD-3-Clause sources:
 
 - https://github.com/mamedev/mame/blob/9d8a6727a206fc822b8b69d67a51e6fd7dbf4d4b/src/devices/sound/okim6295.cpp

@@ -5,8 +5,8 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {createC140Playback} from '../reference/namco_pcm/c140_playback.js';
-import {createC219Playback} from '../reference/namco_pcm/c219_playback.js';
+import {createC140Playback} from './reference/namco_pcm/c140_playback.js';
+import {createC219Playback} from './reference/namco_pcm/c219_playback.js';
 
 const [directory,fixture]=process.argv.slice(2);
 assert.ok(directory && (directory!=='-' || fixture));

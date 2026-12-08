@@ -162,7 +162,7 @@ def audit_javascript_references(root, catalog, inventory):
     source_hashes = {item["path"] for component in inventory["components"] for item in component.get("files", [])}
     for identifier, record in references[0].items():
         require(record.get("format") == "javascript-es-module", f"{identifier}: invalid JavaScript reference format")
-        require(record.get("entryPoint") == f"reference/javascript/{identifier}audioengine.js",
+        require(record.get("entryPoint") == f"tests/reference/javascript/{identifier}audioengine.js",
                 f"{identifier}: invalid JavaScript entry point")
         for key in ("sourceFiles", "licenseFiles"):
             check_references(root, identifier, key, record.get(key))
@@ -173,7 +173,7 @@ def audit_javascript_references(root, catalog, inventory):
             expected = {"status": "separate-application-module", "module": "msm5205"} if identifier == "msm5205" and inventory.get("applicationAudio") else {"status": "not-ported"}
             require(record.get(backend) == expected,
                     f"{identifier}: JavaScript reference must remain {backend} not-ported or explicitly reference the separate application module")
-    package = read_json(root / "reference/javascript/package.json")
+    package = read_json(root / "tests/reference/javascript/package.json")
     require(package.get("type") == "module", "JavaScript references require a local ES module package")
 
 
@@ -348,12 +348,12 @@ def audit_catalog(root):
         require(chip.get("status") in ("source-only", "verified"), f"Unknown Native status: {chip['id']}")
     audit_application_audio(root, catalog, inventory, native)
     audit_instruments(root, catalog, inventory, native)
-    provenance = read_json(root / "bindings/native/reference/SOURCES.json")
+    provenance = read_json(root / "bindings/native/imported/SOURCES.json")
     require(provenance.get("schemaVersion") == 1 and provenance.get("entries"), "Missing Native source provenance")
     for item in provenance["entries"]:
         path = root / relative_path(item["file"])
         require(path.is_file() and digest(path) == item.get("sha256"), f"Native source provenance hash mismatch: {item['file']}")
-    native_files = {path.relative_to(root).as_posix() for path in (root / "bindings/native/reference").rglob("*")
+    native_files = {path.relative_to(root).as_posix() for path in (root / "bindings/native/imported").rglob("*")
                     if path.is_file() and path.suffix in (".c", ".cc", ".cpp", ".h", ".hpp", ".inc", ".ipp")}
     require(native_files <= {item["file"] for item in provenance["entries"]}, "Native reference source disappeared from provenance inventory")
     return catalog, inventory
@@ -817,7 +817,7 @@ def main():
             sid_fixtures[identifier] = fixture
     if not args.audit_only or args.javascript_smoke:
         require(shutil.which("node"), "JavaScript reference smoke requires Node.js 22+")
-        command(["node", root / "tests/javascript_reference_smoke.mjs", root / "reference/javascript"], root, environment)
+        command(["node", root / "tests/javascript_reference_smoke.mjs", root / "tests/reference/javascript"], root, environment)
     if args.wasm_zip and will_smoke:
         require(shutil.which("node"), "WASM ABI smoke requires Node.js")
         selected = set(wasm_manifest["artifacts"])

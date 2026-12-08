@@ -19,7 +19,7 @@ ctest --test-dir build/native -C Release --output-on-failure
 | [include/tetorica/](include/tetorica/) | Headers to include from application code |
 | [examples/](../../examples/) | Runnable hosts and WAV rendering examples |
 | [src/](src/) | SDK provider translation units and compatibility paths |
-| [reference/](reference/) | Imported Native adapters, overrides and source records |
+| [imported/](imported/) | Imported Native adapters, overrides and source records |
 | [tests/](tests/) | Native fixtures |
 
 [Per-device API reference](api.md) · [Build options and examples](../../docs/build.md) · [Standalone components](../../cores/README.md#standalone-components)

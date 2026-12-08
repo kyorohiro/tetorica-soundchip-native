@@ -2,7 +2,7 @@
 
 Tetorica’s [JavaScript implementation at import](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/msm5205audioengine.js) credits Aaron Giles, eito, cam900, Valley Bell and Mao. The [upstream MSM5205 source](https://github.com/ValleyBell/libvgm/blob/bad50c571db45b872304bdcd0603dd2214f0663e/emu/cores/msm5205.c) is pinned for inspection.
 
-The runnable [Tetorica JavaScript decoder](../../reference/javascript/msm5205audioengine.js) follows libvgm's MSM5205 model: ADPCM step table, leaky accumulator, FIFO, reset, prescaler, 3/4-bit mode and external VCLK. It does not build or link libvgm's C framework. Output masking preserves decoder progression. The JavaScript adaptation does not support MSM6585 or a second chip.
+The runnable [Tetorica JavaScript decoder](../../tests/reference/javascript/msm5205audioengine.js) follows libvgm's MSM5205 model: ADPCM step table, leaky accumulator, FIFO, reset, prescaler, 3/4-bit mode and external VCLK. It does not build or link libvgm's C framework. Output masking preserves decoder progression. The JavaScript adaptation does not support MSM6585 or a second chip.
 
 ## Included upstream source
 

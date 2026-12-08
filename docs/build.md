@@ -194,10 +194,10 @@ Each build records its compiler, input hashes, and output hashes in `build-info.
 Requirements: Node.js 22 or newer. No npm installation, audio device, or external sample ROM is required for the example.
 
 ```sh
-node reference/javascript/examples/render-adpcm.mjs build/adpcm-reference
+node tests/reference/javascript/examples/render-adpcm.mjs build/adpcm-reference
 ```
 
-The example generates MSM5205 and OKIM6295 WAV files from synthetic data. The two reference engines are unchanged copies of the Tetorica Analyzer implementations and can also be imported as ES modules. MSM5205 is also the behavioral reference for the compiled raw decoder; OKIM6295 remains a reference for a future compiled integration. See [the JavaScript reference guide](../reference/javascript/README.md) for their APIs and limitations.
+The example generates MSM5205 and OKIM6295 WAV files from synthetic data. The two reference engines are unchanged copies of the Tetorica Analyzer implementations and can also be imported as ES modules. MSM5205 is also the behavioral reference for the compiled raw decoder; OKIM6295 remains a reference for a future compiled integration. See [the JavaScript reference guide](../tests/reference/javascript/README.md) for their APIs and limitations.
 
 ## Use a release archive
 

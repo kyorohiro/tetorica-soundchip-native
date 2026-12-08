@@ -1413,7 +1413,7 @@
     {
       "id": "libvgm-msm5205",
       "sourceFiles": [
-        "reference/javascript/msm5205audioengine.js"
+        "tests/reference/javascript/msm5205audioengine.js"
       ],
       "licenseFiles": [
         "cores/libvgm-msm5205/LICENSE"
@@ -1429,7 +1429,7 @@
       ],
       "files": [
         {
-          "path": "reference/javascript/msm5205audioengine.js",
+          "path": "tests/reference/javascript/msm5205audioengine.js",
           "originPath": "web/msm5205audioengine.js",
           "sha256": "1a533692e8645764149fda07ebc0feed1a18010872fe1b27b546b3de0c82a5c5"
         },
@@ -1441,7 +1441,7 @@
         {
           "path": "cores/libvgm-msm5205/README.md",
           "originPath": "third_party/libvgm-msm5205/README.md",
-          "sha256": "126bc2f19bb1625a5b02e0b3569aea559a7924da7d463338b47f27944ef5873e",
+          "sha256": "aca6a4f516ef01548014100540889f6cd04d6ac70121d11c6db4bc5b9fbf3728",
           "originSha256": "4ae997cefdc782d583cea0587839475e0c813a189151b5e3c1bbde8e457387bd",
           "adaptation": "SDK documentation amended to describe independently pinned upstream sources, license boundaries, and omitted framework dependencies; original imported README digest retained in originSha256"
         }
@@ -1450,7 +1450,7 @@
     {
       "id": "mame-okim6295",
       "sourceFiles": [
-        "reference/javascript/okim6295audioengine.js"
+        "tests/reference/javascript/okim6295audioengine.js"
       ],
       "licenseFiles": [
         "cores/mame-okim6295/LICENSE"
@@ -1467,7 +1467,7 @@
       ],
       "files": [
         {
-          "path": "reference/javascript/okim6295audioengine.js",
+          "path": "tests/reference/javascript/okim6295audioengine.js",
           "originPath": "web/okim6295audioengine.js",
           "sha256": "31e35347376e163ba0f52948da4666bf20ac257481e84177e42c773a829f25a2"
         },
@@ -1479,7 +1479,7 @@
         {
           "path": "cores/mame-okim6295/README.md",
           "originPath": "third_party/mame-okim6295/README.md",
-          "sha256": "385feb6a5dd9bfe7a15555403945561753e19c6a5c56b7e93eca4669d9df15d3",
+          "sha256": "da0b7755f030319d39749a3dc4c62e99cf301c5ac4537a64ee5011b19e5217c2",
           "originSha256": "c4f3c0182f7cce78f053932f700695d6a1f0cf3be2c094a2df9c4f33cb601d83",
           "adaptation": "SDK documentation amended to describe independently pinned upstream sources, license boundaries, and omitted framework dependencies; original imported README digest retained in originSha256"
         }
@@ -1853,8 +1853,8 @@
         },
         {
           "path": "cores/tetorica-msm5205/README.md",
-          "sha256": "06c3b63100c2359b5f9c02cc4bb195c713d42ebd7b5348dbbfbcc332348b0630",
-          "size": 5722,
+          "sha256": "435f5d0b324021ff2eefdaae8e873c5171449f9e54201d5d5b7e6bf3b337c9c5",
+          "size": 5728,
           "originPath": "vendor/tetorica-msm5205/README.md",
           "originRepository": "https://github.com/kyorohiro/tetorica-soundchip-native",
           "originNote": "SDK-owned integration/documentation, current bytes identified by SHA-256; not an upstream byte-identical import."
@@ -2871,7 +2871,7 @@
           "sha256": "2cbdfcd254c9fc1f644f95b3f576ab3d28d86298229d2cb8887341c62cb275d2"
         },
         {
-          "path": "reference/t6w28/t6w28.mjs",
+          "path": "tests/reference/t6w28/t6w28.mjs",
           "sha256": "38cd44a8bdc1ac6bef963a59dca83a31d3161e2e3f82b97b822ed06d848bfdd6"
         },
         {
@@ -2891,7 +2891,7 @@
         "cores/tetorica-t6w28/t6w28.c",
         "cores/tetorica-t6w28/include/tetorica/t6w28.h",
         "cores/tetorica-t6w28/CMakeLists.txt",
-        "reference/t6w28/t6w28.mjs",
+        "tests/reference/t6w28/t6w28.mjs",
         "bindings/native/include/tetorica/t6w28.h"
       ]
     },
@@ -2901,8 +2901,8 @@
         "cores/tetorica-mea8000/mea8000.c",
         "cores/tetorica-mea8000/include/tetorica/mea8000.h",
         "cores/tetorica-mea8000/CMakeLists.txt",
-        "reference/mea8000/frames.js",
-        "reference/mea8000/voice.js",
+        "tests/reference/mea8000/frames.js",
+        "tests/reference/mea8000/voice.js",
         "bindings/native/include/tetorica/mea8000.h"
       ],
       "licenseFiles": [
@@ -2922,11 +2922,11 @@
           "sha256": "663e65062d6284d35de61323f4ce4e9a077c181fe6515dde627e57f81dd61325"
         },
         {
-          "path": "reference/mea8000/frames.js",
+          "path": "tests/reference/mea8000/frames.js",
           "sha256": "209b3edabdd231d3bd5a7628aaf2e5d8bfd51acb025aa106a1fe64842ba329d0"
         },
         {
-          "path": "reference/mea8000/voice.js",
+          "path": "tests/reference/mea8000/voice.js",
           "sha256": "8477f7bc5e606aa1a2e1fd433ca04b4837ebf9af901d4c456832b92ba228fd9b"
         },
         {
@@ -2949,8 +2949,8 @@
         "cores/tetorica-namco-pcm/namco_pcm.c",
         "cores/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
         "cores/tetorica-namco-pcm/CMakeLists.txt",
-        "reference/namco_pcm/c140_playback.js",
-        "reference/namco_pcm/c219_playback.js",
+        "tests/reference/namco_pcm/c140_playback.js",
+        "tests/reference/namco_pcm/c219_playback.js",
         "bindings/native/include/tetorica/namco_pcm.h"
       ],
       "licenseFiles": [
@@ -2971,11 +2971,11 @@
           "sha256": "3de3b87795d3c6e55f95d5f11702d834d97c173c756dfeefd154c805243ef880"
         },
         {
-          "path": "reference/namco_pcm/c140_playback.js",
+          "path": "tests/reference/namco_pcm/c140_playback.js",
           "sha256": "e6bb2bdc91fdd285300e21192d1c4681025217f2076384fb21b6c1f39c149589"
         },
         {
-          "path": "reference/namco_pcm/c219_playback.js",
+          "path": "tests/reference/namco_pcm/c219_playback.js",
           "sha256": "040ed1339600afc72ce86aa7cd70eb29799c67aae4b08a442d7f665e733afa06"
         },
         {
@@ -3002,7 +3002,7 @@
         "cores/tetorica-k053260/k053260.c",
         "cores/tetorica-k053260/include/tetorica/k053260.h",
         "cores/tetorica-k053260/CMakeLists.txt",
-        "reference/k053260/playback.js",
+        "tests/reference/k053260/playback.js",
         "bindings/native/include/tetorica/k053260.h"
       ],
       "licenseFiles": [
@@ -3023,7 +3023,7 @@
           "sha256": "c097c2abf97ffd6db2b657be625ef6a2c17b92a8cd9a656a540e1fac6891e75b"
         },
         {
-          "path": "reference/k053260/playback.js",
+          "path": "tests/reference/k053260/playback.js",
           "sha256": "82db7067ef8672a073e5c634586d5dfb181073d511df1daca7e4f3c138a53a8e"
         },
         {
@@ -3050,7 +3050,7 @@
         "cores/tetorica-k054539/k054539.c",
         "cores/tetorica-k054539/include/tetorica/k054539.h",
         "cores/tetorica-k054539/CMakeLists.txt",
-        "reference/k054539/playback.js",
+        "tests/reference/k054539/playback.js",
         "bindings/native/include/tetorica/k054539.h"
       ],
       "licenseFiles": [
@@ -3071,7 +3071,7 @@
           "sha256": "9c830d2526b6769882704411ad3d44febc95e7a4438daf959b6341c485634781"
         },
         {
-          "path": "reference/k054539/playback.js",
+          "path": "tests/reference/k054539/playback.js",
           "sha256": "bd341e538a1cdbc6f89750526e069534f01a18ee3822c5e83041fbc334f1e723"
         },
         {
@@ -3098,7 +3098,7 @@
         "cores/tetorica-ymz280b/ymz280b.c",
         "cores/tetorica-ymz280b/include/tetorica/ymz280b.h",
         "cores/tetorica-ymz280b/CMakeLists.txt",
-        "reference/ymz280b/playback.js",
+        "tests/reference/ymz280b/playback.js",
         "bindings/native/include/tetorica/ymz280b.h"
       ],
       "licenseFiles": [
@@ -3119,7 +3119,7 @@
           "sha256": "49392cde34de31bdff421c0f16e08baddc4c3adb03f452e4c98cf1e5b46f4637"
         },
         {
-          "path": "reference/ymz280b/playback.js",
+          "path": "tests/reference/ymz280b/playback.js",
           "sha256": "348239ce4889189896aa3090240c19c568915bdd67dd8fcae14add178ccc756a"
         },
         {
@@ -3146,7 +3146,7 @@
         "cores/tetorica-x1-010/x1_010.c",
         "cores/tetorica-x1-010/include/tetorica/x1_010.h",
         "cores/tetorica-x1-010/CMakeLists.txt",
-        "reference/x1_010/playback.js",
+        "tests/reference/x1_010/playback.js",
         "bindings/native/include/tetorica/x1_010.h"
       ],
       "licenseFiles": [
@@ -3167,7 +3167,7 @@
           "sha256": "e95cce6b0e90b48d800dba5e756dd3ae655ebf8a36baa9e60e5a17467f47e41f"
         },
         {
-          "path": "reference/x1_010/playback.js",
+          "path": "tests/reference/x1_010/playback.js",
           "sha256": "0427fa7606c9cbf942ad719b27ed51004e7686d89a8e63200666de5031ca410b"
         },
         {
@@ -3196,88 +3196,88 @@
         "cores/tetorica-mp2k/mp2k_square.c",
         "cores/tetorica-mp2k/include/tetorica/mp2k_square.h",
         "cores/tetorica-mp2k/CMakeLists.txt",
-        "reference/mp2k_pcm/pcm-mixer.mjs",
-        "reference/mp2k_pcm/fixed-1-A.bin",
-        "reference/mp2k_pcm/fixed-1-B.bin",
-        "reference/mp2k_pcm/fixed-2-A.bin",
-        "reference/mp2k_pcm/fixed-2-B.bin",
-        "reference/mp2k_pcm/fixed-3-A.bin",
-        "reference/mp2k_pcm/fixed-3-B.bin",
-        "reference/mp2k_pcm/reader-base-A.bin",
-        "reference/mp2k_pcm/reader-base-B.bin",
-        "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
-        "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
-        "reference/mp2k_pcm/reader-high-A.bin",
-        "reference/mp2k_pcm/reader-high-B.bin",
-        "reference/mp2k_pcm/reader-low-A.bin",
-        "reference/mp2k_pcm/reader-low-B.bin",
-        "reference/mp2k_pcm/reader-oneshot-short-A.bin",
-        "reference/mp2k_pcm/reader-oneshot-short-B.bin",
-        "reference/mp2k_pcm/control-drum-pan-160-A.bin",
-        "reference/mp2k_pcm/control-drum-pan-160-B.bin",
-        "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
-        "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
-        "reference/mp2k_pcm/control-held-A.bin",
-        "reference/mp2k_pcm/control-held-B.bin",
-        "reference/mp2k_pcm/control-live-gain-A.bin",
-        "reference/mp2k_pcm/control-live-gain-B.bin",
-        "reference/mp2k_pcm/control-off-attack-A.bin",
-        "reference/mp2k_pcm/control-off-attack-B.bin",
-        "reference/mp2k_pcm/control-off-decay-A.bin",
-        "reference/mp2k_pcm/control-off-decay-B.bin",
-        "reference/mp2k_pcm/control-off-sustain-A.bin",
-        "reference/mp2k_pcm/control-off-sustain-B.bin",
-        "reference/mp2k_pcm/pseudo-echo.json",
-        "reference/mp2k_pcm/allocation.json",
-        "reference/mp2k_pcm/reverb.json",
-        "reference/mp2k_pcm/squares.json",
+        "tests/reference/mp2k_pcm/pcm-mixer.mjs",
+        "tests/reference/mp2k_pcm/fixed-1-A.bin",
+        "tests/reference/mp2k_pcm/fixed-1-B.bin",
+        "tests/reference/mp2k_pcm/fixed-2-A.bin",
+        "tests/reference/mp2k_pcm/fixed-2-B.bin",
+        "tests/reference/mp2k_pcm/fixed-3-A.bin",
+        "tests/reference/mp2k_pcm/fixed-3-B.bin",
+        "tests/reference/mp2k_pcm/reader-base-A.bin",
+        "tests/reference/mp2k_pcm/reader-base-B.bin",
+        "tests/reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+        "tests/reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+        "tests/reference/mp2k_pcm/reader-high-A.bin",
+        "tests/reference/mp2k_pcm/reader-high-B.bin",
+        "tests/reference/mp2k_pcm/reader-low-A.bin",
+        "tests/reference/mp2k_pcm/reader-low-B.bin",
+        "tests/reference/mp2k_pcm/reader-oneshot-short-A.bin",
+        "tests/reference/mp2k_pcm/reader-oneshot-short-B.bin",
+        "tests/reference/mp2k_pcm/control-drum-pan-160-A.bin",
+        "tests/reference/mp2k_pcm/control-drum-pan-160-B.bin",
+        "tests/reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+        "tests/reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+        "tests/reference/mp2k_pcm/control-held-A.bin",
+        "tests/reference/mp2k_pcm/control-held-B.bin",
+        "tests/reference/mp2k_pcm/control-live-gain-A.bin",
+        "tests/reference/mp2k_pcm/control-live-gain-B.bin",
+        "tests/reference/mp2k_pcm/control-off-attack-A.bin",
+        "tests/reference/mp2k_pcm/control-off-attack-B.bin",
+        "tests/reference/mp2k_pcm/control-off-decay-A.bin",
+        "tests/reference/mp2k_pcm/control-off-decay-B.bin",
+        "tests/reference/mp2k_pcm/control-off-sustain-A.bin",
+        "tests/reference/mp2k_pcm/control-off-sustain-B.bin",
+        "tests/reference/mp2k_pcm/pseudo-echo.json",
+        "tests/reference/mp2k_pcm/allocation.json",
+        "tests/reference/mp2k_pcm/reverb.json",
+        "tests/reference/mp2k_pcm/squares.json",
         "cores/tetorica-mp2k/README.md",
         "bindings/native/include/tetorica/mp2k_pcm.h",
         "bindings/native/include/tetorica/mp2k_square.h",
-        "reference/mp2k_pcm/sweep.json",
+        "tests/reference/mp2k_pcm/sweep.json",
         "cores/tetorica-mp2k/mp2k_wave.c",
         "cores/tetorica-mp2k/include/tetorica/mp2k_wave.h",
         "cores/tetorica-mp2k/mp2k_psg_internal.h",
         "bindings/native/include/tetorica/mp2k_wave.h",
-        "reference/mp2k_pcm/wave.json",
+        "tests/reference/mp2k_pcm/wave.json",
         "cores/tetorica-mp2k/mp2k_noise.c",
         "cores/tetorica-mp2k/include/tetorica/mp2k_noise.h",
         "bindings/native/include/tetorica/mp2k_noise.h",
-        "reference/mp2k_pcm/noise.json",
+        "tests/reference/mp2k_pcm/noise.json",
         "cores/tetorica-mp2k/mp2k_tracks.c",
         "cores/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
         "bindings/native/include/tetorica/mp2k_tracks.h",
-        "reference/mp2k_pcm/tracks.json",
-        "reference/mp2k_pcm/track-wave.json",
-        "reference/mp2k_pcm/psg-priority.json",
-        "reference/mp2k_pcm/psg-players.json",
-        "reference/mp2k_pcm/pcm-players.json",
-        "reference/mp2k_pcm/pcm-groups.json",
-        "reference/mp2k_pcm/group-voices.json",
-        "reference/mp2k_pcm/track-keys.json",
-        "reference/mp2k_pcm/track-shots.json",
-        "reference/mp2k_pcm/psg-attacks.json",
-        "reference/mp2k_pcm/psg-live-gain.json",
-        "reference/mp2k_pcm/psg-bend.json",
-        "reference/mp2k_pcm/psg-lfo.json",
-        "reference/mp2k_pcm/wave-delay.json",
-        "reference/mp2k_pcm/square-noise-delay.json",
-        "reference/mp2k_pcm/transpose.json",
-        "reference/mp2k_pcm/key-split.json",
-        "reference/mp2k_pcm/drum-kit.json",
-        "reference/mp2k_pcm/psg-kit.json",
-        "reference/mp2k_pcm/note-echo.json",
-        "reference/mp2k_pcm/shared-reverb.json",
-        "reference/mp2k_pcm/track-master.json",
-        "reference/mp2k_pcm/tempo-duet.json",
-        "reference/mp2k_pcm/player-clocks.json",
-        "reference/mp2k_pcm/voice-order.json",
-        "reference/mp2k_pcm/sequence-mix.json",
-        "reference/mp2k_pcm/sequence-bend.json",
-        "reference/mp2k_pcm/sequence-lfo.json",
-        "reference/mp2k_pcm/sequence-transpose.json",
-        "reference/mp2k_pcm/sequence-priority.json",
-        "reference/mp2k_pcm/square2-priority.json"
+        "tests/reference/mp2k_pcm/tracks.json",
+        "tests/reference/mp2k_pcm/track-wave.json",
+        "tests/reference/mp2k_pcm/psg-priority.json",
+        "tests/reference/mp2k_pcm/psg-players.json",
+        "tests/reference/mp2k_pcm/pcm-players.json",
+        "tests/reference/mp2k_pcm/pcm-groups.json",
+        "tests/reference/mp2k_pcm/group-voices.json",
+        "tests/reference/mp2k_pcm/track-keys.json",
+        "tests/reference/mp2k_pcm/track-shots.json",
+        "tests/reference/mp2k_pcm/psg-attacks.json",
+        "tests/reference/mp2k_pcm/psg-live-gain.json",
+        "tests/reference/mp2k_pcm/psg-bend.json",
+        "tests/reference/mp2k_pcm/psg-lfo.json",
+        "tests/reference/mp2k_pcm/wave-delay.json",
+        "tests/reference/mp2k_pcm/square-noise-delay.json",
+        "tests/reference/mp2k_pcm/transpose.json",
+        "tests/reference/mp2k_pcm/key-split.json",
+        "tests/reference/mp2k_pcm/drum-kit.json",
+        "tests/reference/mp2k_pcm/psg-kit.json",
+        "tests/reference/mp2k_pcm/note-echo.json",
+        "tests/reference/mp2k_pcm/shared-reverb.json",
+        "tests/reference/mp2k_pcm/track-master.json",
+        "tests/reference/mp2k_pcm/tempo-duet.json",
+        "tests/reference/mp2k_pcm/player-clocks.json",
+        "tests/reference/mp2k_pcm/voice-order.json",
+        "tests/reference/mp2k_pcm/sequence-mix.json",
+        "tests/reference/mp2k_pcm/sequence-bend.json",
+        "tests/reference/mp2k_pcm/sequence-lfo.json",
+        "tests/reference/mp2k_pcm/sequence-transpose.json",
+        "tests/reference/mp2k_pcm/sequence-priority.json",
+        "tests/reference/mp2k_pcm/square2-priority.json"
       ],
       "licenseFiles": [
         "cores/tetorica-mp2k/LICENSE"
@@ -3304,143 +3304,143 @@
           "sha256": "05b2f1647f64a5ffa1adff51424d53d0c43f0409cdc593c152139638052dfd22"
         },
         {
-          "path": "reference/mp2k_pcm/pcm-mixer.mjs",
+          "path": "tests/reference/mp2k_pcm/pcm-mixer.mjs",
           "sha256": "3327ba244fdb664758caf5f1b1e850e3eef1980ea66e3d167c844c2f6970a083"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-1-A.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-1-A.bin",
           "sha256": "e164aa789b048ac29504dd038678b216a40fad2d64314e53c02596d7f085be39"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-1-B.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-1-B.bin",
           "sha256": "8e14206e3b7b58f4147a5f296aff9ebb4b9fb0974070576ba6590d2ed1807dcf"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-2-A.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-2-A.bin",
           "sha256": "0209b8a689a5ba59cb17d6eb5259df20dc8c39cb518cb3b7334c2d655decea27"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-2-B.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-2-B.bin",
           "sha256": "aa830c3f783deeccb2c4712e6c8c52d803fa736b618c1df82470e21b64833e6c"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-3-A.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-3-A.bin",
           "sha256": "d39f0220cb60e2a3cd6d374acdda2ddd93544969b4aef4baedfb434425b06684"
         },
         {
-          "path": "reference/mp2k_pcm/fixed-3-B.bin",
+          "path": "tests/reference/mp2k_pcm/fixed-3-B.bin",
           "sha256": "2a6307701333a4a1c45515af7d2154b5dd96f0c8696ff677b6750ba3e44d616c"
         },
         {
-          "path": "reference/mp2k_pcm/reader-base-A.bin",
+          "path": "tests/reference/mp2k_pcm/reader-base-A.bin",
           "sha256": "1c7fefffcdbeaa4cf48946b1089176b2e17824c2fd22046530ae90bcd2d7d713"
         },
         {
-          "path": "reference/mp2k_pcm/reader-base-B.bin",
+          "path": "tests/reference/mp2k_pcm/reader-base-B.bin",
           "sha256": "cff4358f124d1a02443bae20858f903b0f7a8829a05cb2363b60ab7f8d874a5d"
         },
         {
-          "path": "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+          "path": "tests/reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
           "sha256": "d232974b9a79472777b3aa1c0288f474f3c1f44e8e52297372a106cede99299d"
         },
         {
-          "path": "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+          "path": "tests/reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
           "sha256": "41d615df90e2d851e69a61c9e7baf345f4ec95074a2fa1efc1c555a969f51052"
         },
         {
-          "path": "reference/mp2k_pcm/reader-high-A.bin",
+          "path": "tests/reference/mp2k_pcm/reader-high-A.bin",
           "sha256": "aef1315493c94bd673b2fac26583427e139dd4873152c0b21ab4b3f0e0cf2713"
         },
         {
-          "path": "reference/mp2k_pcm/reader-high-B.bin",
+          "path": "tests/reference/mp2k_pcm/reader-high-B.bin",
           "sha256": "bca57461ba04c2b8142d15620ea31cc80228acc0839735a5dc58d5090563b7b6"
         },
         {
-          "path": "reference/mp2k_pcm/reader-low-A.bin",
+          "path": "tests/reference/mp2k_pcm/reader-low-A.bin",
           "sha256": "887163ab0fbec366cd2d59b8ba4d4224d44b19b2d3a251fd12a6546392e8bff7"
         },
         {
-          "path": "reference/mp2k_pcm/reader-low-B.bin",
+          "path": "tests/reference/mp2k_pcm/reader-low-B.bin",
           "sha256": "70ba16c61d6787bc21132cd254bb1fe306df5981dcea1360e46f684d7ea8ec96"
         },
         {
-          "path": "reference/mp2k_pcm/reader-oneshot-short-A.bin",
+          "path": "tests/reference/mp2k_pcm/reader-oneshot-short-A.bin",
           "sha256": "8916362cf45b025bbb817b24d90957c41eafec83f9d5eaf0f9d768d3e6a2ccd5"
         },
         {
-          "path": "reference/mp2k_pcm/reader-oneshot-short-B.bin",
+          "path": "tests/reference/mp2k_pcm/reader-oneshot-short-B.bin",
           "sha256": "e11ab75ef987f0c71e4db14be647619e01b3ab91c754cd9d63c10d808f46ee50"
         },
         {
-          "path": "reference/mp2k_pcm/control-drum-pan-160-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-drum-pan-160-A.bin",
           "sha256": "298ca632a828b47c1282b37e37b7fbfc0a3f5ca37df8d4682993f5f10ebed45a"
         },
         {
-          "path": "reference/mp2k_pcm/control-drum-pan-160-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-drum-pan-160-B.bin",
           "sha256": "aa9d3391a1569cef5332ac5010d1138146e61fe59e38798c99bee426d64e9faa"
         },
         {
-          "path": "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
           "sha256": "10e69d3417aef1b2cdf5bc0df5437bdfbfd9461605e989faeb8fba2570ad9292"
         },
         {
-          "path": "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
           "sha256": "d630a8c74c15b2b1ad7f6f41b234d3f71d9ab66596b3204462fc318ae1e87b13"
         },
         {
-          "path": "reference/mp2k_pcm/control-held-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-held-A.bin",
           "sha256": "dbdb98c8630a77609d3bafb5249d01096eece235c699f58720a43f75ca4cea84"
         },
         {
-          "path": "reference/mp2k_pcm/control-held-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-held-B.bin",
           "sha256": "665b9ba9cc72a4c6b1ef3f38b89090ea147374672586c8679e6dd5445e044b2b"
         },
         {
-          "path": "reference/mp2k_pcm/control-live-gain-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-live-gain-A.bin",
           "sha256": "d029c25318f5e0ece441b2e232531d9c1b88a4b29c528e422defd65c62eb1fde"
         },
         {
-          "path": "reference/mp2k_pcm/control-live-gain-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-live-gain-B.bin",
           "sha256": "1b1a38df9dc7f8d2f94013143690144f29cef0efd2963a4629a692765775f0d0"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-attack-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-attack-A.bin",
           "sha256": "13abd94760a002d6789fe90ef3f3b5a14387bfa0e2ae2fdea565119266c8fc7d"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-attack-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-attack-B.bin",
           "sha256": "87c6c0bf2b3e89bb4df646416f963aa4775aa54175c608648e5afd41f8d0cc80"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-decay-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-decay-A.bin",
           "sha256": "430971fa1acdf4ff22c94753f6c8822069ee84a9ef510ef79947b614b4bc6aa9"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-decay-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-decay-B.bin",
           "sha256": "40bbfe0133f3b5dcf7c75011528eaff831757b45f0f95d2ba62ad1bc6dd9b198"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-sustain-A.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-sustain-A.bin",
           "sha256": "04a5000b59ec12dacc6ae4fb63c34295d630b4bd984372d7e6088a71d0c615c8"
         },
         {
-          "path": "reference/mp2k_pcm/control-off-sustain-B.bin",
+          "path": "tests/reference/mp2k_pcm/control-off-sustain-B.bin",
           "sha256": "969600e45951fc71a73634f4ba279604c29fde3859bcaba38a7b7c0f2cafde50"
         },
         {
-          "path": "reference/mp2k_pcm/pseudo-echo.json",
+          "path": "tests/reference/mp2k_pcm/pseudo-echo.json",
           "sha256": "d02b14e801547120328f4bdfd9dfc23dc0e82d693ca03ae864609e8bf7bab439"
         },
         {
-          "path": "reference/mp2k_pcm/allocation.json",
+          "path": "tests/reference/mp2k_pcm/allocation.json",
           "sha256": "086e4495427b1f0bc8e5a70cc4311dd38a21db1ab7d18b883d74915706a924be"
         },
         {
-          "path": "reference/mp2k_pcm/reverb.json",
+          "path": "tests/reference/mp2k_pcm/reverb.json",
           "sha256": "9a6f4771f1f96c0ce04aca066b478d4b480b46717c13ea2b1c804e22e5e08489"
         },
         {
-          "path": "reference/mp2k_pcm/squares.json",
+          "path": "tests/reference/mp2k_pcm/squares.json",
           "sha256": "f970ec063b05a9cef48595405b0e30b953955045c68a393e3b9852e5b32a4e2a"
         },
         {
@@ -3456,7 +3456,7 @@
           "sha256": "8bfe0c0bce6774f97b706159bfe3855b5ca5def5eaf2716c8955c714dcb59fd0"
         },
         {
-          "path": "reference/mp2k_pcm/sweep.json",
+          "path": "tests/reference/mp2k_pcm/sweep.json",
           "sha256": "a9c4be9cc5c0a4b11a27b96e9d37c32aeb1a7db45e628a06a7c7d0053c08cfa1"
         },
         {
@@ -3476,7 +3476,7 @@
           "sha256": "8f514b325d1dd3c7aa5d7d2c7a037fbb0945cead6b64d68b009ec462b5780614"
         },
         {
-          "path": "reference/mp2k_pcm/wave.json",
+          "path": "tests/reference/mp2k_pcm/wave.json",
           "sha256": "ee07cf9c5dc830b98334c8636083d26a45f7f501ab555b17aa771aa4837fd137"
         },
         {
@@ -3496,7 +3496,7 @@
           "sha256": "5dd1d5554228715efd6581d70a34cb31a2e83bc5549a43176969299f5bfe083e"
         },
         {
-          "path": "reference/mp2k_pcm/noise.json",
+          "path": "tests/reference/mp2k_pcm/noise.json",
           "sha256": "dd24fe2662b26d77c412f85cf9f43dfccc2c485e773539ca04b77d85693998c5"
         },
         {
@@ -3512,23 +3512,23 @@
           "sha256": "8691faaca566c4b2d502ebe42b294b11623e5d1f40af3d02fce8639c83dc0305"
         },
         {
-          "path": "reference/mp2k_pcm/tracks.json",
+          "path": "tests/reference/mp2k_pcm/tracks.json",
           "sha256": "84ec941d6dcd62688531274b70b17aba78cf9317a86dac5c74e2527ed05c0be7"
         },
         {
-          "path": "reference/mp2k_pcm/track-wave.json",
+          "path": "tests/reference/mp2k_pcm/track-wave.json",
           "sha256": "4de1c25aa68ed107401ff34f42d2ab85336553ad0b66b9dbb9b08fae48a57eff"
         },
         {
-          "path": "reference/mp2k_pcm/psg-priority.json",
+          "path": "tests/reference/mp2k_pcm/psg-priority.json",
           "sha256": "223521b916a7b1e9d8ebd5aa70e6a60bc30aeb8ebefc72bc5a343787e2da2d91"
         },
         {
-          "path": "reference/mp2k_pcm/psg-players.json",
+          "path": "tests/reference/mp2k_pcm/psg-players.json",
           "sha256": "d38d1a0dfa40a7880d20c0976a06f22954a0ec56072b25cf8b5d2ba396e63f96"
         },
         {
-          "path": "reference/mp2k_pcm/pcm-players.json",
+          "path": "tests/reference/mp2k_pcm/pcm-players.json",
           "sha256": "6be63283d8b1f2152b617b7cbf0f4de3a393d52d99fb7045213f0ad84f873861"
         },
         {
@@ -3536,107 +3536,107 @@
           "sha256": "eaa5e930e7f8cfec1628a49be082c862c57999c7b6370f095f250c4bea6429f9"
         },
         {
-          "path": "reference/mp2k_pcm/pcm-groups.json",
+          "path": "tests/reference/mp2k_pcm/pcm-groups.json",
           "sha256": "d8f298bb699f15b50844eba1b87469c58b36c16c9f12f37aef535099aae2cc1b"
         },
         {
-          "path": "reference/mp2k_pcm/group-voices.json",
+          "path": "tests/reference/mp2k_pcm/group-voices.json",
           "sha256": "64d29ad0582c3249d8d9da2e640ef1cc277baf81d5e507f71b56aa7b3e0275b4"
         },
         {
-          "path": "reference/mp2k_pcm/track-keys.json",
+          "path": "tests/reference/mp2k_pcm/track-keys.json",
           "sha256": "866f53479f956ad7f8aa19496e6a24856788f46c3252e78d60cb7c7dbe05ebb1"
         },
         {
-          "path": "reference/mp2k_pcm/track-shots.json",
+          "path": "tests/reference/mp2k_pcm/track-shots.json",
           "sha256": "1a7ed97cac99eefeff0b6b235b52b4005f370f8b5ad043a0bfff5ad10945332c"
         },
         {
-          "path": "reference/mp2k_pcm/psg-attacks.json",
+          "path": "tests/reference/mp2k_pcm/psg-attacks.json",
           "sha256": "140dfef0acdc8ae3b9c5db5f5e3f2b90045678f14eeb38d526c480feca51cf47"
         },
         {
-          "path": "reference/mp2k_pcm/psg-live-gain.json",
+          "path": "tests/reference/mp2k_pcm/psg-live-gain.json",
           "sha256": "5d99fe953f474ffd0dd8709eca52d844b0b6f1d48300883349ec3c45624b3d09"
         },
         {
-          "path": "reference/mp2k_pcm/psg-bend.json",
+          "path": "tests/reference/mp2k_pcm/psg-bend.json",
           "sha256": "5d1c03ec16af1178860cc2e2b68c1dea52f4cbd6694cdfd14a5c7e2c23e8fccc"
         },
         {
-          "path": "reference/mp2k_pcm/psg-lfo.json",
+          "path": "tests/reference/mp2k_pcm/psg-lfo.json",
           "sha256": "1f354c18880a988bbf1e4f14c8ff72dc0e1ea93d65486bd88afb293a3da1499a"
         },
         {
-          "path": "reference/mp2k_pcm/wave-delay.json",
+          "path": "tests/reference/mp2k_pcm/wave-delay.json",
           "sha256": "7ff13d157b6ad2a6a4dac7ba19b67d8d8004faaab3981cedc14db0bec908a175"
         },
         {
-          "path": "reference/mp2k_pcm/square-noise-delay.json",
+          "path": "tests/reference/mp2k_pcm/square-noise-delay.json",
           "sha256": "d940a21eeb43ce09fee7bde776962ad95f1996cd6df29c18fa38a9edd7378641"
         },
         {
-          "path": "reference/mp2k_pcm/transpose.json",
+          "path": "tests/reference/mp2k_pcm/transpose.json",
           "sha256": "b3f26c04e663df5cff7226feff614b434ff0fd2c325933f6a29d362b275c3069"
         },
         {
-          "path": "reference/mp2k_pcm/key-split.json",
+          "path": "tests/reference/mp2k_pcm/key-split.json",
           "sha256": "4c9525f0aa55c1cc7de88445c630f0aa7d2d00f5d1585d7f358f28a15da31d0f"
         },
         {
-          "path": "reference/mp2k_pcm/drum-kit.json",
+          "path": "tests/reference/mp2k_pcm/drum-kit.json",
           "sha256": "b26b647e912151023028aeb9f6581cc14fbf7ae55bf076eea851e62b12218d80"
         },
         {
-          "path": "reference/mp2k_pcm/psg-kit.json",
+          "path": "tests/reference/mp2k_pcm/psg-kit.json",
           "sha256": "91e36b76e8fbeffc397d291f1feea2fe6254aaefb067c1695775faacbbe83f17"
         },
         {
-          "path": "reference/mp2k_pcm/note-echo.json",
+          "path": "tests/reference/mp2k_pcm/note-echo.json",
           "sha256": "069afba71db087072757a48a3ee226336754f46785859a3d568344555a40802f"
         },
         {
-          "path": "reference/mp2k_pcm/shared-reverb.json",
+          "path": "tests/reference/mp2k_pcm/shared-reverb.json",
           "sha256": "555c6558cc5f3452249f4d1baf9a4c3aac138d3bdfa23b0434a0df864d2c59fb"
         },
         {
-          "path": "reference/mp2k_pcm/track-master.json",
+          "path": "tests/reference/mp2k_pcm/track-master.json",
           "sha256": "820cd2246ec6ea870e18f84956f3d2b69fc9c2a2434aba3f4b8a4e3f2ddfeb0b"
         },
         {
-          "path": "reference/mp2k_pcm/tempo-duet.json",
+          "path": "tests/reference/mp2k_pcm/tempo-duet.json",
           "sha256": "95d06002425b4f858ba0652453ddade0db40ca3131e72f2f3ed7ae88c3fce231"
         },
         {
-          "path": "reference/mp2k_pcm/player-clocks.json",
+          "path": "tests/reference/mp2k_pcm/player-clocks.json",
           "sha256": "6a6ca29815d638b8b4a94eeabc91ecb4275e3710f4c27f186a981194d9b70860"
         },
         {
-          "path": "reference/mp2k_pcm/voice-order.json",
+          "path": "tests/reference/mp2k_pcm/voice-order.json",
           "sha256": "954ea05a48d2433e09545132b5c56aa0cdca5b704d41bc8286c35f8af6be821e"
         },
         {
-          "path": "reference/mp2k_pcm/sequence-mix.json",
+          "path": "tests/reference/mp2k_pcm/sequence-mix.json",
           "sha256": "cd7cc957099c4ffc65868b2d77519b0e1cc586f07397a8c5bb3f9f8df3338387"
         },
         {
-          "path": "reference/mp2k_pcm/sequence-bend.json",
+          "path": "tests/reference/mp2k_pcm/sequence-bend.json",
           "sha256": "bab258c209ede606abcf4049efb5f769ed885d5d533ff6ba9b7f690ad4129e02"
         },
         {
-          "path": "reference/mp2k_pcm/sequence-lfo.json",
+          "path": "tests/reference/mp2k_pcm/sequence-lfo.json",
           "sha256": "1bff910cbd052e09e909225c60c4bb7f98503a991ad4df85797be599f60d9f38"
         },
         {
-          "path": "reference/mp2k_pcm/sequence-transpose.json",
+          "path": "tests/reference/mp2k_pcm/sequence-transpose.json",
           "sha256": "149bd1715644de2ac6f7580d2d9d40754c527bf0b4352bdf7fc142583b36ac18"
         },
         {
-          "path": "reference/mp2k_pcm/sequence-priority.json",
+          "path": "tests/reference/mp2k_pcm/sequence-priority.json",
           "sha256": "aaf45be49f06f3861fceac8566fcd3c604fba84f288ddc874c20866263d02495"
         },
         {
-          "path": "reference/mp2k_pcm/square2-priority.json",
+          "path": "tests/reference/mp2k_pcm/square2-priority.json",
           "sha256": "0ae1e8db9417d8ae9aebcdd8088f732ca17c7719aca2453c8dba14901e4b4bff"
         }
       ]
@@ -5105,9 +5105,9 @@
     {
       "id": "msm5205",
       "format": "javascript-es-module",
-      "entryPoint": "reference/javascript/msm5205audioengine.js",
+      "entryPoint": "tests/reference/javascript/msm5205audioengine.js",
       "sourceFiles": [
-        "reference/javascript/msm5205audioengine.js"
+        "tests/reference/javascript/msm5205audioengine.js"
       ],
       "licenseFiles": [
         "cores/libvgm-msm5205/LICENSE"
@@ -5125,9 +5125,9 @@
     {
       "id": "okim6295",
       "format": "javascript-es-module",
-      "entryPoint": "reference/javascript/okim6295audioengine.js",
+      "entryPoint": "tests/reference/javascript/okim6295audioengine.js",
       "sourceFiles": [
-        "reference/javascript/okim6295audioengine.js"
+        "tests/reference/javascript/okim6295audioengine.js"
       ],
       "licenseFiles": [
         "cores/mame-okim6295/LICENSE"

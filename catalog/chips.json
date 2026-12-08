@@ -330,8 +330,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
-          "bindings/native/reference/tauri/native_genesis_ay8910.h",
+          "bindings/native/imported/tauri/native_genesis_ay8910.cpp",
+          "bindings/native/imported/tauri/native_genesis_ay8910.h",
           "bindings/native/include/tetorica/ay8910.hpp"
         ],
         "id": "ay8910",
@@ -342,8 +342,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
-          "bindings/native/reference/tauri/native_genesis_ay8910.h",
+          "bindings/native/imported/tauri/native_genesis_ay8910.cpp",
+          "bindings/native/imported/tauri/native_genesis_ay8910.h",
           "bindings/native/include/tetorica/ay8910.hpp"
         ],
         "status": "verified",
@@ -355,9 +355,9 @@
         "verificationScope": "Independent AY-3-8910 renderer using the pinned MAME adaptation, type 0 and legacy-normalization flag 1. Three tones, shared noise/envelope and mono output on both channels; no YM2149 type/flag selection, OPLL or machine-level mixer is provided by this target."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ay8910.cpp",
+        "bindings/native/imported/tauri/native_genesis_ay8910.h",
         "bindings/native/include/tetorica/ay8910.hpp",
-        "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
-        "bindings/native/reference/tauri/native_genesis_ay8910.h",
         "bindings/wasm/ay8910_wasm.cpp",
         "cores/mame-ay8910/ay8910.cpp",
         "cores/mame-ay8910/ay8910.h",
@@ -390,16 +390,16 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/overrides/msfa/dx7note.cc": "Apache-2.0",
-          "bindings/native/reference/overrides/msfa/env.cc": "Apache-2.0",
-          "bindings/native/reference/overrides/msfa/ringbuffer.cc": "Apache-2.0",
-          "bindings/native/reference/overrides/msfa/synth.h": "Apache-2.0",
-          "bindings/native/reference/overrides/msfa/synth_unit.cc": "Apache-2.0",
-          "bindings/native/reference/overrides/msfa/synth_unit.h": "Apache-2.0",
-          "bindings/native/reference/tauri/native_genesis_dx7.cpp": "Apache-2.0"
+          "bindings/native/imported/overrides/msfa/dx7note.cc": "Apache-2.0",
+          "bindings/native/imported/overrides/msfa/env.cc": "Apache-2.0",
+          "bindings/native/imported/overrides/msfa/ringbuffer.cc": "Apache-2.0",
+          "bindings/native/imported/overrides/msfa/synth.h": "Apache-2.0",
+          "bindings/native/imported/overrides/msfa/synth_unit.cc": "Apache-2.0",
+          "bindings/native/imported/overrides/msfa/synth_unit.h": "Apache-2.0",
+          "bindings/native/imported/tauri/native_genesis_dx7.cpp": "Apache-2.0"
         },
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_dx7.h",
+          "bindings/native/imported/tauri/native_genesis_dx7.h",
           "bindings/native/include/tetorica/dx7.hpp"
         ],
         "differencesDocument": "docs/research.md",
@@ -411,14 +411,14 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_dx7.cpp",
-          "bindings/native/reference/tauri/native_genesis_dx7.h",
-          "bindings/native/reference/overrides/msfa/dx7note.cc",
-          "bindings/native/reference/overrides/msfa/env.cc",
-          "bindings/native/reference/overrides/msfa/ringbuffer.cc",
-          "bindings/native/reference/overrides/msfa/synth.h",
-          "bindings/native/reference/overrides/msfa/synth_unit.cc",
-          "bindings/native/reference/overrides/msfa/synth_unit.h",
+          "bindings/native/imported/tauri/native_genesis_dx7.cpp",
+          "bindings/native/imported/tauri/native_genesis_dx7.h",
+          "bindings/native/imported/overrides/msfa/dx7note.cc",
+          "bindings/native/imported/overrides/msfa/env.cc",
+          "bindings/native/imported/overrides/msfa/ringbuffer.cc",
+          "bindings/native/imported/overrides/msfa/synth.h",
+          "bindings/native/imported/overrides/msfa/synth_unit.cc",
+          "bindings/native/imported/overrides/msfa/synth_unit.h",
           "bindings/native/include/tetorica/dx7.hpp"
         ],
         "status": "verified",
@@ -430,15 +430,15 @@
         "verificationScope": "Independent MSFA DX7 renderer with native_dx7_* ABI, caller-validated copied 155-byte voices, sixteen preallocated slots, protected slot allocation, identity-scoped live edits, release/kill and panic. Fixed scalar 44.1 kHz internal synthesis with integer-phase output-rate conversion; shared MSFA sources and the six selected Native overrides are assembled in the build directory. SDK Native panic amendment resets preallocated note state without allocation for clean feedback restart. Native lifecycle/allocation tests and deployed WASM PCM comparisons; no native SysEx parser, voice bank manager, device, IPC scheduler, portable snapshot or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/overrides/msfa/dx7note.cc",
+        "bindings/native/imported/overrides/msfa/env.cc",
+        "bindings/native/imported/overrides/msfa/ringbuffer.cc",
+        "bindings/native/imported/overrides/msfa/synth.h",
+        "bindings/native/imported/overrides/msfa/synth_unit.cc",
+        "bindings/native/imported/overrides/msfa/synth_unit.h",
+        "bindings/native/imported/tauri/native_genesis_dx7.cpp",
+        "bindings/native/imported/tauri/native_genesis_dx7.h",
         "bindings/native/include/tetorica/dx7.hpp",
-        "bindings/native/reference/overrides/msfa/dx7note.cc",
-        "bindings/native/reference/overrides/msfa/env.cc",
-        "bindings/native/reference/overrides/msfa/ringbuffer.cc",
-        "bindings/native/reference/overrides/msfa/synth.h",
-        "bindings/native/reference/overrides/msfa/synth_unit.cc",
-        "bindings/native/reference/overrides/msfa/synth_unit.h",
-        "bindings/native/reference/tauri/native_genesis_dx7.cpp",
-        "bindings/native/reference/tauri/native_genesis_dx7.h",
         "bindings/wasm/dx7/dx7.cc",
         "bindings/wasm/dx7/dx7.h",
         "cores/msfa/aligned_buf.h",
@@ -496,8 +496,8 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
-          "bindings/native/reference/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
+          "bindings/native/imported/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
+          "bindings/native/imported/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
           "bindings/native/include/tetorica/gameboy.hpp"
@@ -510,8 +510,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_gameboy.cpp",
-          "bindings/native/reference/tauri/native_genesis_gameboy.h",
+          "bindings/native/imported/tauri/native_genesis_gameboy.cpp",
+          "bindings/native/imported/tauri/native_genesis_gameboy.h",
           "bindings/native/include/tetorica/gameboy.hpp"
         ],
         "status": "verified",
@@ -523,9 +523,9 @@
         "verificationScope": "Independent pinned DMG APU renderer exposing native_gameboy_*: two pulse channels, wave RAM, noise, stereo routing, power, mute, clock resampling, per-channel gate stop, immediate global Stop, reset and observational state. Per-channel stop retains the outer held mix until the next source interval. Existing Native-only friend accessor is applied without changing DSP. Offline Worklet/WASM PCM comparison; no machine emulator, audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_gameboy.cpp",
+        "bindings/native/imported/tauri/native_genesis_gameboy.h",
         "bindings/native/include/tetorica/gameboy.hpp",
-        "bindings/native/reference/tauri/native_genesis_gameboy.cpp",
-        "bindings/native/reference/tauri/native_genesis_gameboy.h",
         "bindings/wasm/gameboy_apu_wasm.cpp",
         "cores/mame-gameboy/gameboy_apu.cpp",
         "cores/mame-gameboy/gameboy_apu.h",
@@ -556,8 +556,8 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
-          "bindings/native/reference/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
+          "bindings/native/imported/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
+          "bindings/native/imported/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
           "bindings/native/include/tetorica/huc6280.hpp"
@@ -570,8 +570,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_huc6280.cpp",
-          "bindings/native/reference/tauri/native_genesis_huc6280.h",
+          "bindings/native/imported/tauri/native_genesis_huc6280.cpp",
+          "bindings/native/imported/tauri/native_genesis_huc6280.h",
           "bindings/native/include/tetorica/huc6280.hpp",
           "bindings/native/include/tetorica/huc6280_state.h",
           "bindings/wasm/huc6280_wasm.cpp"
@@ -586,10 +586,10 @@
         "verificationScope": "Independent pinned HuC6280 sound renderer exposing native_huc6280_*: six audible wave/DDA sources, noise on channels 4/5, LFO, stereo, copied 32-byte waveforms, channel-selected writes, retained gate-off/Stop, mute, clock resampling, reset and observational state. The unchanged wrapper includes the shared core implementation once in its own translation unit. Offline Worklet/WASM PCM comparison and Native state/control tests; no PC Engine CPU/CD audio, device, event scheduler or playback-deadline guarantee. Local SDK 0.1.8 additionally exposes a distinct raw huc6280_* core checkpoint ABI, with explicit portable 512-byte encoding and fully validated matching-instance restoration; the older wrapper observation is not a restorable snapshot."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_huc6280.cpp",
+        "bindings/native/imported/tauri/native_genesis_huc6280.h",
         "bindings/native/include/tetorica/huc6280.hpp",
         "bindings/native/include/tetorica/huc6280_state.h",
-        "bindings/native/reference/tauri/native_genesis_huc6280.cpp",
-        "bindings/native/reference/tauri/native_genesis_huc6280.h",
         "bindings/wasm/huc6280_wasm.cpp",
         "cores/mame-huc6280/huc6280.cpp",
         "cores/mame-huc6280/huc6280.h",
@@ -624,10 +624,10 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
+          "bindings/native/imported/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
         },
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_nes.h",
+          "bindings/native/imported/tauri/native_genesis_nes.h",
           "bindings/native/include/tetorica/nes.hpp"
         ],
         "id": "nes",
@@ -639,8 +639,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_nes.cpp",
-          "bindings/native/reference/tauri/native_genesis_nes.h",
+          "bindings/native/imported/tauri/native_genesis_nes.cpp",
+          "bindings/native/imported/tauri/native_genesis_nes.h",
           "bindings/native/include/tetorica/nes.hpp"
         ],
         "status": "verified",
@@ -652,9 +652,9 @@
         "verificationScope": "Independent retained Native NES APU implementation with constructor-selected optional FDS, native_nes_* ABI, owned copied 64 KiB DMC memory, pulse/triangle/noise/DMC/FDS sources, protected host gates, mute, IRQ/state observation, clock conversion and distinct Stop/reset retention. Compiles only the Native implementation, avoiding the WASM core's duplicate exports. Offline deployed WASM/Worklet PCM comparisons and Native state/control tests; no console CPU/PPU, game ROM, audio device, event scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_nes.cpp",
+        "bindings/native/imported/tauri/native_genesis_nes.h",
         "bindings/native/include/tetorica/nes.hpp",
-        "bindings/native/reference/tauri/native_genesis_nes.cpp",
-        "bindings/native/reference/tauri/native_genesis_nes.h",
         "bindings/wasm/nesapu_wasm.cpp",
         "cores/tetorica-nes/nes_core.cpp",
         "cores/tetorica-nes/nes_core.h"
@@ -684,8 +684,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+          "bindings/native/imported/tauri/native_genesis_extra_okim6258.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_okim6258.h",
           "bindings/native/include/tetorica/okim6258.hpp"
         ],
         "id": "okim6258",
@@ -697,8 +697,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+          "bindings/native/imported/tauri/native_genesis_extra_okim6258.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_okim6258.h",
           "bindings/native/include/tetorica/okim6258.hpp"
         ],
         "status": "verified",
@@ -710,9 +710,9 @@
         "verificationScope": "Independent pinned MAME-derived OKIM6258 adapter with native_extra_okim6258_* ABI. Raw FIFO and retained immutable borrowed sample playback, low-nibble-first ADPCM, repeat/end, pan, clock/divider/rate guards, Stop/reset and observational state. Host owns and serializes sample buffers and rendering; no audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.h",
         "bindings/native/include/tetorica/okim6258.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
         "bindings/wasm/okim6258_wasm.cpp",
         "cores/mame-okim6258/okim6258.cpp",
         "cores/mame-okim6258/okim6258.h",
@@ -798,8 +798,8 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
-          "bindings/native/reference/tauri/native_genesis_pwm.h": "BSD-3-Clause",
+          "bindings/native/imported/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
+          "bindings/native/imported/tauri/native_genesis_pwm.h": "BSD-3-Clause",
           "cores/mame-32x-pwm/pwm32x_core.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
@@ -814,8 +814,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_pwm.cpp",
-          "bindings/native/reference/tauri/native_genesis_pwm.h",
+          "bindings/native/imported/tauri/native_genesis_pwm.cpp",
+          "bindings/native/imported/tauri/native_genesis_pwm.h",
           "bindings/native/include/tetorica/pwm.hpp",
           "cores/mame-32x-pwm/pwm32x_core.h",
           "bindings/wasm/pwm32x_core.h"
@@ -830,9 +830,9 @@
         "verificationScope": "Independent fixed duty/gain-1 32X PWM renderer with native_pwm_* ABI, three-entry stereo FIFOs, routing, timer/cycle/clock state, immediate global Stop, reset and observational snapshots. Nonzero 64-bit host tags support FIFO/latch ownership and source cancellation without changing synthesis; tag zero is ordinary primary traffic. Native control/ownership tests plus offline JavaScript and deployed Worklet/WASM PCM comparisons. Direct-core configuration-only tests do not add public gain/mode/mute setters. No 32X CPU, audio device, host queue, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_pwm.cpp",
+        "bindings/native/imported/tauri/native_genesis_pwm.h",
         "bindings/native/include/tetorica/pwm.hpp",
-        "bindings/native/reference/tauri/native_genesis_pwm.cpp",
-        "bindings/native/reference/tauri/native_genesis_pwm.h",
         "bindings/wasm/pwm32x_core.h",
         "bindings/wasm/pwm32x_wasm.cpp",
         "cores/mame-32x-pwm/pwm32x_core.h",
@@ -863,12 +863,12 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
+          "bindings/native/imported/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
-          "bindings/native/reference/tauri/native_genesis_rf5c164.h",
-          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+          "bindings/native/imported/tauri/native_genesis_rf5c164.cpp",
+          "bindings/native/imported/tauri/native_genesis_rf5c164.h",
+          "bindings/native/imported/tauri/native_genesis_extra_rf5c164.h",
           "bindings/native/include/tetorica/rf5c164.hpp"
         ],
         "id": "rf5c164",
@@ -880,10 +880,10 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
-          "bindings/native/reference/tauri/native_genesis_rf5c164.h",
-          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+          "bindings/native/imported/tauri/native_genesis_rf5c164.cpp",
+          "bindings/native/imported/tauri/native_genesis_rf5c164.h",
+          "bindings/native/imported/tauri/native_genesis_extra_rf5c164.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_rf5c164.h",
           "bindings/native/include/tetorica/rf5c164.hpp"
         ],
         "status": "verified",
@@ -895,11 +895,11 @@
         "verificationScope": "Independent primary and additional RF5C164 APIs with eight PCM voices, owned 64 KiB RAM, banked writes/absolute uploads, loop markers and clock resampling. Common-operation PCM comparison plus additional Worklet/WASM state/position/RAM parity and source-scoped cancellation; primary validation/read/Stop API differs. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.h",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.cpp",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.h",
         "bindings/native/include/tetorica/rf5c164.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
-        "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
-        "bindings/native/reference/tauri/native_genesis_rf5c164.h",
         "bindings/wasm/rf5c164_wasm.cpp",
         "cores/mame-rf5c164/rf5c164.cpp",
         "cores/mame-rf5c164/rf5c164.h",
@@ -932,9 +932,9 @@
           "cores/tetorica_sega_psg/segapsg.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_psg.h",
-          "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
-          "bindings/native/reference/tauri/native_genesis_game_gear.h",
+          "bindings/native/imported/tauri/native_genesis_psg.h",
+          "bindings/native/imported/tauri/native_genesis_game_gear.cpp",
+          "bindings/native/imported/tauri/native_genesis_game_gear.h",
           "bindings/native/include/tetorica/segapsg.hpp"
         ],
         "id": "segapsg",
@@ -945,9 +945,9 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them. The independent Sega PSG core is separately identified under cores/tetorica_sega_psg with explicit BSD-3-Clause headers and hardware-documentation credit.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_psg.h",
-          "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
-          "bindings/native/reference/tauri/native_genesis_game_gear.h",
+          "bindings/native/imported/tauri/native_genesis_psg.h",
+          "bindings/native/imported/tauri/native_genesis_game_gear.cpp",
+          "bindings/native/imported/tauri/native_genesis_game_gear.h",
           "bindings/native/include/tetorica/segapsg.hpp",
           "cores/ymfm/chip_state.h",
           "cores/tetorica_sega_psg/segapsg.cpp",
@@ -962,10 +962,10 @@
         "verificationScope": "Sega PSG only, preserving the native_game_gear_* C ABI; three tones, noise and Game Gear stereo routing. No Genesis FM or Master System OPLL core is constructed by this target."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_game_gear.cpp",
+        "bindings/native/imported/tauri/native_genesis_game_gear.h",
+        "bindings/native/imported/tauri/native_genesis_psg.h",
         "bindings/native/include/tetorica/segapsg.hpp",
-        "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
-        "bindings/native/reference/tauri/native_genesis_game_gear.h",
-        "bindings/native/reference/tauri/native_genesis_psg.h",
         "bindings/wasm/segapsg_wasm.cpp",
         "cores/tetorica_sega_psg/segapsg.cpp",
         "cores/tetorica_sega_psg/segapsg.h",
@@ -997,8 +997,8 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
-          "bindings/native/reference/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
+          "bindings/native/imported/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
+          "bindings/native/imported/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
           "bindings/native/include/tetorica/snes.hpp"
@@ -1011,8 +1011,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_snes.cpp",
-          "bindings/native/reference/tauri/native_genesis_snes.h",
+          "bindings/native/imported/tauri/native_genesis_snes.cpp",
+          "bindings/native/imported/tauri/native_genesis_snes.h",
           "bindings/native/include/tetorica/snes.hpp"
         ],
         "status": "verified",
@@ -1025,9 +1025,9 @@
         "verificationScope": "Independent accurate eight-voice S-DSP instrument with native_snes_* ABI, copied owned 64 KiB RAM, stable read-only RAM views, DSP registers and protected KON/KOFF, Stop/reset and observational 152-byte state. Fixed 32 kHz source with integer-phase output-rate interpolation. Caller-validated timelines borrow immutable initial RAM/DSP and ordered event tuples for replay. Stop retains authored settings and RAM, so stored echo can remain audible; reset clears RAM. Native lifecycle and zero-allocation controls/rendering tests plus actual WASM/Worklet PCM comparisons; no SPC700 CPU, SPC-file loader, audio device, IPC scheduler, portable save state or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_snes.cpp",
+        "bindings/native/imported/tauri/native_genesis_snes.h",
         "bindings/native/include/tetorica/snes.hpp",
-        "bindings/native/reference/tauri/native_genesis_snes.cpp",
-        "bindings/native/reference/tauri/native_genesis_snes.h",
         "bindings/wasm/spc_wasm.cpp",
         "cores/snes-spc/snes_spc/SNES_SPC.cpp",
         "cores/snes-spc/snes_spc/SNES_SPC.h",
@@ -1073,8 +1073,8 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
-          "bindings/native/reference/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
+          "bindings/native/imported/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
+          "bindings/native/imported/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
           "bindings/native/include/tetorica/spc.hpp"
@@ -1087,8 +1087,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_spc.cpp",
-          "bindings/native/reference/tauri/native_genesis_spc.h",
+          "bindings/native/imported/tauri/native_genesis_spc.cpp",
+          "bindings/native/imported/tauri/native_genesis_spc.h",
           "bindings/native/include/tetorica/spc.hpp"
         ],
         "status": "verified",
@@ -1100,9 +1100,9 @@
         "verificationScope": "Independent SPC700 and accurate S-DSP player with native_spc_* ABI, copied SPC files, control-only load and incremental seek blocks up to 16000 native frames, pause/resume, future-source mute, snapshots and fixed-capacity borrowed raw DSP events with overflow accounting. Fixed 32 kHz synthesis, 128-native-frame lookahead and integer-phase output interpolation. Load failures latch an error until successful reload; hosts retain original file bytes and prepare cores for Stop or absolute seeks outside rendering. Native lifecycle/allocation tests and deployed Worklet/WASM PCM, selected-state, RAM-hash, DSP-register and ordered-event comparisons; no complete IPL ROM, metadata end/fade, host lifetime queue, device, portable checkpoint or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_spc.cpp",
+        "bindings/native/imported/tauri/native_genesis_spc.h",
         "bindings/native/include/tetorica/spc.hpp",
-        "bindings/native/reference/tauri/native_genesis_spc.cpp",
-        "bindings/native/reference/tauri/native_genesis_spc.h",
         "bindings/wasm/spc_wasm.cpp",
         "cores/snes-spc/snes_spc/SNES_SPC.cpp",
         "cores/snes-spc/snes_spc/SNES_SPC.h",
@@ -1203,11 +1203,11 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/y8950.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -1220,11 +1220,11 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/y8950.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -1240,13 +1240,13 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/y8950.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
         "bindings/native/src/ymfm_opl_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/y8950_wasm.cpp",
@@ -1302,8 +1302,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2151.h",
+          "bindings/native/imported/tauri/native_genesis_ym2151.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2151.h",
           "bindings/native/include/tetorica/ym2151.hpp",
           "bindings/native/src/ymfm_opm_provider.cpp"
         ],
@@ -1315,8 +1315,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2151.h",
+          "bindings/native/imported/tauri/native_genesis_ym2151.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2151.h",
           "bindings/native/include/tetorica/ym2151.hpp",
           "bindings/native/src/ymfm_opm_provider.cpp"
         ],
@@ -1329,9 +1329,9 @@
         "verificationScope": "ymfm OPM only, with explicit Native OPM template definitions; X68000 OKIM6258 and host audio are outside this target"
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ym2151.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2151.h",
         "bindings/native/include/tetorica/ym2151.hpp",
-        "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2151.h",
         "bindings/native/src/ymfm_opm_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2151_wasm.cpp",
@@ -1387,8 +1387,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2203.h",
+          "bindings/native/imported/tauri/native_genesis_ym2203.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2203.h",
           "bindings/native/include/tetorica/ym2203.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1400,8 +1400,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2203.h",
+          "bindings/native/imported/tauri/native_genesis_ym2203.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2203.h",
           "bindings/native/include/tetorica/ym2203.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1414,9 +1414,9 @@
         "verificationScope": "Independent ymfm YM2203 FM/SSG renderer, primary and additional constructor profiles. Three FM and three SSG voices, prescalers, timers/CSM and mono output on both channels; no YM2608 rhythm, ADPCM memory or host audio device is provided by this target."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ym2203.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2203.h",
         "bindings/native/include/tetorica/ym2203.hpp",
-        "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2203.h",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2203_wasm.cpp",
@@ -1472,9 +1472,9 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2413.h",
-          "bindings/native/reference/tauri/native_genesis_opll.h",
+          "bindings/native/imported/tauri/native_genesis_ym2413.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2413.h",
+          "bindings/native/imported/tauri/native_genesis_opll.h",
           "bindings/native/include/tetorica/ym2413.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
         ],
@@ -1486,9 +1486,9 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2413.h",
-          "bindings/native/reference/tauri/native_genesis_opll.h",
+          "bindings/native/imported/tauri/native_genesis_ym2413.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2413.h",
+          "bindings/native/imported/tauri/native_genesis_opll.h",
           "bindings/native/include/tetorica/ym2413.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
         ],
@@ -1501,10 +1501,10 @@
         "verificationScope": "Independent OPLL renderer with nine melodic channels or six melodic channels plus five aliased rhythm voices, and explicit Native OPL template definitions. The older machine-level native_genesis_opll.h remains a reference; no Sega PSG or AY core is constructed by this target."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_opll.h",
+        "bindings/native/imported/tauri/native_genesis_ym2413.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2413.h",
         "bindings/native/include/tetorica/ym2413.hpp",
-        "bindings/native/reference/tauri/native_genesis_opll.h",
-        "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2413.h",
         "bindings/native/src/ymfm_opl_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2413_wasm.cpp",
@@ -1560,8 +1560,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2608.h",
+          "bindings/native/imported/tauri/native_genesis_ym2608.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2608.h",
           "bindings/native/include/tetorica/ym2608.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1573,8 +1573,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2608.h",
+          "bindings/native/imported/tauri/native_genesis_ym2608.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2608.h",
           "bindings/native/include/tetorica/ym2608.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1587,9 +1587,9 @@
         "verificationScope": "Independent ymfm YM2608 renderer, primary and additional constructor profiles. Six FM, three SSG and six rhythm voices, ADPCM-B, bounded ROM/RAM transfers, timers/CSM, Stop/reset and observational state; no hardware ROM, host audio device or playback-deadline guarantee is provided by this target."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ym2608.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2608.h",
         "bindings/native/include/tetorica/ym2608.hpp",
-        "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2608.h",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2608_wasm.cpp",
@@ -1645,8 +1645,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.h",
           "bindings/native/include/tetorica/ym2610.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1658,8 +1658,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.h",
           "bindings/native/include/tetorica/ym2610.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1672,9 +1672,9 @@
         "verificationScope": "Common ymfm YM2610/YM2610B renderer with immutable four-FM/six-FM selection, primary and additional profiles, SSG, ADPCM-A/B and separate ROM banks. Primary owns dense 16 MiB banks; additional instances borrow externally owned immutable 64 KiB pages. Offline PCM, memory lifetime/bounds, cancellation, Stop/reset and observation checks; no host queue, audio device or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610.hpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2610b_wasm.cpp",
@@ -1730,8 +1730,8 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.h",
           "bindings/native/include/tetorica/ym2610b.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1743,8 +1743,8 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2610b.h",
           "bindings/native/include/tetorica/ym2610b.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp"
         ],
@@ -1757,9 +1757,9 @@
         "verificationScope": "Common ymfm YM2610/YM2610B renderer with immutable four-FM/six-FM selection, primary and additional profiles, SSG, ADPCM-A/B and separate ROM banks. Primary owns dense 16 MiB banks; additional instances borrow externally owned immutable 64 KiB pages. Offline PCM, memory lifetime/bounds, cancellation, Stop/reset and observation checks; no host queue, audio device or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610b.hpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym2610b_wasm.cpp",
@@ -1824,9 +1824,9 @@
               "cores/nuked-opn2/LICENSE"
             ],
             "sourceFiles": [
-              "bindings/native/reference/tauri/native_genesis_nuked.cpp",
-              "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
-              "bindings/native/reference/tauri/native_genesis_ym2612.h",
+              "bindings/native/imported/tauri/native_genesis_nuked.cpp",
+              "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc",
+              "bindings/native/imported/tauri/native_genesis_ym2612.h",
               "cores/nuked-opn2/ym3438.c",
               "cores/nuked-opn2/ym3438.h",
               "bindings/wasm/nuked_opn2_wasm.c"
@@ -1845,12 +1845,12 @@
           "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "bindings/native/reference/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
-          "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
+          "bindings/native/imported/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
+          "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2612.h",
+          "bindings/native/imported/tauri/native_genesis_ym2612.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2612.h",
           "bindings/native/include/tetorica/ym2612.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp",
           "bindings/native/include/tetorica/nuked_ym2612.hpp"
@@ -1864,10 +1864,10 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
-          "bindings/native/reference/tauri/native_genesis_ym2612.h",
-          "bindings/native/reference/tauri/native_genesis_nuked.cpp",
-          "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
+          "bindings/native/imported/tauri/native_genesis_ym2612.cpp",
+          "bindings/native/imported/tauri/native_genesis_ym2612.h",
+          "bindings/native/imported/tauri/native_genesis_nuked.cpp",
+          "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc",
           "bindings/native/include/tetorica/ym2612.hpp",
           "bindings/native/src/ymfm_opn_provider.cpp",
           "bindings/native/include/tetorica/nuked_ym2612.hpp"
@@ -1881,12 +1881,12 @@
         "verificationScope": "Default ymfm engine with explicit Native OPN template definitions; alternative Nuked engine has its own independently linked target and raw/native ABIs."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_nuked.cpp",
+        "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc",
+        "bindings/native/imported/tauri/native_genesis_ym2612.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2612.h",
         "bindings/native/include/tetorica/nuked_ym2612.hpp",
         "bindings/native/include/tetorica/ym2612.hpp",
-        "bindings/native/reference/tauri/native_genesis_nuked.cpp",
-        "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
-        "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2612.h",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/wasm/nuked_opn2_wasm.c",
         "bindings/wasm/opn_state.h",
@@ -1950,11 +1950,11 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ym3526.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -1967,11 +1967,11 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ym3526.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -1986,13 +1986,13 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3526.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
         "bindings/native/src/ymfm_opl_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym3526_wasm.cpp",
@@ -2048,11 +2048,11 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ym3812.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -2065,11 +2065,11 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ym3812.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -2084,13 +2084,13 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3812.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
         "bindings/native/src/ymfm_opl_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ym3812_wasm.cpp",
@@ -2146,11 +2146,11 @@
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ymf262.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -2163,11 +2163,11 @@
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "bindings/native/reference/tauri/native_genesis_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_opl.h",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/imported/tauri/native_genesis_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_opl.h",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+          "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
           "bindings/native/include/tetorica/opl.hpp",
           "bindings/native/include/tetorica/ymf262.hpp",
           "bindings/native/src/ymfm_opl_provider.cpp"
@@ -2182,13 +2182,13 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ymf262.hpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
         "bindings/native/src/ymfm_opl_provider.cpp",
         "bindings/wasm/opn_state.h",
         "bindings/wasm/ymf262_wasm.cpp",
@@ -2583,7 +2583,7 @@
         "tests": [
           "bindings/native/tests/t6w28_fixture.c",
           "tests/t6w28_parity.mjs",
-          "reference/t6w28/t6w28.mjs"
+          "tests/reference/t6w28/t6w28.mjs"
         ],
         "verificationScope": "Stereo float32 parity with the Tetorica application model, two register ports, three tones and noise."
       },
@@ -2632,8 +2632,8 @@
         "tests": [
           "bindings/native/tests/mea8000_fixture.c",
           "tests/mea8000_parity.mjs",
-          "reference/mea8000/frames.js",
-          "reference/mea8000/voice.js"
+          "tests/reference/mea8000/frames.js",
+          "tests/reference/mea8000/voice.js"
         ],
         "verificationScope": "8 kHz mono JS voice model, frame transitions and seeded noise. No hardware bus or host resampling."
       },
@@ -2684,8 +2684,8 @@
         "tests": [
           "bindings/native/tests/namco_pcm_fixture.c",
           "tests/namco_pcm_parity.mjs",
-          "reference/namco_pcm/c140_playback.js",
-          "reference/namco_pcm/c219_playback.js"
+          "tests/reference/namco_pcm/c140_playback.js",
+          "tests/reference/namco_pcm/c219_playback.js"
         ],
         "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
       },
@@ -2737,7 +2737,7 @@
           "bindings/native/tests/k053260_fixture.c",
           "tests/k053260_parity.mjs",
           "tests/konami_pcm_compare.mjs",
-          "reference/k053260/playback.js"
+          "tests/reference/k053260/playback.js"
         ],
         "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
       },
@@ -2789,7 +2789,7 @@
           "bindings/native/tests/k054539_fixture.c",
           "tests/k054539_parity.mjs",
           "tests/konami_pcm_compare.mjs",
-          "reference/k054539/playback.js"
+          "tests/reference/k054539/playback.js"
         ],
         "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
       },
@@ -2841,7 +2841,7 @@
           "bindings/native/tests/ymz280b_fixture.c",
           "tests/ymz280b_parity.mjs",
           "tests/konami_pcm_compare.mjs",
-          "reference/ymz280b/playback.js"
+          "tests/reference/ymz280b/playback.js"
         ],
         "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
       },
@@ -2893,7 +2893,7 @@
           "bindings/native/tests/x1_010_fixture.c",
           "tests/x1_010_parity.mjs",
           "tests/konami_pcm_compare.mjs",
-          "reference/x1_010/playback.js"
+          "tests/reference/x1_010/playback.js"
         ],
         "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
       },
@@ -2955,52 +2955,52 @@
         "tests": [
           "bindings/native/tests/mp2k_pcm_fixture.c",
           "tests/mp2k_pcm_parity.mjs",
-          "reference/mp2k_pcm/pcm-mixer.mjs",
-          "reference/mp2k_pcm/fixed-1-A.bin",
-          "reference/mp2k_pcm/fixed-1-B.bin",
-          "reference/mp2k_pcm/fixed-2-A.bin",
-          "reference/mp2k_pcm/fixed-2-B.bin",
-          "reference/mp2k_pcm/fixed-3-A.bin",
-          "reference/mp2k_pcm/fixed-3-B.bin",
-          "reference/mp2k_pcm/reader-base-A.bin",
-          "reference/mp2k_pcm/reader-base-B.bin",
-          "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
-          "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
-          "reference/mp2k_pcm/reader-high-A.bin",
-          "reference/mp2k_pcm/reader-high-B.bin",
-          "reference/mp2k_pcm/reader-low-A.bin",
-          "reference/mp2k_pcm/reader-low-B.bin",
-          "reference/mp2k_pcm/reader-oneshot-short-A.bin",
-          "reference/mp2k_pcm/reader-oneshot-short-B.bin",
-          "reference/mp2k_pcm/control-drum-pan-160-A.bin",
-          "reference/mp2k_pcm/control-drum-pan-160-B.bin",
-          "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
-          "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
-          "reference/mp2k_pcm/control-held-A.bin",
-          "reference/mp2k_pcm/control-held-B.bin",
-          "reference/mp2k_pcm/control-live-gain-A.bin",
-          "reference/mp2k_pcm/control-live-gain-B.bin",
-          "reference/mp2k_pcm/control-off-attack-A.bin",
-          "reference/mp2k_pcm/control-off-attack-B.bin",
-          "reference/mp2k_pcm/control-off-decay-A.bin",
-          "reference/mp2k_pcm/control-off-decay-B.bin",
-          "reference/mp2k_pcm/control-off-sustain-A.bin",
-          "reference/mp2k_pcm/control-off-sustain-B.bin",
-          "reference/mp2k_pcm/pseudo-echo.json",
-          "reference/mp2k_pcm/allocation.json",
-          "reference/mp2k_pcm/reverb.json",
-          "reference/mp2k_pcm/squares.json",
-          "reference/mp2k_pcm/sweep.json",
-          "reference/mp2k_pcm/wave.json",
-          "reference/mp2k_pcm/noise.json",
-          "reference/mp2k_pcm/tracks.json",
-          "reference/mp2k_pcm/track-wave.json",
-          "reference/mp2k_pcm/psg-priority.json",
-          "reference/mp2k_pcm/psg-players.json",
-          "reference/mp2k_pcm/pcm-players.json",
-          "reference/mp2k_pcm/pcm-groups.json",
-          "reference/mp2k_pcm/group-voices.json",
-          "reference/mp2k_pcm/track-keys.json"
+          "tests/reference/mp2k_pcm/pcm-mixer.mjs",
+          "tests/reference/mp2k_pcm/fixed-1-A.bin",
+          "tests/reference/mp2k_pcm/fixed-1-B.bin",
+          "tests/reference/mp2k_pcm/fixed-2-A.bin",
+          "tests/reference/mp2k_pcm/fixed-2-B.bin",
+          "tests/reference/mp2k_pcm/fixed-3-A.bin",
+          "tests/reference/mp2k_pcm/fixed-3-B.bin",
+          "tests/reference/mp2k_pcm/reader-base-A.bin",
+          "tests/reference/mp2k_pcm/reader-base-B.bin",
+          "tests/reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+          "tests/reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+          "tests/reference/mp2k_pcm/reader-high-A.bin",
+          "tests/reference/mp2k_pcm/reader-high-B.bin",
+          "tests/reference/mp2k_pcm/reader-low-A.bin",
+          "tests/reference/mp2k_pcm/reader-low-B.bin",
+          "tests/reference/mp2k_pcm/reader-oneshot-short-A.bin",
+          "tests/reference/mp2k_pcm/reader-oneshot-short-B.bin",
+          "tests/reference/mp2k_pcm/control-drum-pan-160-A.bin",
+          "tests/reference/mp2k_pcm/control-drum-pan-160-B.bin",
+          "tests/reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+          "tests/reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+          "tests/reference/mp2k_pcm/control-held-A.bin",
+          "tests/reference/mp2k_pcm/control-held-B.bin",
+          "tests/reference/mp2k_pcm/control-live-gain-A.bin",
+          "tests/reference/mp2k_pcm/control-live-gain-B.bin",
+          "tests/reference/mp2k_pcm/control-off-attack-A.bin",
+          "tests/reference/mp2k_pcm/control-off-attack-B.bin",
+          "tests/reference/mp2k_pcm/control-off-decay-A.bin",
+          "tests/reference/mp2k_pcm/control-off-decay-B.bin",
+          "tests/reference/mp2k_pcm/control-off-sustain-A.bin",
+          "tests/reference/mp2k_pcm/control-off-sustain-B.bin",
+          "tests/reference/mp2k_pcm/pseudo-echo.json",
+          "tests/reference/mp2k_pcm/allocation.json",
+          "tests/reference/mp2k_pcm/reverb.json",
+          "tests/reference/mp2k_pcm/squares.json",
+          "tests/reference/mp2k_pcm/sweep.json",
+          "tests/reference/mp2k_pcm/wave.json",
+          "tests/reference/mp2k_pcm/noise.json",
+          "tests/reference/mp2k_pcm/tracks.json",
+          "tests/reference/mp2k_pcm/track-wave.json",
+          "tests/reference/mp2k_pcm/psg-priority.json",
+          "tests/reference/mp2k_pcm/psg-players.json",
+          "tests/reference/mp2k_pcm/pcm-players.json",
+          "tests/reference/mp2k_pcm/pcm-groups.json",
+          "tests/reference/mp2k_pcm/group-voices.json",
+          "tests/reference/mp2k_pcm/track-keys.json"
         ],
         "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams. Wave RAM, note gates, NR32 envelopes and mono rendering compared across 58 Klonoa and Guilty Gear traces. Noise key mappings and 60 width, gate and envelope captures on the same two images. Two mixed-track PCM and Square 2 to Noise program-switch traces. Two mixed-track Square 1 sweep and Wave program-change captures with repeated and replaced waveforms. PSG admission and release ownership across 96 AKLE single-player conflicts. Two-player PSG ownership and release checked in 192 AKLE captures. Two-player PCM ownership and both FIFOs checked in 18 AKLE captures. Separate song voice groups checked in 18 AKLE PCM captures. PCM/PSG group coexistence and PSG conflict register writes checked in 32 AKLE captures. Track note-on pitch and fixed percussion checked at six keys on AKLE. Held PCM bend and bend-range changes with simultaneous fixed percussion checked against 21,504 additional FIFO bytes. Track one-shot ends and slot reuse checked against 12 AKLE captures. PCM vibrato, overlap and bend verified against six additional AKLE captures. Track gain and per-note velocity checked against three AKLE FIFO captures. PSG note-on gain and route verified at 2048 retriggers. Live PSG gain, routing and triggers checked over 24 AKLE register captures. Track PSG bends checked against 4860 AKLE updates. PSG vibrato and bend together checked across 1536 AKLE updates. PSG LFODL operands compared across 128 AKLE captures for all four voices. Live KEYSH/TUNE checked across five AKLE PCM and Wave captures. Voice Group key splits checked in eight AKLE captures. Drum-kit PCM mapped pitches and input-key releases checked in three AKLE captures. Per-key PCM pan combined with live track pan checked in four additional AKLE captures. PSG drum note replacement, pitch, triggers and routing checked in 16 AKLE captures. Per-note PCM pseudo echo checked in five AKLE captures, including two same-tick SDK event orderings. Shared reverb across two players checked against four AKLE captures through both direct and sequenced depth changes. Direct and sequenced PCM master, live pan and release with and without reverb checked in four AKLE captures. Tick scheduling checked against AKLE for a held PCM note and two Square 2 notes at three tempos. Independent BGM and effect clocks compared with two AKLE solo controls and simultaneous playback. Same-tick VOICE and note-on ordering checked against two AKLE captures. Sequenced track volume and pan checked across four mixed PCM and Square 2 captures. Sequenced pitch bend and range compared across six AKLE pitched/fixed PCM and Square 2 captures. Sequenced vibrato across PCM and Square 2 compared with four AKLE captures. Sequenced KEYSH/TUNE and original-key releases compared across six AKLE captures. Track priority at PCM admission compared across seven AKLE captures. Sequenced Square 2 priority, player order and same-key releases checked across eight AKLE captures."
       },
@@ -3032,7 +3032,7 @@
   ],
   "javascriptReferences": [
     {
-      "entryPoint": "reference/javascript/msm5205audioengine.js",
+      "entryPoint": "tests/reference/javascript/msm5205audioengine.js",
       "format": "javascript-es-module",
       "id": "msm5205",
       "licenseFiles": [
@@ -3044,7 +3044,7 @@
       },
       "provenanceStatus": "imported-reference-source; unchanged from the Tetorica JavaScript implementation",
       "sourceFiles": [
-        "reference/javascript/msm5205audioengine.js"
+        "tests/reference/javascript/msm5205audioengine.js"
       ],
       "wasm": {
         "module": "msm5205",
@@ -3052,7 +3052,7 @@
       }
     },
     {
-      "entryPoint": "reference/javascript/okim6295audioengine.js",
+      "entryPoint": "tests/reference/javascript/okim6295audioengine.js",
       "format": "javascript-es-module",
       "id": "okim6295",
       "licenseFiles": [
@@ -3063,7 +3063,7 @@
       },
       "provenanceStatus": "imported-reference-source; unchanged from the Tetorica JavaScript implementation",
       "sourceFiles": [
-        "reference/javascript/okim6295audioengine.js"
+        "tests/reference/javascript/okim6295audioengine.js"
       ],
       "wasm": {
         "status": "not-ported"

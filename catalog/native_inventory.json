@@ -10,10 +10,10 @@
     {
       "id": "ym2612",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2612.h",
-        "bindings/native/reference/tauri/native_genesis_nuked.cpp",
-        "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
+        "bindings/native/imported/tauri/native_genesis_ym2612.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2612.h",
+        "bindings/native/imported/tauri/native_genesis_nuked.cpp",
+        "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc",
         "bindings/native/include/tetorica/ym2612.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/native/include/tetorica/nuked_ym2612.hpp"
@@ -33,12 +33,12 @@
         "cores/ymfm/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
-        "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
+        "bindings/native/imported/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
+        "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
       },
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2612.h",
+        "bindings/native/imported/tauri/native_genesis_ym2612.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2612.h",
         "bindings/native/include/tetorica/ym2612.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp",
         "bindings/native/include/tetorica/nuked_ym2612.hpp"
@@ -55,9 +55,9 @@
           "alias": "tetorica::nuked_ym2612",
           "header": "bindings/native/include/tetorica/nuked_ym2612.hpp",
           "sourceFiles": [
-            "bindings/native/reference/tauri/native_genesis_nuked.cpp",
-            "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
-            "bindings/native/reference/tauri/native_genesis_ym2612.h",
+            "bindings/native/imported/tauri/native_genesis_nuked.cpp",
+            "bindings/native/imported/tauri/native_genesis_nuked_ym2612.inc",
+            "bindings/native/imported/tauri/native_genesis_ym2612.h",
             "cores/nuked-opn2/ym3438.c",
             "cores/nuked-opn2/ym3438.h",
             "bindings/wasm/nuked_opn2_wasm.c"
@@ -77,8 +77,8 @@
     {
       "id": "ym2203",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2203.h",
+        "bindings/native/imported/tauri/native_genesis_ym2203.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2203.h",
         "bindings/native/include/tetorica/ym2203.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -97,8 +97,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2203.h",
+        "bindings/native/imported/tauri/native_genesis_ym2203.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2203.h",
         "bindings/native/include/tetorica/ym2203.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -110,8 +110,8 @@
     {
       "id": "ym2610",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -125,8 +125,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -143,8 +143,8 @@
     {
       "id": "ym2610b",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610b.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -158,8 +158,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2610b.h",
         "bindings/native/include/tetorica/ym2610b.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -176,10 +176,10 @@
     {
       "id": "rf5c164",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
-        "bindings/native/reference/tauri/native_genesis_rf5c164.h",
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.cpp",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.h",
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.h",
         "bindings/native/include/tetorica/rf5c164.hpp"
       ],
       "status": "verified",
@@ -192,12 +192,12 @@
         "cores/ymfm/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
-        "bindings/native/reference/tauri/native_genesis_rf5c164.h",
-        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.cpp",
+        "bindings/native/imported/tauri/native_genesis_rf5c164.h",
+        "bindings/native/imported/tauri/native_genesis_extra_rf5c164.h",
         "bindings/native/include/tetorica/rf5c164.hpp"
       ],
       "target": "tetorica_native_rf5c164",
@@ -213,8 +213,8 @@
     {
       "id": "ym2608",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2608.h",
+        "bindings/native/imported/tauri/native_genesis_ym2608.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2608.h",
         "bindings/native/include/tetorica/ym2608.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -233,8 +233,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2608.h",
+        "bindings/native/imported/tauri/native_genesis_ym2608.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2608.h",
         "bindings/native/include/tetorica/ym2608.hpp",
         "bindings/native/src/ymfm_opn_provider.cpp"
       ],
@@ -246,8 +246,8 @@
     {
       "id": "gameboy",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_gameboy.cpp",
-        "bindings/native/reference/tauri/native_genesis_gameboy.h",
+        "bindings/native/imported/tauri/native_genesis_gameboy.cpp",
+        "bindings/native/imported/tauri/native_genesis_gameboy.h",
         "bindings/native/include/tetorica/gameboy.hpp"
       ],
       "status": "verified",
@@ -264,8 +264,8 @@
         "cores/mame-gameboy/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
-        "bindings/native/reference/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
+        "bindings/native/imported/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
+        "bindings/native/imported/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
         "bindings/native/include/tetorica/gameboy.hpp"
@@ -278,9 +278,9 @@
     {
       "id": "segapsg",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_psg.h",
-        "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
-        "bindings/native/reference/tauri/native_genesis_game_gear.h",
+        "bindings/native/imported/tauri/native_genesis_psg.h",
+        "bindings/native/imported/tauri/native_genesis_game_gear.cpp",
+        "bindings/native/imported/tauri/native_genesis_game_gear.h",
         "bindings/native/include/tetorica/segapsg.hpp",
         "cores/ymfm/chip_state.h",
         "cores/tetorica_sega_psg/segapsg.cpp",
@@ -304,9 +304,9 @@
         "cores/tetorica_sega_psg/segapsg.h": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_psg.h",
-        "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
-        "bindings/native/reference/tauri/native_genesis_game_gear.h",
+        "bindings/native/imported/tauri/native_genesis_psg.h",
+        "bindings/native/imported/tauri/native_genesis_game_gear.cpp",
+        "bindings/native/imported/tauri/native_genesis_game_gear.h",
         "bindings/native/include/tetorica/segapsg.hpp"
       ],
       "buildFiles": [
@@ -317,8 +317,8 @@
     {
       "id": "ym2151",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2151.h",
+        "bindings/native/imported/tauri/native_genesis_ym2151.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2151.h",
         "bindings/native/include/tetorica/ym2151.hpp",
         "bindings/native/src/ymfm_opm_provider.cpp"
       ],
@@ -337,8 +337,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2151.h",
+        "bindings/native/imported/tauri/native_genesis_ym2151.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2151.h",
         "bindings/native/include/tetorica/ym2151.hpp",
         "bindings/native/src/ymfm_opm_provider.cpp"
       ],
@@ -350,8 +350,8 @@
     {
       "id": "pwm",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_pwm.cpp",
-        "bindings/native/reference/tauri/native_genesis_pwm.h",
+        "bindings/native/imported/tauri/native_genesis_pwm.cpp",
+        "bindings/native/imported/tauri/native_genesis_pwm.h",
         "bindings/native/include/tetorica/pwm.hpp",
         "cores/mame-32x-pwm/pwm32x_core.h",
         "bindings/wasm/pwm32x_core.h"
@@ -371,8 +371,8 @@
         "cores/mame-32x-pwm/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
-        "bindings/native/reference/tauri/native_genesis_pwm.h": "BSD-3-Clause",
+        "bindings/native/imported/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
+        "bindings/native/imported/tauri/native_genesis_pwm.h": "BSD-3-Clause",
         "cores/mame-32x-pwm/pwm32x_core.h": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
@@ -387,8 +387,8 @@
     {
       "id": "nes",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_nes.cpp",
-        "bindings/native/reference/tauri/native_genesis_nes.h",
+        "bindings/native/imported/tauri/native_genesis_nes.cpp",
+        "bindings/native/imported/tauri/native_genesis_nes.h",
         "bindings/native/include/tetorica/nes.hpp"
       ],
       "status": "verified",
@@ -406,10 +406,10 @@
         "cores/tetorica-nes/LICENSE-JSNES"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
+        "bindings/native/imported/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
       },
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_nes.h",
+        "bindings/native/imported/tauri/native_genesis_nes.h",
         "bindings/native/include/tetorica/nes.hpp"
       ],
       "buildFiles": [
@@ -420,14 +420,14 @@
     {
       "id": "dx7",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_dx7.cpp",
-        "bindings/native/reference/tauri/native_genesis_dx7.h",
-        "bindings/native/reference/overrides/msfa/dx7note.cc",
-        "bindings/native/reference/overrides/msfa/env.cc",
-        "bindings/native/reference/overrides/msfa/ringbuffer.cc",
-        "bindings/native/reference/overrides/msfa/synth.h",
-        "bindings/native/reference/overrides/msfa/synth_unit.cc",
-        "bindings/native/reference/overrides/msfa/synth_unit.h",
+        "bindings/native/imported/tauri/native_genesis_dx7.cpp",
+        "bindings/native/imported/tauri/native_genesis_dx7.h",
+        "bindings/native/imported/overrides/msfa/dx7note.cc",
+        "bindings/native/imported/overrides/msfa/env.cc",
+        "bindings/native/imported/overrides/msfa/ringbuffer.cc",
+        "bindings/native/imported/overrides/msfa/synth.h",
+        "bindings/native/imported/overrides/msfa/synth_unit.cc",
+        "bindings/native/imported/overrides/msfa/synth_unit.h",
         "bindings/native/include/tetorica/dx7.hpp"
       ],
       "status": "verified",
@@ -445,16 +445,16 @@
         "cores/msfa/COPYING"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_dx7.cpp": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/dx7note.cc": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/env.cc": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/ringbuffer.cc": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/synth.h": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/synth_unit.cc": "Apache-2.0",
-        "bindings/native/reference/overrides/msfa/synth_unit.h": "Apache-2.0"
+        "bindings/native/imported/tauri/native_genesis_dx7.cpp": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/dx7note.cc": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/env.cc": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/ringbuffer.cc": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/synth.h": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/synth_unit.cc": "Apache-2.0",
+        "bindings/native/imported/overrides/msfa/synth_unit.h": "Apache-2.0"
       },
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_dx7.h",
+        "bindings/native/imported/tauri/native_genesis_dx7.h",
         "bindings/native/include/tetorica/dx7.hpp"
       ],
       "buildFiles": [
@@ -465,8 +465,8 @@
     {
       "id": "snes",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_snes.cpp",
-        "bindings/native/reference/tauri/native_genesis_snes.h",
+        "bindings/native/imported/tauri/native_genesis_snes.cpp",
+        "bindings/native/imported/tauri/native_genesis_snes.h",
         "bindings/native/include/tetorica/snes.hpp"
       ],
       "status": "verified",
@@ -478,8 +478,8 @@
         "cores/snes-spc/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
-        "bindings/native/reference/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
+        "bindings/native/imported/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
+        "bindings/native/imported/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
       },
       "defaultLicensedFiles": [
         "bindings/native/include/tetorica/snes.hpp"
@@ -498,8 +498,8 @@
     {
       "id": "spc",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_spc.cpp",
-        "bindings/native/reference/tauri/native_genesis_spc.h",
+        "bindings/native/imported/tauri/native_genesis_spc.cpp",
+        "bindings/native/imported/tauri/native_genesis_spc.h",
         "bindings/native/include/tetorica/spc.hpp"
       ],
       "status": "verified",
@@ -511,8 +511,8 @@
         "cores/snes-spc/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
-        "bindings/native/reference/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
+        "bindings/native/imported/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
+        "bindings/native/imported/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
       },
       "defaultLicensedFiles": [
         "bindings/native/include/tetorica/spc.hpp"
@@ -530,8 +530,8 @@
     {
       "id": "huc6280",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_huc6280.cpp",
-        "bindings/native/reference/tauri/native_genesis_huc6280.h",
+        "bindings/native/imported/tauri/native_genesis_huc6280.cpp",
+        "bindings/native/imported/tauri/native_genesis_huc6280.h",
         "bindings/native/include/tetorica/huc6280.hpp",
         "bindings/native/include/tetorica/huc6280_state.h",
         "bindings/wasm/huc6280_wasm.cpp"
@@ -551,8 +551,8 @@
         "cores/mame-huc6280/LICENSE"
       ],
       "declaredFileLicenses": {
-        "bindings/native/reference/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
-        "bindings/native/reference/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
+        "bindings/native/imported/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
+        "bindings/native/imported/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
       },
       "defaultLicensedFiles": [
         "bindings/native/include/tetorica/huc6280.hpp"
@@ -565,8 +565,8 @@
     {
       "id": "okim6258",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.h",
         "bindings/native/include/tetorica/okim6258.hpp"
       ],
       "status": "verified",
@@ -580,8 +580,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_okim6258.h",
         "bindings/native/include/tetorica/okim6258.hpp"
       ],
       "target": "tetorica_native_okim6258",
@@ -597,11 +597,11 @@
     {
       "id": "ym3526",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3526.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -616,11 +616,11 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3526.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -639,11 +639,11 @@
     {
       "id": "ym3812",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3812.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -658,11 +658,11 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ym3812.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -681,11 +681,11 @@
     {
       "id": "y8950",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/y8950.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -700,11 +700,11 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/y8950.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -724,11 +724,11 @@
     {
       "id": "ymf262",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ymf262.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -743,11 +743,11 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_opl.h",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
-        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
-        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/imported/tauri/native_genesis_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_opl.h",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/imported/tauri/native_genesis_extra_opl.h",
+        "bindings/native/imported/tauri/native_genesis_y8950_memory.h",
         "bindings/native/include/tetorica/opl.hpp",
         "bindings/native/include/tetorica/ymf262.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
@@ -766,9 +766,9 @@
     {
       "id": "ym2413",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2413.h",
-        "bindings/native/reference/tauri/native_genesis_opll.h",
+        "bindings/native/imported/tauri/native_genesis_ym2413.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2413.h",
+        "bindings/native/imported/tauri/native_genesis_opll.h",
         "bindings/native/include/tetorica/ym2413.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
       ],
@@ -787,9 +787,9 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
-        "bindings/native/reference/tauri/native_genesis_ym2413.h",
-        "bindings/native/reference/tauri/native_genesis_opll.h",
+        "bindings/native/imported/tauri/native_genesis_ym2413.cpp",
+        "bindings/native/imported/tauri/native_genesis_ym2413.h",
+        "bindings/native/imported/tauri/native_genesis_opll.h",
         "bindings/native/include/tetorica/ym2413.hpp",
         "bindings/native/src/ymfm_opl_provider.cpp"
       ],
@@ -801,8 +801,8 @@
     {
       "id": "ay8910",
       "sourceFiles": [
-        "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
-        "bindings/native/reference/tauri/native_genesis_ay8910.h",
+        "bindings/native/imported/tauri/native_genesis_ay8910.cpp",
+        "bindings/native/imported/tauri/native_genesis_ay8910.h",
         "bindings/native/include/tetorica/ay8910.hpp"
       ],
       "status": "verified",
@@ -820,8 +820,8 @@
       ],
       "declaredFileLicenses": {},
       "defaultLicensedFiles": [
-        "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
-        "bindings/native/reference/tauri/native_genesis_ay8910.h",
+        "bindings/native/imported/tauri/native_genesis_ay8910.cpp",
+        "bindings/native/imported/tauri/native_genesis_ay8910.h",
         "bindings/native/include/tetorica/ay8910.hpp"
       ],
       "buildFiles": [
@@ -1165,7 +1165,7 @@
       "tests": [
         "bindings/native/tests/t6w28_fixture.c",
         "tests/t6w28_parity.mjs",
-        "reference/t6w28/t6w28.mjs"
+        "tests/reference/t6w28/t6w28.mjs"
       ],
       "verificationScope": "Stereo float32 parity with the Tetorica application model, two register ports, three tones and noise."
     },
@@ -1192,8 +1192,8 @@
       "tests": [
         "bindings/native/tests/mea8000_fixture.c",
         "tests/mea8000_parity.mjs",
-        "reference/mea8000/frames.js",
-        "reference/mea8000/voice.js"
+        "tests/reference/mea8000/frames.js",
+        "tests/reference/mea8000/voice.js"
       ],
       "verificationScope": "8 kHz mono JS voice model, frame transitions and seeded noise. No hardware bus or host resampling."
     },
@@ -1221,8 +1221,8 @@
       "tests": [
         "bindings/native/tests/namco_pcm_fixture.c",
         "tests/namco_pcm_parity.mjs",
-        "reference/namco_pcm/c140_playback.js",
-        "reference/namco_pcm/c219_playback.js"
+        "tests/reference/namco_pcm/c140_playback.js",
+        "tests/reference/namco_pcm/c219_playback.js"
       ],
       "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
     },
@@ -1251,7 +1251,7 @@
         "bindings/native/tests/k053260_fixture.c",
         "tests/k053260_parity.mjs",
         "tests/konami_pcm_compare.mjs",
-        "reference/k053260/playback.js"
+        "tests/reference/k053260/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     },
@@ -1280,7 +1280,7 @@
         "bindings/native/tests/k054539_fixture.c",
         "tests/k054539_parity.mjs",
         "tests/konami_pcm_compare.mjs",
-        "reference/k054539/playback.js"
+        "tests/reference/k054539/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     },
@@ -1309,7 +1309,7 @@
         "bindings/native/tests/ymz280b_fixture.c",
         "tests/ymz280b_parity.mjs",
         "tests/konami_pcm_compare.mjs",
-        "reference/ymz280b/playback.js"
+        "tests/reference/ymz280b/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     },
@@ -1338,7 +1338,7 @@
         "bindings/native/tests/x1_010_fixture.c",
         "tests/x1_010_parity.mjs",
         "tests/konami_pcm_compare.mjs",
-        "reference/x1_010/playback.js"
+        "tests/reference/x1_010/playback.js"
       ],
       "verificationScope": "Stereo PCM compared sample by sample with the VGM Analyzer playback model."
     },
@@ -1378,52 +1378,52 @@
       "tests": [
         "bindings/native/tests/mp2k_pcm_fixture.c",
         "tests/mp2k_pcm_parity.mjs",
-        "reference/mp2k_pcm/pcm-mixer.mjs",
-        "reference/mp2k_pcm/fixed-1-A.bin",
-        "reference/mp2k_pcm/fixed-1-B.bin",
-        "reference/mp2k_pcm/fixed-2-A.bin",
-        "reference/mp2k_pcm/fixed-2-B.bin",
-        "reference/mp2k_pcm/fixed-3-A.bin",
-        "reference/mp2k_pcm/fixed-3-B.bin",
-        "reference/mp2k_pcm/reader-base-A.bin",
-        "reference/mp2k_pcm/reader-base-B.bin",
-        "reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
-        "reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
-        "reference/mp2k_pcm/reader-high-A.bin",
-        "reference/mp2k_pcm/reader-high-B.bin",
-        "reference/mp2k_pcm/reader-low-A.bin",
-        "reference/mp2k_pcm/reader-low-B.bin",
-        "reference/mp2k_pcm/reader-oneshot-short-A.bin",
-        "reference/mp2k_pcm/reader-oneshot-short-B.bin",
-        "reference/mp2k_pcm/control-drum-pan-160-A.bin",
-        "reference/mp2k_pcm/control-drum-pan-160-B.bin",
-        "reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
-        "reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
-        "reference/mp2k_pcm/control-held-A.bin",
-        "reference/mp2k_pcm/control-held-B.bin",
-        "reference/mp2k_pcm/control-live-gain-A.bin",
-        "reference/mp2k_pcm/control-live-gain-B.bin",
-        "reference/mp2k_pcm/control-off-attack-A.bin",
-        "reference/mp2k_pcm/control-off-attack-B.bin",
-        "reference/mp2k_pcm/control-off-decay-A.bin",
-        "reference/mp2k_pcm/control-off-decay-B.bin",
-        "reference/mp2k_pcm/control-off-sustain-A.bin",
-        "reference/mp2k_pcm/control-off-sustain-B.bin",
-        "reference/mp2k_pcm/pseudo-echo.json",
-        "reference/mp2k_pcm/allocation.json",
-        "reference/mp2k_pcm/reverb.json",
-        "reference/mp2k_pcm/squares.json",
-        "reference/mp2k_pcm/sweep.json",
-        "reference/mp2k_pcm/wave.json",
-        "reference/mp2k_pcm/noise.json",
-        "reference/mp2k_pcm/tracks.json",
-        "reference/mp2k_pcm/track-wave.json",
-        "reference/mp2k_pcm/psg-priority.json",
-        "reference/mp2k_pcm/psg-players.json",
-        "reference/mp2k_pcm/pcm-players.json",
-        "reference/mp2k_pcm/pcm-groups.json",
-        "reference/mp2k_pcm/group-voices.json",
-        "reference/mp2k_pcm/track-keys.json"
+        "tests/reference/mp2k_pcm/pcm-mixer.mjs",
+        "tests/reference/mp2k_pcm/fixed-1-A.bin",
+        "tests/reference/mp2k_pcm/fixed-1-B.bin",
+        "tests/reference/mp2k_pcm/fixed-2-A.bin",
+        "tests/reference/mp2k_pcm/fixed-2-B.bin",
+        "tests/reference/mp2k_pcm/fixed-3-A.bin",
+        "tests/reference/mp2k_pcm/fixed-3-B.bin",
+        "tests/reference/mp2k_pcm/reader-base-A.bin",
+        "tests/reference/mp2k_pcm/reader-base-B.bin",
+        "tests/reference/mp2k_pcm/reader-fixed-hit-60-A.bin",
+        "tests/reference/mp2k_pcm/reader-fixed-hit-60-B.bin",
+        "tests/reference/mp2k_pcm/reader-high-A.bin",
+        "tests/reference/mp2k_pcm/reader-high-B.bin",
+        "tests/reference/mp2k_pcm/reader-low-A.bin",
+        "tests/reference/mp2k_pcm/reader-low-B.bin",
+        "tests/reference/mp2k_pcm/reader-oneshot-short-A.bin",
+        "tests/reference/mp2k_pcm/reader-oneshot-short-B.bin",
+        "tests/reference/mp2k_pcm/control-drum-pan-160-A.bin",
+        "tests/reference/mp2k_pcm/control-drum-pan-160-B.bin",
+        "tests/reference/mp2k_pcm/control-gain-41-9-11-73-A.bin",
+        "tests/reference/mp2k_pcm/control-gain-41-9-11-73-B.bin",
+        "tests/reference/mp2k_pcm/control-held-A.bin",
+        "tests/reference/mp2k_pcm/control-held-B.bin",
+        "tests/reference/mp2k_pcm/control-live-gain-A.bin",
+        "tests/reference/mp2k_pcm/control-live-gain-B.bin",
+        "tests/reference/mp2k_pcm/control-off-attack-A.bin",
+        "tests/reference/mp2k_pcm/control-off-attack-B.bin",
+        "tests/reference/mp2k_pcm/control-off-decay-A.bin",
+        "tests/reference/mp2k_pcm/control-off-decay-B.bin",
+        "tests/reference/mp2k_pcm/control-off-sustain-A.bin",
+        "tests/reference/mp2k_pcm/control-off-sustain-B.bin",
+        "tests/reference/mp2k_pcm/pseudo-echo.json",
+        "tests/reference/mp2k_pcm/allocation.json",
+        "tests/reference/mp2k_pcm/reverb.json",
+        "tests/reference/mp2k_pcm/squares.json",
+        "tests/reference/mp2k_pcm/sweep.json",
+        "tests/reference/mp2k_pcm/wave.json",
+        "tests/reference/mp2k_pcm/noise.json",
+        "tests/reference/mp2k_pcm/tracks.json",
+        "tests/reference/mp2k_pcm/track-wave.json",
+        "tests/reference/mp2k_pcm/psg-priority.json",
+        "tests/reference/mp2k_pcm/psg-players.json",
+        "tests/reference/mp2k_pcm/pcm-players.json",
+        "tests/reference/mp2k_pcm/pcm-groups.json",
+        "tests/reference/mp2k_pcm/group-voices.json",
+        "tests/reference/mp2k_pcm/track-keys.json"
       ],
       "verificationScope": "Fixed and pitched signed PCM readers, loop interpolation, one-shot end and dry mixing compared with original-driver FIFO writes. Channel gain, pan and ADSR at 224 samples per update compared with original-driver FIFO writes. Pseudo-echo output and slot idle transitions at 224 and 352 samples per update. Voice allocation checked against 55 AKLE RAM and FIFO captures. Shared reverb compared across 12 AKLE update lengths, including live depth changes at 224. Square 1/2 note, gate and envelope register updates and 48 kHz pulse edge comparisons. Square 1 sweep at 48 kHz compared with 18 raw settings and eight resolved pitch-control streams. Wave RAM, note gates, NR32 envelopes and mono rendering compared across 58 Klonoa and Guilty Gear traces. Noise key mappings and 60 width, gate and envelope captures on the same two images. Two mixed-track PCM and Square 2 to Noise program-switch traces. Two mixed-track Square 1 sweep and Wave program-change captures with repeated and replaced waveforms. PSG admission and release ownership across 96 AKLE single-player conflicts. Two-player PSG ownership and release checked in 192 AKLE captures. Two-player PCM ownership and both FIFOs checked in 18 AKLE captures. Separate song voice groups checked in 18 AKLE PCM captures. PCM/PSG group coexistence and PSG conflict register writes checked in 32 AKLE captures. Track note-on pitch and fixed percussion checked at six keys on AKLE. Held PCM bend and bend-range changes with simultaneous fixed percussion checked against 21,504 additional FIFO bytes. Track one-shot ends and slot reuse checked against 12 AKLE captures. PCM vibrato, overlap and bend verified against six additional AKLE captures. Track gain and per-note velocity checked against three AKLE FIFO captures. PSG note-on gain and route verified at 2048 retriggers. Live PSG gain, routing and triggers checked over 24 AKLE register captures. Track PSG bends checked against 4860 AKLE updates. PSG vibrato and bend together checked across 1536 AKLE updates. PSG LFODL operands compared across 128 AKLE captures for all four voices. Live KEYSH/TUNE checked across five AKLE PCM and Wave captures. Voice Group key splits checked in eight AKLE captures. Drum-kit PCM mapped pitches and input-key releases checked in three AKLE captures. Per-key PCM pan combined with live track pan checked in four additional AKLE captures. PSG drum note replacement, pitch, triggers and routing checked in 16 AKLE captures. Per-note PCM pseudo echo checked in five AKLE captures, including two same-tick SDK event orderings. Shared reverb across two players checked against four AKLE captures through both direct and sequenced depth changes. Direct and sequenced PCM master, live pan and release with and without reverb checked in four AKLE captures. Tick scheduling checked against AKLE for a held PCM note and two Square 2 notes at three tempos. Independent BGM and effect clocks compared with two AKLE solo controls and simultaneous playback. Same-tick VOICE and note-on ordering checked against two AKLE captures. Sequenced track volume and pan checked across four mixed PCM and Square 2 captures. Sequenced pitch bend and range compared across six AKLE pitched/fixed PCM and Square 2 captures. Sequenced vibrato across PCM and Square 2 compared with four AKLE captures. Sequenced KEYSH/TUNE and original-key releases compared across six AKLE captures. Track priority at PCM admission compared across seven AKLE captures. Sequenced Square 2 priority, player order and same-key releases checked across eight AKLE captures."
     }

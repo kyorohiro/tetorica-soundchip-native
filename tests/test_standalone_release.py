@@ -43,9 +43,9 @@ class ReleaseAuditTests(unittest.TestCase):
         references = {"sourceFiles": ["cores/core.cpp"], "licenseFiles": ["cores/LICENSE"]}
         javascript = []
         javascript_components = []
-        self.write("reference/javascript/package.json", '{"type":"module","private":true}\n')
+        self.write("tests/reference/javascript/package.json", '{"type":"module","private":true}\n')
         for identifier in sorted(REQUIRED_JAVASCRIPT_REFERENCES):
-            entry = f"reference/javascript/{identifier}audioengine.js"
+            entry = f"tests/reference/javascript/{identifier}audioengine.js"
             path = self.write(entry, f"export const referenceId = '{identifier}';\n")
             license_file = f"cores/{identifier}/LICENSE"
             self.write(license_file, "BSD-3-Clause JavaScript fixture license\n")
@@ -92,7 +92,7 @@ class ReleaseAuditTests(unittest.TestCase):
         self.write("catalog/source_inventory.json", json.dumps(inventory))
         self.write("catalog/native_inventory.json", json.dumps({"schemaVersion": 1, "chips": [
             {"id": chip, "sourceFiles": ["cores/core.cpp"], "status": "source-only"} for chip in sorted(REQUIRED_CHIPS)]}))
-        self.write("bindings/native/reference/SOURCES.json", json.dumps({"schemaVersion": 1, "entries": [
+        self.write("bindings/native/imported/SOURCES.json", json.dumps({"schemaVersion": 1, "entries": [
             {"file": "cores/core.cpp", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}))
         return catalog, inventory
 
@@ -240,13 +240,13 @@ class ReleaseAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(AuditError, "JavaScript source missing from hash provenance"):
             audit_catalog(self.root)
         self.fixture()
-        (self.root / "reference/javascript/msm5205audioengine.js").unlink()
+        (self.root / "tests/reference/javascript/msm5205audioengine.js").unlink()
         with self.assertRaisesRegex(AuditError, "msm5205audioengine.js"):
             audit_catalog(self.root)
 
     def test_javascript_source_tampering_breaks_imported_source_hash(self):
         self.fixture()
-        self.write("reference/javascript/msm5205audioengine.js", "export const modified = true;\n")
+        self.write("tests/reference/javascript/msm5205audioengine.js", "export const modified = true;\n")
         with self.assertRaisesRegex(AuditError, "Imported source hash mismatch.*msm5205"):
             audit_catalog(self.root)
 

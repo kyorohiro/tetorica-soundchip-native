@@ -8,11 +8,11 @@ This document describes the source snapshot included on 2026-10-24. See also the
 | --- | --- | --- |
 | Upstream | Google music-synthesizer-for-android, `f67d41d313b7dc85f6fb99e79e515cc9d208cfff` | Original MSFA source; its Apache-2.0 text and copyright notices are retained |
 | Shared Tetorica core | [cores/msfa/](../cores/msfa/) | Standalone adaptation with live controls; imported from `w/tetorica-msfa-dx7-wasm/vendor/msfa/` in the reference workspace |
-| Native overrides | [bindings/native/reference/overrides/msfa/](../bindings/native/reference/overrides/msfa/) | The six files in Tauri's `src-tauri/native-dx7/` that differ from the shared core |
+| Native overrides | [bindings/native/imported/overrides/msfa/](../bindings/native/imported/overrides/msfa/) | The six files in Tauri's `src-tauri/native-dx7/` that differ from the shared core |
 | WASM wrapper | [bindings/wasm/dx7/dx7.cc](../bindings/wasm/dx7/dx7.cc), [dx7.h](../bindings/wasm/dx7/dx7.h) | Existing standalone WASM interface using the shared core |
-| Native wrapper | [native_genesis_dx7.cpp](../bindings/native/reference/tauri/native_genesis_dx7.cpp), [.h](../bindings/native/reference/tauri/native_genesis_dx7.h) | Slot control, output-rate conversion and panic; note-state observation belongs to the Tauri Rust host |
+| Native wrapper | [native_genesis_dx7.cpp](../bindings/native/imported/tauri/native_genesis_dx7.cpp), [.h](../bindings/native/imported/tauri/native_genesis_dx7.h) | Slot control, output-rate conversion and panic; note-state observation belongs to the Tauri Rust host |
 
-All 30 C/C++ files in the shared core match their import sources byte for byte. Five Native override files still match their Tauri originals; the SDK amendment to `synth_unit.cc` is described below and retains original/packaged hashes. The other 24 shared files match Tauri's copies. Individual origins and hashes are recorded in [source_inventory.json](../catalog/source_inventory.json) and [SOURCES.json](../bindings/native/reference/SOURCES.json).
+All 30 C/C++ files in the shared core match their import sources byte for byte. Five Native override files still match their Tauri originals; the SDK amendment to `synth_unit.cc` is described below and retains original/packaged hashes. The other 24 shared files match Tauri's copies. Individual origins and hashes are recorded in [source_inventory.json](../catalog/source_inventory.json) and [SOURCES.json](../bindings/native/imported/SOURCES.json).
 
 In the reference Web repository, `web/msfa_dx7/vendor/msfa/` contains licensing and provenance documents. The C++ source comes from the standalone package checkout identified above. The reference Web implementation loads `web/msfa_dx7/wasm/msfa.wasm`.
 
@@ -40,12 +40,12 @@ The six-file override set comes from the reference Tauri implementation. The SDK
 
 | File | Native change and reason | Audio or API effect |
 | --- | --- | --- |
-| [dx7note.cc](../bindings/native/reference/overrides/msfa/dx7note.cc) | Qualifies `min` / `max` as `::min` / `::max` to avoid GCC / libstdc++ name-resolution conflicts | Velocity, rate and level-scaling formulas remain the same |
-| [env.cc](../bindings/native/reference/overrides/msfa/env.cc) | Qualifies `::min` / `::max` in the same way | The envelope model is unchanged |
-| [ringbuffer.cc](../bindings/native/reference/overrides/msfa/ringbuffer.cc) | Replaces POSIX `nanosleep` with standard C++ `sleep_for(1ms)` | Supports Windows; ordinary Native DX7 uses a null ring buffer and does not normally enter this wait path |
-| [synth.h](../bindings/native/reference/overrides/msfa/synth.h) | Replaces the undefined-platform `#warning` and empty barrier macro with `atomic_thread_fence(seq_cst)` | Provides a barrier and supports MSVC C++17; existing Apple / GNU branches remain |
-| [synth_unit.cc](../bindings/native/reference/overrides/msfa/synth_unit.cc) | Adds partial-construction cleanup, `NativeNoteOn[Mask]`, slot release / kill and `NativePanic` without reallocation; the SDK also resets preallocated notes in place during panic | Supports separate performance owners / Keyboard leases and immediate silence with a clean feedback-state restart, without heap allocation/free or changed note addresses |
-| [synth_unit.h](../bindings/native/reference/overrides/msfa/synth_unit.h) | Declares these Native APIs | Must replace the corresponding shared header when building the Native variant |
+| [dx7note.cc](../bindings/native/imported/overrides/msfa/dx7note.cc) | Qualifies `min` / `max` as `::min` / `::max` to avoid GCC / libstdc++ name-resolution conflicts | Velocity, rate and level-scaling formulas remain the same |
+| [env.cc](../bindings/native/imported/overrides/msfa/env.cc) | Qualifies `::min` / `::max` in the same way | The envelope model is unchanged |
+| [ringbuffer.cc](../bindings/native/imported/overrides/msfa/ringbuffer.cc) | Replaces POSIX `nanosleep` with standard C++ `sleep_for(1ms)` | Supports Windows; ordinary Native DX7 uses a null ring buffer and does not normally enter this wait path |
+| [synth.h](../bindings/native/imported/overrides/msfa/synth.h) | Replaces the undefined-platform `#warning` and empty barrier macro with `atomic_thread_fence(seq_cst)` | Provides a barrier and supports MSVC C++17; existing Apple / GNU branches remain |
+| [synth_unit.cc](../bindings/native/imported/overrides/msfa/synth_unit.cc) | Adds partial-construction cleanup, `NativeNoteOn[Mask]`, slot release / kill and `NativePanic` without reallocation; the SDK also resets preallocated notes in place during panic | Supports separate performance owners / Keyboard leases and immediate silence with a clean feedback-state restart, without heap allocation/free or changed note addresses |
+| [synth_unit.h](../bindings/native/imported/overrides/msfa/synth_unit.h) | Declares these Native APIs | Must replace the corresponding shared header when building the Native variant |
 
 All six files retain Google's copyright notices and explicit Apache-2.0 headers. Their existing license remains in effect. Tetorica-authored SDK wrappers and headers without a separate explicit license use the SDK's [BSD-3-Clause default](../LICENSE); a missing per-file declaration is covered by that default. See [LICENSES.md](../LICENSES.md) and [native_inventory.json](../catalog/native_inventory.json) for the component records.
 

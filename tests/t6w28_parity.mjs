@@ -5,7 +5,7 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {T6W28} from '../reference/t6w28/t6w28.mjs';
+import {T6W28} from './reference/t6w28/t6w28.mjs';
 
 const [wasmDir,native] = process.argv.slice(2);
 assert.ok(wasmDir && (wasmDir !== '-' || native), 'Pass a WASM directory or - and a native fixture');

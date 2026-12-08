@@ -22,8 +22,8 @@ notices for its C++ port. The optional 32X reference source is kept under
 
 `msfa/` is the source corresponding to the imported standalone DX7 package
 0.3.1. The reference Native port changed six files for portability; those exact
-variants live in `bindings/native/reference/overrides/msfa/` and have separate hashes in
-`bindings/native/reference/SOURCES.json`. Unchanged files are shared with `msfa/`.
+variants live in `bindings/native/imported/overrides/msfa/` and have separate hashes in
+`bindings/native/imported/SOURCES.json`. Unchanged files are shared with `msfa/`.
 The two variants are not claimed byte-identical.
 
 Imported WASM artifacts retain their reference-file checksums in the inventory.

@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {mixPcm8} from '../reference/mp2k_pcm/pcm-mixer.mjs';
+import {mixPcm8} from './reference/mp2k_pcm/pcm-mixer.mjs';
 
 const [directory, fixture] = process.argv.slice(2);
 assert.ok(directory && (directory !== '-' || fixture));
@@ -39,7 +39,7 @@ for (const voices of [1,2,3]) {
   const samples = Buffer.alloc(frames*voices);
   for (let i=480; i<frames; i++) samples.fill(((i-480)%256-128)&255,i*voices,(i+1)*voices);
   const captured = await Promise.all(['A','B'].map(side=>readFile(
-    new URL('../reference/mp2k_pcm/fixed-'+voices+'-'+side+'.bin',import.meta.url))));
+    new URL('./reference/mp2k_pcm/fixed-'+voices+'-'+side+'.bin',import.meta.url))));
   check(frames,Buffer.alloc(voices,125),Buffer.alloc(voices,123),samples,Buffer.concat(captured));
 }
 // Distinct voices and asymmetric/extreme gain pairs, across the full supported slot range.
@@ -70,7 +70,7 @@ const cases = [
 ];
 for (const [name,wave,loop,step] of cases) {
   const captured = await Promise.all(['A','B'].map(side=>readFile(
-    new URL('../reference/mp2k_pcm/'+name+'-'+side+'.bin',import.meta.url))));
+    new URL('./reference/mp2k_pcm/'+name+'-'+side+'.bin',import.meta.url))));
   for (const side of captured) {
     assert.equal(side.length,6528);
     assert.ok(side.subarray(0,480).every(v=>v===0));
@@ -126,7 +126,7 @@ for (const [name,offTick] of [['held'],['off-attack',2],['off-decay',6],['off-su
   }
   until(6048);
   const files=await Promise.all(['A','B'].map(side=>readFile(new URL(
-    '../reference/mp2k_pcm/control-'+name+'-'+side+'.bin',import.meta.url))));
+    './reference/mp2k_pcm/control-'+name+'-'+side+'.bin',import.meta.url))));
   for (const side of files) {
     assert.equal(side.length,6528);
     assert.ok(side.subarray(0,480).every(x=>x===0));
@@ -171,7 +171,7 @@ for (const [name,offTick] of [['held'],['off-attack',2],['off-decay',6],['off-su
 console.log('MP2K channel: 84672 post-start FIFO bytes matched in seven ADSR and gain cases');
 
 // Sparse original-driver FIFO values and independent RAM status/level observations.
-const echoCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/pseudo-echo.json',import.meta.url)));
+const echoCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/pseudo-echo.json',import.meta.url)));
 let echoBytes=0;
 for (const {mode,tick,start,length,state,A,B} of echoCases) {
   const frames=length-start;
@@ -233,7 +233,7 @@ for (const {mode,tick,start,length,state,A,B} of echoCases) {
 }
 console.log('MP2K pseudo-echo: '+echoBytes+' FIFO bytes and seven RAM stage/level traces matched');
 
-const allocations=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/allocation.json',import.meta.url)));
+const allocations=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/allocation.json',import.meta.url)));
 let rejected=0;
 for (const {name,limit,requests,A,B} of allocations) {
   const frames=5600, ops=[];
@@ -303,7 +303,7 @@ assert.equal(allocations.length,55);
 assert.equal(rejected,15);
 console.log('MP2K allocation: 55 RAM assignment traces, 15 rejected notes and 616000 post-start FIFO bytes matched');
 
-const reverbCases = JSON.parse(await readFile(new URL('../reference/mp2k_pcm/reverb.json',import.meta.url)));
+const reverbCases = JSON.parse(await readFile(new URL('./reference/mp2k_pcm/reverb.json',import.meta.url)));
 for (const {mode, update, onset, depth, amplitude, gains, frames, sha256} of reverbCases) {
   const dry = gains.map(gain => {
     const side = Buffer.alloc(frames);
@@ -358,7 +358,7 @@ for (const {mode, update, onset, depth, amplitude, gains, frames, sha256} of rev
 }
 console.log('MP2K shared reverb: '+reverbCases.length+' AKLE captures match in full and 317-sample blocks');
 
-const squares = JSON.parse(await readFile(new URL('../reference/mp2k_pcm/squares.json',import.meta.url)));
+const squares = JSON.parse(await readFile(new URL('./reference/mp2k_pcm/squares.json',import.meta.url)));
 for (const c of squares) {
   const args = [c.square,c.key,c.duty,...c.adsr,c.gate];
   const native = fixture && execFileSync(resolve(fixture),['square',...args.map(String)]);
@@ -412,7 +412,7 @@ for (const c of squares) {
 }
 console.log('MP2K square 1/2: '+squares.length+' AKLE register traces, pulse edges at 48 kHz');
 
-const sweeps=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sweep.json',import.meta.url)));
+const sweeps=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sweep.json',import.meta.url)));
 for (const {raw,control,commands,freq,level,edges} of sweeps) {
   const label='Square 1 sweep '+raw+' '+control;
   const codes={on:'N',off:'K',pitch:'P',tick:'T'};
@@ -471,7 +471,7 @@ for (const {raw,control,commands,freq,level,edges} of sweeps) {
 }
 console.log('MP2K Square 1 sweep: 18 settings and 8 resolved bend/LFO streams match AKLE');
 
-const waveCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/wave.json',import.meta.url)));
+const waveCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/wave.json',import.meta.url)));
 for (const {driver,mode,writes,levels,edges,peaks} of waveCases) {
   const profile=Number(driver==='guilty'), name=driver+' '+mode;
   const duet=mode==='wave-duet', env=mode.startsWith('wave-env');
@@ -535,7 +535,7 @@ for (const {driver,mode,writes,levels,edges,peaks} of waveCases) {
 }
 console.log('MP2K Wave: '+waveCases.length+' two-driver comparisons of Wave RAM, gate, ADSR and waveform');
 
-const noiseProfiles=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/noise.json',import.meta.url)));
+const noiseProfiles=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/noise.json',import.meta.url)));
 for (const [profile,{pitches,cases}] of noiseProfiles.entries()) {
   function compareNoise(blocks,inspect) {
     const native=fixture && execFileSync(resolve(fixture),['noise',String(profile)],{input:blocks.map(b=>b.join(' ')).join('\n')});
@@ -600,7 +600,7 @@ console.log('MP2K Noise: 256 key mappings and 60 envelope, width and retrigger c
 
 for (const file of ['tracks','track-wave']) {
   const full=file==='track-wave';
-  const mixedTracks=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/'+file+'.json',import.meta.url)));
+  const mixedTracks=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/'+file+'.json',import.meta.url)));
   for (const [profile,{frames,lead,writes,fifo,track,sweep,origin}] of mixedTracks.entries()) {
     const commands=[], duration=fifo.A.length-lead;
     if (full) {
@@ -698,7 +698,7 @@ console.log('MP2K mixed tracks: PCM FIFO, four PSG voices, sweep and Wave RAM re
 
 for (const dual of [false,true]) {
   const file=dual?'psg-players':'psg-priority';
-  const priorityCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/'+file+'.json',import.meta.url)));
+  const priorityCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/'+file+'.json',import.meta.url)));
   let replacements=0;
   for (const {type,first,priority,release,same,bg,events} of priorityCases) {
     const earlyKey=dual && !same && first!==bg?72:67;
@@ -775,7 +775,7 @@ for (const dual of [false,true]) {
 
 for (const file of ['pcm-players','pcm-groups']) {
   const groups=file==='pcm-groups';
-  const pcmPlayers=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/'+file+'.json',import.meta.url)));
+  const pcmPlayers=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/'+file+'.json',import.meta.url)));
   assert.equal(pcmPlayers.length,18);
   for (const {bg,pool,priority,states,fifo} of pcmPlayers) {
     const label=file+' bg='+bg+' '+pool+' priority='+priority;
@@ -837,7 +837,7 @@ for (const file of ['pcm-players','pcm-groups']) {
   console.log(file+': 18 AKLE captures, 193536 FIFO bytes and 1728 physical slot snapshots matched');
 }
 
-const groupVoices=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/group-voices.json',import.meta.url)));
+const groupVoices=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/group-voices.json',import.meta.url)));
 assert.equal(groupVoices.length,32);
 for (const {type,bg,kind,priority,states,writes,fifo} of groupVoices) {
   const mixed=kind==='mixed',frames=224;
@@ -906,7 +906,7 @@ for (const {type,bg,kind,priority,states,writes,fifo} of groupVoices) {
 }
 console.log('Voice Groups: 32 AKLE mixed PCM/PSG and PSG conflict captures matched');
 
-const trackKeys=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-keys.json',import.meta.url)));
+const trackKeys=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/track-keys.json',import.meta.url)));
 assert.equal(trackKeys.length,23);
 for (const {mode,key,fifo} of trackKeys) {
   const pitched=!mode.startsWith('fixed'),bend=mode.endsWith('bend'),frames=224;
@@ -974,7 +974,7 @@ for (const {mode,key,fifo} of trackKeys) {
 }
 console.log('Track PCM pitch: fixed and pitched programs, six keys, live bends, vibrato and live gain, 247296 AKLE FIFO bytes matched');
 
-const shots=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-shots.json',import.meta.url)));
+const shots=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/track-shots.json',import.meta.url)));
 assert.equal(shots.length,12);
 for (const {kind,length,key,blocks} of shots) {
   const pitched=kind==='pitched';
@@ -1023,7 +1023,7 @@ for (const {kind,length,key,blocks} of shots) {
 }
 console.log('Track one-shots: 12 AKLE cases, 64512 FIFO bytes and 576 physical slot snapshots matched');
 
-const attacks=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-attacks.json',import.meta.url)));
+const attacks=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/psg-attacks.json',import.meta.url)));
 assert.equal(attacks.length,16);
 for (const {type,axis,constant,velocity,sustain,result} of attacks) {
   const label=[type,axis,constant,velocity,sustain].map(String);
@@ -1049,7 +1049,7 @@ for (const {type,axis,constant,velocity,sustain,result} of attacks) {
 }
 console.log('PSG note-on gain: 2048 routing and level register pairs matched');
 
-const liveGain=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-live-gain.json',import.meta.url)));
+const liveGain=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/psg-live-gain.json',import.meta.url)));
 assert.equal(new Set(liveGain.map(c=>[c.type,c.stage,c.axis].join('/'))).size,24);
 for (const {type,stage,axis,events} of liveGain) {
   const args=[String(type),stage,axis];
@@ -1096,10 +1096,10 @@ for (const {type,stage,axis,events} of liveGain) {
 }
 console.log('PSG live gain: 24 AKLE cases, 140 updates each matched');
 
-const psgBends=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-bend.json',import.meta.url)));
+const psgBends=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/psg-bend.json',import.meta.url)));
 const bendSequence=[0,32,-17,...Array.from({length:128},(_,i)=>i-64),0,32,32,32];
 assert.equal(psgBends.length,36);
-const vibratos=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-lfo.json',import.meta.url)));
+const vibratos=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/psg-lfo.json',import.meta.url)));
 assert.equal(vibratos.length,24);
 for (const {type,key=67,range,frames,speed,depth,gate} of [...psgBends,...vibratos]) {
   const controls=gate ? Array.from({length:64},(_,tick)=>{
@@ -1147,8 +1147,8 @@ for (const {type,key=67,range,frames,speed,depth,gate} of [...psgBends,...vibrat
 console.log('PSG track bend: 4860 AKLE updates matched, including repeated writes and trigger bits');
 console.log('PSG vibrato: 1536 AKLE updates matched');
 
-const waveDelay=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/wave-delay.json',import.meta.url)));
-const squareNoiseDelay=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/square-noise-delay.json',import.meta.url)));
+const waveDelay=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/wave-delay.json',import.meta.url)));
+const squareNoiseDelay=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/square-noise-delay.json',import.meta.url)));
 const delayCases=new Set();
 for (const {type=3,timing,speed,delay,gate,frames} of [...waveDelay,...squareNoiseDelay]) {
   const label=[type,timing,speed,delay,gate].join('/');
@@ -1193,7 +1193,7 @@ for (const {type=3,timing,speed,delay,gate,frames} of [...waveDelay,...squareNoi
 assert.equal(delayCases.size,128);
 console.log('PSG LFO delay: 6144 AKLE updates matched for mid-note and pre-note commands');
 
-const tuningCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/transpose.json',import.meta.url)));
+const tuningCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/transpose.json',import.meta.url)));
 const edits=[[1,0,0],[1,16,0],[-2,-32,32],[0,0,0]];
 assert.deepEqual(tuningCases.map(c=>c.kind),['low','drum','fixed','root','wave']);
 for (const {kind,frames,pitch} of tuningCases) {
@@ -1244,7 +1244,7 @@ for (const {kind,frames,pitch} of tuningCases) {
 }
 console.log('Track KEYSH/TUNE: five AKLE cases, 89600 FIFO bytes and ordered Wave pitch writes matched');
 
-const splits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/key-split.json',import.meta.url)));
+const splits=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/key-split.json',import.meta.url)));
 const orders={'low-first':[59,60,72],'wave-first':[60,72,59],'high-first':[72,59,60],
   'low-reverse':[59,72,60],'wave-reverse':[60,59,72],'high-reverse':[72,60,59]};
 assert.deepEqual(splits.map(c=>c.name),[...Object.keys(orders),'boundary-run','pcm-tail']);
@@ -1308,10 +1308,10 @@ for (const {name,frames,writes} of splits) {
 }
 console.log('Key split: eight AKLE cases, 136192 FIFO bytes and Wave registers matched');
 
-const kits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/drum-kit.json',import.meta.url)));
+const kits=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/drum-kit.json',import.meta.url)));
 assert.deepEqual(kits.map(c=>c.name),['older','newer','neighbor','pan-default','pan-disabled','pan-stereo','pan-reverse']);
 const kitTrackPanUpdates=new Map([[2,32],[6,96],[10,48],[14,80]]);
-const noteEcho=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/note-echo.json',import.meta.url)));
+const noteEcho=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/note-echo.json',import.meta.url)));
 assert.deepEqual(noteEcho.map(c=>c.settings),[[0,0,0,0],[0,0,80,4],[48,9,0,0],[48,9,80,4],[48,9,48,9]]);
 // Identical score except for the order of the edit and the second attack at tick 4.
 const echoScores=['before','after'].map(order=>{
@@ -1416,7 +1416,7 @@ console.log('Drum kit: seven AKLE cases, 100352 FIFO bytes and 896 PCM slot snap
 
 console.log('Per-note PCM pseudo echo: five AKLE cases and two same-tick sequencer orderings matched');
 
-const psgKits=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/psg-kit.json',import.meta.url)));
+const psgKits=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/psg-kit.json',import.meta.url)));
 assert.equal(new Set(psgKits.map(c=>[c.type,c.variant].join('/'))).size,16);
 for (const {type,variant,frames} of psgKits) {
   const pans={neutral:[0,0],stereo:[160,224],reverse:[224,160],hold:[160,224]}[variant];
@@ -1464,9 +1464,9 @@ for (const {type,variant,frames} of psgKits) {
 }
 console.log('PSG drum kits: 512 AKLE updates matched for pitch, trigger, level and routing');
 
-const sharedReverb=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/shared-reverb.json',import.meta.url)));
+const sharedReverb=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/shared-reverb.json',import.meta.url)));
 assert.deepEqual(sharedReverb.map(c=>c.mode),['dry','wet','live','late']);
-const masters=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/track-master.json',import.meta.url)));
+const masters=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/track-master.json',import.meta.url)));
 assert.deepEqual(masters.map(c=>c.mode),['control-dry','control-wet','live-dry','live-wet']);
 if (wasm) {
   const event=wasm._malloc(12);
@@ -1592,9 +1592,9 @@ for (const {mode,blocks,sequenced} of [...sharedReverb,...masters,...sequencedMi
 console.log('Shared reverb: direct and sequenced control each matched 114688 AKLE FIFO bytes');
 console.log('PCM master: direct and sequenced control each matched 114688 AKLE FIFO bytes');
 
-const duets=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/tempo-duet.json',import.meta.url)));
+const duets=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/tempo-duet.json',import.meta.url)));
 assert.deepEqual(duets.map(d=>d.bpm),[150,90,240]);
-const independent=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/player-clocks.json',import.meta.url)));
+const independent=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/player-clocks.json',import.meta.url)));
 const silentBlock=createHash('sha256').update(Buffer.alloc(224)).digest('hex');
 for (const players of [1,2,3]) {
   const bass=Boolean(players&1), fx=Boolean(players&2);
@@ -1604,7 +1604,7 @@ for (const players of [1,2,3]) {
     observed:[...(bass?[0,independent.bassRelease,4,11]:[]),
       ...(fx?independent.registers.flatMap((r,i)=>r.length?[i]:[]):[])]});
 }
-const voiceCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/voice-order.json',import.meta.url)));
+const voiceCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/voice-order.json',import.meta.url)));
 assert.deepEqual(voiceCases.map(c=>c.order),['before','after']);
 for (const c of voiceCases) {
   const voice=[4,4,0,1,0],note=[4,1,0,72,127];
@@ -1612,7 +1612,7 @@ for (const c of voiceCases) {
     [8,2,0,48,0],[10,1,0,67,127],[12,2,0,72,0],[16,2,0,67,0]];
   duets.push({...c,name:'VOICE '+c.order,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-const mixCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-mix.json',import.meta.url)));
+const mixCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sequence-mix.json',import.meta.url)));
 assert.deepEqual(mixCases.map(c=>c.mix),['control','pan','volume','both']);
 for (const c of mixCases) {
   const notes=[[0,6,0,0,0],[0,1,0,48,100],[4,4,0,1,0],[4,1,0,72,127]];
@@ -1622,7 +1622,7 @@ for (const c of mixCases) {
   notes.push([16,2,0,72,0]);
   duets.push({...c,name:'track mix '+c.mix,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-const bendCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-bend.json',import.meta.url)));
+const bendCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sequence-bend.json',import.meta.url)));
 assert.equal(bendCases.length,6);
 for (const c of bendCases) {
   const notes=c.change==='implicit'?[]:[[0,8,0,2,0]];
@@ -1631,7 +1631,7 @@ for (const c of bendCases) {
   notes.push([18,2,0,48,0],[18,2,0,72,0]);
   duets.push({...c,name:'bend '+c.source+' '+c.change,notes,observed:notes.map(n=>n[0]),bpm:150});
 }
-const lfoCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-lfo.json',import.meta.url)));
+const lfoCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sequence-lfo.json',import.meta.url)));
 assert.deepEqual(lfoCases.map(c=>[c.group,c.delay]),[['solo',0],['solo',4],['duet',0],['duet',4]]);
 for (const c of lfoCases) {
   const notes=[[0,9,0,8,0],[0,11,0,c.delay,0],[0,10,0,8,0],[0,1,0,48,100]];
@@ -1641,7 +1641,7 @@ for (const c of lfoCases) {
   duets.push({...c,name:'vibrato '+c.group+' delay '+c.delay,source:'pitched',notes,
     fixtureArgs:['sequence-lfo',c.group,String(c.delay)],observed:notes.map(n=>n[0]),bpm:150});
 }
-const transposeCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-transpose.json',import.meta.url)));
+const transposeCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sequence-transpose.json',import.meta.url)));
 assert.deepEqual(transposeCases.map(c=>[c.source,c.direction]),
   ['pitched','fixed'].flatMap(source=>['control','up','down'].map(direction=>[source,direction])));
 for (const c of transposeCases) {
@@ -1718,7 +1718,7 @@ console.log('Sequenced BEND/BENDR: six AKLE cases, Square 2 registers and 107520
 console.log('Sequenced LFOS/MOD/LFODL: four AKLE captures, Square 2 writes and 71680 FIFO bytes matched');
 console.log('Sequenced KEYSH/TUNE: six AKLE captures, Square 2 writes and 107520 FIFO bytes matched');
 
-const priorityCases=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/sequence-priority.json',import.meta.url)));
+const priorityCases=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/sequence-priority.json',import.meta.url)));
 assert.deepEqual(priorityCases.map(c=>c.mode),['control','before','after','ram-before','ram-after','ram-tie','ram-high']);
 for (const {mode,states,fifo} of priorityCases) {
   const bg=[[2,1,0,48,127,4],[10,1,0,55,127,4],[18,2,0,55,0,0],[28,1,0,61,127,4],[30,2,0,61,0,0]];
@@ -1759,7 +1759,7 @@ for (const {mode,states,fifo} of priorityCases) {
 }
 console.log('Sequence priority: seven AKLE captures, single-slot ownership and 125440 FIFO bytes matched');
 
-const squarePriority=JSON.parse(await readFile(new URL('../reference/mp2k_pcm/square2-priority.json',import.meta.url)));
+const squarePriority=JSON.parse(await readFile(new URL('./reference/mp2k_pcm/square2-priority.json',import.meta.url)));
 assert.deepEqual(squarePriority.map(c=>[c.bg,c.mode]),[0,1].flatMap(bg=>['control','before','after','tie'].map(mode=>[bg,mode])));
 for (const {bg,mode,frames} of squarePriority) {
   const bass=[[0,6,0,0,0,0],[2,1,0,67,127,4],[10,2,0,67,0,0],[26,1,0,75,127,4],[30,2,0,75,0,0]];

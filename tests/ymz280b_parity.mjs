@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 import assert from 'node:assert/strict';
-import {createYmz280bPlayback} from '../reference/ymz280b/playback.js';
+import {createYmz280bPlayback} from './reference/ymz280b/playback.js';
 import {compare} from './konami_pcm_compare.mjs';
 const clock=16934400;
 await compare('ymz280b',0,clock,createYmz280bPlayback(clock),({write,load,mute,render,reset})=>{

@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createCDDAPCM, CDDA_PCM_MAX_BYTES, createMSM5205PCM, MSM5205_PCM_MAX_BYTES}
   from './application_audio_wasm_smoke.mjs';
-import {Msm5205AudioEngine} from '../reference/javascript/msm5205audioengine.js';
+import {Msm5205AudioEngine} from './reference/javascript/msm5205audioengine.js';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 let directory = resolve(root, 'dist/wasm'), artifact = 'all';
@@ -449,7 +449,7 @@ for (const sampleRate of [44100,48000]) {
 }
 return {status:'PASS',wasmBytes:wasmBinary.byteLength,wasmMemoryBytes:131072,
   noHostImports:true,c11:true,cpp14:true,sourceCapBytes:65536,blockPartitionExact:true,
-  all16RateRegisters:true,rawReference:'unchanged reference/javascript/msm5205audioengine.js',results,evidenceDirectory:temp};
+  all16RateRegisters:true,rawReference:'unchanged tests/reference/javascript/msm5205audioengine.js',results,evidenceDirectory:temp};
 }
 
 const results = [];

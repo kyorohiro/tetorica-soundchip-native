@@ -38,7 +38,7 @@ Native targets use the `tetorica::` prefix. For example, link `tetorica::mp2k_pc
 | Yamaha DX7 | MSFA synth / YM21290–YM21280 register renderer | [Google MSFA](cores/msfa/), Apache-2.0. [Tetorica register core](cores/tetorica-fm21290/), BSD-3-Clause with Apache-2.0 algorithm table | [`dx7`](scripts/build_dx7_wasm.sh) · `fm21290` (Native only) |
 | Speech synthesis | Philips MEA8000 | [Tetorica C11 port and model credits](cores/tetorica-mea8000/), BSD-3-Clause | [`mea8000`](scripts/build_mea8000_wasm.sh) |
 
-The [OKIM6295](cores/mame-okim6295/) and [libvgm MSM5205](cores/libvgm-msm5205/) comparison sources carry their own BSD notices. For the runnable JavaScript versions see the [reference index](reference/README.md). The compiled MSM5205 target uses the separate Tetorica port linked above.
+The [OKIM6295](cores/mame-okim6295/) and [libvgm MSM5205](cores/libvgm-msm5205/) comparison sources carry their own BSD notices. For the runnable JavaScript versions see the [reference index](tests/reference/README.md). The compiled MSM5205 target uses the separate Tetorica port linked above.
 
 ## Embed a core
 

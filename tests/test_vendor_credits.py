@@ -25,7 +25,7 @@ class VendorCredits(unittest.TestCase):
 
     def test_native_imports_link_to_files_at_immutable_revisions(self):
         import json
-        sources = json.loads((VENDOR.parent / "bindings/native/reference/SOURCES.json").read_text())
+        sources = json.loads((VENDOR.parent / "bindings/native/imported/SOURCES.json").read_text())
         for entry in sources["entries"]:
             with self.subTest(path=entry["file"]):
                 repo = entry.get("originRepository", sources["originRepository"])
@@ -35,7 +35,7 @@ class VendorCredits(unittest.TestCase):
                                  rf"^https://github\.com/kyorohiro/{re.escape(repo)}/blob/{rev}/{re.escape(path)}$")
 
     def test_relative_links_in_component_docs_and_fixture_index(self):
-        index = VENDOR.parent / "reference/README.md"
+        index = VENDOR.parent / "tests/reference/README.md"
         for directory in index.parent.iterdir():
             if directory.is_dir():
                 self.assertIn(f"]({directory.name}/)", index.read_text())

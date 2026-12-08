@@ -81,7 +81,7 @@ To recheck unchanged releases without compiling again, pass `--audit-only --wasm
 node tests/wasm_smoke.mjs /path/to/extracted-release/wasm
 node tests/wonderswan_wasm_smoke.mjs /path/to/extracted-release/wasm
 node tests/pokey_wasm_smoke.mjs /path/to/extracted-release/wasm
-node tests/javascript_reference_smoke.mjs /path/to/extracted-source/reference/javascript
+node tests/javascript_reference_smoke.mjs /path/to/extracted-source/tests/reference/javascript
 ```
 
 The Nuked fixture preserves the original Native event/PCM/status CLI and checks

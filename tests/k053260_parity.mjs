@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 import assert from 'node:assert/strict';
-import {createK053260Playback} from '../reference/k053260/playback.js';
+import {createK053260Playback} from './reference/k053260/playback.js';
 import {compare} from './konami_pcm_compare.mjs';
 
 const clock=3579545;

@@ -89,11 +89,11 @@ Retain the [m6581 zlib notices](../../cores/chips-m6581/README.md),
 [sidera MIT notices](../../cores/sidera/README.md) and the included Rust
 toolchain notices when distributing the selected components.
 
-`reference/tauri/` preserves the existing exported functions and PCM behavior.
+`imported/tauri/` preserves the existing exported functions and PCM behavior.
 HuC6280 and Nuked include paths are relocated to the shared SDK source layout.
 The YM2612, YM2151, YM2413, YM2203, YM2608 and YM2610/YM2610B adapters also
 carry the recorded template-ownership amendments below.
-`reference/SOURCES.json` records the original and packaged byte hashes.
+`imported/SOURCES.json` records the original and packaged byte hashes.
 The [shared cores](../../cores/) supply the implementations used by the SDK.
 WonderSwan uses that shared core directly through a public C++ forwarder;
 it is not an imported Tauri adapter or a Playground Native Audio backend.
@@ -1257,7 +1257,7 @@ C++17 remains the SDK minimum.
 CMake assembles 13 `.cc` and 17 `.h` files under its binary directory's `msfa/`
 (`build/native/native/msfa/` for a root build into `build/native`). It copies
 24 shared files and selects the same six Native files from
-`reference/overrides/msfa/`: `dx7note.cc`, `env.cc`, `ringbuffer.cc`, `synth.h`,
+`imported/overrides/msfa/`: `dx7note.cc`, `env.cc`, `ringbuffer.cc`, `synth.h`,
 `synth_unit.cc` and `synth_unit.h`. Quoted local includes must resolve inside
 this complete Native tree; an include-directory preference alone cannot
 replace a same-directory shared header. Only the selected `.cc` files compile;
@@ -1833,7 +1833,7 @@ The example uses `1789773` Hz, rounding Atari Tetris's fractional `14318181 / 8`
 The grouped rows cover 24 public components. Component origins and notices are
 kept with the shared vendor inventory; these adapters do not replace the
 per-component notices. The Native DX7 snapshot has six host portability/API
-variants under `reference/overrides/msfa/`. Unchanged MSFA files are shared from
+variants under `imported/overrides/msfa/`. Unchanged MSFA files are shared from
 `cores/msfa/`; the overrides are explicitly recorded rather than silently
 substituted into the WASM build.
 

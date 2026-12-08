@@ -5,8 +5,8 @@ import {mkdtemp, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {Voice} from '../reference/mea8000/voice.js';
-import {pack} from '../reference/mea8000/frames.js';
+import {Voice} from './reference/mea8000/voice.js';
+import {pack} from './reference/mea8000/frames.js';
 
 const [wasmDir,native]=process.argv.slice(2);
 assert.ok(wasmDir && (wasmDir!=='-' || native));

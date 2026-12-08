@@ -25,7 +25,7 @@ node tests/t6w28_parity.mjs build/t6w28-wasm build/t6w28-native/native/tetorica_
 
 Use the BSD-3-Clause C11 target `tetorica::mea8000` and header `tetorica/mea8000.h`. Supply packed four-byte frames with `mea8000_set_frames`, start the voice with its pitch byte, and render mono float PCM at 8000 Hz. Frame replacement during speech takes effect at a frame boundary. The host handles output resampling and any note-off fade.
 
-The reference files in `reference/mea8000` come from hello_ymfm at `6d8dcd5ca60cf579ab56b0756646b7ed0b3cfea8`. Six cases exercise pitch, amplitude, formants, voiced/noise transitions, live frame replacement and stop/retrigger. Both Native and WASM matched the JavaScript float32 output over 7478 samples with zero measured peak error. The noise case supplies identical seeded excitation to both implementations. Hardware accuracy and the physical chip bus remain unverified.
+The reference files in `tests/reference/mea8000` come from hello_ymfm at `6d8dcd5ca60cf579ab56b0756646b7ed0b3cfea8`. Six cases exercise pitch, amplitude, formants, voiced/noise transitions, live frame replacement and stop/retrigger. Both Native and WASM matched the JavaScript float32 output over 7478 samples with zero measured peak error. The noise case supplies identical seeded excitation to both implementations. Hardware accuracy and the physical chip bus remain unverified.
 
 ```sh
 cmake -S . -B build/mea8000-native -DCMAKE_BUILD_TYPE=Release
@@ -49,7 +49,7 @@ node tests/namco_pcm_parity.mjs build/namco-wasm build/namco-native/native/tetor
 
 ## K053260
 
-Use `tetorica::k053260` and `tetorica/k053260.h` to load VGM ROM blocks and render four voices at clock/64. The comparison covers linear PCM and packed KADPCM, reverse playback, natural end, looping, independent stereo gains, mute/unmute during playback, ROM patches and the output-enable register. All 659 stereo frames matched the Analyzer exactly on Native and WASM. Test data is synthetic. The reference is the BSD-licensed Analyzer model in `reference/k053260`.
+Use `tetorica::k053260` and `tetorica/k053260.h` to load VGM ROM blocks and render four voices at clock/64. The comparison covers linear PCM and packed KADPCM, reverse playback, natural end, looping, independent stereo gains, mute/unmute during playback, ROM patches and the output-enable register. All 659 stereo frames matched the Analyzer exactly on Native and WASM. Test data is synthetic. The reference is the BSD-licensed Analyzer model in `tests/reference/k053260`.
 
 Build with `sh scripts/build-wasm.sh k053260 build/konami-wasm`. Build the CMake target `tetorica_k053260_fixture` and run `node tests/k053260_parity.mjs build/konami-wasm PATH_TO_FIXTURE` to compare Native and WASM.
 
@@ -82,7 +82,7 @@ Use `tetorica::mp2k_pcm` and `tetorica/mp2k_pcm.h`. Supply frame-major signed PC
 
 The reference is the original driver in the assembled AGB-AKLE-USA Klonoa Title image, SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`. Its SDK version is unidentified. The hello_ymfm harness uses SkyEmu revision `b64903f0fde8104d0796546b96859e9f682311b7` and substitutes a synthetic signed ramp and track in memory. In that configuration FIFO A is right, FIFO B is left, and the effective centre gains are 125 and 123. The first 480 bytes of each capture are startup silence.
 
-To repeat a capture from hello_ymfm with a local reference archive, run `node tetorica-gba-mp2k-synth/reference/capture.mjs PATH_TO_ZIP '01b Title.minigsf' 12 3 fixed`. Repeat with voice counts 1 and 2. The six raw files in `reference/mp2k_pcm` contain the signed byte values of the accepted W events in order for the indicated FIFO. The SDK test needs only those synthetic outputs. Each backend matched 39,168 capture bytes and 6,682 additional bytes from the Synth JS mixer across 0–12 voices.
+To repeat a capture from hello_ymfm with a local reference archive, run `node tetorica-gba-mp2k-synth/reference/capture.mjs PATH_TO_ZIP '01b Title.minigsf' 12 3 fixed`. Repeat with voice counts 1 and 2. The six raw files in `tests/reference/mp2k_pcm` contain the signed byte values of the accepted W events in order for the indicated FIFO. The SDK test needs only those synthetic outputs. Each backend matched 39,168 capture bytes and 6,682 additional bytes from the Synth JS mixer across 0–12 voices.
 
 ```sh
 cmake -S . -B build/mp2k-native -DCMAKE_BUILD_TYPE=Release
@@ -109,13 +109,13 @@ Seven fresh AKLE captures use the same probe and provenance as the sample-reader
 
 Use `mp2k_pcm_channel_create_with_echo` to set the level and duration (updates) when starting a note. The ordinary constructor uses level zero. Once release reaches the echo threshold, the channel holds the echo level. A decay reaching zero sustain can also start the tail. A nonzero level with a duration of zero still occupies one update. Calling key-off again during the tail leaves its countdown running. The exposed envelope stage distinguishes an occupied, inaudible tail from an idle slot.
 
-Seven AKLE experiments cover level/duration pairs 32/4, 32/0, 1/1, 64/7, natural decay 40/4, and 48/24 at 224 and 352 samples per update. With 48/24, key-off occurs at update 6, the tail starts at update 7, and the slot is idle at update 31. The 1/1 tail is silent in the FIFOs but remains occupied for one update. Both output channels and the independent RAM status/level observations are recorded as sparse transitions in `reference/mp2k_pcm/pseudo-echo.json`. Run the capture command above with each listed mode, 1 voice and 12 blocks (20 for 48/24). Compare RAM observations at the nearest driver update, since the probe samples RAM at FIFO writes. Ignore stale RAM level after idle. The fixture checks the first and last samples of each update and compares every post-onset FIFO byte.
+Seven AKLE experiments cover level/duration pairs 32/4, 32/0, 1/1, 64/7, natural decay 40/4, and 48/24 at 224 and 352 samples per update. With 48/24, key-off occurs at update 6, the tail starts at update 7, and the slot is idle at update 31. The 1/1 tail is silent in the FIFOs but remains occupied for one update. Both output channels and the independent RAM status/level observations are recorded as sparse transitions in `tests/reference/mp2k_pcm/pseudo-echo.json`. Run the capture command above with each listed mode, 1 voice and 12 blocks (20 for 48/24). Compare RAM observations at the nearest driver update, since the probe samples RAM at FIFO writes. Ignore stale RAM level after idle. The fixture checks the first and last samples of each update and compares every post-onset FIFO byte.
 
 ### PCM voice allocation
 
 Call `mp2k_pcm_choose_slot` before starting a note. Pass the physical channels in slot order with their track numbers and per-note priorities. The caller replaces the selected channel. A return value of -1 skips the note. The allocator checks for idle slots first and tracks key-off separately from envelope level.
 
-The 55 single-player AKLE captures in `reference/mp2k_pcm/allocation.json` cover limits from 1 to 12 slots, priority and track ordering, repeated notes, and released voices. Each note request records the zero-based slot observed in RAM, including 15 rejected requests. In the four-slot silent-release experiment, a new note takes slot 3 at update 15. Delaying that request to update 16 lets it take the newly idle slot 0. The Native and WASM fixtures also compare both FIFO streams starting at the first audible sample (928). The captures do not establish ordering between separate music players.
+The 55 single-player AKLE captures in `tests/reference/mp2k_pcm/allocation.json` cover limits from 1 to 12 slots, priority and track ordering, repeated notes, and released voices. Each note request records the zero-based slot observed in RAM, including 15 rejected requests. In the four-slot silent-release experiment, a new note takes slot 3 at update 15. Delaying that request to update 16 lets it take the newly idle slot 0. The Native and WASM fixtures also compare both FIFO streams starting at the first audible sample (928). The captures do not establish ordering between separate music players.
 
 ### Shared PCM reverb
 
@@ -123,7 +123,7 @@ Create one `mp2k_pcm_reverb` per mixed stereo stream using the driver's samples 
 
 The two delays depend on the rate mode. With 176 samples per update they are 1408 and 1584 samples. With 224 they are 1344 and 1568. Both sides receive the same delayed contribution. The implementation multiplies the sum of two history samples by depth, shifts right by nine and adds one for a negative product. Each side wraps to a signed byte. Their sum goes back into the history even at depth zero.
 
-To reproduce the 20 AKLE comparisons, use the capture command above with 60 blocks and each mode from `reference/mp2k_pcm/reverb.json`. Use three voices for `dense-echo` and one for the other modes. For each side, hash the low bytes of its FIFO write values in order with SHA-256. The fixture checks 1,916,384 bytes across 12 rate modes, asymmetric impulses, overlapping three-voice PCM and live depth changes. It repeats the comparison with 317-sample blocks and with full buffers split only at depth changes. These results cover the AKLE driver with a constant rate during each capture. Rate changes during a sounding tail and other driver revisions remain unverified.
+To reproduce the 20 AKLE comparisons, use the capture command above with 60 blocks and each mode from `tests/reference/mp2k_pcm/reverb.json`. Use three voices for `dense-echo` and one for the other modes. For each side, hash the low bytes of its FIFO write values in order with SHA-256. The fixture checks 1,916,384 bytes across 12 rate modes, asymmetric impulses, overlapping three-voice PCM and live depth changes. It repeats the comparison with 317-sample blocks and with full buffers split only at depth changes. These results cover the AKLE driver with a constant rate during each capture. Rate changes during a sounding tail and other driver revisions remain unverified.
 
 ### Square 1 and Square 2
 
@@ -151,18 +151,18 @@ Run `node tetorica-gba-mp2k-synth/reference/capture-native-wave.mjs KLONOA_ZIP G
 
 The CH4 key table depends on the measured driver image. For example, playback key 67 produces NR43 0x25 in Klonoa and 0 in Guilty Gear at width 15. Width 7 sets bit 3 in both. With envelope codes (1,2,5,3) and release at update 96, Klonoa writes 0x53 to NR42 on release and 0x08 at update 110. Guilty Gear retains the sustain register until update 99 and writes 0x08 there.
 
-Regenerate `reference/mp2k_pcm/noise.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-noise.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` in hello_ymfm. For each image the fixture checks all 128 pitch codes plus five keys × two widths × three gates (short, envelope, and retrigger one update after release). Tests compare ordered register writes per update, settled audible level transitions within 16 output samples, and the first 40 short-gate/retrigger waveform edges within five samples at 48 kHz. Transitions lasting fewer than four samples between CPU writes are excluded from the level comparison. The oscillator models the observed 48 kHz SkyEmu sampling limit. Accuracy on physical GBA hardware, other driver images, and live noise pitch edits remains unmeasured.
+Regenerate `tests/reference/mp2k_pcm/noise.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-noise.mjs KLONOA_ZIP GUILTY_GEAR_ZIP` in hello_ymfm. For each image the fixture checks all 128 pitch codes plus five keys × two widths × three gates (short, envelope, and retrigger one update after release). Tests compare ordered register writes per update, settled audible level transitions within 16 output samples, and the first 40 short-gate/retrigger waveform edges within five samples at 48 kHz. Transitions lasting fewer than four samples between CPU writes are excluded from the level comparison. The oscillator models the observed 48 kHz SkyEmu sampling limit. Accuracy on physical GBA hardware, other driver images, and live noise pitch edits remains unmeasured.
 
 ### Track program changes during mixed PCM and PSG playback
 
 The `mp2k_tracks` event API accepts resolved program selections and tied notes on 16 tracks. The current integration covers fixed-rate looping PCM and all four PSG voices at full velocity and centered pan. PCM and PSG have separate render clocks. The caller supplies driver updates and manages the host output mix. Same-voice contention between PSG tracks, overlapping repeats of an identical track/key, and other program types are outside this comparison.
 
-Regenerate `reference/mp2k_pcm/tracks.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-tracks.mjs KLONOA_ZIP GUILTY_GEAR_ZIP`. The instrumented SkyEmu run records CPU cycle timestamps for both FIFO streams and PSG writes together. The synthetic score holds a constant looping PCM tone on track 0. Track 1 keys Square 2 at update 0, selects Noise at 4, keys Noise at 8, releases the square key at 12, then releases the noise key at 16 alongside the PCM key.
+Regenerate `tests/reference/mp2k_pcm/tracks.json` with `node tetorica-gba-mp2k-synth/reference/capture-native-tracks.mjs KLONOA_ZIP GUILTY_GEAR_ZIP`. The instrumented SkyEmu run records CPU cycle timestamps for both FIFO streams and PSG writes together. The synthetic score holds a constant looping PCM tone on track 0. Track 1 keys Square 2 at update 0, selects Noise at 4, keys Noise at 8, releases the square key at 12, then releases the noise key at 16 alongside the PCM key.
 
 Both drivers leave Square 2 sounding through the program change and noise key-on. Releasing its input key silences only Square 2. PCM stays at FIFO A/B levels 31/30 until its release, then falls through 15, 7, 3 and 1. Native and WASM tests compare every post-start FIFO byte and the ordered PSG writes per update. Startup FIFO lead is 480 bytes per side in Klonoa (224 bytes/update) and 224 in Guilty Gear (96 bytes/update), as in the earlier PCM program-switch capture. The first nonzero FIFO A write follows the first Square 2 duty write by 288632 and 313214 CPU cycles respectively. The standalone renderer models driver updates and exposes the PCM block immediately; reproducing DMA delivery at CPU-cycle precision remains outside the renderer.
 
 Run the same capture command with a final `mixed-track-wave` argument for
-`reference/mp2k_pcm/track-wave.json`. Square 1 plays key 60 with sweep 0x4b
+`tests/reference/mp2k_pcm/track-wave.json`. Square 1 plays key 60 with sweep 0x4b
 at update 0. Selecting Wave at update 4 and starting it at 8 leave the square
 sweeping until its key is released at 12. Both drivers traverse dividers
 1547, 1354, 1185, 1037, 908, 795 and 696. Wave writes 16 RAM bytes at
@@ -184,7 +184,7 @@ uses the resolved byte at note-on. A displaced owner's subsequent note-off
 is ignored, including when both tracks played the same input key.
 
 Run `node tetorica-gba-mp2k-synth/reference/capture-native-psg-priority.mjs KLONOA_ZIP`
-in hello_ymfm to regenerate `reference/mp2k_pcm/psg-priority.json`.
+in hello_ymfm to regenerate `tests/reference/mp2k_pcm/psg-priority.json`.
 Each of four PSG channels was contested between tracks 0 and 1. Both orders,
 late priorities 2/8/12 against initial priority 8, held/releasing gates, and
 identical/different input keys give 96 captures. Opposite stereo routing
@@ -205,7 +205,7 @@ slot 1 request needs higher priority to replace a held slot 0 note.
 Both can replace a releasing voice. A displaced note does not resume when
 the new note ends. An explicit BGM key-on at update 32 starts a fresh note.
 
-Regenerate `reference/mp2k_pcm/psg-players.json` with
+Regenerate `tests/reference/mp2k_pcm/psg-players.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-psg-priority.mjs KLONOA_ZIP two-players`.
 The 192 cases cover each physical voice, both role assignments, both onset
 orders, priorities 2/8/12 against 8, held/releasing gates and same/different
@@ -228,7 +228,7 @@ priority 8 or 12. All other full-pool requests are rejected. When BGM releases
 physical slot 1 at update 4, the effect takes that slot in all six cases.
 BGM's note-off at update 8 leaves the effect held until its own note-off at 12.
 
-Regenerate `reference/mp2k_pcm/pcm-players.json` with
+Regenerate `tests/reference/mp2k_pcm/pcm-players.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-pcm-players.mjs KLONOA_ZIP`.
 Player identity comes from the driver's owner-track pointer. Each transfer
 also changes the sample from +127 to −96. After the 480-byte FIFO lead,
@@ -245,7 +245,7 @@ the FIFO without pitch or phase ambiguity. In the spare-slot case the effect
 is audible at update 5, releases at 12 and is idle at 15. Other held BGM notes
 continue throughout. At update 21 a new BGM key uses its original program.
 
-Regenerate `reference/mp2k_pcm/pcm-groups.json` with
+Regenerate `tests/reference/mp2k_pcm/pcm-groups.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-pcm-players.mjs KLONOA_ZIP groups`.
 Swap player order, use a spare, full or releasing four-slot pool and vary effect
 priority (1, 8, 12). Compare 24 updates per case against Native and WASM:
@@ -267,7 +267,7 @@ all three cases; player 1 replaces player 0 only at priority 12. Sixteen
 requests succeed. In each takeover, the BGM key-off at update 10 leaves the
 effect held until its own key-off at 12. Rejected requests leave BGM in control.
 
-Regenerate `reference/mp2k_pcm/group-voices.json` with
+Regenerate `tests/reference/mp2k_pcm/group-voices.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-group-voices.mjs KLONOA_ZIP`
 after rebuilding the SkyEmu probe. Player identity comes from the RAM owner
 pointer. For each of 28 updates compare PCM and PSG slot state, both PCM FIFO
@@ -286,7 +286,7 @@ of Hz times the driver rate coefficient supply the reader step. Fixed programs
 retain their one-byte-per-frame step. The AKLE 224-sample update uses coefficient
 627; the other supported update lengths follow the Synth's rate-mode table.
 
-Regenerate `reference/mp2k_pcm/track-keys.json` with
+Regenerate `tests/reference/mp2k_pcm/track-keys.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-track-keys.mjs KLONOA_ZIP`.
 The AKLE song plays a seven-byte signed waveform with a two-byte introduction,
 five-byte loop and distinct lookahead. Use root 60 at 13,379 Hz and keys
@@ -341,7 +341,7 @@ the existing full-velocity note API with its default gain.
 
 ### PCM one-shots from track programs
 
-Regenerate `reference/mp2k_pcm/track-shots.json` with
+Regenerate `tests/reference/mp2k_pcm/track-shots.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-track-shots.mjs KLONOA_ZIP`.
 AKLE runs with four physical slots and 224 samples per update. A looping BGM
 holds slot 0. A separate player triggers the same non-looping hit on updates
@@ -367,7 +367,7 @@ Each candidate still needs source and license inventory, an explicit public API,
 
 ### PSG gain and output routing at note-on
 
-Regenerate `reference/mp2k_pcm/psg-attacks.json` with
+Regenerate `tests/reference/mp2k_pcm/psg-attacks.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-psg-attacks.mjs KLONOA_ZIP`.
 The AKLE test plays key 67 every two updates. Each of the four PSG types
 sweeps pan from 0 to 127 at two volume/velocity combinations, then sweeps
@@ -383,7 +383,7 @@ capture. The existing mono stem renderer leaves stereo mixing to its caller.
 ### PSG volume and pan during a note
 
 Run `node tetorica-gba-mp2k-synth/reference/capture-native-psg-live.mjs KLONOA_ZIP`
-in the Synth workspace to regenerate `reference/mp2k_pcm/psg-live-gain.json`.
+in the Synth workspace to regenerate `tests/reference/mp2k_pcm/psg-live-gain.json`.
 The Klonoa (AKLE) driver in SkyEmu plays key 67. The test changes pan from
 centre to left to right, or volume from 127 to 32 to 80, at updates 5 and 11.
 Three envelope shapes place those edits in attack, decay or release.
@@ -403,7 +403,7 @@ The Klonoa AKLE driver was observed in SkyEmu using the assembled Title
 image (SHA-256 `3c9f37ed7a707c140ad83a69603283d47aabc80569f73411c0c19be34c1e5cd1`).
 Regenerate the public register measurements with
 `node tetorica-gba-mp2k-synth/reference/capture-native-psg-bend.mjs KLONOA_ZIP`.
-Each hex string in `reference/mp2k_pcm/psg-bend.json` contains ordered
+Each hex string in `tests/reference/mp2k_pcm/psg-bend.json` contains ordered
 offset/value byte pairs for one update. Offsets 0 and 1 are the channel's low
 and high pitch registers, including the trigger bit.
 
@@ -420,7 +420,7 @@ AKLE; audible waveform accuracy and other driver profiles require separate tests
 
 ### PSG track vibrato
 
-Regenerate `reference/mp2k_pcm/psg-lfo.json` with
+Regenerate `tests/reference/mp2k_pcm/psg-lfo.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-psg-lfo.mjs KLONOA_ZIP`.
 The probe, AKLE driver image and register-pair encoding are the same as for
 PSG track bend. Each trace covers 64 updates, including updates with zero writes.
@@ -450,7 +450,7 @@ measured from NR33/NR34 independently of audibility.
 
 Regenerate the 32 traces with
 `node tetorica-gba-mp2k-synth/reference/capture-native-wave-delay.mjs KLONOA_ZIP`.
-Each hex string in `reference/mp2k_pcm/wave-delay.json` contains ordered
+Each hex string in `tests/reference/mp2k_pcm/wave-delay.json` contains ordered
 address/value pairs for one driver update, with the NR34 trigger bit intact.
 Native and WASM replay the same Wave notes and LFO speed/depth for all delay
 operands and match all 1,536 updates. The SDK therefore needs no additional
@@ -466,7 +466,7 @@ keys 60 and 64 with depth 8. Noise uses keys 67 and 72 with depth 32,
 so the vibrato crosses a discrete NR43 boundary before the second note.
 For example, with speed 8, NR43 is 0x25 at update 1 and 0x24 at update 3.
 
-Regenerate `reference/mp2k_pcm/square-noise-delay.json` by passing
+Regenerate `tests/reference/mp2k_pcm/square-noise-delay.json` by passing
 `square-noise` after the archive path to `capture-native-wave-delay.mjs`.
 The capture checks for distinct Noise clock writes during the first held
 note in each zero-delay control. Native and WASM match all 4,608 additional
@@ -498,7 +498,7 @@ keeps the same playback speed throughout, and the Wave pitch changes without
 an extra trigger. These five traces cover the indicated edits, not every
 possible combination of pitch controls or every driver build.
 
-Regenerate `reference/mp2k_pcm/transpose.json` using
+Regenerate `tests/reference/mp2k_pcm/transpose.json` using
 `node tetorica-gba-mp2k-synth/reference/capture-native-transpose.mjs KLONOA_ZIP`.
 
 ### Voice Group key splits
@@ -554,7 +554,7 @@ for all 32 updates on Square 1, Square 2, Wave and Noise. Releasing the
 superseded key leaves the newer voice sounding. The second release enters
 the release envelope. Noise uses its mapped noise period register.
 
-Regenerate `reference/mp2k_pcm/psg-kit.json` with
+Regenerate `tests/reference/mp2k_pcm/psg-kit.json` with
 `node tetorica-gba-mp2k-synth/reference/capture-native-psg-kit.mjs KLONOA_ZIP`.
 Per backend the test compares 512 update frames, including ordered pitch,
 trigger and envelope/level register writes and NR51 routing at each update.
@@ -646,7 +646,7 @@ The test starts at 150 BPM (24 ticks per quarter) and sets the tempo again at ti
 
 SkyEmu ran the AKLE driver with synthetic instruments. The browser's `compileSong` produced the observed event times in these three cases. Native and WASM each reproduced the ordered Square 2 register writes and the hashes of both FIFO streams for 40 updates per case (224 bytes per FIFO per update). This comparison covers a single tempo change on one player. Repeated tempo changes over long songs and other sequencer commands require further verification.
 
-Reproduce the observations with `node tetorica-gba-mp2k-synth/reference/capture-native-tempo-duet.mjs <local-AKLE-archive>` in hello_ymfm. The SDK test `tests/mp2k_pcm_parity.mjs` reads the resulting [timings, register writes and FIFO hashes](../reference/mp2k_pcm/tempo-duet.json).
+Reproduce the observations with `node tetorica-gba-mp2k-synth/reference/capture-native-tempo-duet.mjs <local-AKLE-archive>` in hello_ymfm. The SDK test `tests/mp2k_pcm_parity.mjs` reads the resulting [timings, register writes and FIFO hashes](../tests/reference/mp2k_pcm/tempo-duet.json).
 
 ### Independent player clocks
 
@@ -660,7 +660,7 @@ A second AKLE experiment uses two song headers and separate voice groups. Progra
 
 Across 40 updates, both FIFO streams in the combined capture matched the bass-only capture. The ordered Square 2 writes matched the effect-only capture within each driver update. Exact CPU cycles differed when the second player was active. The SDK regression runs the same three cases with one sequence per player on Native and WASM, checking every update including the release tail. These tracks use separate hardware voices; this experiment does not measure contention between them.
 
-Run `reference/capture-native-player-clocks.mjs` in the Synth project with Node and the local AKLE GSF archive to reproduce the controls and [combined reference data](../reference/mp2k_pcm/player-clocks.json).
+Run `reference/capture-native-player-clocks.mjs` in the Synth project with Node and the local AKLE GSF archive to reproduce the controls and [combined reference data](../tests/reference/mp2k_pcm/player-clocks.json).
 
 ### Sequenced program changes on one track
 
@@ -676,7 +676,7 @@ The SkyEmu AKLE experiment uses a fixed-rate ramp (program 0) and Square 2 (prog
 
 The sequencer dispatches equal-tick events in input order. For these two scores, Native and WASM reproduced the ordered Square 2 register writes and 35,840 signed PCM FIFO bytes across 40 updates per case. This experiment measures timing by driver update. Undefined programs are an SDK policy and were outside the AKLE experiment.
 
-Reproduce the [observed PCM release ticks, register writes and FIFO hashes](../reference/mp2k_pcm/voice-order.json) with `node reference/capture-native-voice-order.mjs <local-AKLE-GSF-archive>` in the Synth project. The driver image is the fingerprinted AKLE Title reference used by the tempo experiments.
+Reproduce the [observed PCM release ticks, register writes and FIFO hashes](../tests/reference/mp2k_pcm/voice-order.json) with `node reference/capture-native-voice-order.mjs <local-AKLE-GSF-archive>` in the Synth project. The driver image is the fingerprinted AKLE Title reference used by the tempo experiments.
 
 ### Sequenced track volume and pan across a program change
 
@@ -691,7 +691,7 @@ The AKLE experiment plays a fixed-rate PCM ramp on track 0, panned left, then se
 
 The PCM FIFO output moves to the other side at tick 6 and the level changes during the release tail at tick 10. On held Square 2, each control edit causes the driver to write the envelope and trigger registers again (0x69 = 0x88 and 0x6D = 0x87). The observed Square 2 routing bits stay at 0x20 after its attack, including after the pan change. These values describe this envelope and stimulus.
 
-Native and WASM each matched 40 driver updates per case, including both FIFO hashes per update (71,680 bytes across four cases), ordered Square 2 writes, and the final routing bits for each update. The SDK exposes routing as state. This experiment does not establish CPU-cycle timing for routing writes. Reproduce the [reference observations](../reference/mp2k_pcm/sequence-mix.json) with `node reference/capture-native-sequence-mix.mjs <local-AKLE-GSF-archive>` from the Synth project.
+Native and WASM each matched 40 driver updates per case, including both FIFO hashes per update (71,680 bytes across four cases), ordered Square 2 writes, and the final routing bits for each update. The SDK exposes routing as state. This experiment does not establish CPU-cycle timing for routing writes. Reproduce the [reference observations](../tests/reference/mp2k_pcm/sequence-mix.json) with `node reference/capture-native-sequence-mix.mjs <local-AKLE-GSF-archive>` from the Synth project.
 
 ### Sequenced pitch bend across a PCM to Square 2 program change
 
@@ -706,7 +706,7 @@ On the AKLE Title driver in SkyEmu, track 0 holds PCM key 48, switches to Square
 
 Three scores (no bend, explicit initial range 2, omitted initial range) were captured for each of pitched PCM and fixed-rate PCM. Omitting the initial range produced the same FIFO output and Square 2 writes as setting it to 2. The fixed PCM output matched its unbent control throughout. For pitched PCM, the comparison follows the accumulated sample phase, including after the return to centre. Native and WASM each matched both FIFO streams for all 40 updates per case (107,520 bytes total) and all ordered Square 2 writes. This comparison covers one upward bend and range change at 224 samples per driver update.
 
-Reproduce the [observations](../reference/mp2k_pcm/sequence-bend.json) with `node reference/capture-native-sequence-bend.mjs <local-AKLE-GSF-archive>` from the Synth project.
+Reproduce the [observations](../tests/reference/mp2k_pcm/sequence-bend.json) with `node reference/capture-native-sequence-bend.mjs <local-AKLE-GSF-archive>` from the Synth project.
 
 ### Sequenced vibrato across a PCM to Square 2 program change
 
@@ -714,7 +714,7 @@ SkyEmu ran four scores on the fingerprinted AKLE Title driver at 150 BPM. All fo
 
 The 40-update PCM FIFO traces are identical across all four cases. Adding Square 2 leaves the bass vibrato uninterrupted. Square 2 starts at frequency register 0x70B, follows the track modulation to 0x700 at tick 15, and returns to its unmodulated 0x705 at tick 16. No further frequency writes occur before release. Both LFODL operands produce identical Square 2 writes, so the SDK accepts the operand without introducing a delay in this profile.
 
-Native and WASM each matched all ordered Square 2 writes and 71,680 bytes of FIFO A/B output. These observations cover pitch modulation, this driver image and a constant tempo at 224 samples per update. Other modulation destinations and tempo changes during vibrato are outside this comparison. Regenerate the [observations](../reference/mp2k_pcm/sequence-lfo.json) with `node reference/capture-native-sequence-lfo.mjs <local-AKLE-GSF-archive>` from the Synth project.
+Native and WASM each matched all ordered Square 2 writes and 71,680 bytes of FIFO A/B output. These observations cover pitch modulation, this driver image and a constant tempo at 224 samples per update. Other modulation destinations and tempo changes during vibrato are outside this comparison. Regenerate the [observations](../tests/reference/mp2k_pcm/sequence-lfo.json) with `node reference/capture-native-sequence-lfo.mjs <local-AKLE-GSF-archive>` from the Synth project.
 
 ### Sequenced KEYSH and TUNE on held notes
 
@@ -728,7 +728,7 @@ The AKLE Title reference in SkyEmu played PCM key 48 from tick 0 and Square 2 ke
 
 In each capture, releasing original key 48 at tick 14 put the PCM slot into release without an accompanying Square 2 write. Square 2 released when original key 72 was released at tick 20. Fixed-rate PCM matched its control through the release tail. Pitched PCM changed at tick 6. Native and WASM each matched all 40 updates of both FIFOs per score (107,520 bytes in total) and the ordered Square 2 writes. These comparisons cover the tested intervals and this driver build.
 
-Regenerate the [FIFO hashes and register writes](../reference/mp2k_pcm/sequence-transpose.json) with `node reference/capture-native-sequence-transpose.mjs <local-AKLE-GSF-archive>` from the Synth project. The capture checks the PCM slot's key and release update directly.
+Regenerate the [FIFO hashes and register writes](../tests/reference/mp2k_pcm/sequence-transpose.json) with `node reference/capture-native-sequence-transpose.mjs <local-AKLE-GSF-archive>` from the Synth project. The capture checks the PCM slot's key and release update directly.
 
 ### Track priority at PCM note admission
 
@@ -746,7 +746,7 @@ The four writes above target byte 29 of the BGM track in emulated RAM. The owner
 
 Two additional scores placed bytes `BA 08` on either side of key 48 and restored tempo with an explicit tempo event on the same tick. Both matched the control in slot state and FIFO output. The mapping of this byte sequence to a track-priority command remains unconfirmed for AKLE. The SDK's explicit PRIO event models the observed track-byte writes.
 
-Reproduce the [seven cases](../reference/mp2k_pcm/sequence-priority.json) with `node reference/capture-native-sequence-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. Native and WASM each compare 40 updates per case, including owner, key, allocation priority, envelope level and both 224-byte FIFO blocks.
+Reproduce the [seven cases](../tests/reference/mp2k_pcm/sequence-priority.json) with `node reference/capture-native-sequence-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. Native and WASM each compare 40 updates per case, including owner, key, allocation priority, envelope level and both 224-byte FIFO blocks.
 
 ### Track priority when two players request Square 2
 
@@ -761,7 +761,7 @@ The same AKLE driver was given two Square 2 scores, BGM on the left and an effec
 
 The effect requested priority 8 in both player orders. In the six takeovers, the BGM release at tick 10 left the effect held, routed right, with no Square 2 writes. Its own release at tick 14 started the envelope tail. In the two rejected requests, routing stayed left and BGM released at tick 10. On the next BGM attack (key 75, tick 26), the after-attack edit gave priority 12. The earlier PCM result with BGM in slot 1 cannot be applied to Square 2: on this driver slot 0 could take Square 2 even from the higher-priority held note.
 
-Regenerate the [eight traces](../reference/mp2k_pcm/square2-priority.json) with `node reference/capture-native-square2-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. The SDK parity test compares owner, original key, priority, gate, stereo routing and ordered register writes on each of 40 updates for each score.
+Regenerate the [eight traces](../tests/reference/mp2k_pcm/square2-priority.json) with `node reference/capture-native-square2-priority.mjs <local-AKLE-GSF-archive>` from the Synth project. The SDK parity test compares owner, original key, priority, gate, stereo routing and ordered register writes on each of 40 updates for each score.
 
 ### Scheduling PCM pseudo echo
 
@@ -779,7 +779,7 @@ The scheduled comparison reuses the four AKLE shared-reverb captures above. The 
 
 The two-player SDK score starts BGM at tick 0 and sets the PCM master to 0 at tick 2. The effect starts at tick 4 and releases at 8. Its score sets the shared master to 7 at tick 9 during release, then restores 15 at tick 18. BGM changes pan at tick 5 and releases at 12. The constant-master controls omit all master events. Each score runs once dry and once at reverb depth 64.
 
-Native and WASM each matched the four [AKLE FIFO traces](../reference/mp2k_pcm/track-master.json) through update 63, including the nonzero dry output at master 0 and the wet release tail. Each comparison covers 114,688 FIFO bytes, rendered in blocks of 73 and 151 samples per update. The reference probe changes driver memory directly. These tests cover the SDK event and its timing on this mixer configuration.
+Native and WASM each matched the four [AKLE FIFO traces](../tests/reference/mp2k_pcm/track-master.json) through update 63, including the nonzero dry output at master 0 and the wet release tail. Each comparison covers 114,688 FIFO bytes, rendered in blocks of 73 and 151 samples per update. The reference probe changes driver memory directly. These tests cover the SDK event and its timing on this mixer configuration.
 
 ### Browser pattern scores on Native and WASM
 

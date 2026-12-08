@@ -1,5 +1,7 @@
 ## Unreleased
 
+Comparison models and expected data moved from `reference/` to `tests/reference/`. Compiled adapter imports and their source records moved from `bindings/native/reference/` to `bindings/native/imported/`.
+
 The source tree now places sound cores in `cores/` (formerly `vendor/`), SDK interfaces in `bindings/native/` and `bindings/wasm/`, and runnable programs in `examples/` (formerly `native/examples/`). Update direct source paths and standalone CMake invocations when adopting this revision. Root CMake targets, public include names and WASM output names are unchanged. — MP2K PCM
 
 - Schedule shared PCM master level from either player, including changes during release.

@@ -2,7 +2,7 @@
 
 A self-contained BSD-3-Clause C11 decoder with two explicit modes: the Analyzer's existing MSM5205 raw register/FIFO behavior, and an independent PC Engine packed-ADPCM RAM playback helper. The C core and WASM bridge retain the bytes used by `tetorica-fm2612`; SDK build glue and public forwarders do not alter decoding. See [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE) for origin, retained credits and terms.
 
-The unchanged [Analyzer JavaScript engine](../../reference/javascript/msm5205audioengine.js) remains a behavioral reference. The separately pinned [libvgm source reference](../libvgm-msm5205/README.md) is not this target's build dependency. This module does not supply a CPU, DMA engine, CD controller, SCSI interface, OKIM6295 implementation or universal `createSoundChip()` factory.
+The unchanged [Analyzer JavaScript engine](../../tests/reference/javascript/msm5205audioengine.js) remains a behavioral reference. The separately pinned [libvgm source reference](../libvgm-msm5205/README.md) is not this target's build dependency. This module does not supply a CPU, DMA engine, CD controller, SCSI interface, OKIM6295 implementation or universal `createSoundChip()` factory.
 
 ## Native integration
 

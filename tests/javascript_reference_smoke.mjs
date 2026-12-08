@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 assert.ok(Number(process.versions.node.split('.')[0]) >= 22, 'This smoke test requires Node.js 22+');
-const directory = path.resolve(process.argv[2] ?? 'reference/javascript');
+const directory = path.resolve(process.argv[2] ?? 'tests/reference/javascript');
 const {Msm5205AudioEngine, attachMsm5205} = await import(pathToFileURL(path.join(directory, 'msm5205audioengine.js')));
 const {Oki6295AudioEngine, attachOki6295} = await import(pathToFileURL(path.join(directory, 'okim6295audioengine.js')));
 const passed = [];

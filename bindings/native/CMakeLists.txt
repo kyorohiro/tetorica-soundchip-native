@@ -63,7 +63,7 @@ endforeach()
 # instantiates adapter templates without changing the pinned ymfm source bytes.
 # No Rust, Tauri, CPAL, device, or fetch is used.
 add_library(tetorica_native_ym2612 STATIC
-  reference/tauri/native_genesis_ym2612.cpp
+  imported/tauri/native_genesis_ym2612.cpp
   src/ymfm_opn_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_ssg.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
@@ -73,7 +73,7 @@ target_compile_features(tetorica_native_ym2612 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2612
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -102,7 +102,7 @@ if(TETORICA_NUKED_C_SUPPORTS_WRAPV)
   set_property(SOURCE "${TETORICA_NUKED_PROVIDER}" APPEND PROPERTY COMPILE_OPTIONS -fwrapv)
 endif()
 add_library(tetorica_native_nuked_ym2612 STATIC
-  reference/tauri/native_genesis_nuked.cpp
+  imported/tauri/native_genesis_nuked.cpp
   "${TETORICA_NUKED_PROVIDER}"
 )
 add_library(tetorica::nuked_ym2612 ALIAS tetorica_native_nuked_ym2612)
@@ -110,7 +110,7 @@ target_compile_features(tetorica_native_nuked_ym2612 PUBLIC cxx_std_14 PRIVATE c
 target_include_directories(tetorica_native_nuked_ym2612
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/nuked-opn2"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -124,7 +124,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ym2151 STATIC
-  reference/tauri/native_genesis_ym2151.cpp
+  imported/tauri/native_genesis_ym2151.cpp
   src/ymfm_opm_provider.cpp
 )
 add_library(tetorica::ym2151 ALIAS tetorica_native_ym2151)
@@ -132,7 +132,7 @@ target_compile_features(tetorica_native_ym2151 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2151
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -142,7 +142,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_segapsg STATIC
-  reference/tauri/native_genesis_game_gear.cpp
+  imported/tauri/native_genesis_game_gear.cpp
   "${TETORICA_SDK_ROOT}/cores/tetorica_sega_psg/segapsg.cpp"
 )
 add_library(tetorica::segapsg ALIAS tetorica_native_segapsg)
@@ -150,7 +150,7 @@ target_compile_features(tetorica_native_segapsg PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_segapsg
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/tetorica_sega_psg"
     "${TETORICA_SDK_ROOT}/cores/ymfm"
@@ -160,7 +160,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ym2413 STATIC
-  reference/tauri/native_genesis_ym2413.cpp
+  imported/tauri/native_genesis_ym2413.cpp
   src/ymfm_opl_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_pcm.cpp"
@@ -170,7 +170,7 @@ target_compile_features(tetorica_native_ym2413 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2413
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -180,7 +180,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ay8910 STATIC
-  reference/tauri/native_genesis_ay8910.cpp
+  imported/tauri/native_genesis_ay8910.cpp
   "${TETORICA_SDK_ROOT}/cores/mame-ay8910/ay8910.cpp"
 )
 add_library(tetorica::ay8910 ALIAS tetorica_native_ay8910)
@@ -188,7 +188,7 @@ target_compile_features(tetorica_native_ay8910 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ay8910
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-ay8910"
 )
@@ -197,7 +197,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ym2203 STATIC
-  reference/tauri/native_genesis_ym2203.cpp
+  imported/tauri/native_genesis_ym2203.cpp
   src/ymfm_opn_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_ssg.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
@@ -207,7 +207,7 @@ target_compile_features(tetorica_native_ym2203 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2203
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -217,7 +217,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ym2608 STATIC
-  reference/tauri/native_genesis_ym2608.cpp
+  imported/tauri/native_genesis_ym2608.cpp
   src/ymfm_opn_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_ssg.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
@@ -227,7 +227,7 @@ target_compile_features(tetorica_native_ym2608 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2608
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -237,7 +237,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_ym2610 STATIC
-  reference/tauri/native_genesis_ym2610b.cpp
+  imported/tauri/native_genesis_ym2610b.cpp
   src/ymfm_opn_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_ssg.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
@@ -248,7 +248,7 @@ target_compile_features(tetorica_native_ym2610 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_ym2610
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -258,7 +258,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_okim6258 STATIC
-  reference/tauri/native_genesis_extra_okim6258.cpp
+  imported/tauri/native_genesis_extra_okim6258.cpp
   "${TETORICA_SDK_ROOT}/cores/mame-okim6258/okim6258.cpp"
 )
 add_library(tetorica::okim6258 ALIAS tetorica_native_okim6258)
@@ -266,7 +266,7 @@ target_compile_features(tetorica_native_okim6258 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_okim6258
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-okim6258"
     "${TETORICA_SDK_ROOT}/cores/ymfm"
@@ -276,8 +276,8 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_rf5c164 STATIC
-  reference/tauri/native_genesis_rf5c164.cpp
-  reference/tauri/native_genesis_extra_rf5c164.cpp
+  imported/tauri/native_genesis_rf5c164.cpp
+  imported/tauri/native_genesis_extra_rf5c164.cpp
   "${TETORICA_SDK_ROOT}/cores/mame-rf5c164/rf5c164.cpp"
 )
 add_library(tetorica::rf5c164 ALIAS tetorica_native_rf5c164)
@@ -285,7 +285,7 @@ target_compile_features(tetorica_native_rf5c164 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_rf5c164
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-rf5c164"
     "${TETORICA_SDK_ROOT}/cores/ymfm"
@@ -295,8 +295,8 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_opl STATIC
-  reference/tauri/native_genesis_opl.cpp
-  reference/tauri/native_genesis_extra_opl.cpp
+  imported/tauri/native_genesis_opl.cpp
+  imported/tauri/native_genesis_extra_opl.cpp
   src/ymfm_opl_provider.cpp
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_adpcm.cpp"
   "${TETORICA_SDK_ROOT}/cores/ymfm/ymfm_pcm.cpp"
@@ -310,7 +310,7 @@ target_compile_features(tetorica_native_opl PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_opl
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/ymfm"
     "${TETORICA_SDK_ROOT}/bindings/wasm"
@@ -320,7 +320,7 @@ if(MSVC)
 endif()
 
 add_library(tetorica_native_gameboy STATIC
-  reference/tauri/native_genesis_gameboy.cpp
+  imported/tauri/native_genesis_gameboy.cpp
   "${TETORICA_SDK_ROOT}/cores/mame-gameboy/gameboy_apu.cpp"
 )
 add_library(tetorica::gameboy ALIAS tetorica_native_gameboy)
@@ -328,7 +328,7 @@ target_compile_features(tetorica_native_gameboy PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_gameboy
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-gameboy"
 )
@@ -339,7 +339,7 @@ endif()
 # The wrapper includes the snapshotted implementation after exposing its state
 # for observation. Compile it once; a separate huc6280.cpp would duplicate symbols.
 add_library(tetorica_native_huc6280 STATIC
-  reference/tauri/native_genesis_huc6280.cpp
+  imported/tauri/native_genesis_huc6280.cpp
   "${TETORICA_SDK_ROOT}/bindings/wasm/huc6280_wasm.cpp"
 )
 add_library(tetorica::huc6280 ALIAS tetorica_native_huc6280)
@@ -347,7 +347,7 @@ target_compile_features(tetorica_native_huc6280 PUBLIC cxx_std_14)
 target_include_directories(tetorica_native_huc6280
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-huc6280"
 )
@@ -358,14 +358,14 @@ endif()
 # This pinned C++ JSNES/FDS port is self-contained. The separately inventoried
 # cores/tetorica-nes/nes_core.cpp exports the same C ABI and must not be linked.
 add_library(tetorica_native_nes STATIC
-  reference/tauri/native_genesis_nes.cpp
+  imported/tauri/native_genesis_nes.cpp
 )
 add_library(tetorica::nes ALIAS tetorica_native_nes)
 target_compile_features(tetorica_native_nes PUBLIC cxx_std_17)
 target_include_directories(tetorica_native_nes
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
 )
 if(MSVC)
   target_compile_options(tetorica_native_nes PRIVATE /EHsc)
@@ -384,14 +384,14 @@ endforeach()
 # The exact browser/WASM FIFO and timer core is header-only; the pinned
 # native wrapper supplies the C ABI and host-owned tag cancellation metadata.
 add_library(tetorica_native_pwm STATIC
-  reference/tauri/native_genesis_pwm.cpp
+  imported/tauri/native_genesis_pwm.cpp
 )
 add_library(tetorica::pwm ALIAS tetorica_native_pwm)
 target_compile_features(tetorica_native_pwm PUBLIC cxx_std_17)
 target_include_directories(tetorica_native_pwm
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/bindings/wasm"
 )
@@ -423,7 +423,7 @@ set(TETORICA_DX7_MSFA_OVERRIDES
 set(TETORICA_DX7_ASSEMBLED_SOURCES)
 foreach(msfa_file IN LISTS TETORICA_DX7_MSFA_SOURCES TETORICA_DX7_MSFA_HEADERS)
   if(msfa_file IN_LIST TETORICA_DX7_MSFA_OVERRIDES)
-    set(msfa_input "${CMAKE_CURRENT_LIST_DIR}/reference/overrides/msfa/${msfa_file}")
+    set(msfa_input "${CMAKE_CURRENT_LIST_DIR}/imported/overrides/msfa/${msfa_file}")
   else()
     set(msfa_input "${TETORICA_SDK_ROOT}/cores/msfa/${msfa_file}")
   endif()
@@ -435,7 +435,7 @@ endforeach()
 add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-fm21290" fm21290)
 
 add_library(tetorica_native_dx7 STATIC
-  reference/tauri/native_genesis_dx7.cpp
+  imported/tauri/native_genesis_dx7.cpp
   ${TETORICA_DX7_ASSEMBLED_SOURCES}
 )
 add_library(tetorica::dx7 ALIAS tetorica_native_dx7)
@@ -444,7 +444,7 @@ target_compile_definitions(tetorica_native_dx7 PRIVATE MSFA_FORCE_SCALAR _USE_MA
 target_include_directories(tetorica_native_dx7
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_DX7_MSFA_DIR}"
 )
@@ -468,7 +468,7 @@ endforeach()
 # Accurate standalone S-DSP only. SPC700 CPU/player sources belong to the
 # separate SPC integration and are not linked into this instrument target.
 add_library(tetorica_native_snes STATIC
-  reference/tauri/native_genesis_snes.cpp
+  imported/tauri/native_genesis_snes.cpp
   "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc/SPC_DSP.cpp"
 )
 add_library(tetorica::snes ALIAS tetorica_native_snes)
@@ -476,7 +476,7 @@ target_compile_features(tetorica_native_snes PUBLIC cxx_std_17)
 target_include_directories(tetorica_native_snes
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc"
 )
@@ -498,7 +498,7 @@ endforeach()
 # target. Ordinary static linking extracts that identical member only once when
 # both targets are used; no consumer must link an extra internal DSP archive.
 add_library(tetorica_native_spc STATIC
-  reference/tauri/native_genesis_spc.cpp
+  imported/tauri/native_genesis_spc.cpp
   "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc/SNES_SPC.cpp"
   "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc/SNES_SPC_misc.cpp"
   "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc/SNES_SPC_state.cpp"
@@ -509,7 +509,7 @@ target_compile_features(tetorica_native_spc PUBLIC cxx_std_17)
 target_include_directories(tetorica_native_spc
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
-    "${CMAKE_CURRENT_LIST_DIR}/reference/tauri"
+    "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
   PRIVATE
     "${TETORICA_SDK_ROOT}/cores/snes-spc/snes_spc"
 )

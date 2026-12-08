@@ -2,7 +2,14 @@
 
 Open a folder extracted from the GBA MP2K Synth's **Export → Native score + voices…** ZIP. BGM starts immediately. With a two-player ZIP, press **Enter** in the player window to trigger the effect or restart it mid-note. Press **Esc** or close the window to quit. A finite BGM plays once. A BGM with loop metadata plays its intro once and repeats the marked section until exit. Triggering an effect leaves its loop phase intact. The window stays open so the effect can still be triggered.
 
-Build from the Native SDK repository root with CMake, a C++17 compiler, pkg-config, SDL2 and JsonCpp development files installed. SDL2 and JsonCpp are linked by this example only.
+To use this example in an empty directory, copy these two folders from the SDK with the layout shown. Keep the core’s headers, license and source files together.
+
+```text
+cores/tetorica-mp2k/
+examples/mp2k_player/
+```
+
+Run the commands below from their common root. Install CMake, C and C++17 compilers, pkg-config, and the SDL2 and JsonCpp development packages. SDL2 and JsonCpp are linked by the example only.
 
 ```sh
 cmake -S examples/mp2k_player -B build/mp2k-player

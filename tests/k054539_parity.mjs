@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 import assert from 'node:assert/strict';
-import {createK054539Playback} from '../reference/k054539/playback.js';
+import {createK054539Playback} from './reference/k054539/playback.js';
 import {compare} from './konami_pcm_compare.mjs';
 
 for (const flags of [0,1,2,4,7]) {
