@@ -77,7 +77,7 @@ required by this target.
 The [MSM5205](cores/libvgm-msm5205/LICENSE) and
 [OKIM6295](cores/mame-okim6295/LICENSE) JavaScript references retain their BSD
 copyright notices and adaptation records. They are unchanged copies of the
-Analyzer engines, with no sample ROM or third-party music bundled. Their vendor directories also contain independently pinned upstream C/C++ files whose headers explicitly declare BSD-3-Clause. Their snapshot manifests record immutable revisions and per-file hashes.
+Analyzer engines, with no sample ROM or third-party music bundled. Their component directories also contain independently pinned upstream C/C++ files whose headers explicitly declare BSD-3-Clause. Their snapshot manifests record immutable revisions and per-file hashes.
 
 [Tetorica CD-DA](cores/tetorica-cdda/README.md) is original 2026 kyorohiro code under its [BSD-3-Clause license](cores/tetorica-cdda/LICENSE). The PCM core, public C ABI and WASM bridge contain no CD-controller or machine emulator.
 

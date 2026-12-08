@@ -9,6 +9,8 @@ Sound-chip cores for synthesizers, games and music players. Find a system below 
 | Browser and WebAssembly interfaces | [bindings/wasm/](bindings/wasm/) |
 | Programs that play or render audio | [examples/](examples/) |
 
+Find original authors, source records and the license texts for all components in the [core credits and license table](cores/README.md#component-origins-and-credits). For existing projects see the [source path migration table](docs/build.md#source-path-migration).
+
 ## Systems and sound cores
 
 Native targets use the `tetorica::` prefix. For example, link `tetorica::mp2k_pcm` for GBA. In the last column, each linked name opens its WASM build script. Single-backend entries are marked. SID 8580 requires `TETORICA_ENABLE_SID8580=ON` for Native builds.

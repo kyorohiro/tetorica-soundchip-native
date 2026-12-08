@@ -16,6 +16,13 @@ class VendorCredits(unittest.TestCase):
                 match = re.search(r"\[" + re.escape(component.name) + r"\]\("
                                   + re.escape(component.name) + r"/([^/)]+)\)", index)
                 self.assertIsNotNone(match, "Add this component to the origins and credits index")
+                row = next(line for line in index.splitlines() if match[0] in line)
+                license_names = [path.name for path in component.glob("LICENSE*")]
+                self.assertTrue(any(f"({component.name}/{name})" in row
+                                    for name in [*license_names, "COPYING"]),
+                                "Link the bundled license beside the source credits")
+                for notice in [*component.glob("NOTICE*"), *component.glob("LICENSE-*")]:
+                    self.assertIn(f"({component.name}/{notice.name})", row)
                 record = component / match[1]
                 self.assertTrue(record.is_file(), record)
                 # A record may link to a second file in the same copied directory.

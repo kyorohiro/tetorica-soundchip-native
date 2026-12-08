@@ -56,8 +56,8 @@ Starting with 0.1.3, a version tag triggers automatic GitHub Release publication
 3. From that commit, create and push the matching tag. For the current version:
 
    ```sh
-   git tag v0.1.6
-   git push origin v0.1.6
+   git tag v0.1.8
+   git push origin v0.1.8
    ```
 
 4. Open the repository's **Actions → Verify SDK** run for the tag. All Native and WASM matrix jobs must succeed, including the new instrument checks in the tagged workflow. The final **Publish GitHub Release** job then packages the tagged sources and publishes a Release containing these versioned files (0.1.6 is the historical example):

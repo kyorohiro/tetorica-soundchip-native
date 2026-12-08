@@ -199,6 +199,18 @@ node tests/reference/javascript/examples/render-adpcm.mjs build/adpcm-reference
 
 The example generates MSM5205 and OKIM6295 WAV files from synthetic data. The two reference engines are unchanged copies of the Tetorica Analyzer implementations and can also be imported as ES modules. MSM5205 is also the behavioral reference for the compiled raw decoder; OKIM6295 remains a reference for a future compiled integration. See [the JavaScript reference guide](../tests/reference/javascript/README.md) for their APIs and limitations.
 
+## Source path migration
+
+| Earlier checkout | 0.1.8 path |
+|---|---|
+| `vendor/<component>/` | `cores/<component>/` |
+| `native/examples/mp2k_player/` | `examples/mp2k_player/` |
+| `native/` (SDK interfaces) | `bindings/native/` |
+| `bindings/native/reference/` (compiled imports) | `bindings/native/imported/` |
+| `reference/` (comparison data) | `tests/reference/` |
+
+Existing CMake target names and public includes stay the same. For the GBA Synth export, copy the two directories listed in the [MP2K player instructions](../examples/mp2k_player/README.md).
+
 ## Use a release archive
 
 Keep a versioned source archive in your own project and record its SHA-256. Updates are explicit; an application can keep using its pinned version independently of this repository.
@@ -209,8 +221,8 @@ To create and verify archives locally:
 python3 scripts/check_sdk.py
 python3 scripts/package_release.py --out-dir releases --wasm-dir build/verified-wasm
 python3 tests/check_standalone_release.py \
-  --source-zip releases/tetorica-soundchip-native-0.1.6-sources.zip \
-  --wasm-zip releases/tetorica-soundchip-native-0.1.6-wasm.zip
+  --source-zip releases/tetorica-soundchip-native-0.1.8-sources.zip \
+  --wasm-zip releases/tetorica-soundchip-native-0.1.8-wasm.zip
 ```
 
 The source ZIP includes sources, build recipes, licenses, provenance, and tests. The WASM ZIP includes compiled artifacts and the exact matching source ZIP. Both carry per-file SHA-256 manifests. Omit `--wasm-dir` to create only the source archive. See [release packaging and integration](releases.md).

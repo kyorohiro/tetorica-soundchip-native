@@ -1,8 +1,10 @@
-## Unreleased
+## 0.1.8 — Standalone cores and MP2K playback
 
 Comparison models and expected data moved from `reference/` to `tests/reference/`. Compiled adapter imports and their source records moved from `bindings/native/reference/` to `bindings/native/imported/`.
 
-The source tree now places sound cores in `cores/` (formerly `vendor/`), SDK interfaces in `bindings/native/` and `bindings/wasm/`, and runnable programs in `examples/` (formerly `native/examples/`). Update direct source paths and standalone CMake invocations when adopting this revision. Root CMake targets, public include names and WASM output names are unchanged. — MP2K PCM
+The source tree now places sound cores in `cores/` (formerly `vendor/`), SDK interfaces in `bindings/native/` and `bindings/wasm/`, and runnable programs in `examples/` (formerly `native/examples/`). Update direct source paths and standalone CMake invocations when adopting this revision. Root CMake targets, public include names and WASM output names are unchanged. See the [migration guide](docs/build.md#source-path-migration) and [component authors and licenses](cores/README.md#component-origins-and-credits).
+
+### MP2K PCM
 
 - Schedule shared PCM master level from either player, including changes during release.
 
@@ -92,39 +94,39 @@ The source tree now places sound cores in `cores/` (formerly `vendor/`), SDK int
 - Add fixed and pitched PCM readers with physical lookahead, loop wrap and one-shot playback.
 - Add the Native and WASM dry integer mixer with original-driver FIFO comparisons.
 
-## Unreleased — X1_010
+### X1_010
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
 
-## Unreleased — YMZ280B
+### YMZ280B
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
 
-## Unreleased — K054539
+### K054539
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
 
-## Unreleased — K053260
+### K053260
 
 - Add Native and WASM stereo rendering, ROM loading, register writes and channel mute.
 
-## Unreleased — C140 and C219
+### C140 and C219
 
 - Add stereo PCM rendering, VGM-order ROM block loading, register writes and per-voice mute for both Analyzer engines.
 
-## Unreleased — MEA8000 speech voice
+### MEA8000 speech voice
 
 - Add the 8 kHz Native and WASM voice with live frame replacement and repeatable noise excitation. Compare six playback cases with the browser Synth core.
 
-## Unreleased — Neo Geo Pocket T6W28
+### Neo Geo Pocket T6W28
 
 - Port the Synth stereo PSG to C11 and WASM with register, mute and render APIs. Add sample-exact regression checks against the application model.
 
-## Unreleased — timestamped Nuked-OPN2 writes
+### timestamped Nuked-OPN2 writes
 
 - Add the opt-in raw Native and WASM timed constructors. Rendering consumes audio generated during bus writes; existing constructors retain their synchronous behavior.
 
-## Unreleased — DX7 and FM21290
+### DX7 and FM21290
 
 - MSFA edits now retarget the four operator envelope rates and levels on held notes and release tails.
 - Added the YM21290/OPS register renderer, Native target `tetorica::fm21290` and header `tetorica/fm21290.h`.
@@ -132,27 +134,27 @@ The source tree now places sound cores in `cores/` (formerly `vendor/`), SDK int
 
 # Changelog
 
-## 0.1.8 — HuC6280 core checkpoints (local, unpublished)
+### HuC6280 core checkpoints
 
 - Add explicit, versioned 512-byte little-endian HuC6280 core state with a synthesis-compatibility ID, matching clock/rate, eight voice records, Wave RAM, LFO, Noise/DDA state, resampler phase/output and host output mutes.
 - Export state size/save/validate/load in the existing raw C/WASM ABI and provide a public C header through the HuC6280 Native library. Full validation precedes mutation; checkpoints transfer between matching instances without copying object layouts or WASM heaps. The older `native_huc6280_*` observation/clock wrapper remains a separate handle contract.
 - Verify exact continuation, invalid-state nonmutation, zero-allocation validation, Native/WASM byte/PCM portability and unchanged legacy golden PCM. Source/WASM archives are local development artifacts; no package, tag or release is published by this change.
 
-## Unreleased — SID 6581 and 8580 Preview instruments
+### SID 6581 and 8580 Preview instruments
 
 - Add CPU-free SID 6581 (`tetorica::sid`, portable `sid_*` C ABI) using the exact existing m6581 adaptation and host. Preserve its pinned zlib sources, marked changes, BSD host and original hashes.
 - Add explicitly opt-in Rust SID 8580 Preview (`tetorica::sid8580`, `sid8p_*` C ABI) using the existing MIT sidera adaptation. Preserve the raw int16 batch API and provide an optional C++ Web-style float/DC/FIFO host. Rust is not required by the default C/C++ build; no Cargo dependency resolution or core downloads occur.
 - Add both standalone raw-WASM recipes, Native fixtures/WAV examples, Native/WASM parity checks, exact output/source-closure validation and extracted-source rebuilds. Catalog both as instruments; 24 generic chip IDs and the 29 legacy chip recipes remain unchanged.
 - Extend CI to both SID recipes and the optional Rust Native target. Source/WASM candidates are local development artifacts; the SDK version and published 0.1.6 assets/pins remain unchanged. PSID/RSID/C64 machine playback is outside this instrument integration.
 
-## Unreleased — experimental SCSP instrument
+### experimental SCSP instrument
 
 - Pin BSD-3-Clause MAME SCSP/DSP sources at `a64a5d6602b19f67e091a4491f0c851a9dacf79d` and retain pristine files, notices and SHA-256 hashes.
 - Add CPU-free `scsp_*`, `<tetorica/scsp.h>`, `tetorica::scsp`, a WASM recipe and original PCM fixture. Fixed 44.1 kHz, private 512 KiB RAM, 32 slots. Timer/IRQ/DMA/MIDI register access is rejected; there is no SSF player.
 - Verify PCM16 sine Native/WASM bit-exact parity and block invariance; Native checks cover PCM8, pan/slot31, finite 32-slot clipping, release/reset, instance isolation and invalid inputs. FM/LFO/DSP paths are retained but not behaviorally verified.
 - Catalog SCSP separately from generic chip factory IDs, preserving historical PS1-only catalog validation. Add SCSP archive/source-closure validation, extracted Native/WASM parity and a seventh WASM CI job. Remote CI and publication are separate from local verification; the SDK version is unchanged.
 
-## 0.1.7 — PlayStation SPU live instrument controls (unreleased)
+### PlayStation SPU live instrument controls (developed for 0.1.7)
 
 - Add `ps1_spu_clear_reverb` in Native and WASM. It clears already allocated delay/filter history without changing voice/sample position, ADSR, RAM, decoded caches or authored registers. Repeated calls allocate and free no C++ memory; fixtures cover tail removal, foreign-voice continuity, retained settings/cache reuse and Native/WASM parity. This is an instrument control, not a PS1 register.
 - Add opt-in software mixing headroom with a wide accumulator and fractional dry output, preserving original voice-volume precision. Default divisor 1 keeps legacy PCM. Native fixtures cover exact compensated single-note output, partitioning, reverb and reset.
