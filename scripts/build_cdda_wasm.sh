@@ -7,8 +7,8 @@ cd "$ROOT_DIR"
 OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 OUT_DIR=$(CDPATH= cd -- "$OUT_DIR" && pwd)
-"${EMCC:-emcc}" "$ROOT_DIR/vendor/tetorica-cdda/cdda_pcm.c" "$ROOT_DIR/wasm/cdda_wasm.c" \
-  -I"$ROOT_DIR/vendor/tetorica-cdda" \
+"${EMCC:-emcc}" "$ROOT_DIR/cores/tetorica-cdda/cdda_pcm.c" "$ROOT_DIR/bindings/wasm/cdda_wasm.c" \
+  -I"$ROOT_DIR/cores/tetorica-cdda" \
   -std=c11 -O2 -ffp-contract=off -sSTANDALONE_WASM=1 \
   -sALLOW_MEMORY_GROWTH=0 -sINITIAL_MEMORY=131072 -sSTACK_SIZE=16384 \
   --no-entry -Wl,--export-memory \

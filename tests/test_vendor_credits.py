@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import unittest
 
-VENDOR = Path(__file__).resolve().parents[1] / "vendor"
+VENDOR = Path(__file__).resolve().parents[1] / "cores"
 
 
 class VendorCredits(unittest.TestCase):
@@ -25,7 +25,7 @@ class VendorCredits(unittest.TestCase):
 
     def test_native_imports_link_to_files_at_immutable_revisions(self):
         import json
-        sources = json.loads((VENDOR.parent / "native/reference/SOURCES.json").read_text())
+        sources = json.loads((VENDOR.parent / "bindings/native/reference/SOURCES.json").read_text())
         for entry in sources["entries"]:
             with self.subTest(path=entry["file"]):
                 repo = entry.get("originRepository", sources["originRepository"])
@@ -40,7 +40,7 @@ class VendorCredits(unittest.TestCase):
             if directory.is_dir():
                 self.assertIn(f"]({directory.name}/)", index.read_text())
         root = VENDOR.parent
-        for record in [index, root / "README.md", root / "native/README.md", root / "wasm/README.md", VENDOR / "README.md", *VENDOR.glob("*/*.md")]:
+        for record in [index, root / "README.md", root / "bindings/native/README.md", root / "bindings/wasm/README.md", VENDOR / "README.md", *VENDOR.glob("*/*.md")]:
             for link in re.findall(r"\]\(([^ )]+)\)", record.read_text()):
                 if link.startswith(("#", "https:", "http:", "mailto:")):
                     continue

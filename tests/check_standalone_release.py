@@ -256,7 +256,7 @@ def audit_application_audio(root, catalog, inventory, native):
         device = next(entry for entry in natives if entry["id"] == identifier)
         require(device.get("target") == f"tetorica_native_{identifier}" and device.get("cmakeAlias") == f"tetorica::{identifier}",
                 f"{identifier}: application audio Native target mismatch")
-        require(device.get("publicHeader") == f"native/include/tetorica/{identifier}.h",
+        require(device.get("publicHeader") == f"bindings/native/include/tetorica/{identifier}.h",
                 f"{identifier}: application audio public header mismatch")
         check_references(root, identifier, "publicHeader", [device.get("publicHeader")])
         for key in ("sourceFiles", "licenseFiles", "buildFiles"):
@@ -292,7 +292,7 @@ def audit_instruments(root, catalog, inventory, native):
             check_references(root, identifier, key, device.get(key))
         check_references(root, identifier, "buildScript", [record.get("buildScript")])
         check_references(root, identifier, "buildFiles", record.get("buildFiles"))
-        require(device.get("target") == f"tetorica_native_{identifier}" and device.get("cmakeAlias") == f"tetorica::{identifier}" and device.get("publicHeader") == f"native/include/tetorica/{identifier}.h", f"{identifier} Native target/header mismatch")
+        require(device.get("target") == f"tetorica_native_{identifier}" and device.get("cmakeAlias") == f"tetorica::{identifier}" and device.get("publicHeader") == f"bindings/native/include/tetorica/{identifier}.h", f"{identifier} Native target/header mismatch")
         check_references(root, identifier, "publicHeader", [device.get("publicHeader")])
         descriptor = {key: record[key] for key in ("id", "format", "buildScript", *(["outputs"] if "outputs" in record else []))}
         require(entry.get("native") == device and entry.get("wasm", {}).get("artifacts") == [descriptor], f"{identifier} instrument catalogs differ")
@@ -348,12 +348,12 @@ def audit_catalog(root):
         require(chip.get("status") in ("source-only", "verified"), f"Unknown Native status: {chip['id']}")
     audit_application_audio(root, catalog, inventory, native)
     audit_instruments(root, catalog, inventory, native)
-    provenance = read_json(root / "native/reference/SOURCES.json")
+    provenance = read_json(root / "bindings/native/reference/SOURCES.json")
     require(provenance.get("schemaVersion") == 1 and provenance.get("entries"), "Missing Native source provenance")
     for item in provenance["entries"]:
         path = root / relative_path(item["file"])
         require(path.is_file() and digest(path) == item.get("sha256"), f"Native source provenance hash mismatch: {item['file']}")
-    native_files = {path.relative_to(root).as_posix() for path in (root / "native/reference").rglob("*")
+    native_files = {path.relative_to(root).as_posix() for path in (root / "bindings/native/reference").rglob("*")
                     if path.is_file() and path.suffix in (".c", ".cc", ".cpp", ".h", ".hpp", ".inc", ".ipp")}
     require(native_files <= {item["file"] for item in provenance["entries"]}, "Native reference source disappeared from provenance inventory")
     return catalog, inventory

@@ -5,8 +5,8 @@ cd "$ROOT_DIR"
 OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
-"${EMXX:-em++}" -std=c++17 -O2 -Ivendor/mame-ay8910 \
-  wasm/ay8910_wasm.cpp vendor/mame-ay8910/ay8910.cpp \
+"${EMXX:-em++}" -std=c++17 -O2 -Icores/mame-ay8910 \
+  bindings/wasm/ay8910_wasm.cpp cores/mame-ay8910/ay8910.cpp \
   -sMODULARIZE=1 -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \
   -sENVIRONMENT=web,worker,node,shell -sALLOW_MEMORY_GROWTH=1 \

@@ -9,10 +9,10 @@ OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 
 # Keep runtime checks while optimizing the audio-thread synthesis hot path.
-"${EMXX:-em++}" -std=c++14 -O2 -sASSERTIONS=1 -Ivendor/ymfm \
-  -Ivendor/mame-rf5c164 \
-  wasm/rf5c164_wasm.cpp \
-  vendor/mame-rf5c164/rf5c164.cpp \
+"${EMXX:-em++}" -std=c++14 -O2 -sASSERTIONS=1 -Icores/ymfm \
+  -Icores/mame-rf5c164 \
+  bindings/wasm/rf5c164_wasm.cpp \
+  cores/mame-rf5c164/rf5c164.cpp \
   -sMODULARIZE=1 \
   -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \

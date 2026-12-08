@@ -2,7 +2,7 @@
 
 This directory contains the existing Tetorica JavaScript implementations of MSM5205 and OKIM6295. They are synchronous PCM renderers with no audio-device, browser, npm, or other repository dependency. The two engine files are copied byte for byte from the main Tetorica source tree; their packaged hashes and origins are recorded in [the source inventory](../../catalog/source_inventory.json).
 
-These engine files remain unchanged JavaScript references with the direct APIs below, rather than `createSoundChip()`. MSM5205 also has a separate [C11 Native/WASM module](../../vendor/tetorica-msm5205/README.md), preserving the raw register/FIFO behavior and adding a distinct PC Engine RAM playback helper. That compiled module appears under the catalogs' `applicationAudio` entries, not the generic chip factory. OKIM6295 remains reference-only, with no compiled SDK target. Independently pinned upstream C/C++ originals remain separate provenance/reference material, not automatically linked providers.
+These engine files remain unchanged JavaScript references with the direct APIs below, rather than `createSoundChip()`. MSM5205 also has a separate [C11 Native/WASM module](../../cores/tetorica-msm5205/README.md), preserving the raw register/FIFO behavior and adding a distinct PC Engine RAM playback helper. That compiled module appears under the catalogs' `applicationAudio` entries, not the generic chip factory. OKIM6295 remains reference-only, with no compiled SDK target. Independently pinned upstream C/C++ originals remain separate provenance/reference material, not automatically linked providers.
 
 ## Run the example
 
@@ -43,7 +43,7 @@ Mute controls silence the output while decoder timing continues. Rendering and a
 
 ## MSM5205
 
-[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/msm5205audioengine.js) · [Device authors, upstream code and license](../../vendor/libvgm-msm5205/README.md)
+[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/msm5205audioengine.js) · [Device authors, upstream code and license](../../cores/libvgm-msm5205/README.md)
 
 ```js
 const engine = new Msm5205AudioEngine({
@@ -74,7 +74,7 @@ Registers 3, 6, and 7 are accepted without an effect. Automatic modes consume qu
 
 ## OKIM6295
 
-[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/okim6295audioengine.js) · [Device authors, upstream code and license](../../vendor/mame-okim6295/README.md)
+[Original Tetorica JavaScript](https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/okim6295audioengine.js) · [Device authors, upstream code and license](../../cores/mame-okim6295/README.md)
 
 ```js
 const engine = new Oki6295AudioEngine({
@@ -111,8 +111,8 @@ The named exports `attachMsm5205(engine, msm)` and `attachOki6295(engine, oki)` 
 
 The retained source headers identify the original authors and BSD-3-Clause licensing. MSM5205 ADPCM/FIFO behavior was adapted from libvgm; OKIM6295 ADPCM and command behavior was adapted from MAME/libvgm. The SDK contains the corresponding notices and license texts:
 
-- MSM5205: [source notice](../../vendor/libvgm-msm5205/README.md), [BSD-3-Clause license](../../vendor/libvgm-msm5205/LICENSE).
-- OKIM6295: [source notice](../../vendor/mame-okim6295/README.md), [BSD-3-Clause license](../../vendor/mame-okim6295/LICENSE).
+- MSM5205: [source notice](../../cores/libvgm-msm5205/README.md), [BSD-3-Clause license](../../cores/libvgm-msm5205/LICENSE).
+- OKIM6295: [source notice](../../cores/mame-okim6295/README.md), [BSD-3-Clause license](../../cores/mame-okim6295/LICENSE).
 
 Those component guides also link the included upstream C/C++ originals, commit pins, and hashes. Only upstream files with explicit BSD declarations are collected. Unmarked libvgm support files are omitted; they are not dependencies of these JavaScript engines. The upstream snapshots are not claimed to be the historical port baseline or standalone SDK C/C++ targets.
 

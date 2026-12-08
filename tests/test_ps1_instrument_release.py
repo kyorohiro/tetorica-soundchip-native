@@ -62,7 +62,7 @@ class Ps1InstrumentReleaseTests(unittest.TestCase):
             with self.subTest(field=key):self.rejected('separate instrument API')
             record[key]=original
     def test_native_target_and_header_cannot_be_substituted(self):
-        for key,value in [('target','tetorica_native_snes'),('publicHeader','native/include/tetorica/cdda.h')]:
+        for key,value in [('target','tetorica_native_snes'),('publicHeader','bindings/native/include/tetorica/cdda.h')]:
             original=self.native['instruments'][0][key];self.native['instruments'][0][key]=value
             self.catalog['instruments'][0]['native']=copy.deepcopy(self.native['instruments'][0])
             with self.subTest(field=key):self.rejected('Native target/header')

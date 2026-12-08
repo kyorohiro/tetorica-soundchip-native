@@ -9,15 +9,15 @@
       "id": "k051649",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-k051649/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-k051649/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/k051649_wasm.cpp",
-        "vendor/mame-k051649/k051649.cpp",
-        "vendor/mame-k051649/k051649.h",
-        "vendor/mame-k051649/upstream/k051649.cpp",
-        "vendor/mame-k051649/upstream/k051649.h"
+        "bindings/wasm/k051649_wasm.cpp",
+        "cores/mame-k051649/k051649.cpp",
+        "cores/mame-k051649/k051649.h",
+        "cores/mame-k051649/upstream/k051649.cpp",
+        "cores/mame-k051649/upstream/k051649.h"
       ]
     },
     {
@@ -29,15 +29,15 @@
       "id": "segapcm",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-segapcm/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-segapcm/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/segapcm_wasm.cpp",
-        "vendor/mame-segapcm/segapcm.cpp",
-        "vendor/mame-segapcm/segapcm.h",
-        "vendor/mame-segapcm/upstream/segapcm.cpp",
-        "vendor/mame-segapcm/upstream/segapcm.h"
+        "bindings/wasm/segapcm_wasm.cpp",
+        "cores/mame-segapcm/segapcm.cpp",
+        "cores/mame-segapcm/segapcm.h",
+        "cores/mame-segapcm/upstream/segapcm.cpp",
+        "cores/mame-segapcm/upstream/segapcm.h"
       ]
     },
     {
@@ -49,38 +49,38 @@
       "id": "ym3438",
       "licenseFiles": [
         "LICENSE",
-        "vendor/ymfm/LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE"
+        "cores/ymfm/LICENSE",
+        "cores/tetorica_sega_psg/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/opn_variant_wasm.cpp",
-        "wasm/opn_state.h",
-        "wasm/ymfm_wasm_interface.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h"
+        "bindings/wasm/opn_variant_wasm.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/ymfm/chip_state.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ]
     },
     {
@@ -92,38 +92,38 @@
       "id": "ymf276",
       "licenseFiles": [
         "LICENSE",
-        "vendor/ymfm/LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE"
+        "cores/ymfm/LICENSE",
+        "cores/tetorica_sega_psg/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/opn_variant_wasm.cpp",
-        "wasm/opn_state.h",
-        "wasm/ymfm_wasm_interface.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h"
+        "bindings/wasm/opn_variant_wasm.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/ymfm/chip_state.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ]
     },
     {
@@ -135,38 +135,38 @@
       "id": "ymf278b",
       "licenseFiles": [
         "LICENSE",
-        "vendor/ymfm/LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE"
+        "cores/ymfm/LICENSE",
+        "cores/tetorica_sega_psg/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/ymf278b_wasm.cpp",
-        "wasm/opn_state.h",
-        "wasm/ymfm_wasm_interface.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h"
+        "bindings/wasm/ymf278b_wasm.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/ymfm/chip_state.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ]
     },
     {
@@ -178,38 +178,38 @@
       "id": "ymf288",
       "licenseFiles": [
         "LICENSE",
-        "vendor/ymfm/LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE"
+        "cores/ymfm/LICENSE",
+        "cores/tetorica_sega_psg/LICENSE"
       ],
       "sourceFiles": [
-        "wasm/opn_variant_wasm.cpp",
-        "wasm/opn_state.h",
-        "wasm/ymfm_wasm_interface.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h"
+        "bindings/wasm/opn_variant_wasm.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/ymfm/chip_state.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ]
     }
   ],
@@ -218,40 +218,40 @@
       "id": "cdda",
       "kind": "pcm-device",
       "licenseFiles": [
-        "vendor/tetorica-cdda/LICENSE",
-        "vendor/tetorica-cdda/NOTICE.md"
+        "cores/tetorica-cdda/LICENSE",
+        "cores/tetorica-cdda/NOTICE.md"
       ],
       "native": {
         "buildFiles": [
-          "native/CMakeLists.txt",
-          "native/include/tetorica/cdda.h"
+          "bindings/native/CMakeLists.txt",
+          "bindings/native/include/tetorica/cdda.h"
         ],
         "cmakeAlias": "tetorica::cdda",
         "id": "cdda",
         "kind": "pcm-device",
         "licenseFiles": [
-          "vendor/tetorica-cdda/LICENSE",
-          "vendor/tetorica-cdda/NOTICE.md"
+          "cores/tetorica-cdda/LICENSE",
+          "cores/tetorica-cdda/NOTICE.md"
         ],
-        "publicHeader": "native/include/tetorica/cdda.h",
+        "publicHeader": "bindings/native/include/tetorica/cdda.h",
         "role": "application-audio",
         "sourceFiles": [
-          "vendor/tetorica-cdda/cdda_pcm.c",
-          "vendor/tetorica-cdda/cdda_pcm.h"
+          "cores/tetorica-cdda/cdda_pcm.c",
+          "cores/tetorica-cdda/cdda_pcm.h"
         ],
         "status": "verified",
         "target": "tetorica_native_cdda",
         "tests": [
-          "native/tests/cdda_fixture.c",
-          "native/tests/pce_cd_fixture.cpp"
+          "bindings/native/tests/cdda_fixture.c",
+          "bindings/native/tests/pce_cd_fixture.cpp"
         ],
         "verificationScope": "Targeted local Release C11 tests and C++14 three-source co-link test passed. Full extracted archive and remote CI results are recorded separately."
       },
       "role": "application-audio",
       "sourceFiles": [
-        "vendor/tetorica-cdda/cdda_pcm.c",
-        "vendor/tetorica-cdda/cdda_pcm.h",
-        "wasm/cdda_wasm.c"
+        "bindings/wasm/cdda_wasm.c",
+        "cores/tetorica-cdda/cdda_pcm.c",
+        "cores/tetorica-cdda/cdda_pcm.h"
       ],
       "wasm": {
         "artifacts": [
@@ -268,40 +268,40 @@
       "id": "msm5205",
       "kind": "adpcm-device",
       "licenseFiles": [
-        "vendor/tetorica-msm5205/LICENSE",
-        "vendor/tetorica-msm5205/NOTICE.md"
+        "cores/tetorica-msm5205/LICENSE",
+        "cores/tetorica-msm5205/NOTICE.md"
       ],
       "native": {
         "buildFiles": [
-          "native/CMakeLists.txt",
-          "native/include/tetorica/msm5205.h"
+          "bindings/native/CMakeLists.txt",
+          "bindings/native/include/tetorica/msm5205.h"
         ],
         "cmakeAlias": "tetorica::msm5205",
         "id": "msm5205",
         "kind": "adpcm-device",
         "licenseFiles": [
-          "vendor/tetorica-msm5205/LICENSE",
-          "vendor/tetorica-msm5205/NOTICE.md"
+          "cores/tetorica-msm5205/LICENSE",
+          "cores/tetorica-msm5205/NOTICE.md"
         ],
-        "publicHeader": "native/include/tetorica/msm5205.h",
+        "publicHeader": "bindings/native/include/tetorica/msm5205.h",
         "role": "application-audio",
         "sourceFiles": [
-          "vendor/tetorica-msm5205/msm5205_pcm.c",
-          "vendor/tetorica-msm5205/msm5205_pcm.h"
+          "cores/tetorica-msm5205/msm5205_pcm.c",
+          "cores/tetorica-msm5205/msm5205_pcm.h"
         ],
         "status": "verified",
         "target": "tetorica_native_msm5205",
         "tests": [
-          "native/tests/msm5205_fixture.c",
-          "native/tests/pce_cd_fixture.cpp"
+          "bindings/native/tests/msm5205_fixture.c",
+          "bindings/native/tests/pce_cd_fixture.cpp"
         ],
         "verificationScope": "Targeted local Release C11 tests and C++14 three-source co-link test passed. Full extracted archive and remote CI results are recorded separately."
       },
       "role": "application-audio",
       "sourceFiles": [
-        "vendor/tetorica-msm5205/msm5205_pcm.c",
-        "vendor/tetorica-msm5205/msm5205_pcm.h",
-        "wasm/msm5205_wasm.c"
+        "bindings/wasm/msm5205_wasm.c",
+        "cores/tetorica-msm5205/msm5205_pcm.c",
+        "cores/tetorica-msm5205/msm5205_pcm.h"
       ],
       "wasm": {
         "artifacts": [
@@ -320,31 +320,31 @@
       "id": "ay8910",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-ay8910/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-ay8910/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ay8910.cpp",
-          "native/reference/tauri/native_genesis_ay8910.h",
-          "native/include/tetorica/ay8910.hpp"
+          "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
+          "bindings/native/reference/tauri/native_genesis_ay8910.h",
+          "bindings/native/include/tetorica/ay8910.hpp"
         ],
         "id": "ay8910",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-ay8910/LICENSE"
+          "cores/mame-ay8910/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ay8910.cpp",
-          "native/reference/tauri/native_genesis_ay8910.h",
-          "native/include/tetorica/ay8910.hpp"
+          "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
+          "bindings/native/reference/tauri/native_genesis_ay8910.h",
+          "bindings/native/include/tetorica/ay8910.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ay8910",
@@ -355,14 +355,14 @@
         "verificationScope": "Independent AY-3-8910 renderer using the pinned MAME adaptation, type 0 and legacy-normalization flag 1. Three tones, shared noise/envelope and mono output on both channels; no YM2149 type/flag selection, OPLL or machine-level mixer is provided by this target."
       },
       "sourceFiles": [
-        "native/include/tetorica/ay8910.hpp",
-        "native/reference/tauri/native_genesis_ay8910.cpp",
-        "native/reference/tauri/native_genesis_ay8910.h",
-        "vendor/mame-ay8910/ay8910.cpp",
-        "vendor/mame-ay8910/ay8910.h",
-        "vendor/mame-ay8910/upstream/ay8910.cpp",
-        "vendor/mame-ay8910/upstream/ay8910.h",
-        "wasm/ay8910_wasm.cpp"
+        "bindings/native/include/tetorica/ay8910.hpp",
+        "bindings/native/reference/tauri/native_genesis_ay8910.cpp",
+        "bindings/native/reference/tauri/native_genesis_ay8910.h",
+        "bindings/wasm/ay8910_wasm.cpp",
+        "cores/mame-ay8910/ay8910.cpp",
+        "cores/mame-ay8910/ay8910.h",
+        "cores/mame-ay8910/upstream/ay8910.cpp",
+        "cores/mame-ay8910/upstream/ay8910.h"
       ],
       "wasm": {
         "artifacts": [
@@ -379,47 +379,47 @@
       "id": "dx7",
       "licenseFiles": [
         "LICENSE",
-        "vendor/msfa/COPYING",
-        "vendor/msfa/LICENSE",
-        "vendor/msfa/THIRD_PARTY_NOTICES.md",
-        "vendor/msfa/UPSTREAM.md"
+        "cores/msfa/COPYING",
+        "cores/msfa/LICENSE",
+        "cores/msfa/THIRD_PARTY_NOTICES.md",
+        "cores/msfa/UPSTREAM.md"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/overrides/msfa/dx7note.cc": "Apache-2.0",
-          "native/reference/overrides/msfa/env.cc": "Apache-2.0",
-          "native/reference/overrides/msfa/ringbuffer.cc": "Apache-2.0",
-          "native/reference/overrides/msfa/synth.h": "Apache-2.0",
-          "native/reference/overrides/msfa/synth_unit.cc": "Apache-2.0",
-          "native/reference/overrides/msfa/synth_unit.h": "Apache-2.0",
-          "native/reference/tauri/native_genesis_dx7.cpp": "Apache-2.0"
+          "bindings/native/reference/overrides/msfa/dx7note.cc": "Apache-2.0",
+          "bindings/native/reference/overrides/msfa/env.cc": "Apache-2.0",
+          "bindings/native/reference/overrides/msfa/ringbuffer.cc": "Apache-2.0",
+          "bindings/native/reference/overrides/msfa/synth.h": "Apache-2.0",
+          "bindings/native/reference/overrides/msfa/synth_unit.cc": "Apache-2.0",
+          "bindings/native/reference/overrides/msfa/synth_unit.h": "Apache-2.0",
+          "bindings/native/reference/tauri/native_genesis_dx7.cpp": "Apache-2.0"
         },
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_dx7.h",
-          "native/include/tetorica/dx7.hpp"
+          "bindings/native/reference/tauri/native_genesis_dx7.h",
+          "bindings/native/include/tetorica/dx7.hpp"
         ],
         "differencesDocument": "docs/research.md",
         "id": "dx7",
         "licenseFiles": [
           "LICENSE",
-          "vendor/msfa/COPYING"
+          "cores/msfa/COPYING"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_dx7.cpp",
-          "native/reference/tauri/native_genesis_dx7.h",
-          "native/reference/overrides/msfa/dx7note.cc",
-          "native/reference/overrides/msfa/env.cc",
-          "native/reference/overrides/msfa/ringbuffer.cc",
-          "native/reference/overrides/msfa/synth.h",
-          "native/reference/overrides/msfa/synth_unit.cc",
-          "native/reference/overrides/msfa/synth_unit.h",
-          "native/include/tetorica/dx7.hpp"
+          "bindings/native/reference/tauri/native_genesis_dx7.cpp",
+          "bindings/native/reference/tauri/native_genesis_dx7.h",
+          "bindings/native/reference/overrides/msfa/dx7note.cc",
+          "bindings/native/reference/overrides/msfa/env.cc",
+          "bindings/native/reference/overrides/msfa/ringbuffer.cc",
+          "bindings/native/reference/overrides/msfa/synth.h",
+          "bindings/native/reference/overrides/msfa/synth_unit.cc",
+          "bindings/native/reference/overrides/msfa/synth_unit.h",
+          "bindings/native/include/tetorica/dx7.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_dx7",
@@ -430,47 +430,47 @@
         "verificationScope": "Independent MSFA DX7 renderer with native_dx7_* ABI, caller-validated copied 155-byte voices, sixteen preallocated slots, protected slot allocation, identity-scoped live edits, release/kill and panic. Fixed scalar 44.1 kHz internal synthesis with integer-phase output-rate conversion; shared MSFA sources and the six selected Native overrides are assembled in the build directory. SDK Native panic amendment resets preallocated note state without allocation for clean feedback restart. Native lifecycle/allocation tests and deployed WASM PCM comparisons; no native SysEx parser, voice bank manager, device, IPC scheduler, portable snapshot or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/dx7.hpp",
-        "native/reference/overrides/msfa/dx7note.cc",
-        "native/reference/overrides/msfa/env.cc",
-        "native/reference/overrides/msfa/ringbuffer.cc",
-        "native/reference/overrides/msfa/synth.h",
-        "native/reference/overrides/msfa/synth_unit.cc",
-        "native/reference/overrides/msfa/synth_unit.h",
-        "native/reference/tauri/native_genesis_dx7.cpp",
-        "native/reference/tauri/native_genesis_dx7.h",
-        "vendor/msfa/aligned_buf.h",
-        "vendor/msfa/controllers.h",
-        "vendor/msfa/dx7note.cc",
-        "vendor/msfa/dx7note.h",
-        "vendor/msfa/env.cc",
-        "vendor/msfa/env.h",
-        "vendor/msfa/exp2.cc",
-        "vendor/msfa/exp2.h",
-        "vendor/msfa/fm_core.cc",
-        "vendor/msfa/fm_core.h",
-        "vendor/msfa/fm_op_kernel.cc",
-        "vendor/msfa/fm_op_kernel.h",
-        "vendor/msfa/freqlut.cc",
-        "vendor/msfa/freqlut.h",
-        "vendor/msfa/lfo.cc",
-        "vendor/msfa/lfo.h",
-        "vendor/msfa/module.h",
-        "vendor/msfa/patch.cc",
-        "vendor/msfa/patch.h",
-        "vendor/msfa/pitchenv.cc",
-        "vendor/msfa/pitchenv.h",
-        "vendor/msfa/resofilter.cc",
-        "vendor/msfa/resofilter.h",
-        "vendor/msfa/ringbuffer.cc",
-        "vendor/msfa/ringbuffer.h",
-        "vendor/msfa/sin.cc",
-        "vendor/msfa/sin.h",
-        "vendor/msfa/synth.h",
-        "vendor/msfa/synth_unit.cc",
-        "vendor/msfa/synth_unit.h",
-        "wasm/dx7/dx7.cc",
-        "wasm/dx7/dx7.h"
+        "bindings/native/include/tetorica/dx7.hpp",
+        "bindings/native/reference/overrides/msfa/dx7note.cc",
+        "bindings/native/reference/overrides/msfa/env.cc",
+        "bindings/native/reference/overrides/msfa/ringbuffer.cc",
+        "bindings/native/reference/overrides/msfa/synth.h",
+        "bindings/native/reference/overrides/msfa/synth_unit.cc",
+        "bindings/native/reference/overrides/msfa/synth_unit.h",
+        "bindings/native/reference/tauri/native_genesis_dx7.cpp",
+        "bindings/native/reference/tauri/native_genesis_dx7.h",
+        "bindings/wasm/dx7/dx7.cc",
+        "bindings/wasm/dx7/dx7.h",
+        "cores/msfa/aligned_buf.h",
+        "cores/msfa/controllers.h",
+        "cores/msfa/dx7note.cc",
+        "cores/msfa/dx7note.h",
+        "cores/msfa/env.cc",
+        "cores/msfa/env.h",
+        "cores/msfa/exp2.cc",
+        "cores/msfa/exp2.h",
+        "cores/msfa/fm_core.cc",
+        "cores/msfa/fm_core.h",
+        "cores/msfa/fm_op_kernel.cc",
+        "cores/msfa/fm_op_kernel.h",
+        "cores/msfa/freqlut.cc",
+        "cores/msfa/freqlut.h",
+        "cores/msfa/lfo.cc",
+        "cores/msfa/lfo.h",
+        "cores/msfa/module.h",
+        "cores/msfa/patch.cc",
+        "cores/msfa/patch.h",
+        "cores/msfa/pitchenv.cc",
+        "cores/msfa/pitchenv.h",
+        "cores/msfa/resofilter.cc",
+        "cores/msfa/resofilter.h",
+        "cores/msfa/ringbuffer.cc",
+        "cores/msfa/ringbuffer.h",
+        "cores/msfa/sin.cc",
+        "cores/msfa/sin.h",
+        "cores/msfa/synth.h",
+        "cores/msfa/synth_unit.cc",
+        "cores/msfa/synth_unit.h"
       ],
       "wasm": {
         "artifacts": [
@@ -487,32 +487,32 @@
       "id": "gameboy",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-gameboy/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-gameboy/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
-          "native/reference/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
+          "bindings/native/reference/tauri/native_genesis_gameboy.cpp": "BSD-3-Clause",
+          "bindings/native/reference/tauri/native_genesis_gameboy.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "native/include/tetorica/gameboy.hpp"
+          "bindings/native/include/tetorica/gameboy.hpp"
         ],
         "id": "gameboy",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-gameboy/LICENSE"
+          "cores/mame-gameboy/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_gameboy.cpp",
-          "native/reference/tauri/native_genesis_gameboy.h",
-          "native/include/tetorica/gameboy.hpp"
+          "bindings/native/reference/tauri/native_genesis_gameboy.cpp",
+          "bindings/native/reference/tauri/native_genesis_gameboy.h",
+          "bindings/native/include/tetorica/gameboy.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_gameboy",
@@ -523,14 +523,14 @@
         "verificationScope": "Independent pinned DMG APU renderer exposing native_gameboy_*: two pulse channels, wave RAM, noise, stereo routing, power, mute, clock resampling, per-channel gate stop, immediate global Stop, reset and observational state. Per-channel stop retains the outer held mix until the next source interval. Existing Native-only friend accessor is applied without changing DSP. Offline Worklet/WASM PCM comparison; no machine emulator, audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/gameboy.hpp",
-        "native/reference/tauri/native_genesis_gameboy.cpp",
-        "native/reference/tauri/native_genesis_gameboy.h",
-        "vendor/mame-gameboy/gameboy_apu.cpp",
-        "vendor/mame-gameboy/gameboy_apu.h",
-        "vendor/mame-gameboy/upstream/gb.cpp",
-        "vendor/mame-gameboy/upstream/gb.h",
-        "wasm/gameboy_apu_wasm.cpp"
+        "bindings/native/include/tetorica/gameboy.hpp",
+        "bindings/native/reference/tauri/native_genesis_gameboy.cpp",
+        "bindings/native/reference/tauri/native_genesis_gameboy.h",
+        "bindings/wasm/gameboy_apu_wasm.cpp",
+        "cores/mame-gameboy/gameboy_apu.cpp",
+        "cores/mame-gameboy/gameboy_apu.h",
+        "cores/mame-gameboy/upstream/gb.cpp",
+        "cores/mame-gameboy/upstream/gb.h"
       ],
       "wasm": {
         "artifacts": [
@@ -547,34 +547,34 @@
       "id": "huc6280",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-huc6280/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-huc6280/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
-          "native/reference/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
+          "bindings/native/reference/tauri/native_genesis_huc6280.cpp": "BSD-3-Clause",
+          "bindings/native/reference/tauri/native_genesis_huc6280.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "native/include/tetorica/huc6280.hpp"
+          "bindings/native/include/tetorica/huc6280.hpp"
         ],
         "id": "huc6280",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-huc6280/LICENSE"
+          "cores/mame-huc6280/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_huc6280.cpp",
-          "native/reference/tauri/native_genesis_huc6280.h",
-          "native/include/tetorica/huc6280.hpp",
-          "native/include/tetorica/huc6280_state.h",
-          "wasm/huc6280_wasm.cpp"
+          "bindings/native/reference/tauri/native_genesis_huc6280.cpp",
+          "bindings/native/reference/tauri/native_genesis_huc6280.h",
+          "bindings/native/include/tetorica/huc6280.hpp",
+          "bindings/native/include/tetorica/huc6280_state.h",
+          "bindings/wasm/huc6280_wasm.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_huc6280",
@@ -586,15 +586,15 @@
         "verificationScope": "Independent pinned HuC6280 sound renderer exposing native_huc6280_*: six audible wave/DDA sources, noise on channels 4/5, LFO, stereo, copied 32-byte waveforms, channel-selected writes, retained gate-off/Stop, mute, clock resampling, reset and observational state. The unchanged wrapper includes the shared core implementation once in its own translation unit. Offline Worklet/WASM PCM comparison and Native state/control tests; no PC Engine CPU/CD audio, device, event scheduler or playback-deadline guarantee. Local SDK 0.1.8 additionally exposes a distinct raw huc6280_* core checkpoint ABI, with explicit portable 512-byte encoding and fully validated matching-instance restoration; the older wrapper observation is not a restorable snapshot."
       },
       "sourceFiles": [
-        "native/include/tetorica/huc6280.hpp",
-        "native/include/tetorica/huc6280_state.h",
-        "native/reference/tauri/native_genesis_huc6280.cpp",
-        "native/reference/tauri/native_genesis_huc6280.h",
-        "vendor/mame-huc6280/huc6280.cpp",
-        "vendor/mame-huc6280/huc6280.h",
-        "vendor/mame-huc6280/upstream/c6280.cpp",
-        "vendor/mame-huc6280/upstream/c6280.h",
-        "wasm/huc6280_wasm.cpp"
+        "bindings/native/include/tetorica/huc6280.hpp",
+        "bindings/native/include/tetorica/huc6280_state.h",
+        "bindings/native/reference/tauri/native_genesis_huc6280.cpp",
+        "bindings/native/reference/tauri/native_genesis_huc6280.h",
+        "bindings/wasm/huc6280_wasm.cpp",
+        "cores/mame-huc6280/huc6280.cpp",
+        "cores/mame-huc6280/huc6280.h",
+        "cores/mame-huc6280/upstream/c6280.cpp",
+        "cores/mame-huc6280/upstream/c6280.h"
       ],
       "wasm": {
         "artifacts": [
@@ -611,37 +611,37 @@
       "id": "nes",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica-nes/AUTHORS-JSNES.md",
-        "vendor/tetorica-nes/LICENSE-FDS",
-        "vendor/tetorica-nes/LICENSE-JSNES",
-        "vendor/tetorica-nes/UPSTREAM-FDS.md",
-        "vendor/tetorica-nes/UPSTREAM-JSNES.md",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica-nes/AUTHORS-JSNES.md",
+        "cores/tetorica-nes/LICENSE-FDS",
+        "cores/tetorica-nes/LICENSE-JSNES",
+        "cores/tetorica-nes/UPSTREAM-FDS.md",
+        "cores/tetorica-nes/UPSTREAM-JSNES.md",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
+          "bindings/native/reference/tauri/native_genesis_nes.cpp": "Apache-2.0 AND MIT"
         },
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_nes.h",
-          "native/include/tetorica/nes.hpp"
+          "bindings/native/reference/tauri/native_genesis_nes.h",
+          "bindings/native/include/tetorica/nes.hpp"
         ],
         "id": "nes",
         "licenseFiles": [
           "LICENSE",
-          "vendor/tetorica-nes/LICENSE-FDS",
-          "vendor/tetorica-nes/LICENSE-JSNES"
+          "cores/tetorica-nes/LICENSE-FDS",
+          "cores/tetorica-nes/LICENSE-JSNES"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_nes.cpp",
-          "native/reference/tauri/native_genesis_nes.h",
-          "native/include/tetorica/nes.hpp"
+          "bindings/native/reference/tauri/native_genesis_nes.cpp",
+          "bindings/native/reference/tauri/native_genesis_nes.h",
+          "bindings/native/include/tetorica/nes.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_nes",
@@ -652,12 +652,12 @@
         "verificationScope": "Independent retained Native NES APU implementation with constructor-selected optional FDS, native_nes_* ABI, owned copied 64 KiB DMC memory, pulse/triangle/noise/DMC/FDS sources, protected host gates, mute, IRQ/state observation, clock conversion and distinct Stop/reset retention. Compiles only the Native implementation, avoiding the WASM core's duplicate exports. Offline deployed WASM/Worklet PCM comparisons and Native state/control tests; no console CPU/PPU, game ROM, audio device, event scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/nes.hpp",
-        "native/reference/tauri/native_genesis_nes.cpp",
-        "native/reference/tauri/native_genesis_nes.h",
-        "vendor/tetorica-nes/nes_core.cpp",
-        "vendor/tetorica-nes/nes_core.h",
-        "wasm/nesapu_wasm.cpp"
+        "bindings/native/include/tetorica/nes.hpp",
+        "bindings/native/reference/tauri/native_genesis_nes.cpp",
+        "bindings/native/reference/tauri/native_genesis_nes.h",
+        "bindings/wasm/nesapu_wasm.cpp",
+        "cores/tetorica-nes/nes_core.cpp",
+        "cores/tetorica-nes/nes_core.h"
       ],
       "wasm": {
         "artifacts": [
@@ -674,32 +674,32 @@
       "id": "okim6258",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-okim6258/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-okim6258/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_extra_okim6258.cpp",
-          "native/reference/tauri/native_genesis_extra_okim6258.h",
-          "native/include/tetorica/okim6258.hpp"
+          "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+          "bindings/native/include/tetorica/okim6258.hpp"
         ],
         "id": "okim6258",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-okim6258/LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/mame-okim6258/LICENSE",
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_extra_okim6258.cpp",
-          "native/reference/tauri/native_genesis_extra_okim6258.h",
-          "native/include/tetorica/okim6258.hpp"
+          "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+          "bindings/native/include/tetorica/okim6258.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_okim6258",
@@ -710,14 +710,14 @@
         "verificationScope": "Independent pinned MAME-derived OKIM6258 adapter with native_extra_okim6258_* ABI. Raw FIFO and retained immutable borrowed sample playback, low-nibble-first ADPCM, repeat/end, pan, clock/divider/rate guards, Stop/reset and observational state. Host owns and serializes sample buffers and rendering; no audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/okim6258.hpp",
-        "native/reference/tauri/native_genesis_extra_okim6258.cpp",
-        "native/reference/tauri/native_genesis_extra_okim6258.h",
-        "vendor/mame-okim6258/okim6258.cpp",
-        "vendor/mame-okim6258/okim6258.h",
-        "vendor/mame-okim6258/upstream/okim6258.cpp",
-        "vendor/mame-okim6258/upstream/okim6258.h",
-        "wasm/okim6258_wasm.cpp"
+        "bindings/native/include/tetorica/okim6258.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_okim6258.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_okim6258.h",
+        "bindings/wasm/okim6258_wasm.cpp",
+        "cores/mame-okim6258/okim6258.cpp",
+        "cores/mame-okim6258/okim6258.h",
+        "cores/mame-okim6258/upstream/okim6258.cpp",
+        "cores/mame-okim6258/upstream/okim6258.h"
       ],
       "wasm": {
         "artifacts": [
@@ -734,30 +734,30 @@
       "id": "pokey",
       "licenseFiles": [
         "LICENSE",
-        "vendor/libvgm-pokey/LICENSE"
+        "cores/libvgm-pokey/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/include/tetorica/pokey.hpp": "BSD-3-Clause",
-          "vendor/libvgm-pokey/pokey.cpp": "BSD-3-Clause",
-          "vendor/libvgm-pokey/pokey.h": "BSD-3-Clause"
+          "bindings/native/include/tetorica/pokey.hpp": "BSD-3-Clause",
+          "cores/libvgm-pokey/pokey.cpp": "BSD-3-Clause",
+          "cores/libvgm-pokey/pokey.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [],
         "id": "pokey",
         "licenseFiles": [
           "LICENSE",
-          "vendor/libvgm-pokey/LICENSE"
+          "cores/libvgm-pokey/LICENSE"
         ],
         "licenseNote": "Only libvgm pokey.c explicitly labeled BSD-3-Clause is retained as upstream reference; its copyright notices and source pin are preserved. The standalone adaptation, public forwarder, build integration, fixtures and WAV host use BSD-3-Clause. No license is inferred for omitted libvgm framework/helper files.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/include/tetorica/pokey.hpp",
-          "vendor/libvgm-pokey/pokey.cpp",
-          "vendor/libvgm-pokey/pokey.h"
+          "bindings/native/include/tetorica/pokey.hpp",
+          "cores/libvgm-pokey/pokey.cpp",
+          "cores/libvgm-pokey/pokey.h"
         ],
         "status": "verified",
         "target": "tetorica_native_pokey",
@@ -768,11 +768,11 @@
         "verificationScope": "Standalone C++14 POKEY audio target: four channels per independently owned handle, polynomial noise, joined counters, audio high-pass interactions, high-clock and volume-only modes, real read-side I/O including RANDOM, monitor mute and deterministic reset. Whole-Hz clock is fixed at construction; output is positive mono duplicated to planar left/right with legacy /32768 gain and rational box integration. Host composes two handles for dual-POKEY centered mono or explicit stereo; no device, ROM/game music, machine CPU, external IRQ/serial/pot host integration, scheduler, portable save state or Playground backend. Native/WASM fixture results are recorded in docs/verification.md. Local macOS Release CTest passed; the actual Native/WASM comparison passed 57 cases in two render layouts, 235091 compared frames and 32 specified checks with zero difference. Remote platform CI remains configured, not claimed executed."
       },
       "sourceFiles": [
-        "native/include/tetorica/pokey.hpp",
-        "vendor/libvgm-pokey/pokey.cpp",
-        "vendor/libvgm-pokey/pokey.h",
-        "vendor/libvgm-pokey/upstream/pokey.c",
-        "wasm/pokey_wasm.cpp"
+        "bindings/native/include/tetorica/pokey.hpp",
+        "bindings/wasm/pokey_wasm.cpp",
+        "cores/libvgm-pokey/pokey.cpp",
+        "cores/libvgm-pokey/pokey.h",
+        "cores/libvgm-pokey/upstream/pokey.c"
       ],
       "wasm": {
         "artifacts": [
@@ -789,36 +789,36 @@
       "id": "pwm",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-32x-pwm/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-32x-pwm/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
-          "native/reference/tauri/native_genesis_pwm.h": "BSD-3-Clause",
-          "vendor/mame-32x-pwm/pwm32x_core.h": "BSD-3-Clause"
+          "bindings/native/reference/tauri/native_genesis_pwm.cpp": "BSD-3-Clause",
+          "bindings/native/reference/tauri/native_genesis_pwm.h": "BSD-3-Clause",
+          "cores/mame-32x-pwm/pwm32x_core.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "native/include/tetorica/pwm.hpp",
-          "wasm/pwm32x_core.h"
+          "bindings/native/include/tetorica/pwm.hpp",
+          "bindings/wasm/pwm32x_core.h"
         ],
         "id": "pwm",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-32x-pwm/LICENSE"
+          "cores/mame-32x-pwm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_pwm.cpp",
-          "native/reference/tauri/native_genesis_pwm.h",
-          "native/include/tetorica/pwm.hpp",
-          "vendor/mame-32x-pwm/pwm32x_core.h",
-          "wasm/pwm32x_core.h"
+          "bindings/native/reference/tauri/native_genesis_pwm.cpp",
+          "bindings/native/reference/tauri/native_genesis_pwm.h",
+          "bindings/native/include/tetorica/pwm.hpp",
+          "cores/mame-32x-pwm/pwm32x_core.h",
+          "bindings/wasm/pwm32x_core.h"
         ],
         "status": "verified",
         "target": "tetorica_native_pwm",
@@ -830,14 +830,14 @@
         "verificationScope": "Independent fixed duty/gain-1 32X PWM renderer with native_pwm_* ABI, three-entry stereo FIFOs, routing, timer/cycle/clock state, immediate global Stop, reset and observational snapshots. Nonzero 64-bit host tags support FIFO/latch ownership and source cancellation without changing synthesis; tag zero is ordinary primary traffic. Native control/ownership tests plus offline JavaScript and deployed Worklet/WASM PCM comparisons. Direct-core configuration-only tests do not add public gain/mode/mute setters. No 32X CPU, audio device, host queue, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/pwm.hpp",
-        "native/reference/tauri/native_genesis_pwm.cpp",
-        "native/reference/tauri/native_genesis_pwm.h",
-        "vendor/mame-32x-pwm/pwm32x_core.h",
-        "vendor/mame-32x-pwm/upstream/mega32x.cpp",
-        "vendor/mame-32x-pwm/upstream/mega32x.h",
-        "wasm/pwm32x_core.h",
-        "wasm/pwm32x_wasm.cpp"
+        "bindings/native/include/tetorica/pwm.hpp",
+        "bindings/native/reference/tauri/native_genesis_pwm.cpp",
+        "bindings/native/reference/tauri/native_genesis_pwm.h",
+        "bindings/wasm/pwm32x_core.h",
+        "bindings/wasm/pwm32x_wasm.cpp",
+        "cores/mame-32x-pwm/pwm32x_core.h",
+        "cores/mame-32x-pwm/upstream/mega32x.cpp",
+        "cores/mame-32x-pwm/upstream/mega32x.h"
       ],
       "wasm": {
         "artifacts": [
@@ -854,37 +854,37 @@
       "id": "rf5c164",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-rf5c164/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/mame-rf5c164/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
+          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_rf5c164.cpp",
-          "native/reference/tauri/native_genesis_rf5c164.h",
-          "native/reference/tauri/native_genesis_extra_rf5c164.h",
-          "native/include/tetorica/rf5c164.hpp"
+          "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
+          "bindings/native/reference/tauri/native_genesis_rf5c164.h",
+          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+          "bindings/native/include/tetorica/rf5c164.hpp"
         ],
         "id": "rf5c164",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-rf5c164/LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/mame-rf5c164/LICENSE",
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_rf5c164.cpp",
-          "native/reference/tauri/native_genesis_rf5c164.h",
-          "native/reference/tauri/native_genesis_extra_rf5c164.cpp",
-          "native/reference/tauri/native_genesis_extra_rf5c164.h",
-          "native/include/tetorica/rf5c164.hpp"
+          "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
+          "bindings/native/reference/tauri/native_genesis_rf5c164.h",
+          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+          "bindings/native/include/tetorica/rf5c164.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_rf5c164",
@@ -895,15 +895,15 @@
         "verificationScope": "Independent primary and additional RF5C164 APIs with eight PCM voices, owned 64 KiB RAM, banked writes/absolute uploads, loop markers and clock resampling. Common-operation PCM comparison plus additional Worklet/WASM state/position/RAM parity and source-scoped cancellation; primary validation/read/Stop API differs. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/rf5c164.hpp",
-        "native/reference/tauri/native_genesis_extra_rf5c164.cpp",
-        "native/reference/tauri/native_genesis_extra_rf5c164.h",
-        "native/reference/tauri/native_genesis_rf5c164.cpp",
-        "native/reference/tauri/native_genesis_rf5c164.h",
-        "vendor/mame-rf5c164/rf5c164.cpp",
-        "vendor/mame-rf5c164/rf5c164.h",
-        "vendor/mame-rf5c164/upstream/rf5c68.cpp",
-        "wasm/rf5c164_wasm.cpp"
+        "bindings/native/include/tetorica/rf5c164.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_rf5c164.h",
+        "bindings/native/reference/tauri/native_genesis_rf5c164.cpp",
+        "bindings/native/reference/tauri/native_genesis_rf5c164.h",
+        "bindings/wasm/rf5c164_wasm.cpp",
+        "cores/mame-rf5c164/rf5c164.cpp",
+        "cores/mame-rf5c164/rf5c164.h",
+        "cores/mame-rf5c164/upstream/rf5c68.cpp"
       ],
       "wasm": {
         "artifacts": [
@@ -920,38 +920,38 @@
       "id": "segapsg",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "vendor/tetorica_sega_psg/segapsg.cpp": "BSD-3-Clause",
-          "vendor/tetorica_sega_psg/segapsg.h": "BSD-3-Clause"
+          "cores/tetorica_sega_psg/segapsg.cpp": "BSD-3-Clause",
+          "cores/tetorica_sega_psg/segapsg.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_psg.h",
-          "native/reference/tauri/native_genesis_game_gear.cpp",
-          "native/reference/tauri/native_genesis_game_gear.h",
-          "native/include/tetorica/segapsg.hpp"
+          "bindings/native/reference/tauri/native_genesis_psg.h",
+          "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
+          "bindings/native/reference/tauri/native_genesis_game_gear.h",
+          "bindings/native/include/tetorica/segapsg.hpp"
         ],
         "id": "segapsg",
         "licenseFiles": [
           "LICENSE",
-          "vendor/tetorica_sega_psg/LICENSE"
+          "cores/tetorica_sega_psg/LICENSE"
         ],
-        "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them. The independent Sega PSG core is separately identified under vendor/tetorica_sega_psg with explicit BSD-3-Clause headers and hardware-documentation credit.",
+        "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them. The independent Sega PSG core is separately identified under cores/tetorica_sega_psg with explicit BSD-3-Clause headers and hardware-documentation credit.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_psg.h",
-          "native/reference/tauri/native_genesis_game_gear.cpp",
-          "native/reference/tauri/native_genesis_game_gear.h",
-          "native/include/tetorica/segapsg.hpp",
-          "vendor/ymfm/chip_state.h",
-          "vendor/tetorica_sega_psg/segapsg.cpp",
-          "vendor/tetorica_sega_psg/segapsg.h"
+          "bindings/native/reference/tauri/native_genesis_psg.h",
+          "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
+          "bindings/native/reference/tauri/native_genesis_game_gear.h",
+          "bindings/native/include/tetorica/segapsg.hpp",
+          "cores/ymfm/chip_state.h",
+          "cores/tetorica_sega_psg/segapsg.cpp",
+          "cores/tetorica_sega_psg/segapsg.h"
         ],
         "status": "verified",
         "target": "tetorica_native_segapsg",
@@ -962,14 +962,14 @@
         "verificationScope": "Sega PSG only, preserving the native_game_gear_* C ABI; three tones, noise and Game Gear stereo routing. No Genesis FM or Master System OPLL core is constructed by this target."
       },
       "sourceFiles": [
-        "native/include/tetorica/segapsg.hpp",
-        "native/reference/tauri/native_genesis_game_gear.cpp",
-        "native/reference/tauri/native_genesis_game_gear.h",
-        "native/reference/tauri/native_genesis_psg.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "wasm/segapsg_wasm.cpp"
+        "bindings/native/include/tetorica/segapsg.hpp",
+        "bindings/native/reference/tauri/native_genesis_game_gear.cpp",
+        "bindings/native/reference/tauri/native_genesis_game_gear.h",
+        "bindings/native/reference/tauri/native_genesis_psg.h",
+        "bindings/wasm/segapsg_wasm.cpp",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h"
       ],
       "wasm": {
         "artifacts": [
@@ -986,34 +986,34 @@
       "id": "snes",
       "licenseFiles": [
         "LICENSE",
-        "vendor/snes-spc/LICENSE",
-        "vendor/snes-spc/README.upstream.md",
-        "vendor/snes-spc/license.txt",
-        "vendor/ymfm/LICENSE"
+        "cores/snes-spc/LICENSE",
+        "cores/snes-spc/README.upstream.md",
+        "cores/snes-spc/license.txt",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
-          "native/reference/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
+          "bindings/native/reference/tauri/native_genesis_snes.cpp": "LGPL-2.1-or-later",
+          "bindings/native/reference/tauri/native_genesis_snes.h": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
-          "native/include/tetorica/snes.hpp"
+          "bindings/native/include/tetorica/snes.hpp"
         ],
         "id": "snes",
         "licenseFiles": [
           "LICENSE",
-          "vendor/snes-spc/LICENSE"
+          "cores/snes-spc/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_snes.cpp",
-          "native/reference/tauri/native_genesis_snes.h",
-          "native/include/tetorica/snes.hpp"
+          "bindings/native/reference/tauri/native_genesis_snes.cpp",
+          "bindings/native/reference/tauri/native_genesis_snes.h",
+          "bindings/native/include/tetorica/snes.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_snes",
@@ -1025,27 +1025,27 @@
         "verificationScope": "Independent accurate eight-voice S-DSP instrument with native_snes_* ABI, copied owned 64 KiB RAM, stable read-only RAM views, DSP registers and protected KON/KOFF, Stop/reset and observational 152-byte state. Fixed 32 kHz source with integer-phase output-rate interpolation. Caller-validated timelines borrow immutable initial RAM/DSP and ordered event tuples for replay. Stop retains authored settings and RAM, so stored echo can remain audible; reset clears RAM. Native lifecycle and zero-allocation controls/rendering tests plus actual WASM/Worklet PCM comparisons; no SPC700 CPU, SPC-file loader, audio device, IPC scheduler, portable save state or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/snes.hpp",
-        "native/reference/tauri/native_genesis_snes.cpp",
-        "native/reference/tauri/native_genesis_snes.h",
-        "vendor/snes-spc/snes_spc/SNES_SPC.cpp",
-        "vendor/snes-spc/snes_spc/SNES_SPC.h",
-        "vendor/snes-spc/snes_spc/SNES_SPC_misc.cpp",
-        "vendor/snes-spc/snes_spc/SNES_SPC_state.cpp",
-        "vendor/snes-spc/snes_spc/SPC_CPU.h",
-        "vendor/snes-spc/snes_spc/SPC_DSP.cpp",
-        "vendor/snes-spc/snes_spc/SPC_DSP.h",
-        "vendor/snes-spc/snes_spc/SPC_Filter.cpp",
-        "vendor/snes-spc/snes_spc/SPC_Filter.h",
-        "vendor/snes-spc/snes_spc/blargg_common.h",
-        "vendor/snes-spc/snes_spc/blargg_config.h",
-        "vendor/snes-spc/snes_spc/blargg_endian.h",
-        "vendor/snes-spc/snes_spc/blargg_source.h",
-        "vendor/snes-spc/snes_spc/dsp.cpp",
-        "vendor/snes-spc/snes_spc/dsp.h",
-        "vendor/snes-spc/snes_spc/spc.cpp",
-        "vendor/snes-spc/snes_spc/spc.h",
-        "wasm/spc_wasm.cpp"
+        "bindings/native/include/tetorica/snes.hpp",
+        "bindings/native/reference/tauri/native_genesis_snes.cpp",
+        "bindings/native/reference/tauri/native_genesis_snes.h",
+        "bindings/wasm/spc_wasm.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC.h",
+        "cores/snes-spc/snes_spc/SNES_SPC_misc.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC_state.cpp",
+        "cores/snes-spc/snes_spc/SPC_CPU.h",
+        "cores/snes-spc/snes_spc/SPC_DSP.cpp",
+        "cores/snes-spc/snes_spc/SPC_DSP.h",
+        "cores/snes-spc/snes_spc/SPC_Filter.cpp",
+        "cores/snes-spc/snes_spc/SPC_Filter.h",
+        "cores/snes-spc/snes_spc/blargg_common.h",
+        "cores/snes-spc/snes_spc/blargg_config.h",
+        "cores/snes-spc/snes_spc/blargg_endian.h",
+        "cores/snes-spc/snes_spc/blargg_source.h",
+        "cores/snes-spc/snes_spc/dsp.cpp",
+        "cores/snes-spc/snes_spc/dsp.h",
+        "cores/snes-spc/snes_spc/spc.cpp",
+        "cores/snes-spc/snes_spc/spc.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1062,34 +1062,34 @@
       "id": "spc",
       "licenseFiles": [
         "LICENSE",
-        "vendor/snes-spc/LICENSE",
-        "vendor/snes-spc/README.upstream.md",
-        "vendor/snes-spc/license.txt",
-        "vendor/ymfm/LICENSE"
+        "cores/snes-spc/LICENSE",
+        "cores/snes-spc/README.upstream.md",
+        "cores/snes-spc/license.txt",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
-          "native/reference/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
+          "bindings/native/reference/tauri/native_genesis_spc.cpp": "LGPL-2.1-or-later",
+          "bindings/native/reference/tauri/native_genesis_spc.h": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
-          "native/include/tetorica/spc.hpp"
+          "bindings/native/include/tetorica/spc.hpp"
         ],
         "id": "spc",
         "licenseFiles": [
           "LICENSE",
-          "vendor/snes-spc/LICENSE"
+          "cores/snes-spc/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_spc.cpp",
-          "native/reference/tauri/native_genesis_spc.h",
-          "native/include/tetorica/spc.hpp"
+          "bindings/native/reference/tauri/native_genesis_spc.cpp",
+          "bindings/native/reference/tauri/native_genesis_spc.h",
+          "bindings/native/include/tetorica/spc.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_spc",
@@ -1100,27 +1100,27 @@
         "verificationScope": "Independent SPC700 and accurate S-DSP player with native_spc_* ABI, copied SPC files, control-only load and incremental seek blocks up to 16000 native frames, pause/resume, future-source mute, snapshots and fixed-capacity borrowed raw DSP events with overflow accounting. Fixed 32 kHz synthesis, 128-native-frame lookahead and integer-phase output interpolation. Load failures latch an error until successful reload; hosts retain original file bytes and prepare cores for Stop or absolute seeks outside rendering. Native lifecycle/allocation tests and deployed Worklet/WASM PCM, selected-state, RAM-hash, DSP-register and ordered-event comparisons; no complete IPL ROM, metadata end/fade, host lifetime queue, device, portable checkpoint or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/spc.hpp",
-        "native/reference/tauri/native_genesis_spc.cpp",
-        "native/reference/tauri/native_genesis_spc.h",
-        "vendor/snes-spc/snes_spc/SNES_SPC.cpp",
-        "vendor/snes-spc/snes_spc/SNES_SPC.h",
-        "vendor/snes-spc/snes_spc/SNES_SPC_misc.cpp",
-        "vendor/snes-spc/snes_spc/SNES_SPC_state.cpp",
-        "vendor/snes-spc/snes_spc/SPC_CPU.h",
-        "vendor/snes-spc/snes_spc/SPC_DSP.cpp",
-        "vendor/snes-spc/snes_spc/SPC_DSP.h",
-        "vendor/snes-spc/snes_spc/SPC_Filter.cpp",
-        "vendor/snes-spc/snes_spc/SPC_Filter.h",
-        "vendor/snes-spc/snes_spc/blargg_common.h",
-        "vendor/snes-spc/snes_spc/blargg_config.h",
-        "vendor/snes-spc/snes_spc/blargg_endian.h",
-        "vendor/snes-spc/snes_spc/blargg_source.h",
-        "vendor/snes-spc/snes_spc/dsp.cpp",
-        "vendor/snes-spc/snes_spc/dsp.h",
-        "vendor/snes-spc/snes_spc/spc.cpp",
-        "vendor/snes-spc/snes_spc/spc.h",
-        "wasm/spc_wasm.cpp"
+        "bindings/native/include/tetorica/spc.hpp",
+        "bindings/native/reference/tauri/native_genesis_spc.cpp",
+        "bindings/native/reference/tauri/native_genesis_spc.h",
+        "bindings/wasm/spc_wasm.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC.h",
+        "cores/snes-spc/snes_spc/SNES_SPC_misc.cpp",
+        "cores/snes-spc/snes_spc/SNES_SPC_state.cpp",
+        "cores/snes-spc/snes_spc/SPC_CPU.h",
+        "cores/snes-spc/snes_spc/SPC_DSP.cpp",
+        "cores/snes-spc/snes_spc/SPC_DSP.h",
+        "cores/snes-spc/snes_spc/SPC_Filter.cpp",
+        "cores/snes-spc/snes_spc/SPC_Filter.h",
+        "cores/snes-spc/snes_spc/blargg_common.h",
+        "cores/snes-spc/snes_spc/blargg_config.h",
+        "cores/snes-spc/snes_spc/blargg_endian.h",
+        "cores/snes-spc/snes_spc/blargg_source.h",
+        "cores/snes-spc/snes_spc/dsp.cpp",
+        "cores/snes-spc/snes_spc/dsp.h",
+        "cores/snes-spc/snes_spc/spc.cpp",
+        "cores/snes-spc/snes_spc/spc.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1137,30 +1137,30 @@
       "id": "wonderswan",
       "licenseFiles": [
         "LICENSE",
-        "vendor/mame-wonderswan/LICENSE"
+        "cores/mame-wonderswan/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/include/tetorica/wonderswan.hpp": "BSD-3-Clause",
-          "vendor/mame-wonderswan/wonderswan.cpp": "BSD-3-Clause",
-          "vendor/mame-wonderswan/wonderswan.h": "BSD-3-Clause"
+          "bindings/native/include/tetorica/wonderswan.hpp": "BSD-3-Clause",
+          "cores/mame-wonderswan/wonderswan.cpp": "BSD-3-Clause",
+          "cores/mame-wonderswan/wonderswan.h": "BSD-3-Clause"
         },
         "defaultLicensedFiles": [],
         "id": "wonderswan",
         "licenseFiles": [
           "LICENSE",
-          "vendor/mame-wonderswan/LICENSE"
+          "cores/mame-wonderswan/LICENSE"
         ],
         "licenseNote": "The shared MAME adaptation and retained upstream files declare BSD-3-Clause with their original copyright notices. The SDK public forwarder, build integration, fixture and WAV host use the repository BSD-3-Clause default; no project-wide MAME license is inferred for other code.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/include/tetorica/wonderswan.hpp",
-          "vendor/mame-wonderswan/wonderswan.cpp",
-          "vendor/mame-wonderswan/wonderswan.h"
+          "bindings/native/include/tetorica/wonderswan.hpp",
+          "cores/mame-wonderswan/wonderswan.cpp",
+          "cores/mame-wonderswan/wonderswan.h"
         ],
         "status": "verified",
         "target": "tetorica_native_wonderswan",
@@ -1171,12 +1171,12 @@
         "verificationScope": "SDK-owned raw C++ WonderSwan class using the pinned MAME adaptation directly, not a Tauri C ABI adapter. Four 32-point 4-bit waves, owned copied 16 KiB RAM, stereo headphone levels, CH2 host-written voice bytes, CH3 sweep, CH4 noise, mute progression, cold reset and fixed constructor clock/output rate. Retains raw unipolar /1024 PCM and integer-phase sample-and-hold conversion from floor(clock/128) native updates. Native fixture checks register/RAM boundaries, all voices, stereo, all eight noise tap modes, sweep, voice routing, independent instances, render partitioning and allocation-free tested paths. The offline WAV host alone applies an explicit speaker DC blocker, gain and fades. No mono-speaker output, DMA, HyperVoice, CPU/ROM, scheduler, portable save state or Playground Native Audio backend integration."
       },
       "sourceFiles": [
-        "native/include/tetorica/wonderswan.hpp",
-        "vendor/mame-wonderswan/upstream/wswansound.cpp",
-        "vendor/mame-wonderswan/upstream/wswansound.h",
-        "vendor/mame-wonderswan/wonderswan.cpp",
-        "vendor/mame-wonderswan/wonderswan.h",
-        "wasm/wonderswan_wasm.cpp"
+        "bindings/native/include/tetorica/wonderswan.hpp",
+        "bindings/wasm/wonderswan_wasm.cpp",
+        "cores/mame-wonderswan/upstream/wswansound.cpp",
+        "cores/mame-wonderswan/upstream/wswansound.h",
+        "cores/mame-wonderswan/wonderswan.cpp",
+        "cores/mame-wonderswan/wonderswan.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1193,41 +1193,41 @@
       "id": "y8950",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/y8950.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/y8950.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "id": "y8950",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/y8950.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/y8950.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_opl",
@@ -1240,42 +1240,42 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/opl.hpp",
-        "native/include/tetorica/y8950.hpp",
-        "native/reference/tauri/native_genesis_extra_opl.cpp",
-        "native/reference/tauri/native_genesis_extra_opl.h",
-        "native/reference/tauri/native_genesis_opl.cpp",
-        "native/reference/tauri/native_genesis_opl.h",
-        "native/reference/tauri/native_genesis_y8950_memory.h",
-        "native/src/ymfm_opl_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/y8950_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/opl.hpp",
+        "bindings/native/include/tetorica/y8950.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+        "bindings/native/reference/tauri/native_genesis_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_opl.h",
+        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/src/ymfm_opl_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/y8950_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1292,33 +1292,33 @@
       "id": "ym2151",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2151.cpp",
-          "native/reference/tauri/native_genesis_ym2151.h",
-          "native/include/tetorica/ym2151.hpp",
-          "native/src/ymfm_opm_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2151.h",
+          "bindings/native/include/tetorica/ym2151.hpp",
+          "bindings/native/src/ymfm_opm_provider.cpp"
         ],
         "id": "ym2151",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2151.cpp",
-          "native/reference/tauri/native_genesis_ym2151.h",
-          "native/include/tetorica/ym2151.hpp",
-          "native/src/ymfm_opm_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2151.h",
+          "bindings/native/include/tetorica/ym2151.hpp",
+          "bindings/native/src/ymfm_opm_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2151",
@@ -1329,38 +1329,38 @@
         "verificationScope": "ymfm OPM only, with explicit Native OPM template definitions; X68000 OKIM6258 and host audio are outside this target"
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2151.hpp",
-        "native/reference/tauri/native_genesis_ym2151.cpp",
-        "native/reference/tauri/native_genesis_ym2151.h",
-        "native/src/ymfm_opm_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2151_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2151.hpp",
+        "bindings/native/reference/tauri/native_genesis_ym2151.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2151.h",
+        "bindings/native/src/ymfm_opm_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2151_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1377,33 +1377,33 @@
       "id": "ym2203",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2203.cpp",
-          "native/reference/tauri/native_genesis_ym2203.h",
-          "native/include/tetorica/ym2203.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2203.h",
+          "bindings/native/include/tetorica/ym2203.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "id": "ym2203",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2203.cpp",
-          "native/reference/tauri/native_genesis_ym2203.h",
-          "native/include/tetorica/ym2203.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2203.h",
+          "bindings/native/include/tetorica/ym2203.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2203",
@@ -1414,38 +1414,38 @@
         "verificationScope": "Independent ymfm YM2203 FM/SSG renderer, primary and additional constructor profiles. Three FM and three SSG voices, prescalers, timers/CSM and mono output on both channels; no YM2608 rhythm, ADPCM memory or host audio device is provided by this target."
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2203.hpp",
-        "native/reference/tauri/native_genesis_ym2203.cpp",
-        "native/reference/tauri/native_genesis_ym2203.h",
-        "native/src/ymfm_opn_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2203_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2203.hpp",
+        "bindings/native/reference/tauri/native_genesis_ym2203.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2203.h",
+        "bindings/native/src/ymfm_opn_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2203_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1462,35 +1462,35 @@
       "id": "ym2413",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2413.cpp",
-          "native/reference/tauri/native_genesis_ym2413.h",
-          "native/reference/tauri/native_genesis_opll.h",
-          "native/include/tetorica/ym2413.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2413.h",
+          "bindings/native/reference/tauri/native_genesis_opll.h",
+          "bindings/native/include/tetorica/ym2413.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "id": "ym2413",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2413.cpp",
-          "native/reference/tauri/native_genesis_ym2413.h",
-          "native/reference/tauri/native_genesis_opll.h",
-          "native/include/tetorica/ym2413.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2413.h",
+          "bindings/native/reference/tauri/native_genesis_opll.h",
+          "bindings/native/include/tetorica/ym2413.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2413",
@@ -1501,39 +1501,39 @@
         "verificationScope": "Independent OPLL renderer with nine melodic channels or six melodic channels plus five aliased rhythm voices, and explicit Native OPL template definitions. The older machine-level native_genesis_opll.h remains a reference; no Sega PSG or AY core is constructed by this target."
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2413.hpp",
-        "native/reference/tauri/native_genesis_opll.h",
-        "native/reference/tauri/native_genesis_ym2413.cpp",
-        "native/reference/tauri/native_genesis_ym2413.h",
-        "native/src/ymfm_opl_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2413_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2413.hpp",
+        "bindings/native/reference/tauri/native_genesis_opll.h",
+        "bindings/native/reference/tauri/native_genesis_ym2413.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2413.h",
+        "bindings/native/src/ymfm_opl_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2413_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1550,33 +1550,33 @@
       "id": "ym2608",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2608.cpp",
-          "native/reference/tauri/native_genesis_ym2608.h",
-          "native/include/tetorica/ym2608.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2608.h",
+          "bindings/native/include/tetorica/ym2608.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "id": "ym2608",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2608.cpp",
-          "native/reference/tauri/native_genesis_ym2608.h",
-          "native/include/tetorica/ym2608.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2608.h",
+          "bindings/native/include/tetorica/ym2608.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2608",
@@ -1587,38 +1587,38 @@
         "verificationScope": "Independent ymfm YM2608 renderer, primary and additional constructor profiles. Six FM, three SSG and six rhythm voices, ADPCM-B, bounded ROM/RAM transfers, timers/CSM, Stop/reset and observational state; no hardware ROM, host audio device or playback-deadline guarantee is provided by this target."
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2608.hpp",
-        "native/reference/tauri/native_genesis_ym2608.cpp",
-        "native/reference/tauri/native_genesis_ym2608.h",
-        "native/src/ymfm_opn_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2608_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2608.hpp",
+        "bindings/native/reference/tauri/native_genesis_ym2608.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2608.h",
+        "bindings/native/src/ymfm_opn_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2608_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1635,33 +1635,33 @@
       "id": "ym2610",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2610b.cpp",
-          "native/reference/tauri/native_genesis_ym2610b.h",
-          "native/include/tetorica/ym2610.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/include/tetorica/ym2610.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "id": "ym2610",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2610b.cpp",
-          "native/reference/tauri/native_genesis_ym2610b.h",
-          "native/include/tetorica/ym2610.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/include/tetorica/ym2610.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2610",
@@ -1672,38 +1672,38 @@
         "verificationScope": "Common ymfm YM2610/YM2610B renderer with immutable four-FM/six-FM selection, primary and additional profiles, SSG, ADPCM-A/B and separate ROM banks. Primary owns dense 16 MiB banks; additional instances borrow externally owned immutable 64 KiB pages. Offline PCM, memory lifetime/bounds, cancellation, Stop/reset and observation checks; no host queue, audio device or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2610.hpp",
-        "native/reference/tauri/native_genesis_ym2610b.cpp",
-        "native/reference/tauri/native_genesis_ym2610b.h",
-        "native/src/ymfm_opn_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2610b_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2610.hpp",
+        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/src/ymfm_opn_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2610b_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1720,33 +1720,33 @@
       "id": "ym2610b",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2610b.cpp",
-          "native/reference/tauri/native_genesis_ym2610b.h",
-          "native/include/tetorica/ym2610b.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/include/tetorica/ym2610b.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "id": "ym2610b",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2610b.cpp",
-          "native/reference/tauri/native_genesis_ym2610b.h",
-          "native/include/tetorica/ym2610b.hpp",
-          "native/src/ymfm_opn_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+          "bindings/native/include/tetorica/ym2610b.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2610",
@@ -1757,38 +1757,38 @@
         "verificationScope": "Common ymfm YM2610/YM2610B renderer with immutable four-FM/six-FM selection, primary and additional profiles, SSG, ADPCM-A/B and separate ROM banks. Primary owns dense 16 MiB banks; additional instances borrow externally owned immutable 64 KiB pages. Offline PCM, memory lifetime/bounds, cancellation, Stop/reset and observation checks; no host queue, audio device or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/ym2610b.hpp",
-        "native/reference/tauri/native_genesis_ym2610b.cpp",
-        "native/reference/tauri/native_genesis_ym2610b.h",
-        "native/src/ymfm_opn_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym2610b_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/ym2610b.hpp",
+        "bindings/native/reference/tauri/native_genesis_ym2610b.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2610b.h",
+        "bindings/native/src/ymfm_opn_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2610b_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1809,27 +1809,27 @@
       "id": "ym2612",
       "licenseFiles": [
         "LICENSE",
-        "vendor/nuked-opn2/LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/nuked-opn2/LICENSE",
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "alternativeEngines": [
           {
             "alias": "tetorica::nuked_ym2612",
-            "header": "native/include/tetorica/nuked_ym2612.hpp",
+            "header": "bindings/native/include/tetorica/nuked_ym2612.hpp",
             "id": "nuked-opn2",
             "licenseFiles": [
               "LICENSE",
-              "vendor/nuked-opn2/LICENSE"
+              "cores/nuked-opn2/LICENSE"
             ],
             "sourceFiles": [
-              "native/reference/tauri/native_genesis_nuked.cpp",
-              "native/reference/tauri/native_genesis_nuked_ym2612.inc",
-              "native/reference/tauri/native_genesis_ym2612.h",
-              "vendor/nuked-opn2/ym3438.c",
-              "vendor/nuked-opn2/ym3438.h",
-              "wasm/nuked_opn2_wasm.c"
+              "bindings/native/reference/tauri/native_genesis_nuked.cpp",
+              "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
+              "bindings/native/reference/tauri/native_genesis_ym2612.h",
+              "cores/nuked-opn2/ym3438.c",
+              "cores/nuked-opn2/ym3438.h",
+              "bindings/wasm/nuked_opn2_wasm.c"
             ],
             "status": "verified",
             "target": "tetorica_native_nuked_ym2612",
@@ -1842,35 +1842,35 @@
         ],
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {
-          "native/reference/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
-          "native/reference/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
+          "bindings/native/reference/tauri/native_genesis_nuked.cpp": "LGPL-2.1-or-later",
+          "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc": "LGPL-2.1-or-later"
         },
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_ym2612.cpp",
-          "native/reference/tauri/native_genesis_ym2612.h",
-          "native/include/tetorica/ym2612.hpp",
-          "native/src/ymfm_opn_provider.cpp",
-          "native/include/tetorica/nuked_ym2612.hpp"
+          "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2612.h",
+          "bindings/native/include/tetorica/ym2612.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp",
+          "bindings/native/include/tetorica/nuked_ym2612.hpp"
         ],
         "id": "ym2612",
         "licenseFiles": [
           "LICENSE",
-          "vendor/nuked-opn2/LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/nuked-opn2/LICENSE",
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_ym2612.cpp",
-          "native/reference/tauri/native_genesis_ym2612.h",
-          "native/reference/tauri/native_genesis_nuked.cpp",
-          "native/reference/tauri/native_genesis_nuked_ym2612.inc",
-          "native/include/tetorica/ym2612.hpp",
-          "native/src/ymfm_opn_provider.cpp",
-          "native/include/tetorica/nuked_ym2612.hpp"
+          "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
+          "bindings/native/reference/tauri/native_genesis_ym2612.h",
+          "bindings/native/reference/tauri/native_genesis_nuked.cpp",
+          "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
+          "bindings/native/include/tetorica/ym2612.hpp",
+          "bindings/native/src/ymfm_opn_provider.cpp",
+          "bindings/native/include/tetorica/nuked_ym2612.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_ym2612",
@@ -1881,44 +1881,44 @@
         "verificationScope": "Default ymfm engine with explicit Native OPN template definitions; alternative Nuked engine has its own independently linked target and raw/native ABIs."
       },
       "sourceFiles": [
-        "native/include/tetorica/nuked_ym2612.hpp",
-        "native/include/tetorica/ym2612.hpp",
-        "native/reference/tauri/native_genesis_nuked.cpp",
-        "native/reference/tauri/native_genesis_nuked_ym2612.inc",
-        "native/reference/tauri/native_genesis_ym2612.cpp",
-        "native/reference/tauri/native_genesis_ym2612.h",
-        "native/src/ymfm_opn_provider.cpp",
-        "vendor/nuked-opn2/ym3438.c",
-        "vendor/nuked-opn2/ym3438.h",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/nuked_opn2_wasm.c",
-        "wasm/opn_state.h",
-        "wasm/ym2612_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/nuked_ym2612.hpp",
+        "bindings/native/include/tetorica/ym2612.hpp",
+        "bindings/native/reference/tauri/native_genesis_nuked.cpp",
+        "bindings/native/reference/tauri/native_genesis_nuked_ym2612.inc",
+        "bindings/native/reference/tauri/native_genesis_ym2612.cpp",
+        "bindings/native/reference/tauri/native_genesis_ym2612.h",
+        "bindings/native/src/ymfm_opn_provider.cpp",
+        "bindings/wasm/nuked_opn2_wasm.c",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym2612_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/nuked-opn2/ym3438.c",
+        "cores/nuked-opn2/ym3438.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -1940,41 +1940,41 @@
       "id": "ym3526",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ym3526.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ym3526.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "id": "ym3526",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ym3526.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ym3526.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_opl",
@@ -1986,42 +1986,42 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/opl.hpp",
-        "native/include/tetorica/ym3526.hpp",
-        "native/reference/tauri/native_genesis_extra_opl.cpp",
-        "native/reference/tauri/native_genesis_extra_opl.h",
-        "native/reference/tauri/native_genesis_opl.cpp",
-        "native/reference/tauri/native_genesis_opl.h",
-        "native/reference/tauri/native_genesis_y8950_memory.h",
-        "native/src/ymfm_opl_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym3526_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/opl.hpp",
+        "bindings/native/include/tetorica/ym3526.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+        "bindings/native/reference/tauri/native_genesis_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_opl.h",
+        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/src/ymfm_opl_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym3526_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2038,41 +2038,41 @@
       "id": "ym3812",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ym3812.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ym3812.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "id": "ym3812",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ym3812.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ym3812.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_opl",
@@ -2084,42 +2084,42 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/opl.hpp",
-        "native/include/tetorica/ym3812.hpp",
-        "native/reference/tauri/native_genesis_extra_opl.cpp",
-        "native/reference/tauri/native_genesis_extra_opl.h",
-        "native/reference/tauri/native_genesis_opl.cpp",
-        "native/reference/tauri/native_genesis_opl.h",
-        "native/reference/tauri/native_genesis_y8950_memory.h",
-        "native/src/ymfm_opl_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ym3812_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/opl.hpp",
+        "bindings/native/include/tetorica/ym3812.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+        "bindings/native/reference/tauri/native_genesis_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_opl.h",
+        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/src/ymfm_opl_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ym3812_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2136,41 +2136,41 @@
       "id": "ymf262",
       "licenseFiles": [
         "LICENSE",
-        "vendor/tetorica_sega_psg/LICENSE",
-        "vendor/ymfm/LICENSE"
+        "cores/tetorica_sega_psg/LICENSE",
+        "cores/ymfm/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "declaredFileLicenses": {},
         "defaultLicensedFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ymf262.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ymf262.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "id": "ymf262",
         "licenseFiles": [
           "LICENSE",
-          "vendor/ymfm/LICENSE"
+          "cores/ymfm/LICENSE"
         ],
         "licenseNote": "Original Tetorica integration code and headers use BSD-3-Clause under the repository LICENSE, including original files without a file-level declaration. Existing explicit file licenses and third-party copyright notices are retained; the repository default does not replace them.",
         "licenseStatus": "declared",
         "sourceFiles": [
-          "native/reference/tauri/native_genesis_opl.cpp",
-          "native/reference/tauri/native_genesis_opl.h",
-          "native/reference/tauri/native_genesis_extra_opl.cpp",
-          "native/reference/tauri/native_genesis_extra_opl.h",
-          "native/reference/tauri/native_genesis_y8950_memory.h",
-          "native/include/tetorica/opl.hpp",
-          "native/include/tetorica/ymf262.hpp",
-          "native/src/ymfm_opl_provider.cpp"
+          "bindings/native/reference/tauri/native_genesis_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_opl.h",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+          "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+          "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+          "bindings/native/include/tetorica/opl.hpp",
+          "bindings/native/include/tetorica/ymf262.hpp",
+          "bindings/native/src/ymfm_opl_provider.cpp"
         ],
         "status": "verified",
         "target": "tetorica_native_opl",
@@ -2182,42 +2182,42 @@
         "verificationScope": "Common selected-kind OPL library, primary and additional profiles: 0 YM3526, 1 YM3812, 2 YMF262, 3 Y8950. FM/rhythm, OPL3 four-operator and four-bus routing, controls/observations and offline Worklet/WASM comparison. Y8950 adds caller-owned writable 4 KiB pages in a 2 MiB ADPCM address space; host owns synchronization and lifetime. No audio device, scheduler or playback-deadline guarantee."
       },
       "sourceFiles": [
-        "native/include/tetorica/opl.hpp",
-        "native/include/tetorica/ymf262.hpp",
-        "native/reference/tauri/native_genesis_extra_opl.cpp",
-        "native/reference/tauri/native_genesis_extra_opl.h",
-        "native/reference/tauri/native_genesis_opl.cpp",
-        "native/reference/tauri/native_genesis_opl.h",
-        "native/reference/tauri/native_genesis_y8950_memory.h",
-        "native/src/ymfm_opl_provider.cpp",
-        "vendor/tetorica_sega_psg/segapsg.cpp",
-        "vendor/tetorica_sega_psg/segapsg.h",
-        "vendor/ymfm/chip_state.h",
-        "vendor/ymfm/ymfm.h",
-        "vendor/ymfm/ymfm_adpcm.cpp",
-        "vendor/ymfm/ymfm_adpcm.h",
-        "vendor/ymfm/ymfm_fm.h",
-        "vendor/ymfm/ymfm_fm.ipp",
-        "vendor/ymfm/ymfm_misc.cpp",
-        "vendor/ymfm/ymfm_misc.h",
-        "vendor/ymfm/ymfm_opl.cpp",
-        "vendor/ymfm/ymfm_opl.h",
-        "vendor/ymfm/ymfm_opm.cpp",
-        "vendor/ymfm/ymfm_opm.h",
-        "vendor/ymfm/ymfm_opn.cpp",
-        "vendor/ymfm/ymfm_opn.h",
-        "vendor/ymfm/ymfm_opq.cpp",
-        "vendor/ymfm/ymfm_opq.h",
-        "vendor/ymfm/ymfm_opx.h",
-        "vendor/ymfm/ymfm_opz.cpp",
-        "vendor/ymfm/ymfm_opz.h",
-        "vendor/ymfm/ymfm_pcm.cpp",
-        "vendor/ymfm/ymfm_pcm.h",
-        "vendor/ymfm/ymfm_ssg.cpp",
-        "vendor/ymfm/ymfm_ssg.h",
-        "wasm/opn_state.h",
-        "wasm/ymf262_wasm.cpp",
-        "wasm/ymfm_wasm_interface.h"
+        "bindings/native/include/tetorica/opl.hpp",
+        "bindings/native/include/tetorica/ymf262.hpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_extra_opl.h",
+        "bindings/native/reference/tauri/native_genesis_opl.cpp",
+        "bindings/native/reference/tauri/native_genesis_opl.h",
+        "bindings/native/reference/tauri/native_genesis_y8950_memory.h",
+        "bindings/native/src/ymfm_opl_provider.cpp",
+        "bindings/wasm/opn_state.h",
+        "bindings/wasm/ymf262_wasm.cpp",
+        "bindings/wasm/ymfm_wasm_interface.h",
+        "cores/tetorica_sega_psg/segapsg.cpp",
+        "cores/tetorica_sega_psg/segapsg.h",
+        "cores/ymfm/chip_state.h",
+        "cores/ymfm/ymfm.h",
+        "cores/ymfm/ymfm_adpcm.cpp",
+        "cores/ymfm/ymfm_adpcm.h",
+        "cores/ymfm/ymfm_fm.h",
+        "cores/ymfm/ymfm_fm.ipp",
+        "cores/ymfm/ymfm_misc.cpp",
+        "cores/ymfm/ymfm_misc.h",
+        "cores/ymfm/ymfm_opl.cpp",
+        "cores/ymfm/ymfm_opl.h",
+        "cores/ymfm/ymfm_opm.cpp",
+        "cores/ymfm/ymfm_opm.h",
+        "cores/ymfm/ymfm_opn.cpp",
+        "cores/ymfm/ymfm_opn.h",
+        "cores/ymfm/ymfm_opq.cpp",
+        "cores/ymfm/ymfm_opq.h",
+        "cores/ymfm/ymfm_opx.h",
+        "cores/ymfm/ymfm_opz.cpp",
+        "cores/ymfm/ymfm_opz.h",
+        "cores/ymfm/ymfm_pcm.cpp",
+        "cores/ymfm/ymfm_pcm.h",
+        "cores/ymfm/ymfm_ssg.cpp",
+        "cores/ymfm/ymfm_ssg.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2237,62 +2237,62 @@
       "id": "ps1_spu",
       "kind": "PlayStation SPU standalone instrument",
       "licenseFiles": [
-        "vendor/mame-ps1-spu/LICENSE"
+        "cores/mame-ps1-spu/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::ps1_spu",
         "declaredFileLicenses": {
-          "native/include/tetorica/ps1_spu.h": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/ps1_spu.cpp": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/ps1_spu.h": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/spu.cpp": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/spu.h": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/spu_tables.cpp": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/spureverb.cpp": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/spureverb.h": "BSD-3-Clause",
-          "vendor/mame-ps1-spu/standalone_support.h": "BSD-3-Clause"
+          "bindings/native/include/tetorica/ps1_spu.h": "BSD-3-Clause",
+          "cores/mame-ps1-spu/ps1_spu.cpp": "BSD-3-Clause",
+          "cores/mame-ps1-spu/ps1_spu.h": "BSD-3-Clause",
+          "cores/mame-ps1-spu/spu.cpp": "BSD-3-Clause",
+          "cores/mame-ps1-spu/spu.h": "BSD-3-Clause",
+          "cores/mame-ps1-spu/spu_tables.cpp": "BSD-3-Clause",
+          "cores/mame-ps1-spu/spureverb.cpp": "BSD-3-Clause",
+          "cores/mame-ps1-spu/spureverb.h": "BSD-3-Clause",
+          "cores/mame-ps1-spu/standalone_support.h": "BSD-3-Clause"
         },
         "id": "ps1_spu",
         "licenseFiles": [
-          "vendor/mame-ps1-spu/LICENSE"
+          "cores/mame-ps1-spu/LICENSE"
         ],
         "licenseStatus": "declared",
-        "publicHeader": "native/include/tetorica/ps1_spu.h",
+        "publicHeader": "bindings/native/include/tetorica/ps1_spu.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/include/tetorica/ps1_spu.h",
-          "vendor/mame-ps1-spu/ps1_spu.cpp",
-          "vendor/mame-ps1-spu/ps1_spu.h",
-          "vendor/mame-ps1-spu/spu.cpp",
-          "vendor/mame-ps1-spu/spu.h",
-          "vendor/mame-ps1-spu/spu_tables.cpp",
-          "vendor/mame-ps1-spu/spureverb.cpp",
-          "vendor/mame-ps1-spu/spureverb.h",
-          "vendor/mame-ps1-spu/standalone_support.h"
+          "bindings/native/include/tetorica/ps1_spu.h",
+          "cores/mame-ps1-spu/ps1_spu.cpp",
+          "cores/mame-ps1-spu/ps1_spu.h",
+          "cores/mame-ps1-spu/spu.cpp",
+          "cores/mame-ps1-spu/spu.h",
+          "cores/mame-ps1-spu/spu_tables.cpp",
+          "cores/mame-ps1-spu/spureverb.cpp",
+          "cores/mame-ps1-spu/spureverb.h",
+          "cores/mame-ps1-spu/standalone_support.h"
         ],
         "status": "verified",
         "target": "tetorica_native_ps1_spu",
         "tests": [
-          "native/tests/ps1_spu_fixture.cpp",
-          "native/examples/ps1_spu_wav.cpp",
+          "bindings/native/tests/ps1_spu_fixture.cpp",
+          "examples/ps1_spu_wav.cpp",
           "tests/ps1_spu_wasm_smoke.mjs"
         ],
         "verificationScope": "CPU-free 24-voice instrument; raw synchronous registers/RAM/render, original ADPCM waveforms, owned-handle isolation, block-partition invariance, key-on/off, ADSR and preset reverb. Fixed 44100 Hz. No volume sweeps, CPU/DMA/IRQ, PSF player, BIOS, XA/CD streaming or hardware-exact timing claim."
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/mame-ps1-spu/ps1_spu.cpp",
-        "vendor/mame-ps1-spu/ps1_spu.h",
-        "vendor/mame-ps1-spu/spu.cpp",
-        "vendor/mame-ps1-spu/spu.h",
-        "vendor/mame-ps1-spu/spu_tables.cpp",
-        "vendor/mame-ps1-spu/spureverb.cpp",
-        "vendor/mame-ps1-spu/spureverb.h",
-        "vendor/mame-ps1-spu/standalone_support.h"
+        "cores/mame-ps1-spu/ps1_spu.cpp",
+        "cores/mame-ps1-spu/ps1_spu.h",
+        "cores/mame-ps1-spu/spu.cpp",
+        "cores/mame-ps1-spu/spu.h",
+        "cores/mame-ps1-spu/spu_tables.cpp",
+        "cores/mame-ps1-spu/spureverb.cpp",
+        "cores/mame-ps1-spu/spureverb.h",
+        "cores/mame-ps1-spu/standalone_support.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2309,59 +2309,59 @@
       "id": "scsp",
       "kind": "Experimental Saturn SCSP standalone instrument",
       "licenseFiles": [
-        "vendor/mame-scsp/LICENSE"
+        "cores/mame-scsp/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::scsp",
         "declaredFileLicenses": {
-          "native/include/tetorica/scsp.h": "BSD-3-Clause",
-          "vendor/mame-scsp/scsp.cpp": "BSD-3-Clause",
-          "vendor/mame-scsp/scsp.h": "BSD-3-Clause",
-          "vendor/mame-scsp/scsp_instrument.cpp": "BSD-3-Clause",
-          "vendor/mame-scsp/scsp_instrument.h": "BSD-3-Clause",
-          "vendor/mame-scsp/scspdsp.cpp": "BSD-3-Clause",
-          "vendor/mame-scsp/scspdsp.h": "BSD-3-Clause",
-          "vendor/mame-scsp/standalone_support.h": "BSD-3-Clause"
+          "bindings/native/include/tetorica/scsp.h": "BSD-3-Clause",
+          "cores/mame-scsp/scsp.cpp": "BSD-3-Clause",
+          "cores/mame-scsp/scsp.h": "BSD-3-Clause",
+          "cores/mame-scsp/scsp_instrument.cpp": "BSD-3-Clause",
+          "cores/mame-scsp/scsp_instrument.h": "BSD-3-Clause",
+          "cores/mame-scsp/scspdsp.cpp": "BSD-3-Clause",
+          "cores/mame-scsp/scspdsp.h": "BSD-3-Clause",
+          "cores/mame-scsp/standalone_support.h": "BSD-3-Clause"
         },
         "id": "scsp",
         "licenseFiles": [
-          "vendor/mame-scsp/LICENSE"
+          "cores/mame-scsp/LICENSE"
         ],
         "licenseStatus": "declared",
-        "publicHeader": "native/include/tetorica/scsp.h",
+        "publicHeader": "bindings/native/include/tetorica/scsp.h",
         "role": "instrument",
         "sourceFiles": [
-          "native/include/tetorica/scsp.h",
-          "vendor/mame-scsp/scsp_instrument.cpp",
-          "vendor/mame-scsp/scsp_instrument.h",
-          "vendor/mame-scsp/scsp.cpp",
-          "vendor/mame-scsp/scsp.h",
-          "vendor/mame-scsp/scspdsp.cpp",
-          "vendor/mame-scsp/scspdsp.h",
-          "vendor/mame-scsp/standalone_support.h"
+          "bindings/native/include/tetorica/scsp.h",
+          "cores/mame-scsp/scsp_instrument.cpp",
+          "cores/mame-scsp/scsp_instrument.h",
+          "cores/mame-scsp/scsp.cpp",
+          "cores/mame-scsp/scsp.h",
+          "cores/mame-scsp/scspdsp.cpp",
+          "cores/mame-scsp/scspdsp.h",
+          "cores/mame-scsp/standalone_support.h"
         ],
         "status": "verified",
         "target": "tetorica_native_scsp",
         "tests": [
-          "native/tests/scsp_fixture.cpp",
-          "native/examples/scsp_pattern.hpp",
+          "bindings/native/tests/scsp_fixture.cpp",
+          "examples/scsp_pattern.hpp",
           "tests/scsp_wasm_smoke.mjs"
         ],
         "verificationScope": "Experimental CPU-free PCM8/PCM16 instrument; 32 slots, raw synchronous RAM/registers, masked writes, original sine Native/WASM bit-exact parity, block partitioning, pan, release/reset and instance isolation. FM/LFO/DSP retained but not behaviorally verified; no hardware accuracy claim or CPU/IRQ/timer/DMA/MIDI/SSF playback."
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/mame-scsp/scsp_instrument.cpp",
-        "vendor/mame-scsp/scsp_instrument.h",
-        "vendor/mame-scsp/scsp.cpp",
-        "vendor/mame-scsp/scsp.h",
-        "vendor/mame-scsp/scspdsp.cpp",
-        "vendor/mame-scsp/scspdsp.h",
-        "vendor/mame-scsp/standalone_support.h"
+        "cores/mame-scsp/scsp_instrument.cpp",
+        "cores/mame-scsp/scsp_instrument.h",
+        "cores/mame-scsp/scsp.cpp",
+        "cores/mame-scsp/scsp.h",
+        "cores/mame-scsp/scspdsp.cpp",
+        "cores/mame-scsp/scspdsp.h",
+        "cores/mame-scsp/standalone_support.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2378,51 +2378,51 @@
       "id": "sid",
       "kind": "CPU-free C64 SID 6581 standalone instrument",
       "licenseFiles": [
-        "vendor/chips-m6581/LICENSE",
-        "vendor/tetorica-sid/LICENSE"
+        "cores/chips-m6581/LICENSE",
+        "cores/tetorica-sid/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::sid",
         "declaredFileLicenses": {
-          "native/include/tetorica/sid.h": "BSD-3-Clause",
-          "vendor/chips-m6581/m6581.h": "Zlib",
-          "vendor/tetorica-sid/sid.cpp": "BSD-3-Clause",
-          "vendor/tetorica-sid/sid_core.h": "BSD-3-Clause"
+          "bindings/native/include/tetorica/sid.h": "BSD-3-Clause",
+          "cores/chips-m6581/m6581.h": "Zlib",
+          "cores/tetorica-sid/sid.cpp": "BSD-3-Clause",
+          "cores/tetorica-sid/sid_core.h": "BSD-3-Clause"
         },
         "id": "sid",
         "licenseFiles": [
-          "vendor/chips-m6581/LICENSE",
-          "vendor/tetorica-sid/LICENSE"
+          "cores/chips-m6581/LICENSE",
+          "cores/tetorica-sid/LICENSE"
         ],
         "licenseStatus": "declared",
-        "publicHeader": "native/include/tetorica/sid.h",
+        "publicHeader": "bindings/native/include/tetorica/sid.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-sid/sid.cpp",
-          "vendor/tetorica-sid/sid_core.h",
-          "vendor/chips-m6581/m6581.h",
-          "native/include/tetorica/sid.h"
+          "cores/tetorica-sid/sid.cpp",
+          "cores/tetorica-sid/sid_core.h",
+          "cores/chips-m6581/m6581.h",
+          "bindings/native/include/tetorica/sid.h"
         ],
         "status": "verified",
         "target": "tetorica_native_sid",
         "tests": [
-          "native/tests/sid_fixture.cpp",
-          "native/examples/sid_wav.cpp",
+          "bindings/native/tests/sid_fixture.cpp",
+          "examples/sid_wav.cpp",
           "tests/sid_wasm_smoke.mjs",
-          "native/tests/sid_c_fixture.c"
+          "bindings/native/tests/sid_c_fixture.c"
         ],
         "verificationScope": "CPU-free owned 6581 handles; original waveform, combined waveform, ADSR/retrigger, Sync/Ring, shared filter and raw Native/WASM parity. 8-96 kHz, PAL/NTSC clocks; instance isolation/reset/block partitioning. No CPU/player/ROM, measured hardware-fidelity or 8580 behavior claim."
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-sid/sid.cpp",
-        "vendor/tetorica-sid/sid_core.h",
-        "vendor/chips-m6581/m6581.h",
-        "native/include/tetorica/sid.h"
+        "cores/tetorica-sid/sid.cpp",
+        "cores/tetorica-sid/sid_core.h",
+        "cores/chips-m6581/m6581.h",
+        "bindings/native/include/tetorica/sid.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2442,103 +2442,103 @@
       "id": "sid8580",
       "kind": "CPU-free C64 SID 8580 Preview standalone instrument",
       "licenseFiles": [
-        "vendor/sidera/LICENSE",
-        "vendor/tetorica-sid8580/LICENSE",
-        "vendor/sidera/toolchain-notices/COPYRIGHT-library.html",
-        "vendor/sidera/toolchain-notices/licenses/Apache-2.0.txt",
-        "vendor/sidera/toolchain-notices/licenses/BSD-2-Clause.txt",
-        "vendor/sidera/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
-        "vendor/sidera/toolchain-notices/licenses/GCC-exception-3.1.txt",
-        "vendor/sidera/toolchain-notices/licenses/GPL-2.0-only.txt",
-        "vendor/sidera/toolchain-notices/licenses/GPL-3.0-or-later.txt",
-        "vendor/sidera/toolchain-notices/licenses/ISC.txt",
-        "vendor/sidera/toolchain-notices/licenses/LLVM-exception.txt",
-        "vendor/sidera/toolchain-notices/licenses/MIT.txt",
-        "vendor/sidera/toolchain-notices/licenses/NCSA.txt",
-        "vendor/sidera/toolchain-notices/licenses/OFL-1.1.txt",
-        "vendor/sidera/toolchain-notices/licenses/Unicode-3.0.txt"
+        "cores/sidera/LICENSE",
+        "cores/tetorica-sid8580/LICENSE",
+        "cores/sidera/toolchain-notices/COPYRIGHT-library.html",
+        "cores/sidera/toolchain-notices/licenses/Apache-2.0.txt",
+        "cores/sidera/toolchain-notices/licenses/BSD-2-Clause.txt",
+        "cores/sidera/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+        "cores/sidera/toolchain-notices/licenses/GCC-exception-3.1.txt",
+        "cores/sidera/toolchain-notices/licenses/GPL-2.0-only.txt",
+        "cores/sidera/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+        "cores/sidera/toolchain-notices/licenses/ISC.txt",
+        "cores/sidera/toolchain-notices/licenses/LLVM-exception.txt",
+        "cores/sidera/toolchain-notices/licenses/MIT.txt",
+        "cores/sidera/toolchain-notices/licenses/NCSA.txt",
+        "cores/sidera/toolchain-notices/licenses/OFL-1.1.txt",
+        "cores/sidera/toolchain-notices/licenses/Unicode-3.0.txt"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "native/sid8580.cmake"
+          "bindings/native/CMakeLists.txt",
+          "bindings/native/sid8580.cmake"
         ],
         "cmakeAlias": "tetorica::sid8580",
         "declaredFileLicenses": {
-          "native/include/tetorica/sid8580.h": "BSD-3-Clause",
-          "native/include/tetorica/sid8580.hpp": "BSD-3-Clause",
-          "vendor/sidera/adapted/src/envelope.rs": "MIT",
-          "vendor/sidera/adapted/src/extfilt.rs": "MIT",
-          "vendor/sidera/adapted/src/filter.rs": "MIT",
-          "vendor/sidera/adapted/src/high.rs": "MIT",
-          "vendor/sidera/adapted/src/lib.rs": "MIT",
-          "vendor/sidera/adapted/src/noise.rs": "MIT",
-          "vendor/sidera/adapted/src/oscillator.rs": "MIT",
-          "vendor/sidera/adapted/src/registers.rs": "MIT",
-          "vendor/sidera/adapted/src/sid.rs": "MIT",
-          "vendor/sidera/adapted/src/voice.rs": "MIT",
-          "vendor/tetorica-sid8580/lib.rs": "BSD-3-Clause"
+          "bindings/native/include/tetorica/sid8580.h": "BSD-3-Clause",
+          "bindings/native/include/tetorica/sid8580.hpp": "BSD-3-Clause",
+          "cores/sidera/adapted/src/envelope.rs": "MIT",
+          "cores/sidera/adapted/src/extfilt.rs": "MIT",
+          "cores/sidera/adapted/src/filter.rs": "MIT",
+          "cores/sidera/adapted/src/high.rs": "MIT",
+          "cores/sidera/adapted/src/lib.rs": "MIT",
+          "cores/sidera/adapted/src/noise.rs": "MIT",
+          "cores/sidera/adapted/src/oscillator.rs": "MIT",
+          "cores/sidera/adapted/src/registers.rs": "MIT",
+          "cores/sidera/adapted/src/sid.rs": "MIT",
+          "cores/sidera/adapted/src/voice.rs": "MIT",
+          "cores/tetorica-sid8580/lib.rs": "BSD-3-Clause"
         },
         "id": "sid8580",
         "licenseFiles": [
-          "vendor/sidera/LICENSE",
-          "vendor/tetorica-sid8580/LICENSE",
-          "vendor/sidera/toolchain-notices/COPYRIGHT-library.html",
-          "vendor/sidera/toolchain-notices/licenses/Apache-2.0.txt",
-          "vendor/sidera/toolchain-notices/licenses/BSD-2-Clause.txt",
-          "vendor/sidera/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
-          "vendor/sidera/toolchain-notices/licenses/GCC-exception-3.1.txt",
-          "vendor/sidera/toolchain-notices/licenses/GPL-2.0-only.txt",
-          "vendor/sidera/toolchain-notices/licenses/GPL-3.0-or-later.txt",
-          "vendor/sidera/toolchain-notices/licenses/ISC.txt",
-          "vendor/sidera/toolchain-notices/licenses/LLVM-exception.txt",
-          "vendor/sidera/toolchain-notices/licenses/MIT.txt",
-          "vendor/sidera/toolchain-notices/licenses/NCSA.txt",
-          "vendor/sidera/toolchain-notices/licenses/OFL-1.1.txt",
-          "vendor/sidera/toolchain-notices/licenses/Unicode-3.0.txt"
+          "cores/sidera/LICENSE",
+          "cores/tetorica-sid8580/LICENSE",
+          "cores/sidera/toolchain-notices/COPYRIGHT-library.html",
+          "cores/sidera/toolchain-notices/licenses/Apache-2.0.txt",
+          "cores/sidera/toolchain-notices/licenses/BSD-2-Clause.txt",
+          "cores/sidera/toolchain-notices/licenses/CC-BY-SA-4.0.txt",
+          "cores/sidera/toolchain-notices/licenses/GCC-exception-3.1.txt",
+          "cores/sidera/toolchain-notices/licenses/GPL-2.0-only.txt",
+          "cores/sidera/toolchain-notices/licenses/GPL-3.0-or-later.txt",
+          "cores/sidera/toolchain-notices/licenses/ISC.txt",
+          "cores/sidera/toolchain-notices/licenses/LLVM-exception.txt",
+          "cores/sidera/toolchain-notices/licenses/MIT.txt",
+          "cores/sidera/toolchain-notices/licenses/NCSA.txt",
+          "cores/sidera/toolchain-notices/licenses/OFL-1.1.txt",
+          "cores/sidera/toolchain-notices/licenses/Unicode-3.0.txt"
         ],
         "licenseStatus": "declared",
-        "publicHeader": "native/include/tetorica/sid8580.h",
+        "publicHeader": "bindings/native/include/tetorica/sid8580.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-sid8580/lib.rs",
-          "vendor/sidera/adapted/src/envelope.rs",
-          "vendor/sidera/adapted/src/extfilt.rs",
-          "vendor/sidera/adapted/src/filter.rs",
-          "vendor/sidera/adapted/src/high.rs",
-          "vendor/sidera/adapted/src/lib.rs",
-          "vendor/sidera/adapted/src/noise.rs",
-          "vendor/sidera/adapted/src/oscillator.rs",
-          "vendor/sidera/adapted/src/registers.rs",
-          "vendor/sidera/adapted/src/sid.rs",
-          "vendor/sidera/adapted/src/voice.rs",
-          "native/include/tetorica/sid8580.h",
-          "native/include/tetorica/sid8580.hpp"
+          "cores/tetorica-sid8580/lib.rs",
+          "cores/sidera/adapted/src/envelope.rs",
+          "cores/sidera/adapted/src/extfilt.rs",
+          "cores/sidera/adapted/src/filter.rs",
+          "cores/sidera/adapted/src/high.rs",
+          "cores/sidera/adapted/src/lib.rs",
+          "cores/sidera/adapted/src/noise.rs",
+          "cores/sidera/adapted/src/oscillator.rs",
+          "cores/sidera/adapted/src/registers.rs",
+          "cores/sidera/adapted/src/sid.rs",
+          "cores/sidera/adapted/src/voice.rs",
+          "bindings/native/include/tetorica/sid8580.h",
+          "bindings/native/include/tetorica/sid8580.hpp"
         ],
         "status": "verified",
         "target": "tetorica_native_sid8580",
         "tests": [
-          "native/tests/sid8580_fixture.cpp",
-          "native/examples/sid8580_wav.cpp",
+          "bindings/native/tests/sid8580_fixture.cpp",
+          "examples/sid8580_wav.cpp",
           "tests/sid8580_wasm_smoke.mjs"
         ],
         "verificationScope": "Opt-in Rust CPU-free 8580 Preview; exact parent sid8p raw ABI, owned handles, original register-write/render scenes, raw Native/WASM and Web-matching float queue/DC parity, reset/isolation. No C64 CPU/player/ROM or hardware-exact analog claim."
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-sid8580/lib.rs",
-        "vendor/sidera/adapted/src/envelope.rs",
-        "vendor/sidera/adapted/src/extfilt.rs",
-        "vendor/sidera/adapted/src/filter.rs",
-        "vendor/sidera/adapted/src/high.rs",
-        "vendor/sidera/adapted/src/lib.rs",
-        "vendor/sidera/adapted/src/noise.rs",
-        "vendor/sidera/adapted/src/oscillator.rs",
-        "vendor/sidera/adapted/src/registers.rs",
-        "vendor/sidera/adapted/src/sid.rs",
-        "vendor/sidera/adapted/src/voice.rs",
-        "native/include/tetorica/sid8580.h"
+        "cores/tetorica-sid8580/lib.rs",
+        "cores/sidera/adapted/src/envelope.rs",
+        "cores/sidera/adapted/src/extfilt.rs",
+        "cores/sidera/adapted/src/filter.rs",
+        "cores/sidera/adapted/src/high.rs",
+        "cores/sidera/adapted/src/lib.rs",
+        "cores/sidera/adapted/src/noise.rs",
+        "cores/sidera/adapted/src/oscillator.rs",
+        "cores/sidera/adapted/src/registers.rs",
+        "cores/sidera/adapted/src/sid.rs",
+        "cores/sidera/adapted/src/voice.rs",
+        "bindings/native/include/tetorica/sid8580.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2558,30 +2558,30 @@
       "id": "t6w28",
       "kind": "Neo Geo Pocket T6W28 stereo PSG",
       "licenseFiles": [
-        "vendor/tetorica-t6w28/LICENSE"
+        "cores/tetorica-t6w28/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-t6w28/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-t6w28/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::t6w28",
         "id": "t6w28",
         "licenseFiles": [
-          "vendor/tetorica-t6w28/LICENSE"
+          "cores/tetorica-t6w28/LICENSE"
         ],
-        "publicHeader": "native/include/tetorica/t6w28.h",
+        "publicHeader": "bindings/native/include/tetorica/t6w28.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-t6w28/t6w28.c",
-          "vendor/tetorica-t6w28/include/tetorica/t6w28.h",
-          "native/include/tetorica/t6w28.h"
+          "cores/tetorica-t6w28/t6w28.c",
+          "cores/tetorica-t6w28/include/tetorica/t6w28.h",
+          "bindings/native/include/tetorica/t6w28.h"
         ],
         "status": "verified",
         "target": "tetorica_native_t6w28",
         "tests": [
-          "native/tests/t6w28_fixture.c",
+          "bindings/native/tests/t6w28_fixture.c",
           "tests/t6w28_parity.mjs",
           "reference/t6w28/t6w28.mjs"
         ],
@@ -2589,8 +2589,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-t6w28/t6w28.c",
-        "vendor/tetorica-t6w28/include/tetorica/t6w28.h"
+        "cores/tetorica-t6w28/t6w28.c",
+        "cores/tetorica-t6w28/include/tetorica/t6w28.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2607,30 +2607,30 @@
       "id": "mea8000",
       "kind": "MEA8000 speech frame instrument",
       "licenseFiles": [
-        "vendor/tetorica-mea8000/LICENSE"
+        "cores/tetorica-mea8000/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-mea8000/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-mea8000/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::mea8000",
         "id": "mea8000",
         "licenseFiles": [
-          "vendor/tetorica-mea8000/LICENSE"
+          "cores/tetorica-mea8000/LICENSE"
         ],
-        "publicHeader": "native/include/tetorica/mea8000.h",
+        "publicHeader": "bindings/native/include/tetorica/mea8000.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-mea8000/mea8000.c",
-          "vendor/tetorica-mea8000/include/tetorica/mea8000.h",
-          "native/include/tetorica/mea8000.h"
+          "cores/tetorica-mea8000/mea8000.c",
+          "cores/tetorica-mea8000/include/tetorica/mea8000.h",
+          "bindings/native/include/tetorica/mea8000.h"
         ],
         "status": "verified",
         "target": "tetorica_native_mea8000",
         "tests": [
-          "native/tests/mea8000_fixture.c",
+          "bindings/native/tests/mea8000_fixture.c",
           "tests/mea8000_parity.mjs",
           "reference/mea8000/frames.js",
           "reference/mea8000/voice.js"
@@ -2639,8 +2639,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-mea8000/mea8000.c",
-        "vendor/tetorica-mea8000/include/tetorica/mea8000.h"
+        "cores/tetorica-mea8000/mea8000.c",
+        "cores/tetorica-mea8000/include/tetorica/mea8000.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2657,32 +2657,32 @@
       "id": "namco_pcm",
       "kind": "Namco C140 and C219 stereo PCM",
       "licenseFiles": [
-        "vendor/tetorica-namco-pcm/LICENSE",
-        "vendor/tetorica-namco-pcm/NOTICE"
+        "cores/tetorica-namco-pcm/LICENSE",
+        "cores/tetorica-namco-pcm/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-namco-pcm/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-namco-pcm/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::namco_pcm",
         "id": "namco_pcm",
         "licenseFiles": [
-          "vendor/tetorica-namco-pcm/LICENSE",
-          "vendor/tetorica-namco-pcm/NOTICE"
+          "cores/tetorica-namco-pcm/LICENSE",
+          "cores/tetorica-namco-pcm/NOTICE"
         ],
-        "publicHeader": "native/include/tetorica/namco_pcm.h",
+        "publicHeader": "bindings/native/include/tetorica/namco_pcm.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-namco-pcm/namco_pcm.c",
-          "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
-          "native/include/tetorica/namco_pcm.h"
+          "cores/tetorica-namco-pcm/namco_pcm.c",
+          "cores/tetorica-namco-pcm/include/tetorica/namco_pcm.h",
+          "bindings/native/include/tetorica/namco_pcm.h"
         ],
         "status": "verified",
         "target": "tetorica_native_namco_pcm",
         "tests": [
-          "native/tests/namco_pcm_fixture.c",
+          "bindings/native/tests/namco_pcm_fixture.c",
           "tests/namco_pcm_parity.mjs",
           "reference/namco_pcm/c140_playback.js",
           "reference/namco_pcm/c219_playback.js"
@@ -2691,8 +2691,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-namco-pcm/namco_pcm.c",
-        "vendor/tetorica-namco-pcm/include/tetorica/namco_pcm.h"
+        "cores/tetorica-namco-pcm/namco_pcm.c",
+        "cores/tetorica-namco-pcm/include/tetorica/namco_pcm.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2709,32 +2709,32 @@
       "id": "k053260",
       "kind": "K053260 stereo sample playback",
       "licenseFiles": [
-        "vendor/tetorica-k053260/LICENSE",
-        "vendor/tetorica-k053260/NOTICE"
+        "cores/tetorica-k053260/LICENSE",
+        "cores/tetorica-k053260/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-k053260/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-k053260/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::k053260",
         "id": "k053260",
         "licenseFiles": [
-          "vendor/tetorica-k053260/LICENSE",
-          "vendor/tetorica-k053260/NOTICE"
+          "cores/tetorica-k053260/LICENSE",
+          "cores/tetorica-k053260/NOTICE"
         ],
-        "publicHeader": "native/include/tetorica/k053260.h",
+        "publicHeader": "bindings/native/include/tetorica/k053260.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-k053260/k053260.c",
-          "vendor/tetorica-k053260/include/tetorica/k053260.h",
-          "native/include/tetorica/k053260.h"
+          "cores/tetorica-k053260/k053260.c",
+          "cores/tetorica-k053260/include/tetorica/k053260.h",
+          "bindings/native/include/tetorica/k053260.h"
         ],
         "status": "verified",
         "target": "tetorica_native_k053260",
         "tests": [
-          "native/tests/k053260_fixture.c",
+          "bindings/native/tests/k053260_fixture.c",
           "tests/k053260_parity.mjs",
           "tests/konami_pcm_compare.mjs",
           "reference/k053260/playback.js"
@@ -2743,8 +2743,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-k053260/k053260.c",
-        "vendor/tetorica-k053260/include/tetorica/k053260.h"
+        "cores/tetorica-k053260/k053260.c",
+        "cores/tetorica-k053260/include/tetorica/k053260.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2761,32 +2761,32 @@
       "id": "k054539",
       "kind": "K054539 stereo sample playback",
       "licenseFiles": [
-        "vendor/tetorica-k054539/LICENSE",
-        "vendor/tetorica-k054539/NOTICE"
+        "cores/tetorica-k054539/LICENSE",
+        "cores/tetorica-k054539/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-k054539/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-k054539/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::k054539",
         "id": "k054539",
         "licenseFiles": [
-          "vendor/tetorica-k054539/LICENSE",
-          "vendor/tetorica-k054539/NOTICE"
+          "cores/tetorica-k054539/LICENSE",
+          "cores/tetorica-k054539/NOTICE"
         ],
-        "publicHeader": "native/include/tetorica/k054539.h",
+        "publicHeader": "bindings/native/include/tetorica/k054539.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-k054539/k054539.c",
-          "vendor/tetorica-k054539/include/tetorica/k054539.h",
-          "native/include/tetorica/k054539.h"
+          "cores/tetorica-k054539/k054539.c",
+          "cores/tetorica-k054539/include/tetorica/k054539.h",
+          "bindings/native/include/tetorica/k054539.h"
         ],
         "status": "verified",
         "target": "tetorica_native_k054539",
         "tests": [
-          "native/tests/k054539_fixture.c",
+          "bindings/native/tests/k054539_fixture.c",
           "tests/k054539_parity.mjs",
           "tests/konami_pcm_compare.mjs",
           "reference/k054539/playback.js"
@@ -2795,8 +2795,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-k054539/k054539.c",
-        "vendor/tetorica-k054539/include/tetorica/k054539.h"
+        "cores/tetorica-k054539/k054539.c",
+        "cores/tetorica-k054539/include/tetorica/k054539.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2813,32 +2813,32 @@
       "id": "ymz280b",
       "kind": "YMZ280B stereo sample playback",
       "licenseFiles": [
-        "vendor/tetorica-ymz280b/LICENSE",
-        "vendor/tetorica-ymz280b/NOTICE"
+        "cores/tetorica-ymz280b/LICENSE",
+        "cores/tetorica-ymz280b/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-ymz280b/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-ymz280b/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::ymz280b",
         "id": "ymz280b",
         "licenseFiles": [
-          "vendor/tetorica-ymz280b/LICENSE",
-          "vendor/tetorica-ymz280b/NOTICE"
+          "cores/tetorica-ymz280b/LICENSE",
+          "cores/tetorica-ymz280b/NOTICE"
         ],
-        "publicHeader": "native/include/tetorica/ymz280b.h",
+        "publicHeader": "bindings/native/include/tetorica/ymz280b.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-ymz280b/ymz280b.c",
-          "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h",
-          "native/include/tetorica/ymz280b.h"
+          "cores/tetorica-ymz280b/ymz280b.c",
+          "cores/tetorica-ymz280b/include/tetorica/ymz280b.h",
+          "bindings/native/include/tetorica/ymz280b.h"
         ],
         "status": "verified",
         "target": "tetorica_native_ymz280b",
         "tests": [
-          "native/tests/ymz280b_fixture.c",
+          "bindings/native/tests/ymz280b_fixture.c",
           "tests/ymz280b_parity.mjs",
           "tests/konami_pcm_compare.mjs",
           "reference/ymz280b/playback.js"
@@ -2847,8 +2847,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-ymz280b/ymz280b.c",
-        "vendor/tetorica-ymz280b/include/tetorica/ymz280b.h"
+        "cores/tetorica-ymz280b/ymz280b.c",
+        "cores/tetorica-ymz280b/include/tetorica/ymz280b.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2865,32 +2865,32 @@
       "id": "x1_010",
       "kind": "X1_010 stereo sample playback",
       "licenseFiles": [
-        "vendor/tetorica-x1-010/LICENSE",
-        "vendor/tetorica-x1-010/NOTICE"
+        "cores/tetorica-x1-010/LICENSE",
+        "cores/tetorica-x1-010/NOTICE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-x1-010/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-x1-010/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::x1_010",
         "id": "x1_010",
         "licenseFiles": [
-          "vendor/tetorica-x1-010/LICENSE",
-          "vendor/tetorica-x1-010/NOTICE"
+          "cores/tetorica-x1-010/LICENSE",
+          "cores/tetorica-x1-010/NOTICE"
         ],
-        "publicHeader": "native/include/tetorica/x1_010.h",
+        "publicHeader": "bindings/native/include/tetorica/x1_010.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-x1-010/x1_010.c",
-          "vendor/tetorica-x1-010/include/tetorica/x1_010.h",
-          "native/include/tetorica/x1_010.h"
+          "cores/tetorica-x1-010/x1_010.c",
+          "cores/tetorica-x1-010/include/tetorica/x1_010.h",
+          "bindings/native/include/tetorica/x1_010.h"
         ],
         "status": "verified",
         "target": "tetorica_native_x1_010",
         "tests": [
-          "native/tests/x1_010_fixture.c",
+          "bindings/native/tests/x1_010_fixture.c",
           "tests/x1_010_parity.mjs",
           "tests/konami_pcm_compare.mjs",
           "reference/x1_010/playback.js"
@@ -2899,8 +2899,8 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-x1-010/x1_010.c",
-        "vendor/tetorica-x1-010/include/tetorica/x1_010.h"
+        "cores/tetorica-x1-010/x1_010.c",
+        "cores/tetorica-x1-010/include/tetorica/x1_010.h"
       ],
       "wasm": {
         "artifacts": [
@@ -2917,43 +2917,43 @@
       "id": "mp2k_pcm",
       "kind": "MP2K PCM instrument and PSG square and Wave channels",
       "licenseFiles": [
-        "vendor/tetorica-mp2k/LICENSE"
+        "cores/tetorica-mp2k/LICENSE"
       ],
       "native": {
         "buildFiles": [
           "CMakeLists.txt",
-          "native/CMakeLists.txt",
-          "vendor/tetorica-mp2k/CMakeLists.txt"
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-mp2k/CMakeLists.txt"
         ],
         "cmakeAlias": "tetorica::mp2k_pcm",
         "id": "mp2k_pcm",
         "licenseFiles": [
-          "vendor/tetorica-mp2k/LICENSE"
+          "cores/tetorica-mp2k/LICENSE"
         ],
-        "publicHeader": "native/include/tetorica/mp2k_pcm.h",
+        "publicHeader": "bindings/native/include/tetorica/mp2k_pcm.h",
         "role": "instrument",
         "sourceFiles": [
-          "vendor/tetorica-mp2k/mp2k_pcm.c",
-          "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
-          "vendor/tetorica-mp2k/mp2k_square.c",
-          "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
-          "native/include/tetorica/mp2k_pcm.h",
-          "native/include/tetorica/mp2k_square.h",
-          "vendor/tetorica-mp2k/mp2k_wave.c",
-          "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
-          "vendor/tetorica-mp2k/mp2k_psg_internal.h",
-          "native/include/tetorica/mp2k_wave.h",
-          "vendor/tetorica-mp2k/mp2k_noise.c",
-          "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
-          "native/include/tetorica/mp2k_noise.h",
-          "vendor/tetorica-mp2k/mp2k_tracks.c",
-          "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
-          "native/include/tetorica/mp2k_tracks.h"
+          "cores/tetorica-mp2k/mp2k_pcm.c",
+          "cores/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+          "cores/tetorica-mp2k/mp2k_square.c",
+          "cores/tetorica-mp2k/include/tetorica/mp2k_square.h",
+          "bindings/native/include/tetorica/mp2k_pcm.h",
+          "bindings/native/include/tetorica/mp2k_square.h",
+          "cores/tetorica-mp2k/mp2k_wave.c",
+          "cores/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+          "cores/tetorica-mp2k/mp2k_psg_internal.h",
+          "bindings/native/include/tetorica/mp2k_wave.h",
+          "cores/tetorica-mp2k/mp2k_noise.c",
+          "cores/tetorica-mp2k/include/tetorica/mp2k_noise.h",
+          "bindings/native/include/tetorica/mp2k_noise.h",
+          "cores/tetorica-mp2k/mp2k_tracks.c",
+          "cores/tetorica-mp2k/include/tetorica/mp2k_tracks.h",
+          "bindings/native/include/tetorica/mp2k_tracks.h"
         ],
         "status": "verified",
         "target": "tetorica_native_mp2k_pcm",
         "tests": [
-          "native/tests/mp2k_pcm_fixture.c",
+          "bindings/native/tests/mp2k_pcm_fixture.c",
           "tests/mp2k_pcm_parity.mjs",
           "reference/mp2k_pcm/pcm-mixer.mjs",
           "reference/mp2k_pcm/fixed-1-A.bin",
@@ -3006,17 +3006,17 @@
       },
       "role": "instrument",
       "sourceFiles": [
-        "vendor/tetorica-mp2k/mp2k_pcm.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
-        "vendor/tetorica-mp2k/mp2k_square.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_square.h",
-        "vendor/tetorica-mp2k/mp2k_wave.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_wave.h",
-        "vendor/tetorica-mp2k/mp2k_psg_internal.h",
-        "vendor/tetorica-mp2k/mp2k_noise.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_noise.h",
-        "vendor/tetorica-mp2k/mp2k_tracks.c",
-        "vendor/tetorica-mp2k/include/tetorica/mp2k_tracks.h"
+        "cores/tetorica-mp2k/mp2k_pcm.c",
+        "cores/tetorica-mp2k/include/tetorica/mp2k_pcm.h",
+        "cores/tetorica-mp2k/mp2k_square.c",
+        "cores/tetorica-mp2k/include/tetorica/mp2k_square.h",
+        "cores/tetorica-mp2k/mp2k_wave.c",
+        "cores/tetorica-mp2k/include/tetorica/mp2k_wave.h",
+        "cores/tetorica-mp2k/mp2k_psg_internal.h",
+        "cores/tetorica-mp2k/mp2k_noise.c",
+        "cores/tetorica-mp2k/include/tetorica/mp2k_noise.h",
+        "cores/tetorica-mp2k/mp2k_tracks.c",
+        "cores/tetorica-mp2k/include/tetorica/mp2k_tracks.h"
       ],
       "wasm": {
         "artifacts": [
@@ -3036,7 +3036,7 @@
       "format": "javascript-es-module",
       "id": "msm5205",
       "licenseFiles": [
-        "vendor/libvgm-msm5205/LICENSE"
+        "cores/libvgm-msm5205/LICENSE"
       ],
       "native": {
         "module": "msm5205",
@@ -3056,7 +3056,7 @@
       "format": "javascript-es-module",
       "id": "okim6295",
       "licenseFiles": [
-        "vendor/mame-okim6295/LICENSE"
+        "cores/mame-okim6295/LICENSE"
       ],
       "native": {
         "status": "not-ported"
@@ -3088,7 +3088,7 @@
       "id": "libvgm-msm5205-upstream",
       "licenseDiscussion": "https://github.com/ValleyBell/libvgm/issues/129",
       "licenseFiles": [
-        "vendor/libvgm-msm5205/LICENSE"
+        "cores/libvgm-msm5205/LICENSE"
       ],
       "omissionReason": "These libvgm integration headers have no explicit license declaration in the pinned snapshot. Upstream reports incomplete per-module license assignment; no license is inferred for those files.",
       "omittedDependencies": [
@@ -3107,9 +3107,9 @@
         "native": "not-integrated",
         "wasm": "not-integrated"
       },
-      "snapshotManifest": "vendor/libvgm-msm5205/upstream/libvgm/snapshot-manifest.json",
+      "snapshotManifest": "cores/libvgm-msm5205/upstream/libvgm/snapshot-manifest.json",
       "sourceFiles": [
-        "vendor/libvgm-msm5205/upstream/libvgm/emu/cores/msm5205.c"
+        "cores/libvgm-msm5205/upstream/libvgm/emu/cores/msm5205.c"
       ]
     },
     {
@@ -3119,7 +3119,7 @@
       "id": "libvgm-okim6295-upstream",
       "licenseDiscussion": "https://github.com/ValleyBell/libvgm/issues/129",
       "licenseFiles": [
-        "vendor/mame-okim6295/LICENSE"
+        "cores/mame-okim6295/LICENSE"
       ],
       "omissionReason": "These libvgm integration headers have no explicit license declaration in the pinned snapshot. Upstream reports incomplete per-module license assignment; no license is inferred for those files.",
       "omittedDependencies": [
@@ -3138,11 +3138,11 @@
         "native": "not-integrated",
         "wasm": "not-integrated"
       },
-      "snapshotManifest": "vendor/mame-okim6295/upstream/libvgm/snapshot-manifest.json",
+      "snapshotManifest": "cores/mame-okim6295/upstream/libvgm/snapshot-manifest.json",
       "sourceFiles": [
-        "vendor/mame-okim6295/upstream/libvgm/emu/cores/okim6295.c",
-        "vendor/mame-okim6295/upstream/libvgm/emu/cores/okiadpcm.c",
-        "vendor/mame-okim6295/upstream/libvgm/emu/cores/okiadpcm.h"
+        "cores/mame-okim6295/upstream/libvgm/emu/cores/okim6295.c",
+        "cores/mame-okim6295/upstream/libvgm/emu/cores/okiadpcm.c",
+        "cores/mame-okim6295/upstream/libvgm/emu/cores/okiadpcm.h"
       ]
     },
     {
@@ -3150,7 +3150,7 @@
       "commit": "9d8a6727a206fc822b8b69d67a51e6fd7dbf4d4b",
       "id": "mame-okim6295-upstream",
       "licenseFiles": [
-        "vendor/mame-okim6295/LICENSE"
+        "cores/mame-okim6295/LICENSE"
       ],
       "repository": "https://github.com/mamedev/mame",
       "role": "upstream-source-reference",
@@ -3158,12 +3158,12 @@
         "native": "not-integrated",
         "wasm": "not-integrated"
       },
-      "snapshotManifest": "vendor/mame-okim6295/upstream/mame/snapshot-manifest.json",
+      "snapshotManifest": "cores/mame-okim6295/upstream/mame/snapshot-manifest.json",
       "sourceFiles": [
-        "vendor/mame-okim6295/upstream/mame/okim6295.cpp",
-        "vendor/mame-okim6295/upstream/mame/okim6295.h",
-        "vendor/mame-okim6295/upstream/mame/okiadpcm.cpp",
-        "vendor/mame-okim6295/upstream/mame/okiadpcm.h"
+        "cores/mame-okim6295/upstream/mame/okim6295.cpp",
+        "cores/mame-okim6295/upstream/mame/okim6295.h",
+        "cores/mame-okim6295/upstream/mame/okiadpcm.cpp",
+        "cores/mame-okim6295/upstream/mame/okiadpcm.h"
       ]
     }
   ]

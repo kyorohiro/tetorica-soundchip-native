@@ -7,12 +7,12 @@ mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
 # Accurate DSP, fixed native 32 kHz. No optional fast DSP, filter or bundled IPL ROM.
 "${EMXX:-em++}" -std=c++14 -O2 -sASSERTIONS=1 \
-  -Ivendor/snes-spc/snes_spc \
-  wasm/spc_wasm.cpp \
-  vendor/snes-spc/snes_spc/SNES_SPC.cpp \
-  vendor/snes-spc/snes_spc/SNES_SPC_misc.cpp \
-  vendor/snes-spc/snes_spc/SNES_SPC_state.cpp \
-  vendor/snes-spc/snes_spc/SPC_DSP.cpp \
+  -Icores/snes-spc/snes_spc \
+  bindings/wasm/spc_wasm.cpp \
+  cores/snes-spc/snes_spc/SNES_SPC.cpp \
+  cores/snes-spc/snes_spc/SNES_SPC_misc.cpp \
+  cores/snes-spc/snes_spc/SNES_SPC_state.cpp \
+  cores/snes-spc/snes_spc/SPC_DSP.cpp \
   -sMODULARIZE=1 -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \
   -sENVIRONMENT=web,worker,node,shell -sALLOW_MEMORY_GROWTH=1 \

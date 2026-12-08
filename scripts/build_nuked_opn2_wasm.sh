@@ -10,9 +10,9 @@ mkdir -p "$OUT_DIR"
 
 # Keep runtime checks while optimizing the audio-thread synthesis hot path.
 "${EMCC:-emcc}" -std=c11 -O2 -sASSERTIONS=1 \
-  -Ivendor/nuked-opn2 \
-  wasm/nuked_opn2_wasm.c \
-  vendor/nuked-opn2/ym3438.c \
+  -Icores/nuked-opn2 \
+  bindings/wasm/nuked_opn2_wasm.c \
+  cores/nuked-opn2/ym3438.c \
   -sMODULARIZE=1 \
   -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \

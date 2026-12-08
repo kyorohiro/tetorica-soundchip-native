@@ -6,8 +6,8 @@ OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
 "${EMXX:-em++}" -std=c++17 -O2 -fwrapv -fno-strict-aliasing -ffp-contract=off -fexceptions \
-  -Ivendor/tetorica-nes \
-  wasm/nesapu_wasm.cpp vendor/tetorica-nes/nes_core.cpp \
+  -Icores/tetorica-nes \
+  bindings/wasm/nesapu_wasm.cpp cores/tetorica-nes/nes_core.cpp \
   -sMODULARIZE=1 -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary","locateFile","print","printErr","noInitialRun"]' \
   -sENVIRONMENT=web,worker,node,shell -sALLOW_MEMORY_GROWTH=1 \

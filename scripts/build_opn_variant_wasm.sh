@@ -11,8 +11,8 @@ case "$CHIP" in
 esac
 mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
-"${EMXX:-em++}" -std=c++14 -O2 -Ivendor/ymfm -DOPN_VARIANT="$CHIP" $SSG_FLAG \
-  wasm/opn_variant_wasm.cpp vendor/ymfm/ymfm_opn.cpp vendor/ymfm/ymfm_adpcm.cpp vendor/ymfm/ymfm_ssg.cpp \
+"${EMXX:-em++}" -std=c++14 -O2 -Icores/ymfm -DOPN_VARIANT="$CHIP" $SSG_FLAG \
+  bindings/wasm/opn_variant_wasm.cpp cores/ymfm/ymfm_opn.cpp cores/ymfm/ymfm_adpcm.cpp cores/ymfm/ymfm_ssg.cpp \
   -sMODULARIZE=1 -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary","locateFile"]' \
   -sENVIRONMENT=web,worker,node,shell -sALLOW_MEMORY_GROWTH=1 \

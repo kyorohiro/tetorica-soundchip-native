@@ -106,7 +106,7 @@ class ApplicationAudioReleaseTests(unittest.TestCase):
     def test_native_alias_and_public_header_must_identify_the_selected_audio_module(self):
         native = self.native["applicationAudio"][0]
         original = copy.deepcopy(native)
-        for key, invalid in (("cmakeAlias", "tetorica::huc6280"), ("publicHeader", "native/include/tetorica/msm5205.h")):
+        for key, invalid in (("cmakeAlias", "tetorica::huc6280"), ("publicHeader", "bindings/native/include/tetorica/msm5205.h")):
             with self.subTest(field=key):
                 native[key] = invalid
                 self.catalog["applicationAudio"][0]["native"] = copy.deepcopy(native)

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: BSD-3-Clause
+cmake_minimum_required(VERSION 3.20)
+project(mp2k_bundle_player LANGUAGES C CXX)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
+pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp)
+add_subdirectory(../../cores/tetorica-mp2k mp2k)
+add_executable(mp2k-player main.cpp)
+target_compile_features(mp2k-player PRIVATE cxx_std_17)
+target_link_libraries(mp2k-player PRIVATE tetorica::mp2k_pcm PkgConfig::SDL2 PkgConfig::JSONCPP)

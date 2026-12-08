@@ -5,8 +5,8 @@ cd "$ROOT_DIR"
 OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 cd "$ROOT_DIR"
-"${EMXX:-em++}" -std=c++17 -O2 -Ivendor/mame-k051649 \
-  wasm/k051649_wasm.cpp vendor/mame-k051649/k051649.cpp \
+"${EMXX:-em++}" -std=c++17 -O2 -Icores/mame-k051649 \
+  bindings/wasm/k051649_wasm.cpp cores/mame-k051649/k051649.cpp \
   -sMODULARIZE=1 -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \
   -sENVIRONMENT=web,worker,node,shell -sALLOW_MEMORY_GROWTH=1 \

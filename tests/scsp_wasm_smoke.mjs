@@ -16,7 +16,7 @@ const m=await factory({wasmBinary});
 const bind=(name,result,args)=>m.cwrap('scsp_'+name,result,args);
 const api={create:bind('create','number',[]),destroy:bind('destroy',null,['number']),reset:bind('reset','number',['number','number']),rate:bind('sample_rate','number',[]),write:bind('write','number',['number','number','number','number']),read:bind('read','number',['number','number']),load:bind('load_ram','number',['number','number','number','number']),render:bind('render','number',['number','number','number','number'])};
 assert.equal(api.rate(),44100);
-const sineSource=await readFile(join(root,'native/examples/scsp_pattern.hpp'),'utf8');
+const sineSource=await readFile(join(root,'examples/scsp_pattern.hpp'),'utf8');
 const sine=sineSource.match(/sine=\{([^}]+)\}/)[1].split(',').map(Number);assert.equal(sine.length,64);
 const bytes=Uint8Array.from(sine.flatMap(v=>[(v>>8)&255,v&255]));
 const upload=m._malloc(128),left=m._malloc(8192*4),right=m._malloc(8192*4);

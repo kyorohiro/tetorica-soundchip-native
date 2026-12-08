@@ -113,10 +113,10 @@ int main(int argc, char **argv) {
 `;
 await writeFile(join(temp, 'native.cpp'), source);
 run(process.env.CXX || 'clang++', ['-std=c++14', '-O2', '-ffp-contract=off', '-x', 'c++',
-  join(temp, 'native.cpp'), join(root, 'vendor/tetorica-cdda/cdda_pcm.c'),
-  '-I', join(root, 'vendor/tetorica-cdda'), '-o', join(temp, 'native')]);
+  join(temp, 'native.cpp'), join(root, 'cores/tetorica-cdda/cdda_pcm.c'),
+  '-I', join(root, 'cores/tetorica-cdda'), '-o', join(temp, 'native')]);
 run(process.env.CC || 'clang', ['-std=c11', '-Wall', '-Wextra', '-Werror', '-c',
-  join(root, 'vendor/tetorica-cdda/cdda_pcm.c'), '-o', join(temp, 'cdda-c11.o')]);
+  join(root, 'cores/tetorica-cdda/cdda_pcm.c'), '-o', join(temp, 'cdda-c11.o')]);
 const sourceFrames = 131072;
 const pcm = new Uint8Array(sourceFrames * 4);
 const pcmView = new DataView(pcm.buffer);
@@ -309,10 +309,10 @@ int main(int argc,char **argv) {
 }
 `);
 run(process.env.CXX || 'clang++', ['-std=c++14', '-O2', '-ffp-contract=off', '-x', 'c++',
-  join(temp, 'native.cpp'), join(root, 'vendor/tetorica-msm5205/msm5205_pcm.c'),
-  '-I', join(root, 'vendor/tetorica-msm5205'), '-o', join(temp, 'native')]);
+  join(temp, 'native.cpp'), join(root, 'cores/tetorica-msm5205/msm5205_pcm.c'),
+  '-I', join(root, 'cores/tetorica-msm5205'), '-o', join(temp, 'native')]);
 run(process.env.CC || 'clang', ['-std=c11', '-Wall', '-Wextra', '-Werror', '-c',
-  join(root, 'vendor/tetorica-msm5205/msm5205_pcm.c'), '-o', join(temp, 'c11.o')]);
+  join(root, 'cores/tetorica-msm5205/msm5205_pcm.c'), '-o', join(temp, 'c11.o')]);
 
 const bytes = Uint8Array.from({length: 65536}, (_, i) => (i * 73 + (i >> 3) + 0x37) & 255);
 await writeFile(join(temp, 'ram.adpcm'), bytes);

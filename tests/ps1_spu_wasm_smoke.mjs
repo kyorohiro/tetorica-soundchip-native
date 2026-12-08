@@ -32,7 +32,7 @@ const render=(h,count)=>{assert(count<=n);assert.equal(m._ps1_spu_render(h,l,r,c
   assert(left.every(x=>Number.isFinite(x)&&Math.abs(x)<=1));assert(right.every(x=>Number.isFinite(x)&&Math.abs(x)<=1));return {left,right};};
 const peak=a=>a.reduce((p,v)=>Math.max(p,Math.abs(v)),0);
 // The original BSD-3-Clause Room table by pSXAuthor/R. Belmont; preset constants,
-// not another effect implementation (vendor/mame-ps1-spu/spu_tables.cpp).
+// not another effect implementation (cores/mame-ps1-spu/spu_tables.cpp).
 const room=[0x007d,0x005b,0x6d80,0x54b8,0xbed0,0,0,0xba80,0x5800,0x5300,0x04d6,0x0333,0x03f0,0x0227,0x0374,0x01ef,0x0334,0x01b5,0,0,0,0,0,0,0,0,0x01b4,0x0136,0x00b8,0x005c,0x8000,0x8000];
 try{
   const a=create();assert.equal(peak(render(a,4097).left),0);

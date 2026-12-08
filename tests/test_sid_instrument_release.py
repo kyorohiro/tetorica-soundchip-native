@@ -21,10 +21,10 @@ class SidInstrumentReleaseTests(unittest.TestCase):
                 'format':'standalone-wasm', 'outputs':[identifier+'_wasm.wasm'],
                 'buildScript':f'scripts/build_{identifier}_wasm.sh',
                 'buildFiles':[f'scripts/build_{identifier}_wasm.sh'],
-                'sourceFiles':[f'vendor/{identifier}/core.c',f'native/include/tetorica/{identifier}.h'],
-                'licenseFiles':[f'vendor/{identifier}/LICENSE']}
+                'sourceFiles':[f'cores/{identifier}/core.c',f'bindings/native/include/tetorica/{identifier}.h'],
+                'licenseFiles':[f'cores/{identifier}/LICENSE']}
             device = {'id':identifier,'role':'instrument','target':f'tetorica_native_{identifier}',
-                'cmakeAlias':f'tetorica::{identifier}','publicHeader':f'native/include/tetorica/{identifier}.h',
+                'cmakeAlias':f'tetorica::{identifier}','publicHeader':f'bindings/native/include/tetorica/{identifier}.h',
                 'sourceFiles':record['sourceFiles'],'licenseFiles':record['licenseFiles'],'buildFiles':['CMakeLists.txt']}
             for name in set(record['sourceFiles']+record['licenseFiles']+record['buildFiles']+device['buildFiles']):
                 h.helper.write(name, 'Fixture '+name+'\n')
@@ -60,7 +60,7 @@ class SidInstrumentReleaseTests(unittest.TestCase):
 
     def test_sid_header_target_and_sources_remain_bound_to_the_snapshot(self):
         h=self.helper
-        h.native['instruments'][1]['publicHeader']='native/include/tetorica/ps1_spu.h'
+        h.native['instruments'][1]['publicHeader']='bindings/native/include/tetorica/ps1_spu.h'
         h.catalog['instruments'][1]['native']=copy.deepcopy(h.native['instruments'][1])
         h.rejected('Native target/header')
 

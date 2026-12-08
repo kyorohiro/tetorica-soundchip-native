@@ -14,22 +14,22 @@ Tetorica's original code does not replace those component terms.
 
 ## Find the licenses for a component
 
-Start with the [component origins and credits index](vendor/README.md#component-origins-and-credits). For example, the [MEA8000 source notes](vendor/tetorica-mea8000/README.md) identify the Tetorica model, Philips frame tables and Antoine Miné’s MAME comparison implementation.
+Start with the [component origins and credits index](cores/README.md#component-origins-and-credits). For example, the [MEA8000 source notes](cores/tetorica-mea8000/README.md) identify the Tetorica model, Philips frame tables and Antoine Miné’s MAME comparison implementation.
 
-The [SID 6581 core](vendor/chips-m6581/README.md) retains floooh/chips'
+The [SID 6581 core](cores/chips-m6581/README.md) retains floooh/chips'
 **zlib** license and its original authorship and pinned pristine header.
 The marked Tetorica adaptation retains those terms; its CPU-free host and
-portable C ABI use BSD-3-Clause. [SID 8580 Preview](vendor/tetorica-sid8580/README.md)
-uses the **MIT** [sidera core](vendor/sidera/LICENSE) and a BSD-3-Clause
+portable C ABI use BSD-3-Clause. [SID 8580 Preview](cores/tetorica-sid8580/README.md)
+uses the **MIT** [sidera core](cores/sidera/LICENSE) and a BSD-3-Clause
 Rust endpoint/C++ host. The selected Rust standard-library/toolchain notices
-are included under `vendor/sidera/toolchain-notices/`. No optional Cargo player,
+are included under `cores/sidera/toolchain-notices/`. No optional Cargo player,
 audio backend, GPL reference engine, C64 ROM or game tune is compiled or bundled
 by these instrument targets. The original crate's other files are retained
 for provenance and are outside the build closure.
 
-The experimental [MAME SCSP adaptation](vendor/mame-scsp/README.md) and its
+The experimental [MAME SCSP adaptation](cores/mame-scsp/README.md) and its
 pristine SCSP/DSP sources retain ElSemi and R. Belmont's BSD-3-Clause notices.
-See [its license](vendor/mame-scsp/LICENSE); the standalone glue is also BSD-3-Clause.
+See [its license](cores/mame-scsp/LICENSE); the standalone glue is also BSD-3-Clause.
 
 - [catalog/chips.json](catalog/chips.json) maps each public chip to its source
   files, original license texts, WASM artifacts, and Native build status.
@@ -42,53 +42,53 @@ See [its license](vendor/mame-scsp/LICENSE); the standalone glue is also BSD-3-C
 - [catalog/native_inventory.json](catalog/native_inventory.json) maps Native
   wrappers to their sources and records existing file-level declarations and the
   BSD default for Tetorica-authored glue.
-- [native/reference/SOURCES.json](native/reference/SOURCES.json) records the
+- [bindings/native/reference/SOURCES.json](bindings/native/reference/SOURCES.json) records the
   origin and original/packaged hashes of imported Native wrappers and overrides.
-- `vendor/<component>/` contains the component's license text and accompanying
+- `cores/<component>/` contains the component's license text and accompanying
   README, NOTICE, authorship, or upstream records.
 
-For example, [ymfm](vendor/ymfm/LICENSE) uses BSD-3-Clause,
-[MSFA](vendor/msfa/COPYING) and [JSNES](vendor/tetorica-nes/LICENSE-JSNES) use
-Apache-2.0, [FDS](vendor/tetorica-nes/LICENSE-FDS) uses MIT, and
-[Nuked-OPN2](vendor/nuked-opn2/LICENSE) and [SNES-SPC](vendor/snes-spc/LICENSE)
+For example, [ymfm](cores/ymfm/LICENSE) uses BSD-3-Clause,
+[MSFA](cores/msfa/COPYING) and [JSNES](cores/tetorica-nes/LICENSE-JSNES) use
+Apache-2.0, [FDS](cores/tetorica-nes/LICENSE-FDS) uses MIT, and
+[Nuked-OPN2](cores/nuked-opn2/LICENSE) and [SNES-SPC](cores/snes-spc/LICENSE)
 retain their LGPL terms. Use the catalog's complete file list when selecting a
 chip and its adapters.
 
-[Tetorica Sega PSG](vendor/tetorica_sega_psg/README.md) is original Tetorica code
-under its own [BSD-3-Clause notice](vendor/tetorica_sega_psg/LICENSE), separate
+[Tetorica Sega PSG](cores/tetorica_sega_psg/README.md) is original Tetorica code
+under its own [BSD-3-Clause notice](cores/tetorica_sega_psg/LICENSE), separate
 from ymfm. Its README credits the [SMS Power! SN76489 hardware documentation](https://www.smspower.org/Development/SN76489)
 by Maxim and research contributors. The shared serialization helper
-`vendor/ymfm/chip_state.h` is also original Tetorica code under [LICENSE](LICENSE);
+`cores/ymfm/chip_state.h` is also original Tetorica code under [LICENSE](LICENSE);
 its historical location does not assign Aaron Giles authorship to that helper.
 
-[PlayStation SPU](vendor/mame-ps1-spu/README.md) retains the explicit **BSD-3-Clause** declarations by pSXAuthor and R. Belmont, with Tetorica's standalone adaptation also under BSD-3-Clause. The component includes all five pristine MAME source files at the recorded immutable commit, their original hash list and the exact adapted build inputs. Only this device is included; MAME's framework and unrelated devices are not linked. The `instruments` catalog section maps its sources, license and Native/WASM interfaces.
+[PlayStation SPU](cores/mame-ps1-spu/README.md) retains the explicit **BSD-3-Clause** declarations by pSXAuthor and R. Belmont, with Tetorica's standalone adaptation also under BSD-3-Clause. The component includes all five pristine MAME source files at the recorded immutable commit, their original hash list and the exact adapted build inputs. Only this device is included; MAME's framework and unrelated devices are not linked. The `instruments` catalog section maps its sources, license and Native/WASM interfaces.
 
-[WonderSwan](vendor/mame-wonderswan/README.md) uses a standalone adaptation of
+[WonderSwan](cores/mame-wonderswan/README.md) uses a standalone adaptation of
 Wilbert Pol's MAME sound device under the component's
-[BSD-3-Clause license](vendor/mame-wonderswan/LICENSE). The pinned upstream
+[BSD-3-Clause license](cores/mame-wonderswan/LICENSE). The pinned upstream
 `wswansound.cpp` and `.h`, their copyright declarations, and the adaptation's
 notices are included. MAME's project-wide license is not substituted for these
 explicit per-file terms. The SDK public forwarder, fixture, and WAV host use
 the repository's BSD-3-Clause default. No MAME framework, ROM, or game audio is
 required by this target.
 
-[POKEY](vendor/libvgm-pokey/README.md) retains the explicitly BSD-3-Clause-labeled libvgm `pokey.c` at its recorded immutable revision and the original Brad Oliver, Eric Smith and Juergen Buchmueller notices. Its standalone C++ adaptation and SDK glue retain BSD-3-Clause. Unmarked libvgm framework/helper headers are omitted; the core file's declaration is not extended to them. The upstream source is retained for provenance and is not compiled as a second provider. Native and WASM compile the same standalone adaptation.
+[POKEY](cores/libvgm-pokey/README.md) retains the explicitly BSD-3-Clause-labeled libvgm `pokey.c` at its recorded immutable revision and the original Brad Oliver, Eric Smith and Juergen Buchmueller notices. Its standalone C++ adaptation and SDK glue retain BSD-3-Clause. Unmarked libvgm framework/helper headers are omitted; the core file's declaration is not extended to them. The upstream source is retained for provenance and is not compiled as a second provider. Native and WASM compile the same standalone adaptation.
 
-The [MSM5205](vendor/libvgm-msm5205/LICENSE) and
-[OKIM6295](vendor/mame-okim6295/LICENSE) JavaScript references retain their BSD
+The [MSM5205](cores/libvgm-msm5205/LICENSE) and
+[OKIM6295](cores/mame-okim6295/LICENSE) JavaScript references retain their BSD
 copyright notices and adaptation records. They are unchanged copies of the
 Analyzer engines, with no sample ROM or third-party music bundled. Their vendor directories also contain independently pinned upstream C/C++ files whose headers explicitly declare BSD-3-Clause. Their snapshot manifests record immutable revisions and per-file hashes.
 
-[Tetorica CD-DA](vendor/tetorica-cdda/README.md) is original 2026 kyorohiro code under its [BSD-3-Clause license](vendor/tetorica-cdda/LICENSE). The PCM core, public C ABI and WASM bridge contain no CD-controller or machine emulator.
+[Tetorica CD-DA](cores/tetorica-cdda/README.md) is original 2026 kyorohiro code under its [BSD-3-Clause license](cores/tetorica-cdda/LICENSE). The PCM core, public C ABI and WASM bridge contain no CD-controller or machine emulator.
 
-[Tetorica MSM5205](vendor/tetorica-msm5205/README.md) retains the existing BSD ADPCM/FIFO adaptation credits to Aaron Giles, eito, cam900, Valley Bell and Mao, alongside the 2026 kyorohiro PCM host and PC Engine RAM driver notice. Its [LICENSE](vendor/tetorica-msm5205/LICENSE) and [NOTICE.md](vendor/tetorica-msm5205/NOTICE.md) accompany the compiled module. This C11 port preserves the existing JavaScript decoder model; it does not compile the separately collected libvgm reference or inherit a license for omitted framework files. Original SDK forwarders, build glue and tests use the repository BSD default.
+[Tetorica MSM5205](cores/tetorica-msm5205/README.md) retains the existing BSD ADPCM/FIFO adaptation credits to Aaron Giles, eito, cam900, Valley Bell and Mao, alongside the 2026 kyorohiro PCM host and PC Engine RAM driver notice. Its [LICENSE](cores/tetorica-msm5205/LICENSE) and [NOTICE.md](cores/tetorica-msm5205/NOTICE.md) accompany the compiled module. This C11 port preserves the existing JavaScript decoder model; it does not compile the separately collected libvgm reference or inherit a license for omitted framework files. Original SDK forwarders, build glue and tests use the repository BSD default.
 
 libvgm's unmarked integration headers, support implementation, and player code are not included. Its [license discussion](https://github.com/ValleyBell/libvgm/issues/129) reports incomplete per-module assignment; the license of an emulator source file is not extended to the surrounding framework. MAME's included OKIM6295/ADPCM files likewise retain their own BSD declarations; the complete MAME framework is not bundled.
 
 The [comparison source index](reference/README.md) maps the SDK fixtures to
 the Synth and Analyzer models and their credits. For imported Native wrappers,
 headers, fixtures and MSFA overrides, find the SDK path in
-[native/reference/SOURCES.json](native/reference/SOURCES.json). Each
+[bindings/native/reference/SOURCES.json](bindings/native/reference/SOURCES.json). Each
 `sourceUrl` opens a Git revision whose file bytes match `originSha256`.
 Where the original import revision was unrecorded, this identifies a verified
 copy of the source bytes. The `adaptation` field describes the SDK changes.
@@ -102,6 +102,6 @@ applicable terms for the components included in your chosen configuration.
 
 [docs/chip-differences.md](docs/chip-differences.md) describes existing
 adaptations and differences between upstream, Tetorica WASM, and Native
-wrappers. [native/README.md](native/README.md) describes the Native build boundary.
+wrappers. [bindings/native/README.md](bindings/native/README.md) describes the Native build boundary.
 The recorded upstream URLs provide provenance; accessing them is unnecessary
 to build from a complete source release.

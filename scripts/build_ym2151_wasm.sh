@@ -9,9 +9,9 @@ OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 
 "${EMXX:-em++}" -std=c++14 -O2 \
-  -Ivendor/ymfm \
-  wasm/ym2151_wasm.cpp \
-  vendor/ymfm/ymfm_opm.cpp \
+  -Icores/ymfm \
+  bindings/wasm/ym2151_wasm.cpp \
+  cores/ymfm/ymfm_opm.cpp \
   -sMODULARIZE=1 \
   -sEXPORT_ES6=1 \
   -sINCOMING_MODULE_JS_API='["wasmBinary"]' \

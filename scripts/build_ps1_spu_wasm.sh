@@ -6,9 +6,9 @@ OUT_DIR="${1:-$ROOT_DIR/dist/wasm}"
 mkdir -p "$OUT_DIR"
 OUT_DIR=$(CDPATH= cd -- "$OUT_DIR" && pwd)
 "${EMXX:-em++}" -std=c++17 -O2 -DNDEBUG -fwrapv -fno-strict-aliasing -ffp-contract=off -fexceptions \
-  -I"$ROOT_DIR/vendor/mame-ps1-spu" \
-  "$ROOT_DIR/vendor/mame-ps1-spu/ps1_spu.cpp" "$ROOT_DIR/vendor/mame-ps1-spu/spu.cpp" \
-  "$ROOT_DIR/vendor/mame-ps1-spu/spu_tables.cpp" "$ROOT_DIR/vendor/mame-ps1-spu/spureverb.cpp" \
+  -I"$ROOT_DIR/cores/mame-ps1-spu" \
+  "$ROOT_DIR/cores/mame-ps1-spu/ps1_spu.cpp" "$ROOT_DIR/cores/mame-ps1-spu/spu.cpp" \
+  "$ROOT_DIR/cores/mame-ps1-spu/spu_tables.cpp" "$ROOT_DIR/cores/mame-ps1-spu/spureverb.cpp" \
   -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,worker,node \
   -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=1073741824 \
   -sSTACK_SIZE=1048576 -sFILESYSTEM=0 \

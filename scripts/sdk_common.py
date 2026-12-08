@@ -164,7 +164,7 @@ def check_collection(root=ROOT):
             verify_record(root, record["path"], record)
             recorded_sources.add(record["path"])
             count += 1
-    for entry in read_json(root / "native/reference/SOURCES.json")["entries"]:
+    for entry in read_json(root / "bindings/native/reference/SOURCES.json")["entries"]:
         verify_record(root, entry["file"], entry)
         count += 1
     # Provenance URLs and originPath are descriptive metadata. Build/catalog
@@ -202,7 +202,7 @@ def check_collection(root=ROOT):
             device = native_applications[identifier]
             if device.get("target") != f"tetorica_native_{identifier}" or device.get("cmakeAlias") != f"tetorica::{identifier}":
                 raise ValueError(f"Application audio has an invalid Native target: {identifier}")
-            if device.get("publicHeader") != f"native/include/tetorica/{identifier}.h":
+            if device.get("publicHeader") != f"bindings/native/include/tetorica/{identifier}.h":
                 raise ValueError(f"Application audio has an invalid public header: {identifier}")
             local_path(root, device["publicHeader"])
             if catalog_applications[identifier].get("native") != device or catalog_applications[identifier].get("wasm", {}).get("artifacts") != [{key: entry[key] for key in ("id", "format", "buildScript")}]:
@@ -226,7 +226,7 @@ def check_collection(root=ROOT):
             if not entry.get("sourceFiles") or not entry.get("licenseFiles") or not set(entry["sourceFiles"] + entry["licenseFiles"]).issubset(recorded_sources):
                 raise ValueError(f"{identifier} source/license lacks hash provenance")
             device = next(item for item in native_instruments if item["id"] == identifier)
-            if device.get("target") != f"tetorica_native_{identifier}" or device.get("cmakeAlias") != f"tetorica::{identifier}" or device.get("publicHeader") != f"native/include/tetorica/{identifier}.h":
+            if device.get("target") != f"tetorica_native_{identifier}" or device.get("cmakeAlias") != f"tetorica::{identifier}" or device.get("publicHeader") != f"bindings/native/include/tetorica/{identifier}.h":
                 raise ValueError(f"Invalid {identifier} Native target/header")
             local_path(root, device["publicHeader"])
             catalog_device = next(item for item in catalog_instruments if item["id"] == identifier)

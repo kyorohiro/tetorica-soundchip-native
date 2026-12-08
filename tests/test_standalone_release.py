@@ -37,17 +37,17 @@ class ReleaseAuditTests(unittest.TestCase):
 
     def fixture(self):
         self.write("sdk.json", json.dumps({"name": "tetorica-soundchip-native", "version": "0.1.0"}))
-        source = self.write("vendor/core.cpp", "int sound_chip() { return 1; }\n")
-        self.write("vendor/LICENSE", "BSD-3-Clause fixture license\n")
-        self.write("scripts/build-wasm.sh", "#!/bin/sh\nset -eu\nem++ vendor/core.cpp -o result.js\n")
-        references = {"sourceFiles": ["vendor/core.cpp"], "licenseFiles": ["vendor/LICENSE"]}
+        source = self.write("cores/core.cpp", "int sound_chip() { return 1; }\n")
+        self.write("cores/LICENSE", "BSD-3-Clause fixture license\n")
+        self.write("scripts/build-wasm.sh", "#!/bin/sh\nset -eu\nem++ cores/core.cpp -o result.js\n")
+        references = {"sourceFiles": ["cores/core.cpp"], "licenseFiles": ["cores/LICENSE"]}
         javascript = []
         javascript_components = []
         self.write("reference/javascript/package.json", '{"type":"module","private":true}\n')
         for identifier in sorted(REQUIRED_JAVASCRIPT_REFERENCES):
             entry = f"reference/javascript/{identifier}audioengine.js"
             path = self.write(entry, f"export const referenceId = '{identifier}';\n")
-            license_file = f"vendor/{identifier}/LICENSE"
+            license_file = f"cores/{identifier}/LICENSE"
             self.write(license_file, "BSD-3-Clause JavaScript fixture license\n")
             record = {"id": identifier, "format": "javascript-es-module", "entryPoint": entry,
                       "sourceFiles": [entry], "licenseFiles": [license_file],
@@ -59,7 +59,7 @@ class ReleaseAuditTests(unittest.TestCase):
         upstream = []
         upstream_components = []
         for identifier in sorted(REQUIRED_UPSTREAM_REFERENCES):
-            directory = f"vendor/{identifier}/upstream"
+            directory = f"cores/{identifier}/upstream"
             entry = f"{directory}/core.c"
             path = self.write(entry, '/* BSD-3-Clause upstream source fixture */\n#include "support.h"\n')
             license_file = f"{directory}/LICENSE"
@@ -84,16 +84,16 @@ class ReleaseAuditTests(unittest.TestCase):
                    "javascriptReferences": copy.deepcopy(javascript), "upstreamReferences": copy.deepcopy(upstream)}
         self.write("catalog/chips.json", json.dumps(catalog))
         inventory = {"schemaVersion": 1, "components": [{"id": "core", **references,
-                     "files": [{"path": "vendor/core.cpp", "originPath": "src/core.cpp", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}, *javascript_components, *upstream_components],
+                     "files": [{"path": "cores/core.cpp", "originPath": "src/core.cpp", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}, *javascript_components, *upstream_components],
                      "javascriptReferences": copy.deepcopy(javascript),
                      "upstreamReferences": copy.deepcopy(upstream),
                      "artifacts": [{"id": artifact, "chipIds": sorted(REQUIRED_CHIPS), **references,
                                     "format": "emscripten-es-module", "buildScript": "scripts/build-wasm.sh"} for artifact in sorted(REQUIRED_ARTIFACTS)]}
         self.write("catalog/source_inventory.json", json.dumps(inventory))
         self.write("catalog/native_inventory.json", json.dumps({"schemaVersion": 1, "chips": [
-            {"id": chip, "sourceFiles": ["vendor/core.cpp"], "status": "source-only"} for chip in sorted(REQUIRED_CHIPS)]}))
-        self.write("native/reference/SOURCES.json", json.dumps({"schemaVersion": 1, "entries": [
-            {"file": "vendor/core.cpp", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}))
+            {"id": chip, "sourceFiles": ["cores/core.cpp"], "status": "source-only"} for chip in sorted(REQUIRED_CHIPS)]}))
+        self.write("bindings/native/reference/SOURCES.json", json.dumps({"schemaVersion": 1, "entries": [
+            {"file": "cores/core.cpp", "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}))
         return catalog, inventory
 
     def save_catalogs(self, catalog, inventory):
@@ -150,9 +150,9 @@ class ReleaseAuditTests(unittest.TestCase):
             unpack(archive, self.work / "unpacked")
 
     def test_same_size_source_tampering_breaks_hash(self):
-        self.write("vendor/core.cpp", "one")
+        self.write("cores/core.cpp", "one")
         self.manifest()
-        self.write("vendor/core.cpp", "two")
+        self.write("cores/core.cpp", "two")
         with self.assertRaisesRegex(AuditError, "SHA-256"):
             audit_manifest(self.root, "source")
 
@@ -168,19 +168,19 @@ class ReleaseAuditTests(unittest.TestCase):
             audit_manifest(self.root, "source")
 
     def test_nested_manifest_named_file_is_still_hashed(self):
-        self.write("vendor/RELEASE-MANIFEST.json", "component manifest")
+        self.write("cores/RELEASE-MANIFEST.json", "component manifest")
         self.manifest()
         audit_manifest(self.root, "source")
-        self.write("vendor/RELEASE-MANIFEST.json", "modified component")
+        self.write("cores/RELEASE-MANIFEST.json", "modified component")
         with self.assertRaises(AuditError):
             audit_manifest(self.root, "source")
 
     def test_missing_or_empty_license_is_rejected(self):
         self.fixture()
-        self.write("vendor/LICENSE", "")
+        self.write("cores/LICENSE", "")
         with self.assertRaisesRegex(AuditError, "empty license"):
             audit_catalog(self.root)
-        (self.root / "vendor/LICENSE").unlink()
+        (self.root / "cores/LICENSE").unlink()
         with self.assertRaisesRegex(AuditError, "licenseFiles"):
             audit_catalog(self.root)
 
@@ -195,7 +195,7 @@ class ReleaseAuditTests(unittest.TestCase):
 
     def test_origin_inventory_hash_matches_packaged_source_bytes(self):
         self.fixture()
-        self.write("vendor/core.cpp", "different source")
+        self.write("cores/core.cpp", "different source")
         with self.assertRaisesRegex(AuditError, "Imported source hash mismatch"):
             audit_catalog(self.root)
 
@@ -252,7 +252,7 @@ class ReleaseAuditTests(unittest.TestCase):
 
     def test_javascript_reference_license_must_be_present(self):
         self.fixture()
-        (self.root / "vendor/msm5205/LICENSE").unlink()
+        (self.root / "cores/msm5205/LICENSE").unlink()
         with self.assertRaisesRegex(AuditError, "missing/outside licenseFiles.*msm5205"):
             audit_catalog(self.root)
 
@@ -353,13 +353,13 @@ class ReleaseAuditTests(unittest.TestCase):
     def test_parent_and_absolute_cpp_includes_are_rejected(self):
         for include in ('"../../outside.h"', '"..\\..\\outside.h"', '"/Users/developer/checkout/core.h"', '"C:/checkout/core.h"'):
             with self.subTest(include=include):
-                self.write("vendor/core.cpp", f"#include {include}\n")
+                self.write("cores/core.cpp", f"#include {include}\n")
                 with self.assertRaises(AuditError):
                     audit_local_sources(self.root)
 
     def test_internal_relative_include_is_allowed(self):
-        self.write("vendor/core.cpp", '#include "../wasm/interface.h"\n')
-        self.write("wasm/interface.h", "#pragma once\n")
+        self.write("cores/core.cpp", '#include "../wasm/interface.h"\n')
+        self.write("bindings/wasm/interface.h", "#pragma once\n")
         audit_local_sources(self.root)
 
     def test_cmake_and_shell_cannot_fetch_a_missing_checkout(self):
@@ -387,7 +387,7 @@ class ReleaseAuditTests(unittest.TestCase):
                     "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}}
         source_files = [{"path": name, "size": (self.root / name).stat().st_size,
                          "sha256": hashlib.sha256((self.root / name).read_bytes()).hexdigest()}
-                        for name in ("scripts/build-wasm.sh", "vendor/core.cpp")]
+                        for name in ("scripts/build-wasm.sh", "cores/core.cpp")]
         outputs = []
         for name in ("ym2612_wasm.js", "ym2612_wasm.wasm"):
             file = wasm / "wasm" / name
@@ -402,7 +402,7 @@ class ReleaseAuditTests(unittest.TestCase):
     def test_wasm_release_has_matching_companion_source_and_build_inputs(self):
         wasm, manifest, archive, inventory = self.wasm_fixture()
         audit_wasm(wasm, manifest, self.root, archive, inventory)
-        self.write("vendor/core.cpp", "different companion source")
+        self.write("cores/core.cpp", "different companion source")
         with self.assertRaisesRegex(AuditError, "build input differs"):
             audit_wasm(wasm, manifest, self.root, archive, inventory)
 
@@ -451,9 +451,9 @@ class NativeBuildPortabilityTests(unittest.TestCase):
         artifact_directory = "native/Release/" if multi_config else "native/"
         detail = {"name": "tetorica_ym2612_fixture", "nameOnDisk": executable, "type": "EXECUTABLE",
                   "artifacts": [{"path": artifact_directory + executable}],
-                  "sources": [{"path": "native/tests/ym2612_fixture.cpp"},
+                  "sources": [{"path": "bindings/native/tests/ym2612_fixture.cpp"},
                               {"path": "generated/source.cpp", "isGenerated": True}],
-                  "compileGroups": [{"includes": [{"path": str(self.root / "vendor/include files")},
+                  "compileGroups": [{"includes": [{"path": str(self.root / "cores/include files")},
                                                     {"path": str(self.build / "generated")}]}]}
         extra_targets = {}
         for chip in ("ym2151", "segapsg", "ym2413", "ay8910", "ym2203", "ym2608", "ym2610", "okim6258", "rf5c164",
@@ -462,7 +462,7 @@ class NativeBuildPortabilityTests(unittest.TestCase):
             target["name"] = f"tetorica_{chip}_fixture"
             target["nameOnDisk"] = executable.replace("ym2612", chip)
             target["artifacts"] = [{"path": artifact_directory + target["nameOnDisk"]}]
-            target["sources"][0]["path"] = f"native/tests/{chip}_fixture.cpp"
+            target["sources"][0]["path"] = f"bindings/native/tests/{chip}_fixture.cpp"
             extra_targets[f"fixture-{chip}-release.json"] = target
         for machine in ("genesis", "master_system", "msx", "pc98_ym2203", "pc98_ym2608", "neogeo", "x68000", "megacd",
                         "dos_opl", "msx_audio", "gameboy", "pcengine", "nes_fds", "32x", "dx7", "snes", "spc", "nuked_genesis", "wonderswan", "pokey", "pcengine_cd", "ps1_spu"):
@@ -471,7 +471,7 @@ class NativeBuildPortabilityTests(unittest.TestCase):
             example["nameOnDisk"] = example["name"] + Path(executable).suffix
             example["artifacts"] = [{"path": artifact_directory + example["nameOnDisk"]}]
             example_source = "sega32x" if machine == "32x" else machine
-            example["sources"][0]["path"] = f"native/examples/{example_source}_wav.cpp"
+            example["sources"][0]["path"] = f"examples/{example_source}_wav.cpp"
             extra_targets[f"example-{machine.replace('_', '-')}-release.json"] = example
         (reply / "index-test.json").write_text(json.dumps({"reply": {"codemodel-v2": {"jsonFile": "model.json"}}}))
         (reply / "model.json").write_text(json.dumps(model))
