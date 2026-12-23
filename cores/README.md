@@ -29,6 +29,7 @@ Each link opens the record that travels with the component. When adding a core, 
 | [snes-spc](snes-spc/README.md) | Shay Green (blargg) ([Core source](https://github.com/blarggs-audio-libraries/snes_spc)) | [LGPL-2.1-or-later](snes-spc/LICENSE) |
 | [tetorica-cdda](tetorica-cdda/UPSTREAM.md) | kyorohiro ([Core source](https://github.com/kyorohiro/hello_ymfm_wasm/tree/d216b0d63f5061fa2e61262d6298d904076f81a6/native/cdda)) | [BSD-3-Clause](tetorica-cdda/LICENSE) · [Notice](tetorica-cdda/NOTICE.md) |
 | [tetorica-fm21290](tetorica-fm21290/README.md) | kyorohiro, algorithm table from Google MSFA ([Browser model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/d98aa86767dbabfd15d6316ebde094a1f66fe1b5/docs/js/fm21290.js)) | [BSD-3-Clause](tetorica-fm21290/LICENSE) · [MSFA table Apache-2.0](tetorica-fm21290/LICENSE-MSFA) |
+| [tetorica-multipcm](tetorica-multipcm/README.md) | kyorohiro, MAME adaptation by way of [Miguel Angel Horna (ElSemi)](https://github.com/mamedev/mame/blob/e137898540b21e1670fde645c851ffd082745af0/src/devices/sound/multipcm.cpp) | [BSD-3-Clause](tetorica-multipcm/LICENSE) · [Notice](tetorica-multipcm/NOTICE) |
 | [tetorica-k053260](tetorica-k053260/README.md) | kyorohiro, adaptation of MAME by Ernesto Corvi and Alex W. Jackson ([Core source](https://github.com/mamedev/mame/blob/a64a5d6602b19f67e091a4491f0c851a9dacf79d/src/devices/sound/k053260.cpp)) | [BSD-3-Clause](tetorica-k053260/LICENSE) · [Notice](tetorica-k053260/NOTICE) |
 | [tetorica-k054539](tetorica-k054539/README.md) | kyorohiro, adaptation of MAME by Olivier Galibert ([Core source](https://github.com/mamedev/mame/blob/a64a5d6602b19f67e091a4491f0c851a9dacf79d/src/devices/sound/k054539.cpp)) | [BSD-3-Clause](tetorica-k054539/LICENSE) · [Notice](tetorica-k054539/NOTICE) |
 | [tetorica-mea8000](tetorica-mea8000/README.md) | kyorohiro, Philips frame data and MAME by Antoine Miné used for comparison ([Browser model](https://github.com/kyorohiro/hello_ymfm_wasm/blob/6d8dcd5ca60cf579ab56b0756646b7ed0b3cfea8/docs/synth-mea8000/voice.js)) | [BSD-3-Clause](tetorica-mea8000/LICENSE) |
@@ -59,6 +60,7 @@ listed target. Public headers are under the component's `include/tetorica/`.
 | [tetorica-t6w28](tetorica-t6w28/) | Neo Geo Pocket stereo PSG | tetorica::t6w28 |
 | [tetorica-mea8000](tetorica-mea8000/) | MEA8000 speech | tetorica::mea8000 |
 | [tetorica-namco-pcm](tetorica-namco-pcm/) | C140 and C219 | tetorica::namco_pcm |
+| [tetorica-multipcm](tetorica-multipcm/) | MultiPCM | tetorica::multipcm |
 | [tetorica-k053260](tetorica-k053260/) | K053260 | tetorica::k053260 |
 | [tetorica-k054539](tetorica-k054539/) | K054539 | tetorica::k054539 |
 | [tetorica-ymz280b](tetorica-ymz280b/) | YMZ280B | tetorica::ymz280b |

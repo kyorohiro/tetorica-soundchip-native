@@ -2706,6 +2706,56 @@
       }
     },
     {
+      "id": "multipcm",
+      "kind": "MultiPCM stereo sample playback",
+      "licenseFiles": [
+        "cores/tetorica-multipcm/LICENSE",
+        "cores/tetorica-multipcm/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-multipcm/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::multipcm",
+        "id": "multipcm",
+        "licenseFiles": [
+          "cores/tetorica-multipcm/LICENSE",
+          "cores/tetorica-multipcm/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/multipcm.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-multipcm/multipcm.c",
+          "cores/tetorica-multipcm/include/tetorica/multipcm.h",
+          "bindings/native/include/tetorica/multipcm.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_multipcm",
+        "tests": [
+          "bindings/native/tests/multipcm_fixture.c",
+          "tests/multipcm_parity.mjs"
+        ],
+        "verificationScope": "Original looping PCM8 fixture, last slot, mute and stereo Native/WASM comparison."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-multipcm/multipcm.c",
+        "cores/tetorica-multipcm/include/tetorica/multipcm.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_multipcm_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "multipcm"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "k053260",
       "kind": "K053260 stereo sample playback",
       "licenseFiles": [

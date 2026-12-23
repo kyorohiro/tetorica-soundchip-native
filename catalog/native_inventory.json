@@ -1227,6 +1227,33 @@
       "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
     },
     {
+      "id": "multipcm",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_multipcm",
+      "cmakeAlias": "tetorica::multipcm",
+      "publicHeader": "bindings/native/include/tetorica/multipcm.h",
+      "sourceFiles": [
+        "cores/tetorica-multipcm/multipcm.c",
+        "cores/tetorica-multipcm/include/tetorica/multipcm.h",
+        "bindings/native/include/tetorica/multipcm.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "bindings/native/CMakeLists.txt",
+        "cores/tetorica-multipcm/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-multipcm/LICENSE",
+        "cores/tetorica-multipcm/NOTICE"
+      ],
+      "tests": [
+        "bindings/native/tests/multipcm_fixture.c",
+        "tests/multipcm_parity.mjs"
+      ],
+      "verificationScope": "Original looping PCM8 fixture, last slot, mute and stereo Native/WASM comparison."
+    },
+    {
       "id": "k053260",
       "role": "instrument",
       "status": "verified",

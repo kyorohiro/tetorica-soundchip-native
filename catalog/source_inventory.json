@@ -2998,6 +2998,49 @@
       ]
     },
     {
+      "id": "tetorica-multipcm",
+      "sourceFiles": [
+        "cores/tetorica-multipcm/multipcm.c",
+        "cores/tetorica-multipcm/include/tetorica/multipcm.h",
+        "cores/tetorica-multipcm/CMakeLists.txt",
+        "bindings/native/include/tetorica/multipcm.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-multipcm/LICENSE",
+        "cores/tetorica-multipcm/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-multipcm/multipcm.c",
+          "sha256": "4484ae50a4225aedba5122fdd691c404ed7ab5cae080831d52adfe994f17081c"
+        },
+        {
+          "path": "cores/tetorica-multipcm/include/tetorica/multipcm.h",
+          "sha256": "e4a71366e938fa2a52a009ad83fa02994ecf7c0e04483a1ca681084031fde733"
+        },
+        {
+          "path": "cores/tetorica-multipcm/CMakeLists.txt",
+          "sha256": "aedee48dfdc73f2682e81f269b70abc67602aaa62f8d2b0ce7998bcf86b83253"
+        },
+        {
+          "path": "bindings/native/include/tetorica/multipcm.h",
+          "sha256": "69ed01f892338cd94f0d5cc69191f6a236150d27d06c53a5a3304b994108ba9a"
+        },
+        {
+          "path": "cores/tetorica-multipcm/LICENSE",
+          "sha256": "b07a87066cfc9d17bc72af0b82e45d140733477eecf3a96cbeb6ff6922d29f35"
+        },
+        {
+          "path": "cores/tetorica-multipcm/NOTICE",
+          "sha256": "2af446fded005af88507007afa1566bdb4eff6a34bfa3096fe3c6fa9481e7c81"
+        },
+        {
+          "path": "cores/tetorica-multipcm/README.md",
+          "sha256": "a3883341e0ac92467b48c9d696fad12f14166e06a220b4089cb0306ae31bf39e"
+        }
+      ]
+    },
+    {
       "id": "tetorica-k053260",
       "sourceFiles": [
         "cores/tetorica-k053260/k053260.c",
@@ -5475,6 +5518,27 @@
       "licenseFiles": [
         "cores/tetorica-namco-pcm/LICENSE",
         "cores/tetorica-namco-pcm/NOTICE"
+      ]
+    },
+    {
+      "id": "multipcm",
+      "role": "instrument",
+      "kind": "MultiPCM stereo sample playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_multipcm_wasm.sh",
+      "buildFiles": [
+        "scripts/build_multipcm_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-multipcm/multipcm.c",
+        "cores/tetorica-multipcm/include/tetorica/multipcm.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-multipcm/LICENSE",
+        "cores/tetorica-multipcm/NOTICE"
       ]
     },
     {
