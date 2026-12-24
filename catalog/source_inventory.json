@@ -2998,6 +2998,49 @@
       ]
     },
     {
+      "id": "tetorica-okim6295",
+      "sourceFiles": [
+        "cores/tetorica-okim6295/okim6295.c",
+        "cores/tetorica-okim6295/include/tetorica/okim6295.h",
+        "cores/tetorica-okim6295/CMakeLists.txt",
+        "bindings/native/include/tetorica/okim6295.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-okim6295/LICENSE",
+        "cores/tetorica-okim6295/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-okim6295/okim6295.c",
+          "sha256": "91c44e14d874175073fcb827872b00f597ace4fe866ff7cd648f4eb3b5e2f652"
+        },
+        {
+          "path": "cores/tetorica-okim6295/include/tetorica/okim6295.h",
+          "sha256": "35b39fde1a3d6a39193e2ccfd0b8b1dadb169c1b9acb4a5c15a24eec92ffb458"
+        },
+        {
+          "path": "cores/tetorica-okim6295/CMakeLists.txt",
+          "sha256": "454cc83d58fa9802b35576eac92828f7804e3a39b20d80a52e133c3a34644002"
+        },
+        {
+          "path": "bindings/native/include/tetorica/okim6295.h",
+          "sha256": "a882c66028ca83a6051c73875655d7c4e286aca87e63751e6d8228c58cf01c7f"
+        },
+        {
+          "path": "cores/tetorica-okim6295/LICENSE",
+          "sha256": "52ee64c8d7dbeb4c1484a35eaa837410a4d764af8c58c0d3de4124c8a38e8378"
+        },
+        {
+          "path": "cores/tetorica-okim6295/NOTICE",
+          "sha256": "2153b7918a7949c37622b7354d5901c57f6e71efcb7b1a24aca410b69f9eed9a"
+        },
+        {
+          "path": "cores/tetorica-okim6295/README.md",
+          "sha256": "a9acee0937d5133fa98aada1aaf0719dfba72848ecee1fb571b6ee07ba058f9c"
+        }
+      ]
+    },
+    {
       "id": "tetorica-ga20",
       "sourceFiles": [
         "cores/tetorica-ga20/ga20.c",
@@ -5561,6 +5604,27 @@
       "licenseFiles": [
         "cores/tetorica-namco-pcm/LICENSE",
         "cores/tetorica-namco-pcm/NOTICE"
+      ]
+    },
+    {
+      "id": "okim6295",
+      "role": "instrument",
+      "kind": "OKI MSM6295 four-voice ADPCM playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_okim6295_wasm.sh",
+      "buildFiles": [
+        "scripts/build_okim6295_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-okim6295/okim6295.c",
+        "cores/tetorica-okim6295/include/tetorica/okim6295.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-okim6295/LICENSE",
+        "cores/tetorica-okim6295/NOTICE"
       ]
     },
     {

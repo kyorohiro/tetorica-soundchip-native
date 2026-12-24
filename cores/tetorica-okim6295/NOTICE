@@ -1,0 +1,14 @@
+OKI MSM6295 (OKIM6295) — BSD-3-Clause
+Copyright (c) Mirko Buffoni, Aaron Giles, Andrew Gardner
+Copyright (c) 2026, kyorohiro
+
+C11 port of Tetorica's synchronous JavaScript ADPCM engine:
+https://github.com/kyorohiro/hello_ymfm_wasm/blob/a9f9a8a86ec4bd182224b1bc3979cfde6cf95b48/web/okim6295audioengine.js
+
+The JavaScript adaptation credits MAME and libvgm for command semantics,
+ADPCM decoding and bank mapping. Pinned comparison sources in the SDK:
+https://github.com/mamedev/mame/blob/9d8a6727a206fc822b8b69d67a51e6fd7dbf4d4b/src/devices/sound/okim6295.cpp
+https://github.com/mamedev/mame/blob/9d8a6727a206fc822b8b69d67a51e6fd7dbf4d4b/src/devices/sound/okiadpcm.cpp
+https://github.com/ValleyBell/libvgm/blob/bad50c571db45b872304bdcd0603dd2214f0663e/emu/cores/okim6295.c
+These commits identify reference snapshots. The original adaptation's
+exact upstream revisions are unknown. No framework or ROM is included.

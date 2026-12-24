@@ -2706,6 +2706,56 @@
       }
     },
     {
+      "id": "okim6295",
+      "kind": "OKI MSM6295 four-voice ADPCM playback",
+      "licenseFiles": [
+        "cores/tetorica-okim6295/LICENSE",
+        "cores/tetorica-okim6295/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-okim6295/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::okim6295",
+        "id": "okim6295",
+        "licenseFiles": [
+          "cores/tetorica-okim6295/LICENSE",
+          "cores/tetorica-okim6295/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/okim6295.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-okim6295/okim6295.c",
+          "cores/tetorica-okim6295/include/tetorica/okim6295.h",
+          "bindings/native/include/tetorica/okim6295.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_okim6295",
+        "tests": [
+          "bindings/native/tests/okim6295_fixture.c",
+          "tests/okim6295_parity.mjs"
+        ],
+        "verificationScope": "Four voices, busy and stop masks, ROM banks, pin 7, clock changes and Native/WASM/JavaScript PCM comparison."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-okim6295/okim6295.c",
+        "cores/tetorica-okim6295/include/tetorica/okim6295.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_okim6295_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "okim6295"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "ga20",
       "kind": "Irem GA20 four-channel PCM8 playback",
       "licenseFiles": [
@@ -3175,7 +3225,7 @@
     "A WASM recipe is not a claim of runtime verification; release build-info and tests report the verified scope.",
     "snes (DSP/RAM access) and spc (SPC CPU/file player) share the SNES-SPC sources but remain separate APIs.",
     "Two application-audio modules, CD-DA and MSM5205, are separate from the 24 SDK chip IDs and 29 chip WASM recipes; they add two standalone C/WASM recipes without changing existing chip APIs.",
-    "The MSM5205 JavaScript reference remains unchanged and serves as a behavioral reference for the separate C application module. OKIM6295 remains a JavaScript/upstream reference without an SDK Native/WASM target.",
+    "The MSM5205 JavaScript reference remains unchanged and serves as a behavioral reference for the separate C application module. OKIM6295 has a standalone Native/WASM instrument and separate JavaScript and upstream references.",
     "Pinned upstream source references preserve original C/C++ implementations and dependencies; they are not additional SDK Native/WASM targets."
   ],
   "schemaVersion": 1,

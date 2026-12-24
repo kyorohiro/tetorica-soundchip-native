@@ -79,6 +79,12 @@ The [MSM5205](cores/libvgm-msm5205/LICENSE) and
 copyright notices and adaptation records. They are unchanged copies of the
 Analyzer engines, with no sample ROM or third-party music bundled. Their component directories also contain independently pinned upstream C/C++ files whose headers explicitly declare BSD-3-Clause. Their snapshot manifests record immutable revisions and per-file hashes.
 
+The [standalone MSM6295 port](cores/tetorica-okim6295/README.md) retains
+the [BSD-3-Clause license](cores/tetorica-okim6295/LICENSE) and
+[adaptation credits](cores/tetorica-okim6295/NOTICE) for Mirko Buffoni,
+Aaron Giles, Andrew Gardner and kyorohiro. Include both files when copying
+the core or distributing binaries.
+
 [Tetorica CD-DA](cores/tetorica-cdda/README.md) is original 2026 kyorohiro code under its [BSD-3-Clause license](cores/tetorica-cdda/LICENSE). The PCM core, public C ABI and WASM bridge contain no CD-controller or machine emulator.
 
 [Tetorica MSM5205](cores/tetorica-msm5205/README.md) retains the existing BSD ADPCM/FIFO adaptation credits to Aaron Giles, eito, cam900, Valley Bell and Mao, alongside the 2026 kyorohiro PCM host and PC Engine RAM driver notice. Its [LICENSE](cores/tetorica-msm5205/LICENSE) and [NOTICE.md](cores/tetorica-msm5205/NOTICE.md) accompany the compiled module. This C11 port preserves the existing JavaScript decoder model; it does not compile the separately collected libvgm reference or inherit a license for omitted framework files. Original SDK forwarders, build glue and tests use the repository BSD default.

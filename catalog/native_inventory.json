@@ -1227,6 +1227,33 @@
       "verificationScope": "C140 System 2/System 21 and C219 sample-exact Analyzer comparisons with synthetic ROM blocks."
     },
     {
+      "id": "okim6295",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_okim6295",
+      "cmakeAlias": "tetorica::okim6295",
+      "publicHeader": "bindings/native/include/tetorica/okim6295.h",
+      "sourceFiles": [
+        "cores/tetorica-okim6295/okim6295.c",
+        "cores/tetorica-okim6295/include/tetorica/okim6295.h",
+        "bindings/native/include/tetorica/okim6295.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "bindings/native/CMakeLists.txt",
+        "cores/tetorica-okim6295/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-okim6295/LICENSE",
+        "cores/tetorica-okim6295/NOTICE"
+      ],
+      "tests": [
+        "bindings/native/tests/okim6295_fixture.c",
+        "tests/okim6295_parity.mjs"
+      ],
+      "verificationScope": "Four voices, busy and stop masks, ROM banks, pin 7, clock changes and Native/WASM/JavaScript PCM comparison."
+    },
+    {
       "id": "ga20",
       "role": "instrument",
       "status": "verified",

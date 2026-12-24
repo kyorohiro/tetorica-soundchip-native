@@ -1094,6 +1094,13 @@ if(BUILD_TESTING)
   endif()
 endif()
 
+add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-okim6295" tetorica-okim6295)
+if(BUILD_TESTING)
+  add_executable(tetorica_okim6295_fixture tests/okim6295_fixture.c)
+  target_link_libraries(tetorica_okim6295_fixture PRIVATE tetorica::okim6295)
+  add_test(NAME tetorica.okim6295 COMMAND tetorica_okim6295_fixture)
+endif()
+
 add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-ga20" tetorica-ga20)
 if(BUILD_TESTING)
   add_executable(tetorica_ga20_fixture tests/ga20_fixture.c)

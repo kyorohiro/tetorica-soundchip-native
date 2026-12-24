@@ -48,7 +48,7 @@ def main():
                       "A WASM recipe is not a claim of runtime verification; release build-info and tests report the verified scope.",
                       "snes (DSP/RAM access) and spc (SPC CPU/file player) share the SNES-SPC sources but remain separate APIs.",
                       "Two application-audio modules, CD-DA and MSM5205, are separate from the 24 SDK chip IDs and 29 chip WASM recipes; they add two standalone C/WASM recipes without changing existing chip APIs.",
-                      "The MSM5205 JavaScript reference remains unchanged and serves as a behavioral reference for the separate C application module. OKIM6295 remains a JavaScript/upstream reference without an SDK Native/WASM target.",
+                      "The MSM5205 JavaScript reference remains unchanged and serves as a behavioral reference for the separate C application module. OKIM6295 has a standalone Native/WASM instrument and separate JavaScript and upstream references.",
                       "Pinned upstream source references preserve original C/C++ implementations and dependencies; they are not additional SDK Native/WASM targets."]}
     (ROOT / "catalog/chips.json").write_bytes(json_bytes(data))
     print(f"Catalog written: {len(chips)} SDK chips, {len(additional)} additional chip WASM artifacts, {len(audio)} application-audio modules, {len(javascript)} JavaScript references, {len(upstream)} upstream source references")

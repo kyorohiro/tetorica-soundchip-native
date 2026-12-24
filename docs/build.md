@@ -197,7 +197,7 @@ Requirements: Node.js 22 or newer. No npm installation, audio device, or externa
 node tests/reference/javascript/examples/render-adpcm.mjs build/adpcm-reference
 ```
 
-The example generates MSM5205 and OKIM6295 WAV files from synthetic data. The two reference engines are unchanged copies of the Tetorica Analyzer implementations and can also be imported as ES modules. MSM5205 is also the behavioral reference for the compiled raw decoder; OKIM6295 remains a reference for a future compiled integration. See [the JavaScript reference guide](../tests/reference/javascript/README.md) for their APIs and limitations.
+The example generates MSM5205 and OKIM6295 WAV files from synthetic data. The two reference engines are unchanged copies of the Tetorica Analyzer implementations and can also be imported as ES modules. MSM5205 is also the behavioral reference for the compiled raw decoder; OKIM6295 is used to test the [compiled MSM6295 core](../cores/tetorica-okim6295/). See [the JavaScript reference guide](../tests/reference/javascript/README.md) for their APIs and limitations.
 
 ## Source path migration
 

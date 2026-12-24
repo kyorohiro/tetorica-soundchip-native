@@ -1,5 +1,34 @@
 # Verification record
 
+## OKI MSM6295 — 2026-12-24
+
+The [C11 core](../cores/tetorica-okim6295/) is a standalone instrument.
+Run the synthetic fixture against the [SDK JavaScript reference](../tests/reference/javascript/okim6295audioengine.js)
+and the WASM build from the SDK root.
+
+```sh
+cmake -S . -B build/oki-native -DBUILD_TESTING=ON
+cmake --build build/oki-native --target tetorica_okim6295_fixture
+sh scripts/build-wasm.sh okim6295 build/oki-wasm
+node tests/okim6295_parity.mjs build/oki-wasm build/oki-native/native/tetorica_okim6295_fixture
+```
+
+Native, WASM and JavaScript matched for a 256-frame two-voice fixture
+with a stop command and pin 7 change. Additional tests cover all 16
+attenuations, busy channels, clock writes, mute advancement, normal bank
+switching during playback and NMK page mapping.
+
+A local audit of nine CPS-1 archives used the [Analyzer JS engine](https://github.com/kyorohiro/hello_ymfm_wasm/blob/b15a553c/docs/js/okim6295audioengine.js)
+and the WASM port at 44,100 Hz with unity gain, isolating ADPCM.
+Of 292 files, 52 lacked the chip clock and 12 more did not start any voice.
+For each clocked file, replay ROM blocks, register writes and waits from
+the beginning to the earlier of EOF or 12 seconds after the first busy
+status. Compare busy bits after every event and both float channels on
+every wait. All 137,272,522 frames and status checks matched across 58,628
+writes. All 228 active files produced nonzero PCM. There were no bank
+writes in these intervals. Bank tests use synthetic data only.
+No game files are included. Hardware accuracy has not been measured.
+
 ## Irem GA20 — 2026-12-24
 
 The [standalone C core](../cores/tetorica-ga20/) passed the copied-directory
