@@ -1,0 +1,7 @@
+Irem GA20, BSD-3-Clause, copyright 2026 kyorohiro.
+C port of Tetorica VGM Analyzer's GA20 implementation:
+https://github.com/kyorohiro/hello_ymfm_wasm/blob/3850f3e0/docs/vgm_analyzer/ga20_playback.js
+Behaviour reference for that implementation: MAME iremga20.cpp
+by Acho A. Tang, R. Belmont and Valley Bell (BSD-3-Clause).
+https://github.com/mamedev/mame/blob/d0f1c15a0f6df2dd51a754cb46e6175b7079c8f2/src/devices/sound/iremga20.cpp
+No MAME runtime or game data is included.

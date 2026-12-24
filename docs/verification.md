@@ -1,5 +1,28 @@
 # Verification record
 
+## Irem GA20 — 2026-12-24
+
+The [standalone C core](../cores/tetorica-ga20/) passed the copied-directory
+CMake consumer test. The Native fixture checks address wrap, absent memory,
+zero termination, mute, retrigger and concurrent voices. Compare its stereo
+samples with WASM from the SDK root using
+
+```sh
+cmake -S . -B build/ga20-native -DBUILD_TESTING=ON
+cmake --build build/ga20-native --target tetorica_ga20_fixture
+sh scripts/build-wasm.sh ga20 build/ga20-wasm
+node tests/ga20_parity.mjs build/ga20-wasm build/ga20-native/native/tetorica_ga20_fixture
+```
+
+A separate local comparison used the [Analyzer implementation](https://github.com/kyorohiro/hello_ymfm_wasm/blob/3850f3e0/docs/vgm_analyzer/ga20_playback.js).
+Of 175 VGM files, 125 triggered GA20. Replay ROM blocks and register writes
+in order, advancing to floor(elapsed VGM samples × clock / 176400) on waits.
+Compare both float outputs from the first trigger until 12 seconds later
+or end of file, whichever comes first. All 125 produced nonzero output
+and all 1,047,236,533 stereo frames matched between WASM and JavaScript.
+The local files are excluded. This checks port consistency only. Board
+timing and the second address register's purpose remain unverified.
+
 ## SID 6581 / 8580 Preview Native SDK — 2026-11-09
 
 Local development adds CPU-free `sid` and `sid8580` instruments, not C64

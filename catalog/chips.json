@@ -2706,6 +2706,56 @@
       }
     },
     {
+      "id": "ga20",
+      "kind": "Irem GA20 four-channel PCM8 playback",
+      "licenseFiles": [
+        "cores/tetorica-ga20/LICENSE",
+        "cores/tetorica-ga20/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-ga20/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::ga20",
+        "id": "ga20",
+        "licenseFiles": [
+          "cores/tetorica-ga20/LICENSE",
+          "cores/tetorica-ga20/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/ga20.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-ga20/ga20.c",
+          "cores/tetorica-ga20/include/tetorica/ga20.h",
+          "bindings/native/include/tetorica/ga20.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_ga20",
+        "tests": [
+          "bindings/native/tests/ga20_fixture.c",
+          "tests/ga20_parity.mjs"
+        ],
+        "verificationScope": "Four voices, live rate and volume, mute, retrigger, 20-bit wrap, zero termination and Native/WASM output parity."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-ga20/ga20.c",
+        "cores/tetorica-ga20/include/tetorica/ga20.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_ga20_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "ga20"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "multipcm",
       "kind": "MultiPCM stereo sample playback",
       "licenseFiles": [

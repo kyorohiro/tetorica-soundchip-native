@@ -1094,6 +1094,13 @@ if(BUILD_TESTING)
   endif()
 endif()
 
+add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-ga20" tetorica-ga20)
+if(BUILD_TESTING)
+  add_executable(tetorica_ga20_fixture tests/ga20_fixture.c)
+  target_link_libraries(tetorica_ga20_fixture PRIVATE tetorica::ga20)
+  add_test(NAME tetorica.ga20 COMMAND tetorica_ga20_fixture)
+endif()
+
 add_subdirectory("${TETORICA_SDK_ROOT}/cores/tetorica-multipcm" tetorica-multipcm)
 if(BUILD_TESTING)
   add_executable(tetorica_multipcm_fixture tests/multipcm_fixture.c)

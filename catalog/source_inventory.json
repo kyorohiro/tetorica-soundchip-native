@@ -2998,6 +2998,49 @@
       ]
     },
     {
+      "id": "tetorica-ga20",
+      "sourceFiles": [
+        "cores/tetorica-ga20/ga20.c",
+        "cores/tetorica-ga20/include/tetorica/ga20.h",
+        "cores/tetorica-ga20/CMakeLists.txt",
+        "bindings/native/include/tetorica/ga20.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-ga20/LICENSE",
+        "cores/tetorica-ga20/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-ga20/ga20.c",
+          "sha256": "03c510e7d202b22001f0ceb1a1e59824901ba6d8fb0cd04f8bb0a60ee80ef031"
+        },
+        {
+          "path": "cores/tetorica-ga20/include/tetorica/ga20.h",
+          "sha256": "78572c2081cb013bd2a514e9e677e19882473c3f4f044edb40c1aa3e4c1f39eb"
+        },
+        {
+          "path": "cores/tetorica-ga20/CMakeLists.txt",
+          "sha256": "8500f1fba5df13267f0d7ab3f6aa316fd0cde6136d9f36b1262bbdd3f82d40fe"
+        },
+        {
+          "path": "bindings/native/include/tetorica/ga20.h",
+          "sha256": "b2453ca821c1dd749f9ede065abee7c4473813284a6c0bccbd819576e454e356"
+        },
+        {
+          "path": "cores/tetorica-ga20/LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "cores/tetorica-ga20/NOTICE",
+          "sha256": "15f77e48b9ea67ea89196133c9250871a1d8bfbf6146388dc6da20ba38d64e80"
+        },
+        {
+          "path": "cores/tetorica-ga20/README.md",
+          "sha256": "1dc3c7093e77edddc553de934a708c2cc83ebf4c9a8fe953df3f09ef50da0fbf"
+        }
+      ]
+    },
+    {
       "id": "tetorica-multipcm",
       "sourceFiles": [
         "cores/tetorica-multipcm/multipcm.c",
@@ -5518,6 +5561,27 @@
       "licenseFiles": [
         "cores/tetorica-namco-pcm/LICENSE",
         "cores/tetorica-namco-pcm/NOTICE"
+      ]
+    },
+    {
+      "id": "ga20",
+      "role": "instrument",
+      "kind": "Irem GA20 four-channel PCM8 playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_ga20_wasm.sh",
+      "buildFiles": [
+        "scripts/build_ga20_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-ga20/ga20.c",
+        "cores/tetorica-ga20/include/tetorica/ga20.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-ga20/LICENSE",
+        "cores/tetorica-ga20/NOTICE"
       ]
     },
     {

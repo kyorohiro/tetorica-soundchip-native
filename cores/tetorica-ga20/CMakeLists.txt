@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(tetorica_ga20 LANGUAGES C)
+endif()
+add_library(tetorica_native_ga20 STATIC ga20.c)
+add_library(tetorica::ga20 ALIAS tetorica_native_ga20)
+target_include_directories(tetorica_native_ga20 PUBLIC "${CMAKE_CURRENT_LIST_DIR}/include")
+target_compile_features(tetorica_native_ga20 PUBLIC c_std_11)
