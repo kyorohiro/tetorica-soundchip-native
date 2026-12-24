@@ -1,0 +1,8 @@
+Atari Lynx Mikey audio model, copyright 2026 kyorohiro, BSD-3-Clause.
+Hardware references:
+https://www.monlynx.de/lynx/lynx7.html
+https://www.monlynx.de/lynx/lynx8.html
+https://www.monlynx.de/lynx/hardware.html
+Behaviour and output comparison: laoo, C port by Valley Bell (MIT)
+https://github.com/ValleyBell/libvgm/blob/faa326bbf6818a435eddf328ca1f9e5cc34d1a42/emu/cores/mikey.c
+No emulator framework, ROM or game music is bundled.

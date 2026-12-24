@@ -3041,6 +3041,49 @@
       ]
     },
     {
+      "id": "tetorica-mikey",
+      "sourceFiles": [
+        "cores/tetorica-mikey/mikey.c",
+        "cores/tetorica-mikey/include/tetorica/mikey.h",
+        "cores/tetorica-mikey/CMakeLists.txt",
+        "bindings/native/include/tetorica/mikey.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-mikey/LICENSE",
+        "cores/tetorica-mikey/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-mikey/mikey.c",
+          "sha256": "f75777ffe0e9ff8e7453c02667c1af4c6b457742dad39cedd8cc5ba7a655af3a"
+        },
+        {
+          "path": "cores/tetorica-mikey/include/tetorica/mikey.h",
+          "sha256": "ff9ab0cf404e88902e7da0ac4b1ebeda6b65e164cc82aadcd959942bf901c88f"
+        },
+        {
+          "path": "cores/tetorica-mikey/CMakeLists.txt",
+          "sha256": "c846521d8eba996be51a90e89e9e4b1c0923c9031669960898440207f0080a04"
+        },
+        {
+          "path": "bindings/native/include/tetorica/mikey.h",
+          "sha256": "5057e4119364f8a694b1307cf317656d783f45ffe6bfc815efc14466238c8683"
+        },
+        {
+          "path": "cores/tetorica-mikey/LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "cores/tetorica-mikey/NOTICE",
+          "sha256": "97dafd5bd55cbe155bd7cf737b5c9ab905a9312f60896fb23266828ec2eb3d8e"
+        },
+        {
+          "path": "cores/tetorica-mikey/README.md",
+          "sha256": "f8a827d30d7cd154d819aebbe25f7f640f5bf1c02e71804a6cd41ad2ca0874a6"
+        }
+      ]
+    },
+    {
       "id": "tetorica-ga20",
       "sourceFiles": [
         "cores/tetorica-ga20/ga20.c",
@@ -5625,6 +5668,27 @@
       "licenseFiles": [
         "cores/tetorica-okim6295/LICENSE",
         "cores/tetorica-okim6295/NOTICE"
+      ]
+    },
+    {
+      "id": "mikey",
+      "role": "instrument",
+      "kind": "Atari Lynx Mikey four-channel audio",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_mikey_wasm.sh",
+      "buildFiles": [
+        "scripts/build_mikey_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-mikey/mikey.c",
+        "cores/tetorica-mikey/include/tetorica/mikey.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-mikey/LICENSE",
+        "cores/tetorica-mikey/NOTICE"
       ]
     },
     {

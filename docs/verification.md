@@ -29,6 +29,30 @@ writes. All 228 active files produced nonzero PCM. There were no bank
 writes in these intervals. Bank tests use synthetic data only.
 No game files are included. Hardware accuracy has not been measured.
 
+## Atari Lynx Mikey — 2026-12-24
+
+The [standalone C core](../cores/tetorica-mikey/) and WASM produced identical
+512-frame stereo output at 16 MHz / 16. The four-channel test covers linked
+timers, shift feedback, signed output and stereo attenuation. Its reference
+digest uses the [libvgm revision in NOTICE](../cores/tetorica-mikey/NOTICE)
+with identical writes at reset, one signed decimal L/R pair per line (space
+separator, LF terminator).
+
+A local follow-up compared Native with that reference on 40 Lynx VGMs
+from five user-supplied ZIP archives. Each stream starts from reset at
+16 MHz. Apply writes at floor(elapsed VGM samples × 1000000 / 44100),
+rendering up to 4096 frames per call. Both stereo channels matched exactly
+through the first end marker for all 3,471,104,739 frames, before
+resampling. The two engines shared one parser. Hardware timing and loop
+repeats were outside this check. No game files are included.
+
+```sh
+cmake -S . -B build/mikey-native -DBUILD_TESTING=ON
+cmake --build build/mikey-native --target tetorica_mikey_fixture
+sh scripts/build-wasm.sh mikey build/mikey-wasm
+node tests/mikey_parity.mjs build/mikey-wasm build/mikey-native/native/tetorica_mikey_fixture
+```
+
 ## Irem GA20 — 2026-12-24
 
 The [standalone C core](../cores/tetorica-ga20/) passed the copied-directory

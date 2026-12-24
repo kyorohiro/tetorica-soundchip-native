@@ -2756,6 +2756,56 @@
       }
     },
     {
+      "id": "mikey",
+      "kind": "Atari Lynx Mikey four-channel audio",
+      "licenseFiles": [
+        "cores/tetorica-mikey/LICENSE",
+        "cores/tetorica-mikey/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-mikey/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::mikey",
+        "id": "mikey",
+        "licenseFiles": [
+          "cores/tetorica-mikey/LICENSE",
+          "cores/tetorica-mikey/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/mikey.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-mikey/mikey.c",
+          "cores/tetorica-mikey/include/tetorica/mikey.h",
+          "bindings/native/include/tetorica/mikey.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_mikey",
+        "tests": [
+          "bindings/native/tests/mikey_fixture.c",
+          "tests/mikey_parity.mjs"
+        ],
+        "verificationScope": "Four voices, linked timers, integration, stereo routing, mute and Native/WASM parity against a libvgm fixture."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-mikey/mikey.c",
+        "cores/tetorica-mikey/include/tetorica/mikey.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_mikey_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "mikey"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "ga20",
       "kind": "Irem GA20 four-channel PCM8 playback",
       "licenseFiles": [

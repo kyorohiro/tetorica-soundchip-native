@@ -30,6 +30,7 @@ Native targets use the `tetorica::` prefix. For example, link `tetorica::mp2k_pc
 | WonderSwan | Four-channel sound device | [Wilbert Pol’s MAME sound device](cores/mame-wonderswan/), BSD-3-Clause | [`wonderswan`](scripts/build_wonderswan_wasm.sh) |
 | PlayStation | SPU | [MAME SPU adaptation](cores/mame-ps1-spu/), BSD-3-Clause. CPU-free instrument | [`ps1_spu`](scripts/build_ps1_spu_wasm.sh) |
 | Commodore 64 | SID 6581 / optional 8580 Preview | [6581 host](cores/tetorica-sid/) with [chips/m6581](cores/chips-m6581/) (zlib); [8580 host](cores/tetorica-sid8580/) with [sidera](cores/sidera/) (MIT). Tetorica hosts use BSD-3-Clause | [`sid`](scripts/build_sid_wasm.sh) · [`sid8580`](scripts/build_sid8580_wasm.sh) |
+| Atari Lynx | Mikey | [Tetorica Mikey](cores/tetorica-mikey/), BSD-3-Clause | [`mikey`](scripts/build_mikey_wasm.sh) |
 | Atari | POKEY | [Standalone libvgm adaptation and original authors](cores/libvgm-pokey/), BSD-3-Clause | [`pokey`](scripts/build_pokey_wasm.sh) |
 | NEC PC-98 | YM2203, YM2608 | [ymfm](cores/ymfm/), BSD-3-Clause | [`ym2203`](scripts/build_ym2203_wasm.sh) · [`ym2608`](scripts/build_ym2608_wasm.sh) |
 | Neo Geo | YM2610, YM2610B | [ymfm](cores/ymfm/), BSD-3-Clause | [`ym2610`](scripts/build_ym2610b_wasm.sh) · [`ym2610b`](scripts/build_ym2610b_wasm.sh) |
