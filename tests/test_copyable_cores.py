@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CopyableCores(unittest.TestCase):
     def test_isolated_cmake_consumers(self):
         inventory = json.loads((ROOT / "catalog/native_inventory.json").read_text())
-        names = {"t6w28", "mea8000", "namco_pcm", "okim6295", "mikey", "ga20", "multipcm", "k053260", "k054539", "ymz280b", "x1_010", "mp2k_pcm"}
+        names = {"t6w28", "mea8000", "namco_pcm", "okim6295", "mikey", "k007232", "ga20", "multipcm", "k053260", "k054539", "ymz280b", "x1_010", "mp2k_pcm"}
         records = {r["id"]: r for r in inventory["instruments"] if r["id"] in names}
         self.assertEqual(set(records), names)
         with tempfile.TemporaryDirectory() as temp:
@@ -25,7 +25,7 @@ class CopyableCores(unittest.TestCase):
                         self.assertTrue((project / "component" / Path(path).relative_to(core)).is_file())
                     header = Path("tetorica") / Path(record["publicHeader"]).name
                     # Refer to an exported function so that the linker loads the core.
-                    symbol = {"okim6295": "okim6295_init", "mikey": "mikey_init", "ga20": "ga20_init", "multipcm": "multipcm_init", "namco_pcm": "namco_pcm_create", "mp2k_pcm": "mp2k_pcm_reverb_create"}.get(name, name + "_create")
+                    symbol = {"okim6295": "okim6295_init", "mikey": "mikey_init", "k007232": "k007232_init", "ga20": "ga20_init", "multipcm": "multipcm_init", "namco_pcm": "namco_pcm_create", "mp2k_pcm": "mp2k_pcm_reverb_create"}.get(name, name + "_create")
                     (project / "main.c").write_text(
                         f'#include <{header.as_posix()}>\n'
                         f'void (*volatile entry)(void) = (void (*)(void)){symbol};\n'

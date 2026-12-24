@@ -31,7 +31,7 @@ REQUIRED_CHIPS = frozenset("ym2612 ym2203 ym2610 ym2610b rf5c164 ym2608 gameboy 
 REQUIRED_ARTIFACTS = frozenset("ay8910 gameboy_apu huc6280 k051649 nesapu nuked_opn2 okim6258 pokey pwm32x rf5c164 segapcm segapsg spc y8950 ym2151 ym2203 ym2413 ym2608 ym2610b ym2612 ym3438 ym3526 ym3812 ymf262 ymf276 ymf278b ymf288 dx7 wonderswan".split())
 REQUIRED_JAVASCRIPT_REFERENCES = frozenset(("msm5205", "okim6295"))
 REQUIRED_APPLICATION_AUDIO = frozenset(("cdda", "msm5205"))
-INSTRUMENT_FORMATS = {"okim6295": "emscripten-es-module", "mikey": "emscripten-es-module", "ga20": "emscripten-es-module", "multipcm": "emscripten-es-module", "k053260": "emscripten-es-module", "k054539": "emscripten-es-module", "ymz280b": "emscripten-es-module", "x1_010": "emscripten-es-module", "mp2k_pcm": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
+INSTRUMENT_FORMATS = {"okim6295": "emscripten-es-module", "mikey": "emscripten-es-module", "k007232": "emscripten-es-module", "ga20": "emscripten-es-module", "multipcm": "emscripten-es-module", "k053260": "emscripten-es-module", "k054539": "emscripten-es-module", "ymz280b": "emscripten-es-module", "x1_010": "emscripten-es-module", "mp2k_pcm": "emscripten-es-module", "namco_pcm": "emscripten-es-module", "mea8000": "emscripten-es-module", "t6w28": "emscripten-es-module","ps1_spu": "emscripten-es-module", "scsp": "emscripten-es-module",
                       "sid": "standalone-wasm", "sid8580": "standalone-wasm"}
 SID_INSTRUMENTS = frozenset(("sid", "sid8580"))
 REQUIRED_NATIVE_FIXTURES = frozenset(("tetorica_ym2612_fixture", "tetorica_ym2151_fixture",
@@ -544,6 +544,8 @@ def audit_native_file_api(root, build, configuration="Release", *, enable_sid858
         required.add("tetorica_okim6295_fixture")
     if "mikey" in declared:
         required.add("tetorica_mikey_fixture")
+    if "k007232" in declared:
+        required.add("tetorica_k007232_fixture")
     if "ga20" in declared:
         required.add("tetorica_ga20_fixture")
     if "multipcm" in declared:
@@ -829,7 +831,7 @@ def main():
     if args.wasm_zip and will_smoke:
         require(shutil.which("node"), "WASM ABI smoke requires Node.js")
         selected = set(wasm_manifest["artifacts"])
-        if "ym2612" in selected or not selected.intersection({"okim6295", "mikey", "ga20", "multipcm", "k053260", "k054539", "ymz280b", "x1_010", "mp2k_pcm", "namco_pcm", "mea8000", "t6w28", "wonderswan", "pokey", "cdda", "msm5205", "ps1_spu", "scsp"} | SID_INSTRUMENTS):
+        if "ym2612" in selected or not selected.intersection({"okim6295", "mikey", "k007232", "ga20", "multipcm", "k053260", "k054539", "ymz280b", "x1_010", "mp2k_pcm", "namco_pcm", "mea8000", "t6w28", "wonderswan", "pokey", "cdda", "msm5205", "ps1_spu", "scsp"} | SID_INSTRUMENTS):
             command(["node", root / "tests/wasm_smoke.mjs", wasm / "wasm"], root, environment)
         if "ps1_spu" in selected:
             command(["node", root / "tests/ps1_spu_wasm_smoke.mjs", wasm / "wasm", *([fixtures["tetorica_ps1_spu_fixture"]] if fixtures else [])], root, environment)
@@ -841,6 +843,8 @@ def main():
             command(["node", root / "tests/okim6295_parity.mjs", wasm / "wasm", *([fixtures["tetorica_okim6295_fixture"]] if fixtures else [])], root, environment)
         if "mikey" in selected:
             command(["node", root / "tests/mikey_parity.mjs", wasm / "wasm", *([fixtures["tetorica_mikey_fixture"]] if fixtures else [])], root, environment)
+        if "k007232" in selected:
+            command(["node", root / "tests/k007232_parity.mjs", wasm / "wasm", *([fixtures["tetorica_k007232_fixture"]] if fixtures else [])], root, environment)
         if "ga20" in selected:
             command(["node", root / "tests/ga20_parity.mjs", wasm / "wasm", *([fixtures["tetorica_ga20_fixture"]] if fixtures else [])], root, environment)
         if "multipcm" in selected:
@@ -869,7 +873,7 @@ def main():
                 check_pokey_parity(root, fixtures, wasm / "wasm", environment)
         check_application_audio(root, wasm / "wasm", selected, environment, args.application_audio_parity)
     if args.build_wasm:
-        compiler = 'rustc' if args.build_wasm == 'sid8580' else 'emcc' if args.build_wasm in REQUIRED_APPLICATION_AUDIO | {'t6w28','mea8000','okim6295','mikey','ga20','multipcm','k053260','k054539','ymz280b','x1_010','mp2k_pcm','namco_pcm'} else 'em++'
+        compiler = 'rustc' if args.build_wasm == 'sid8580' else 'emcc' if args.build_wasm in REQUIRED_APPLICATION_AUDIO | {'t6w28','mea8000','okim6295','mikey','k007232','ga20','multipcm','k053260','k054539','ymz280b','x1_010','mp2k_pcm','namco_pcm'} else 'em++'
         require(shutil.which(compiler), f"--build-wasm requires installed {compiler}")
         command(["sh", root / "scripts/build-wasm.sh", args.build_wasm, work / "rebuilt-wasm"], root, environment)
         require(any((work / "rebuilt-wasm").rglob("*.wasm")), "WASM build produced no WASM artifact")
@@ -886,6 +890,8 @@ def main():
             command(["node", root / "tests/okim6295_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_okim6295_fixture"]] if fixtures else [])], root, environment)
         if "mikey" in declared_instruments(root) and args.build_wasm in ("mikey", "all"):
             command(["node", root / "tests/mikey_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_mikey_fixture"]] if fixtures else [])], root, environment)
+        if "k007232" in declared_instruments(root) and args.build_wasm in ("k007232", "all"):
+            command(["node", root / "tests/k007232_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_k007232_fixture"]] if fixtures else [])], root, environment)
         if "ga20" in declared_instruments(root) and args.build_wasm in ("ga20", "all"):
             command(["node", root / "tests/ga20_parity.mjs", work / "rebuilt-wasm", *([fixtures["tetorica_ga20_fixture"]] if fixtures else [])], root, environment)
         if "multipcm" in declared_instruments(root) and args.build_wasm in ("multipcm", "all"):

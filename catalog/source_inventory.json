@@ -3084,6 +3084,49 @@
       ]
     },
     {
+      "id": "tetorica-k007232",
+      "sourceFiles": [
+        "cores/tetorica-k007232/k007232.c",
+        "cores/tetorica-k007232/include/tetorica/k007232.h",
+        "cores/tetorica-k007232/CMakeLists.txt",
+        "bindings/native/include/tetorica/k007232.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-k007232/LICENSE",
+        "cores/tetorica-k007232/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-k007232/k007232.c",
+          "sha256": "7c0382b9732228357b0fa23232651594269066752de4068f54ef34a901e26302"
+        },
+        {
+          "path": "cores/tetorica-k007232/include/tetorica/k007232.h",
+          "sha256": "e7f3a4130a05330e4b61a5d0b78c7212eb0fb8196d0288753a169793efde9be6"
+        },
+        {
+          "path": "cores/tetorica-k007232/CMakeLists.txt",
+          "sha256": "8359da58cb30433c3cc0bff7e9105ac72b72c9cff86df871edad8d8cbbbeb116"
+        },
+        {
+          "path": "bindings/native/include/tetorica/k007232.h",
+          "sha256": "b2cd44f758ac9b73e4bd32a287e9291f753600d9da34ea630e0e39b7cfa04e77"
+        },
+        {
+          "path": "cores/tetorica-k007232/LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "cores/tetorica-k007232/NOTICE",
+          "sha256": "eae9ff656f5f7f990c3595abb093f651381c49e7ad96634c679b9c1c6246d57a"
+        },
+        {
+          "path": "cores/tetorica-k007232/README.md",
+          "sha256": "6498f27893ef36ece8a91491c0a0b04cfbcafd1c84006e3fa1470aa6a861956d"
+        }
+      ]
+    },
+    {
       "id": "tetorica-ga20",
       "sourceFiles": [
         "cores/tetorica-ga20/ga20.c",
@@ -5689,6 +5732,27 @@
       "licenseFiles": [
         "cores/tetorica-mikey/LICENSE",
         "cores/tetorica-mikey/NOTICE"
+      ]
+    },
+    {
+      "id": "k007232",
+      "role": "instrument",
+      "kind": "Konami K007232 two-channel PCM7 playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_k007232_wasm.sh",
+      "buildFiles": [
+        "scripts/build_k007232_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-k007232/k007232.c",
+        "cores/tetorica-k007232/include/tetorica/k007232.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-k007232/LICENSE",
+        "cores/tetorica-k007232/NOTICE"
       ]
     },
     {

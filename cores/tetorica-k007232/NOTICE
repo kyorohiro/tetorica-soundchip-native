@@ -1,0 +1,6 @@
+Independent Tetorica implementation by kyorohiro, BSD-3-Clause.
+Behaviour reference: libvgm K007232 by Nicola Salmoria, Hiromitsu Shioya,
+Mao and cam900 (BSD-3-Clause), used separately for output comparisons.
+https://github.com/ValleyBell/libvgm/blob/faa326bbf6818a435eddf328ca1f9e5cc34d1a42/emu/cores/k007232.c
+https://github.com/ValleyBell/libvgm/blob/faa326bbf6818a435eddf328ca1f9e5cc34d1a42/player/vgmplayer_cmdhandler.cpp
+No external emulator code, game ROM or music included.

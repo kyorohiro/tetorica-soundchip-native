@@ -2806,6 +2806,56 @@
       }
     },
     {
+      "id": "k007232",
+      "kind": "Konami K007232 two-channel PCM7 playback",
+      "licenseFiles": [
+        "cores/tetorica-k007232/LICENSE",
+        "cores/tetorica-k007232/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-k007232/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::k007232",
+        "id": "k007232",
+        "licenseFiles": [
+          "cores/tetorica-k007232/LICENSE",
+          "cores/tetorica-k007232/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/k007232.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-k007232/k007232.c",
+          "cores/tetorica-k007232/include/tetorica/k007232.h",
+          "bindings/native/include/tetorica/k007232.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_k007232",
+        "tests": [
+          "bindings/native/tests/k007232_fixture.c",
+          "tests/k007232_parity.mjs"
+        ],
+        "verificationScope": "Two channels, stereo gains, mute, trigger reads, looping, end flags and Native/WASM output parity."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-k007232/k007232.c",
+        "cores/tetorica-k007232/include/tetorica/k007232.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_k007232_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "k007232"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "ga20",
       "kind": "Irem GA20 four-channel PCM8 playback",
       "licenseFiles": [

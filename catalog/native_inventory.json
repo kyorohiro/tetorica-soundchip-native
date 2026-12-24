@@ -1281,6 +1281,33 @@
       "verificationScope": "Four voices, linked timers, integration, stereo routing, mute and Native/WASM parity against a libvgm fixture."
     },
     {
+      "id": "k007232",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_k007232",
+      "cmakeAlias": "tetorica::k007232",
+      "publicHeader": "bindings/native/include/tetorica/k007232.h",
+      "sourceFiles": [
+        "cores/tetorica-k007232/k007232.c",
+        "cores/tetorica-k007232/include/tetorica/k007232.h",
+        "bindings/native/include/tetorica/k007232.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "bindings/native/CMakeLists.txt",
+        "cores/tetorica-k007232/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-k007232/LICENSE",
+        "cores/tetorica-k007232/NOTICE"
+      ],
+      "tests": [
+        "bindings/native/tests/k007232_fixture.c",
+        "tests/k007232_parity.mjs"
+      ],
+      "verificationScope": "Two channels, stereo gains, mute, trigger reads, looping, end flags and Native/WASM output parity."
+    },
+    {
       "id": "ga20",
       "role": "instrument",
       "status": "verified",
