@@ -3084,6 +3084,49 @@
       ]
     },
     {
+      "id": "tetorica-upd7759",
+      "sourceFiles": [
+        "cores/tetorica-upd7759/upd7759.c",
+        "cores/tetorica-upd7759/include/tetorica/upd7759.h",
+        "cores/tetorica-upd7759/CMakeLists.txt",
+        "bindings/native/include/tetorica/upd7759.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-upd7759/LICENSE",
+        "cores/tetorica-upd7759/NOTICE"
+      ],
+      "files": [
+        {
+          "path": "cores/tetorica-upd7759/upd7759.c",
+          "sha256": "057c11a969f787263eeebefbb4cf7f5212c3b825e27bfe257f6d48b27dac3a8f"
+        },
+        {
+          "path": "cores/tetorica-upd7759/include/tetorica/upd7759.h",
+          "sha256": "e177c04711607d6a98b3ba05bedd96bfec6858928cbe81552d258afbfaff4d7c"
+        },
+        {
+          "path": "cores/tetorica-upd7759/CMakeLists.txt",
+          "sha256": "5e06f3c9e1221621fe66f8625fdc99122c98a668d2bd9b7f744276ca663d41dc"
+        },
+        {
+          "path": "bindings/native/include/tetorica/upd7759.h",
+          "sha256": "95d5e06273b016418ad8da7682564e86104515d50b5121ce81312040082ae3ca"
+        },
+        {
+          "path": "cores/tetorica-upd7759/LICENSE",
+          "sha256": "d49c2f05a09d2d648c05a5af92240a5dc4059830bc29afbb8919c6d1ba76bf91"
+        },
+        {
+          "path": "cores/tetorica-upd7759/NOTICE",
+          "sha256": "ffe25fa9e763d236092a29428309dbf9a0941781591fe028ae5426b834b15b62"
+        },
+        {
+          "path": "cores/tetorica-upd7759/README.md",
+          "sha256": "2f6f39fb0938e6c92bda2d2a716d8eb8f6f6f340bf118b0fe151e94dbb8f93df"
+        }
+      ]
+    },
+    {
       "id": "tetorica-k007232",
       "sourceFiles": [
         "cores/tetorica-k007232/k007232.c",
@@ -5732,6 +5775,27 @@
       "licenseFiles": [
         "cores/tetorica-mikey/LICENSE",
         "cores/tetorica-mikey/NOTICE"
+      ]
+    },
+    {
+      "id": "upd7759",
+      "role": "instrument",
+      "kind": "NEC µPD7759 mono ADPCM playback",
+      "chipIds": [],
+      "format": "emscripten-es-module",
+      "buildScript": "scripts/build_upd7759_wasm.sh",
+      "buildFiles": [
+        "scripts/build_upd7759_wasm.sh",
+        "scripts/build-wasm.sh",
+        "scripts/record_wasm_build.mjs"
+      ],
+      "sourceFiles": [
+        "cores/tetorica-upd7759/upd7759.c",
+        "cores/tetorica-upd7759/include/tetorica/upd7759.h"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-upd7759/LICENSE",
+        "cores/tetorica-upd7759/NOTICE"
       ]
     },
     {

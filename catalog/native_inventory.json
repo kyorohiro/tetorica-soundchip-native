@@ -1281,6 +1281,33 @@
       "verificationScope": "Four voices, linked timers, integration, stereo routing, mute and Native/WASM parity against a libvgm fixture."
     },
     {
+      "id": "upd7759",
+      "role": "instrument",
+      "status": "verified",
+      "target": "tetorica_native_upd7759",
+      "cmakeAlias": "tetorica::upd7759",
+      "publicHeader": "bindings/native/include/tetorica/upd7759.h",
+      "sourceFiles": [
+        "cores/tetorica-upd7759/upd7759.c",
+        "cores/tetorica-upd7759/include/tetorica/upd7759.h",
+        "bindings/native/include/tetorica/upd7759.h"
+      ],
+      "buildFiles": [
+        "CMakeLists.txt",
+        "bindings/native/CMakeLists.txt",
+        "cores/tetorica-upd7759/CMakeLists.txt"
+      ],
+      "licenseFiles": [
+        "cores/tetorica-upd7759/LICENSE",
+        "cores/tetorica-upd7759/NOTICE"
+      ],
+      "tests": [
+        "bindings/native/tests/upd7759_fixture.c",
+        "tests/upd7759_parity.mjs"
+      ],
+      "verificationScope": "ROM and FIFO playback, start timing, ADPCM decoding and Native/WASM parity."
+    },
+    {
       "id": "k007232",
       "role": "instrument",
       "status": "verified",

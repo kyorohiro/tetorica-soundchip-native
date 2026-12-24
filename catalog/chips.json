@@ -2806,6 +2806,56 @@
       }
     },
     {
+      "id": "upd7759",
+      "kind": "NEC µPD7759 mono ADPCM playback",
+      "licenseFiles": [
+        "cores/tetorica-upd7759/LICENSE",
+        "cores/tetorica-upd7759/NOTICE"
+      ],
+      "native": {
+        "buildFiles": [
+          "CMakeLists.txt",
+          "bindings/native/CMakeLists.txt",
+          "cores/tetorica-upd7759/CMakeLists.txt"
+        ],
+        "cmakeAlias": "tetorica::upd7759",
+        "id": "upd7759",
+        "licenseFiles": [
+          "cores/tetorica-upd7759/LICENSE",
+          "cores/tetorica-upd7759/NOTICE"
+        ],
+        "publicHeader": "bindings/native/include/tetorica/upd7759.h",
+        "role": "instrument",
+        "sourceFiles": [
+          "cores/tetorica-upd7759/upd7759.c",
+          "cores/tetorica-upd7759/include/tetorica/upd7759.h",
+          "bindings/native/include/tetorica/upd7759.h"
+        ],
+        "status": "verified",
+        "target": "tetorica_native_upd7759",
+        "tests": [
+          "bindings/native/tests/upd7759_fixture.c",
+          "tests/upd7759_parity.mjs"
+        ],
+        "verificationScope": "ROM and FIFO playback, start timing, ADPCM decoding and Native/WASM parity."
+      },
+      "role": "instrument",
+      "sourceFiles": [
+        "cores/tetorica-upd7759/upd7759.c",
+        "cores/tetorica-upd7759/include/tetorica/upd7759.h"
+      ],
+      "wasm": {
+        "artifacts": [
+          {
+            "buildScript": "scripts/build_upd7759_wasm.sh",
+            "format": "emscripten-es-module",
+            "id": "upd7759"
+          }
+        ],
+        "status": "build-recipes-included"
+      }
+    },
+    {
       "id": "k007232",
       "kind": "Konami K007232 two-channel PCM7 playback",
       "licenseFiles": [
