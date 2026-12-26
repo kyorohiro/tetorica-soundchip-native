@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // Offline only: no output device is constructed or opened.
 #include <tetorica/gameboy.hpp>
+#include <gameboy_apu.h>
 #include <atomic>
 #include <cassert>
 #include <cstddef>
@@ -52,7 +53,43 @@ static void program_voices(void *chip, uint8_t omitted) {
     }
 }
 
+static void check_planes() {
+    for (uint32_t rate : {32768u, 44100u, 48000u}) {
+        GameboyApu split(rate,4194304), stereo(rate,4194304);
+        for (auto *chip : {&split,&stereo}) {
+            chip->write(22,128); chip->write(20,0x37); chip->write(21,0xff);
+            for (int i=0;i<16;++i) chip->write(32+i,i*17);
+            for (int i=0;i<4;++i) {
+                chip->write(5*i,128); chip->write(5*i+1,64);
+                chip->write(5*i+2,i==2?32:240); chip->write(5*i+3,53); chip->write(5*i+4,134);
+            }
+        }
+        float planes[8*257], left[257], right[257];
+        for (unsigned mask=0;mask<16;++mask) {
+            const unsigned n=mask%2?17:257;
+            split.set_mute_mask(mask);
+            stereo.set_mute_mask(mask);
+            split.generate_channels(planes,n);
+            stereo.generate(left,right,n);
+            for (unsigned i=0;i<n;++i) {
+                double l=0,r=0;
+                for (unsigned ch=0;ch<4;++ch) {
+                    const float a=planes[2*ch*n+i], b=planes[(2*ch+1)*n+i];
+                    if (mask&(1u<<ch)) assert(a==0 && b==0);
+                    l+=a; r+=b;
+                }
+                assert(std::abs(l-left[i])<1e-6 && std::abs(r-right[i])<1e-6);
+            }
+        }
+        split.set_mute_mask(0); stereo.set_mute_mask(0);
+        split.generate(planes,planes+257,257);
+        stereo.generate(left,right,257);
+        assert(!std::memcmp(planes,left,sizeof left) && !std::memcmp(planes+257,right,sizeof right));
+    }
+}
+
 static void extended_self_test() {
+    check_planes();
     for (uint32_t rate : {1u, 384000u}) {
         void *chip = native_gameboy_create(rate);
         assert(chip);

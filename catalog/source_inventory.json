@@ -338,19 +338,23 @@
         {
           "path": "cores/mame-gameboy/README.md",
           "originPath": "third_party/mame-gameboy/README.md",
-          "sha256": "831990cae084021f75b9432aa6a9c50f2b686e79541482e86997a9cf67e50f61"
+          "sha256": "fc34f6ea517b48287b65e87c4698f4384d0645bfc8283c24c276160a3aad7ec7",
+          "originSha256": "831990cae084021f75b9432aa6a9c50f2b686e79541482e86997a9cf67e50f61",
+          "adaptation": "Document planar channel output."
         },
         {
           "path": "cores/mame-gameboy/gameboy_apu.cpp",
           "originPath": "third_party/mame-gameboy/gameboy_apu.cpp",
-          "sha256": "ba5fa988a82d175500dac392f518d7d86258c3743910b87f24218ef5602c91de"
+          "sha256": "059731e5aea2b4e13195926e04028e7efad03d20750ec9bae2c8d2e8f96504ef",
+          "originSha256": "ba5fa988a82d175500dac392f518d7d86258c3743910b87f24218ef5602c91de",
+          "adaptation": "Expose per-channel stereo PCM using one shared clock and the original stereo integration path."
         },
         {
           "path": "cores/mame-gameboy/gameboy_apu.h",
           "originPath": "third_party/mame-gameboy/gameboy_apu.h",
-          "sha256": "3f464c0874e12995ddc3403587ab4bed0538c57e49d3179c7a0c50e6a1d96a12",
+          "sha256": "2087b60142cd1e4affd2d1e5a35c97c6107f59a06be7a8d055d3f0b8c2cbf7f4",
           "originSha256": "1d0d70f8d716dd62f67cc4d4a31d3d5df85c602711fb0595ea754c50249475a8",
-          "adaptation": "Add only the existing NativeGameboyAccess friend declaration for non-advancing state observation and gate-only Stop. Rendering, layout and public core methods are unchanged; original imported digest retained in originSha256.",
+          "adaptation": "Retain the NativeGameboyAccess friend declaration and add per-channel rendering without changing state layout.",
           "amendmentOriginPath": "w/tetorica-fm2612-playground-tauri/src-tauri/native-gameboy/snapshot/third_party/mame-gameboy/gameboy_apu.h",
           "amendmentOriginCommit": "83bfba8cbbc272a02279aba250b13e4c0f6ca57b",
           "amendmentOriginSha256": "3f464c0874e12995ddc3403587ab4bed0538c57e49d3179c7a0c50e6a1d96a12"
@@ -1218,7 +1222,9 @@
         {
           "path": "bindings/wasm/gameboy_apu_wasm.cpp",
           "originPath": "wasm/gameboy_apu_wasm.cpp",
-          "sha256": "03ad182b928394ca58340a50e36570dc425ff080338bd196b903572638bc2db7"
+          "sha256": "061530b99b6f7bface75a57525d1f1cee582f0bf4f1b4b31224c8679ec8f6f0a",
+          "originSha256": "03ad182b928394ca58340a50e36570dc425ff080338bd196b903572638bc2db7",
+          "adaptation": "Expose per-channel stereo PCM using one shared clock and the original stereo integration path."
         },
         {
           "path": "bindings/wasm/huc6280_wasm.cpp",

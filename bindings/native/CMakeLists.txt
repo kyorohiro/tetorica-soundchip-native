@@ -329,7 +329,6 @@ target_include_directories(tetorica_native_gameboy
   PUBLIC
     "${CMAKE_CURRENT_LIST_DIR}/include"
     "${CMAKE_CURRENT_LIST_DIR}/imported/tauri"
-  PRIVATE
     "${TETORICA_SDK_ROOT}/cores/mame-gameboy"
 )
 if(MSVC)

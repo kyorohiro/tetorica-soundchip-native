@@ -622,12 +622,12 @@
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/83bfba8cbbc272a02279aba250b13e4c0f6ca57b/src-tauri/src/native_genesis_y8950_memory_fixture.cpp"
     },
     {
-      "adaptation": "Include the public SDK header; retain the interleaved two-float PCM event CLI and original control/observation/allocation audit. Extend self-test coverage for all four isolated voices and stereo, per-voice foreign-source isolation at three rates and three clocks, exact low-clock held-output channel Stop versus immediate global Stop, state observations, invalid-input rollback, constructor/clock bounds, reset and retained mute/clock behavior. Rendering and exported C ABI remain unchanged.",
+      "adaptation": "Include the public SDK header; retain the interleaved two-float PCM event CLI and original control/observation/allocation audit. Extend self-test coverage for all four isolated voices and stereo, per-voice foreign-source isolation at three rates and three clocks, exact low-clock held-output channel Stop versus immediate global Stop, state observations, invalid-input rollback, constructor/clock bounds, reset and retained mute/clock behavior. Rendering and exported C ABI remain unchanged. Test eight output planes, mute masks and stereo continuation.",
       "file": "bindings/native/tests/gameboy_fixture.cpp",
       "origin": "w/tetorica-fm2612-playground-tauri/src-tauri/src/native_genesis_gameboy_fixture.cpp",
       "originCommit": "83bfba8cbbc272a02279aba250b13e4c0f6ca57b",
       "originSha256": "9553af91e81724f1430d5976cd772690075d2d9d55e15e22bd83a7438f0ff430",
-      "sha256": "0b5b07c6dcb3ce498fd8cf914239426844f12d1368e1d6484071b5d13669c92e",
+      "sha256": "d115fab0b4c18f0057eb63b275d90d6776b7c14b5dc599e1c9397cd517dbfa8f",
       "sourceUrl": "https://github.com/kyorohiro/tetorica-fm2612-playground-tauri/blob/83bfba8cbbc272a02279aba250b13e4c0f6ca57b/src-tauri/src/native_genesis_gameboy_fixture.cpp"
     },
     {
